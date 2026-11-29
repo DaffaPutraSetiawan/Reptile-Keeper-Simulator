@@ -2,6 +2,17 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:65,d:'2026-11-29',
+  id:['Spesies baru: <b>corn snake</b> 🌽. Spesies murah untuk pemula dengan 12 gen: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused, Motley, Stripe, Ultra (resesif), dan Tessera (dominan).',
+   'Gen <b>alel ganda</b>: Amel × Ultra menghasilkan <b>Ultramel</b>, dan Motley × Stripe tampak Motley tapi diam-diam het Stripe.',
+   '24 kombinasi bernama, antara lain Snow, Blizzard, Fire, Opal, Ghost, Diamond, Avalanche, <b>Snopal</b>, Whiteout, dan Lavalanche. Morph Dex corn berisi 44 kartu.',
+   '2 sifat line-bred (terlihat jelas umur 12 bulan): batas sadel (<b>Okeetee</b>, Reverse Okeetee, Extreme Reverse Okeetee, Sunglow) dan warna dasar (<b>Miami</b>, Candy Cane).',
+   'Betina bertelur 6–24 telur dan kadang clutch kedua dari sekali kawin. Simpan maks. 3 bayi per clutch. Jenis kelamin selalu ±50:50 (tidak dipengaruhi suhu).'],
+  en:['New species: <b>corn snake</b> 🌽. A cheap starter species with 12 genes: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused, Motley, Stripe, Ultra (recessive), and Tessera (dominant).',
+   '<b>Multiple-allele</b> genes: Amel × Ultra makes <b>Ultramel</b>, and Motley × Stripe looks Motley but is secretly het Stripe.',
+   '24 named combos, including Snow, Blizzard, Fire, Opal, Ghost, Diamond, Avalanche, <b>Snopal</b>, Whiteout, and Lavalanche. The corn Morph Dex has 44 cards.',
+   '2 line-bred traits (clear at 12 months): saddle border (<b>Okeetee</b>, Reverse Okeetee, Extreme Reverse Okeetee, Sunglow) and ground colour (<b>Miami</b>, Candy Cane).',
+   'Females lay 6–24 eggs and sometimes a second clutch from one pairing. Keep up to 3 babies per clutch. Sex is always ~50:50 (temperature doesn’t matter).']},
  {v:64.2,d:'2026-11-29',label:'v64 (web)',
   id:['Baru: <b>tutorial terpandu</b> untuk pemain baru. Game menyorot tombol yang perlu ditekan, langkah demi langkah, dari mengawinkan pasangan pertama sampai memilih bayi pertama. Bisa dilewati, dan bisa ditampilkan lagi dari Pengaturan selama belum pernah menetaskan bayi.'],
   en:['New: a <b>guided tutorial</b> for new players. The game highlights the button to press, step by step, from pairing your first couple to picking your first babies. You can skip it, and show it again from Settings until your first babies hatch.']},

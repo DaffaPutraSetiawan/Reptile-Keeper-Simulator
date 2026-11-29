@@ -6,6 +6,17 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v65 (2026-11-29)
+**Spesies baru: corn snake (`cs`)**
+- `SPECIES.cs`: kode CS, dewasa ♀ 24 / ♂ 18 bulan, umur maks. 252 bulan (21 tahun), ovulasi ±70%, bertelur 1 bulan setelah kawin, 6–24 telur (`8 + (berat − 400)/40 ± 3`), 1–2 clutch dari sekali kawin (clutch kedua kalau berat setelah bertelur ≥ 330 g), inkubasi 2 bulan, istirahat 6 bulan, `temp: null` (50:50), brood simpan maks. 3. Harga dasar 10 (spesies murah), gen termahal Tessera & Ultramel 45, Lava 40, Lavender 35.
+- Gen (`CS_LOCI`): resesif Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused; dominan Tessera; dua lokus tipe baru `'ra'` (resesif dengan dua alel mutan): `csamel` = Amel/Ultra (`al: [csamel, csultra]`, campuran = `csultramel` Ultramel) dan `csmotley` = Motley/Stripe (campuran tampil Motley).
+- Het lokus `'ra'` dicatat per alel (`s.hp.csamel`, `s.hp.csultra`, `s.hp.csmotley`, `s.hp.csstripe`); hewan yang tampil Motley memakai `s.hp.csstripe` untuk peluang Motley/Stripe. Fungsi baru `raHid`, `raPass`, `raPairs`, `settleHp` (merapikan het bayi sesuai tampilannya; kunci sementara `csmotley~` di clutch), `raProve` (bayi Amel/Ultra/Stripe membuktikan kedua induk; bayi Ultramel membuktikan induk lain kalau satu induk tampil Amel/Ultra). `odds`, `childHp`, `hetText`, `value`, pesanan & `listingGeno` mendukung lokus ini. `isRec` sekarang ikut alel `'ra'`; `isRec1` untuk lokus resesif biasa.
+- Nama (`nameCorn`): 24 kombinasi bernama (`CS_COMBOS`, dari 4 gen ke 2 gen, boleh lebih dari satu), gen warna sisa di depan, gen pola (Motley, Stripe, Tessera) di belakang. Kombinasi hanya memakai Amel asli.
+- Line-bred (`CS_KEYS = [bord, gnd]`, terlihat umur 12 bulan): Okeetee / Reverse Okeetee / Extreme Reverse Okeetee / Sunglow (batas sadel) dan Miami / Candy Cane (warna dasar), ditutup Anery, Charcoal, Lavender, Caramel, Stripe, Tessera (`CS_MASK`). Bonus $12 per label, $25 untuk Extreme Reverse Okeetee & Okeetee 85+, +10% kalau dua label. Label khusus Amel membuang kata "Amel" dari nama tampilan.
+- Morph Dex corn: Normal + 12 gen + Ultramel + 24 kombinasi + 6 label = 44.
+- Database (migrasi `v65_corn_snake`): `cs` diterima di `_valid_snake` (gen corn, nilai alel 0–2 untuk `csamel` & `csmotley`), `market_listings` / `stud_listings` (constraint & filter), papan peringkat hewan termahal, dan label line-bred riwayat harga Pasar Pemain. `_public_snake` menyembunyikan het corn (termasuk satu alel Amel/Ultra dan Stripe di balik Motley).
+- Tampilan: gambar corn snake berlapis (warna → melanin → pola → line-bred), panduan, filter gen & breeding planner mendukung alel ganda (Ultramel butuh pembawa Amel atau Ultra), perkiraan bayi per musim corn, teks ID & EN.
+
 
 
 

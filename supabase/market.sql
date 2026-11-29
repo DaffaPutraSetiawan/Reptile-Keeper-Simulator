@@ -16,7 +16,7 @@ create table if not exists public.market_listings (
   id          bigint generated always as identity primary key,
   seller      uuid references auth.users (id) on delete set null,
   seller_name text not null default '',
-  sp          text not null check (sp in ('ball', 'leo', 'axo', 'rs')),
+  sp          text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs')),
   name        text not null,                         -- nama morph saat dipasang
   sex         text not null check (sex in ('M', 'F')),
   code        text not null default '',              -- ID di koleksi penjual saat dipasang
@@ -34,7 +34,7 @@ create table if not exists public.market_listings (
 alter table public.market_listings add column if not exists excluded boolean not null default false;
 -- v60: spesies kura-kura brazil (rs)
 alter table public.market_listings drop constraint if exists market_listings_sp_check;
-alter table public.market_listings add constraint market_listings_sp_check check (sp in ('ball', 'leo', 'axo', 'rs'));
+alter table public.market_listings add constraint market_listings_sp_check check (sp in ('ball', 'leo', 'axo', 'rs', 'cs'));
 alter table public.market_listings drop constraint if exists market_listings_status_check;
 alter table public.market_listings add constraint market_listings_status_check
   check (status in ('active', 'sold', 'cancelled', 'expired', 'removed'));
@@ -88,7 +88,7 @@ begin
   insert into public.market_listings (seller, seller_name, sp, name, sex, code, preview, price, value, lbl)
   values (p_user, v_name, coalesce(p_snake ->> 'sp', 'ball'), left(coalesce(p_name, ''), 80), p_snake ->> 'sex', left(coalesce(p_code, ''), 20),
           public._public_snake(p_snake), p_price, greatest(0, coalesce(p_value, 0)),
-          case when coalesce(p_snake ->> 'sp', 'ball') in ('leo', 'ball', 'axo') then left(p_lbl, 120) else '' end)
+          case when coalesce(p_snake ->> 'sp', 'ball') in ('leo', 'ball', 'axo', 'cs') then left(p_lbl, 120) else '' end)
   returning id into v_id;
   insert into public.market_escrow (listing_id, snake) values (v_id, p_snake);
   return v_id;
@@ -157,7 +157,7 @@ returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := public._me();
 begin
   perform public._market_expire();
-  if p_sp is not null and p_sp not in ('ball', 'leo', 'axo', 'rs') then raise exception 'bad_species'; end if;
+  if p_sp is not null and p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs') then raise exception 'bad_species'; end if;
   if coalesce(p_sort, 'new') not in ('new', 'cheap', 'ending', 'value') then raise exception 'bad_sort'; end if;
   return coalesce((select jsonb_agg(public._market_row(l, me) order by
       case when p_sort = 'cheap' then l.price end asc,

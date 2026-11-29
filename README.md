@@ -2,7 +2,7 @@
 
 ![Morph Lab — Exotic Breeder Sim](assets/logo.png)
 
-Game simulasi breeding hewan eksotis berbasis web: **ball python, leopard gecko, axolotl, dan kura-kura brazil (red-eared slider)**, dengan genetika morph yang mengikuti pola pewarisan di dunia nyata.
+Game simulasi breeding hewan eksotis berbasis web: **ball python, leopard gecko, axolotl, kura-kura brazil (red-eared slider), dan corn snake**, dengan genetika morph yang mengikuti pola pewarisan di dunia nyata.
 
 ## Cara main
 
@@ -21,13 +21,14 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 
 ## Fitur
 
-- **3 spesies**, masing-masing dengan genetika, siklus breeding, dan panduan sendiri
+- **5 spesies**, masing-masing dengan genetika, siklus breeding, dan panduan sendiri
   - **Ball python** (12 gen): resesif Albino, Piebald, Clown, Axanthic · co-dominan dengan bentuk super Pastel, Enchi, Yellow Belly (→ Ivory), Cinnamon, Banana · dominan Spider, Pinstripe · kompleks BEL (Mojave + Lesser)
   - **Leopard gecko** (12 gen): tiga strain albino (Tremper, Bell, Rainwater), Eclipse, Blizzard, Murphy Patternless, Marble Eye, Mack Snow, Giant, Lemon Frost, Enigma, White & Yellow · 4–6 clutch dari sekali kawin · suhu inkubasi menentukan jenis kelamin (termasuk pola "hot female")
     - Kombinasi bernama: RAPTOR, Dreamsicle, Diablo Blanco, Ember, Nova, Super RAPTOR, RADAR, Calcite, Typhoon, Cyclone, Total Eclipse, Blazing Blizzard, Banana Blizzard, Banana Blazing Blizzard
     - Toko NPC: 3 hewan hasil undian (termasuk Normal). Peluang tiap gen mengikuti kelangkaan di dunia nyata: umum (Tremper, Mack Snow), sedang (Bell, Eclipse, Giant, Enigma, Blizzard, White & Yellow), agak langka (Rainwater, Murphy), langka (Marble Eye, Lemon Frost); makin langka makin mahal
   - **Axolotl** (7 gen): Leucistic, Albino, Melanoid, Axanthic, Copper, GFP, RFP · sampai 100 telur per clutch; pilih maksimal 3 bayi, sisanya otomatis dijual
   - **Pilih bayi (v61)**: ball python juga memilih maksimal 3 bayi per clutch dan kura-kura brazil 1 bayi per clutch; sisanya dijual otomatis 60% nilainya. Sejak v63 leopard gecko juga 1 bayi per clutch, dan bayi wajib dipilih sebelum lanjut bulan (tidak ada pilihan otomatis)
+  - **Corn snake** (12 gen, v65): resesif Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused, Motley, Stripe, Ultra · dominan Tessera · alel ganda Amel/Ultra (→ Ultramel) dan Motley/Stripe · 24 kombinasi bernama seperti Snow, Blizzard, Avalanche, Snopal, Whiteout, Lavalanche · line-bred Okeetee, Reverse Okeetee, Extreme Reverse Okeetee, Sunglow, Miami, Candy Cane · 1–2 clutch, 6–24 telur, simpan 3 bayi, jenis kelamin 50:50
   - **Kura-kura brazil / red-eared slider** (6 gen, v60): resesif Albino, Caramel Pink, Hypo, Charcoal, Leucistic · co-dominan Golden Flame (→ Super Golden Flame) · kombinasi Snow, Lubino, Hybino · 2–4 clutch dari sekali kawin, 6–20 telur per clutch · suhu inkubasi kebalikan ball python (dingin = jantan, panas = betina) · tanpa sifat line-bred
 - **Sistem het & pos het**: peluang het dihitung otomatis saat menetas dan tidak bisa diubah pemain. Contoh untuk anak yang tidak visual: induk visual × normal → 100% het, het × het → 66% pos het, het × normal → 50% pos het, 50% pos het × normal → 25% pos het. Hewan pos het "terbukti het" (naik jadi 100%) begitu menghasilkan anak visual. Nilai hewan ikut naik sesuai peluang het-nya. Hewan milik pemain lain (profil, trade, Pasar Pemain) hanya menampilkan catatan het ini, sedangkan gen resesif yang tidak terlihat disembunyikan server; pembeli baru tahu gen aslinya lewat breeding
 - **Tabel peluang keturunan** untuk setiap pasangan
@@ -65,7 +66,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
   - Bintik gelap: Dirty Leucistic, lalu Piebald. Hanya terlihat pada Leucistic yang tidak albino
   - Nada warna: Light Wild atau Dark Wild. Hanya terlihat pada Wild Type
   - Kombinasi gen baru: Mac (Axanthic + Copper + Melanoid). Label ikut nama tampilan, gambar, harga, dan Morph Dex
-- **Morph Dex** per spesies, hanya berisi gen tunggal dan kombinasi yang punya nama sendiri (v62), ditambah label line-bred: ball python 39 (20 gen tunggal + 15 combo bernama seperti Bumblebee, Pewter, Queen Bee, Killer Pied + 4 label line-bred), leopard gecko 51 (16 gen tunggal + 18 combo bernama seperti RAPTOR, Calcite, Cyclone + 17 label line-bred seperti Emerine, SHTCT, Sunglow), axolotl 17 (8 gen tunggal + White Albino & MAC + 7 label line-bred), kura-kura brazil 11 (8 gen tunggal + Snow, Lubino, Hybino) (termasuk Normal / Wild Type). Gabungan yang namanya hanya nama gen-gennya (mis. Pastel Albino, Copper Leucistic) tidak punya kartu. Label line-bred tercatat saat labelnya terlihat pada gecko milikmu (umur 6 bulan ke atas). Misi Morph Dex dan papan peringkat hanya menghitung morph target ini
+- **Morph Dex** per spesies, hanya berisi gen tunggal dan kombinasi yang punya nama sendiri (v62), ditambah label line-bred: ball python 39 (20 gen tunggal + 15 combo bernama seperti Bumblebee, Pewter, Queen Bee, Killer Pied + 4 label line-bred), leopard gecko 51 (16 gen tunggal + 18 combo bernama seperti RAPTOR, Calcite, Cyclone + 17 label line-bred seperti Emerine, SHTCT, Sunglow), axolotl 17 (8 gen tunggal + White Albino & MAC + 7 label line-bred), kura-kura brazil 11 (8 gen tunggal + Snow, Lubino, Hybino), corn snake 44 (14 gen tunggal termasuk Ultramel + 24 combo bernama + 6 label line-bred) (termasuk Normal / Wild Type). Gabungan yang namanya hanya nama gen-gennya (mis. Pastel Albino, Copper Leucistic) tidak punya kartu. Label line-bred tercatat saat labelnya terlihat pada gecko milikmu (umur 6 bulan ke atas). Misi Morph Dex dan papan peringkat hanya menghitung morph target ini
 - **Gambar hewan prosedural** yang dibuat dari genetika tiap hewan
 - **Teman, chat & trading**: tambah teman lewat username, chat real-time & global chat (bisa membalas pesan tertentu dengan tombol ↩: kutipan disimpan bersama balasan, klik kutipan untuk melompat ke pesan asli, kutipan pesan yang dihapus admin atau milik akun yang dihapus jadi "pesan dihapus"), profil dengan etalase, dan tukar hewan/uang dengan sistem escrow yang dijalankan server. Menu trade menampilkan ID hewan, dan setiap tawaran maupun penerimaan trade punya langkah konfirmasi dengan peringatan (nilai timpang, hadiah, hewan terakhir satu spesies, kapasitas rak penuh, uang besar). Riwayat pemilik hewan (origin keeper) ikut tercatat.
 - **Pasar Pemain** (di tab Pasar): jual hewan ke pemain lain dengan harga pas, tanpa biaya. Harga minimal 50% dari nilai hewan (dicek server), tanpa batas atas, dan tidak ada batas jumlah jualan. Jualan tayang 14 hari; kalau tidak laku atau dibatalkan, hewannya kembali otomatis. Pembeli bisa menyaring spesies, kelamin, gen (termasuk het), rentang harga, dan hewan dewasa, lalu mengurutkan berdasarkan terbaru, termurah, segera berakhir, atau nilai. Setiap jualan menampilkan ID, het, penjual + level reputasi, sisa waktu, dan **riwayat harga** 30 hari untuk morph & kelamin yang sama: **median** (harga tengah), **rentang tengah** (harga yang paling sering terjadi, yaitu kuartil 25%–75%; seperempat termurah & termahal tidak dihitung, tampil mulai 5 penjualan), dan **penjualan termahal**. Sebelum membeli ada konfirmasi "Yakin beli?" (dengan peringatan kalau rak jadi penuh). Saat memasang jualan, kolom harga dibiarkan kosong supaya penjual menentukan harganya sendiri (harga minimum dan riwayat harga tampil sebagai panduan). Bagian **Jualan saya** berisi jualan aktif dan riwayatnya.
@@ -132,6 +133,7 @@ Berikutnya:
 - [x] Sifat line-bred tampil di Pasar Pemain & trade (label, tabel sifat, pencarian, riwayat harga per label)
 - ~~Sifat line-bred di pesanan pembeli~~ (tidak jadi, keputusan pemilik game)
 - [x] Sifat line-bred untuk ball python dan axolotl
-- [ ] Spesies berikutnya (corn snake atau bearded dragon)
+- [x] Corn snake (v65)
+- [ ] Spesies berikutnya (bearded dragon?)
 - [ ] Perawatan & kesehatan (suhu, kelembapan, shedding, mogok makan)
 - [ ] Versi aplikasi (PWA)

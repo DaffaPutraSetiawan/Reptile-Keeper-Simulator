@@ -348,7 +348,26 @@ id:{
  t_deleted:'Akunmu sudah dihapus. Terima kasih sudah bermain Morph Lab.',e_confirm_mismatch:'Kata konfirmasi tidak cocok.',
  log_title:'Catatan breeder',log_clear:'🗑️ Hapus',log_empty:'Catatan masih kosong.',log_clear_h:'Hapus catatan breeder?',log_clear_q:'Semua catatan akan dihapus permanen. Koleksi, uang, dan progres game tidak berubah.',log_clear_yes:'Ya, hapus catatan',t_logcleared:'Catatan breeder dihapus.',
  // tag kartu
- tag_gravid:p=>`Bunting · bertelur ±${p.n} bln`,tag_gravid_c:p=>`Bunting · clutch ${p.no}/${p.tot} · bertelur ±${p.n} bln`,tag_pairedw:p=>`Dikawinkan dgn ${p.c}`,tag_pairs:p=>`${p.n} pasangan bln ini`,tag_listed:'Diiklankan',tag_ready:'Siap kawin',tag_hatch:'Hatchling',tag_old:p=>`Tua · sisa ${p.a}`,sp_all:'Semua',sp_ball:'Ball python',sp_leo:'Leopard gecko',sp_axo:'Axolotl',sp_rs:'Kura-kura brazil',r_fage_rs:'Umur belum cukup (min. 36 bulan)',r_mage_rs:'Umur belum cukup (min. 24 bulan)',gd_eggs_rs:'6–20 per clutch tergantung berat betina, 2–4 clutch dari sekali kawin',br_sub_rs:'Pilih pasangan kura-kura brazil (jantan ≥24 bulan, betina ≥36 bulan). Peluang bertelur ±65%; sekali kawin, betina bertelur 2–4 clutch berturut-turut (6–20 telur per clutch, makin berat makin banyak), lalu istirahat 6 bulan. Dari tiap clutch yang menetas, pilih 1 bayi; sisanya dijual otomatis. Suhu inkubator: dingin lebih banyak jantan, panas lebih banyak betina.',r_fage_axo:'Umur belum cukup (min. 18 bulan)',r_mage_axo:'Umur belum cukup (min. 12 bulan)',e_brood_gone:'Kelompok bayi ini sudah diproses.',inc_notemp:'Tidak mengatur kelamin (50:50)',
+ tag_gravid:p=>`Bunting · bertelur ±${p.n} bln`,tag_gravid_c:p=>`Bunting · clutch ${p.no}/${p.tot} · bertelur ±${p.n} bln`,tag_pairedw:p=>`Dikawinkan dgn ${p.c}`,tag_pairs:p=>`${p.n} pasangan bln ini`,tag_listed:'Diiklankan',tag_ready:'Siap kawin',tag_hatch:'Hatchling',tag_old:p=>`Tua · sisa ${p.a}`,sp_all:'Semua',sp_ball:'Ball python',sp_leo:'Leopard gecko',sp_axo:'Axolotl',sp_rs:'Kura-kura brazil',sp_cs:'Corn snake',r_fage_cs:'Umur belum cukup (min. 24 bulan)',r_mage_cs:'Umur belum cukup (min. 18 bulan)',gd_eggs_cs:'6–24 per clutch tergantung berat betina (rata-rata ±12), kadang clutch kedua dari sekali kawin',
+br_sub_cs:'Pilih pasangan corn snake (jantan ≥18 bulan, betina ≥24 bulan). Peluang bertelur ±70%; betina bertelur sebulan kemudian, 6–24 telur (makin berat makin banyak), dan bisa bertelur clutch kedua sebulan setelahnya kalau beratnya masih cukup. Setelah menetas, pilih sampai 3 bayi dan sisanya dijual otomatis. Jenis kelamin tidak dipengaruhi suhu (50:50).',
+lb_bord:'Batas sadel (Okeetee ↔ Sunglow)',lb_gnd:'Warna dasar (Miami / Candy Cane)',lbn_bord:'Batas',lbn_gnd:'Dasar',lbw_0:'Sangat tipis',lbw_1:'Tipis',lbw_2:'Normal',lbw_3:'Tebal',lbw_4:'Sangat tebal',
+lbc_bord:'batas sadel hanya terlihat pada corn bersadel merah (tertutup Anery, Charcoal, Lavender, Caramel, Stripe & Tessera)',lbc_gnd:'warna dasar hanya terlihat pada corn bersadel merah (tertutup Anery, Charcoal, Lavender, Caramel, Stripe & Tessera)',
+lb_note_cs:'Perkiraan dari tampilan hewan. Nilai anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Batas sadel tebal = Okeetee (corn biasa) atau Reverse Okeetee (Amel), sangat tebal pada Amel = Extreme Reverse Okeetee, sangat tipis pada Amel = Sunglow. Warna dasar tinggi = Miami (corn biasa) atau Candy Cane (Amel).',
+guide_cs:`<h3>1. Resesif: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused</h3><p>Hampir semua morph corn snake resesif: butuh <b>dua salinan</b> agar terlihat. Corn dengan satu salinan disebut het dan tampak Normal.</p>
+<ul><li><b>Amel</b> (amelanistic): tanpa pigmen hitam, merah-oranye dengan batas sadel putih dan mata merah.</li><li><b>Anery</b> (anerythristic): tanpa pigmen merah, abu-abu hitam dengan leher kekuningan.</li><li><b>Charcoal</b>: tanpa pigmen merah seperti Anery, tapi lebih polos dan abu-abu kebiruan.</li><li><b>Caramel</b>: merahnya berganti kuning karamel.</li><li><b>Lavender</b>: ungu muda kemerahmudaan.</li><li><b>Hypo</b>, <b>Lava</b>: pigmen hitam berkurang (Lava jauh lebih sedikit), warnanya lebih terang.</li><li><b>Diffused</b>: sisi tubuh polos tanpa bercak, perut tanpa kotak-kotak.</li></ul>
+<h3>2. Alel ganda: Amel / Ultra dan Motley / Stripe</h3><p>Dua lokus punya dua versi gen yang saling berpasangan, seperti Mojave/Lesser pada ball python, tapi tetap resesif:</p>
+<ul><li><b>Ultra</b> × <b>Amel</b>: satu salinan Ultra + satu salinan Amel = <b>Ultramel</b> (tampak di antara keduanya, lebih terang dari Ultra). Dua Ultra = Ultra, dua Amel = Amel. Het Amel × het Ultra bisa menghasilkan Ultramel (25%).</li>
+<li><b>Motley</b> × <b>Stripe</b>: Motley (sadel menyambung jadi bidang merah) dominan terhadap Stripe (garis lurus di punggung). Satu Motley + satu Stripe tampak <b>Motley</b> tapi diam-diam het Stripe.</li></ul>
+<h3>3. Dominan: Tessera</h3><p>Satu salinan sudah terlihat: garis tipis di punggung dan corak jaring kecil di sisi tubuh.</p>
+<h3>4. Kombinasi bernama</h3><ul><li><b>Snow</b> = Amel + Anery · <b>Blizzard</b> = Amel + Charcoal · <b>Butter</b> = Amel + Caramel · <b>Fire</b> = Amel + Diffused · <b>Lavamel</b> = Amel + Lava · <b>Opal</b> = Amel + Lavender</li>
+<li><b>Ghost</b> = Anery + Hypo · <b>Granite</b> = Anery + Diffused · <b>Ice</b> = Anery + Lava · <b>Moonstone</b> = Anery + Lavender · <b>Pewter</b> = Charcoal + Diffused · <b>Phantom</b> = Charcoal + Hypo · <b>Diamond</b> = Charcoal + Lava · <b>Amber</b> = Caramel + Hypo · <b>Topaz</b> = Caramel + Lava · <b>Plasma</b> = Diffused + Lavender</li>
+<li><b>Avalanche</b> = Snow + Diffused · <b>Snopal</b> = Snow + Lavender · <b>Xanthic Snow</b> = Snow + Caramel · <b>Whiteout</b> = Blizzard + Diffused · <b>Sulfur</b> = Butter + Diffused · <b>Lavalanche</b> = Avalanche + Lava · <b>Quartz</b> = Avalanche + Charcoal · <b>Powder</b> = Snow + Charcoal + Hypo</li></ul>
+<p>Gen pola (Motley, Stripe, Tessera) ditulis di belakang, misalnya <b>Snow Motley</b> atau <b>Fire Tessera</b>. Kombinasi hanya memakai Amel; Ultra dan Ultramel disebut sendiri (mis. <b>Ultramel Anery</b>). Corn tanpa gen disebut <b>Normal</b>. Keluarga Snow memang hampir putih semua, seperti di dunia nyata.</p>
+<h3>Sifat line-bred (poligenik)</h3><p>Selain gen, tiap corn snake punya 2 nilai sifat yang naik turun pelan-pelan lewat seleksi (nilai anak ≈ rata-rata kedua induk ± sedikit acak). Sifat bayi <b>belum jelas sampai umur 12 bulan</b>: tingkatnya hanya tebakan bertanda ?, dan bonus harganya baru dihitung saat itu.</p>
+<ul><li><b>Batas sadel</b>: tebal (60+) = <b>Okeetee</b> pada corn biasa, <b>Reverse Okeetee</b> pada Amel; sangat tebal (85+) pada Amel = <b>Extreme Reverse Okeetee</b>; sangat tipis (19 ke bawah) pada Amel = <b>Sunglow</b>.</li><li><b>Warna dasar</b>: tinggi (60+) = <b>Miami</b> (dasar abu-abu perak) pada corn biasa, <b>Candy Cane</b> (dasar putih) pada Amel.</li>
+<li>Keduanya hanya terlihat pada corn bersadel merah: tertutup Anery, Charcoal, Lavender, Caramel, Stripe, dan Tessera (nilainya tetap diwariskan).</li></ul>
+<h3>5. Siklus breeding</h3><ul><li>Jantan siap di umur 18 bulan, betina di umur 24 bulan.</li><li>Peluang bertelur ±70%. Betina bertelur sebulan setelah kawin, 6–24 telur (makin berat makin banyak). Kalau berat betina setelah bertelur masih di atas 330 g, ia bisa bertelur <b>clutch kedua</b> sebulan kemudian.</li><li>Telur menetas <b>2 bulan</b> kemudian. Betina istirahat 6 bulan sebelum bisa dikawinkan lagi.</li><li><b>Memilih bayi</b>: pilih sampai <b>3 ekor</b> dari tiap clutch yang menetas; sisanya otomatis dijual cepat (60% nilainya).</li></ul>
+<h3>6. Suhu &amp; ekonomi</h3><p>Jenis kelamin corn snake ditentukan kromosom, bukan suhu, jadi selalu sekitar 50:50 dan suhu inkubatornya tidak bisa diatur. Corn snake spesies murah untuk pemula: harga indukan di toko rendah, telurnya banyak, dan gen termahalnya Tessera, Lava, dan Lavender.</p>`,r_fage_rs:'Umur belum cukup (min. 36 bulan)',r_mage_rs:'Umur belum cukup (min. 24 bulan)',gd_eggs_rs:'6–20 per clutch tergantung berat betina, 2–4 clutch dari sekali kawin',br_sub_rs:'Pilih pasangan kura-kura brazil (jantan ≥24 bulan, betina ≥36 bulan). Peluang bertelur ±65%; sekali kawin, betina bertelur 2–4 clutch berturut-turut (6–20 telur per clutch, makin berat makin banyak), lalu istirahat 6 bulan. Dari tiap clutch yang menetas, pilih 1 bayi; sisanya dijual otomatis. Suhu inkubator: dingin lebih banyak jantan, panas lebih banyak betina.',r_fage_axo:'Umur belum cukup (min. 18 bulan)',r_mage_axo:'Umur belum cukup (min. 12 bulan)',e_brood_gone:'Kelompok bayi ini sudah diproses.',inc_notemp:'Tidak mengatur kelamin (50:50)',
 brood_h:'Pilih bayi',brood_n:p=>`${p.n} bayi · simpan maks. ${p.k}`,brood_th_n:'Jumlah',brood_th_v:'Nilai/ekor',brood_th_keep:'Simpan',brood_sum:p=>`Disimpan ${p.k}/${p.max} · ${p.n} ekor sisanya dijual otomatis ≈ ${p.v}`,brood_go:p=>p.k?`Simpan ${p.k} & jual sisanya`:'Jual semua',brood_note:p=>`Wajib dipilih sebelum “Lanjut bulan”. Bayi yang tidak disimpan dijual otomatis (60% nilainya).`,t_brood:'🫧 Bayi dipilih, sisanya sudah terjual.',
 l_brood:p=>`🫧 ${p.born} bayi menetas dari ${p.dam} × ${p.sire} (♀ ${p.nf} · ♂ ${p.nm}${p.dead?`, ${p.dead} telur gagal`:''}). Pilih sampai ${p.k} ekor di tab Inkubator; sisanya dijual otomatis.`,l_brood_done:p=>`🫧 Bayi dari ${p.d}: ${p.k} disimpan, ${p.n} dijual seharga ${p.v}.`,l_brood_auto:p=>`🫧 Bayi dari ${p.d} belum dipilih: ${p.k} yang paling bernilai disimpan otomatis, ${p.n} dijual seharga ${p.v}.`,h_brood:p=>`${p.n} bayi menetas, pilih ${p.k}`,
 br_sub_axo:'Pilih pasangan axolotl (jantan ≥12 bulan, betina ≥18 bulan). Peluang bertelur ±60%; betina bertelur sebulan kemudian sampai 100 butir (makin berat makin banyak), lalu istirahat 4 bulan. Setelah menetas, pilih sampai 3 bayi dan sisanya dijual otomatis.',
@@ -725,7 +744,26 @@ en:{
  dzd_list:'<p>🗑️ Your login, username and game save are permanently deleted.</p><p>👥 All friendships and chats are deleted too.</p><p>🔁 Unanswered trade offers are cancelled; other players’ items go back to them.</p><p>📜 In other players’ trade history you’ll appear as "(deleted account)".</p><p><b>This can’t be undone.</b></p>',
  t_deleted:'Your account has been deleted. Thanks for playing Morph Lab.',e_confirm_mismatch:'The confirmation word doesn’t match.',
  log_title:'Breeder log',log_clear:'🗑️ Clear',log_empty:'No log entries yet.',log_clear_h:'Clear breeder log?',log_clear_q:'All log entries will be permanently deleted. Your collection, money and game progress stay the same.',log_clear_yes:'Yes, clear log',t_logcleared:'Breeder log cleared.',
- tag_gravid:p=>`Gravid · eggs in ~${p.n} mo`,tag_gravid_c:p=>`Gravid · clutch ${p.no}/${p.tot} · eggs in ~${p.n} mo`,tag_pairedw:p=>`Paired with ${p.c}`,tag_pairs:p=>`${p.n} ${p.n===1?'pairing':'pairings'} this month`,tag_listed:'Listed',tag_ready:'Ready to breed',tag_hatch:'Hatchling',tag_old:p=>`Old · ${p.a} left`,sp_all:'All',sp_ball:'Ball python',sp_leo:'Leopard gecko',sp_axo:'Axolotl',sp_rs:'Red-eared slider',r_fage_rs:'Too young (min. 36 months)',r_mage_rs:'Too young (min. 24 months)',gd_eggs_rs:'6–20 per clutch depending on the female’s weight, 2–4 clutches from one pairing',br_sub_rs:'Pick a red-eared slider pair (males ≥24 months, females ≥36 months). A paired female has a ~65% chance to ovulate; one pairing gives 2–4 clutches in a row (6–20 eggs each, more when she’s heavier), then she rests for 6 months. From each hatched clutch, keep 1 baby; the rest are sold automatically. Incubator temperature: cool gives more males, warm gives more females.',r_fage_axo:'Too young (min. 18 months)',r_mage_axo:'Too young (min. 12 months)',e_brood_gone:'This group of babies has already been handled.',inc_notemp:'Doesn’t set sex (50:50)',
+ tag_gravid:p=>`Gravid · eggs in ~${p.n} mo`,tag_gravid_c:p=>`Gravid · clutch ${p.no}/${p.tot} · eggs in ~${p.n} mo`,tag_pairedw:p=>`Paired with ${p.c}`,tag_pairs:p=>`${p.n} ${p.n===1?'pairing':'pairings'} this month`,tag_listed:'Listed',tag_ready:'Ready to breed',tag_hatch:'Hatchling',tag_old:p=>`Old · ${p.a} left`,sp_all:'All',sp_ball:'Ball python',sp_leo:'Leopard gecko',sp_axo:'Axolotl',sp_rs:'Red-eared slider',sp_cs:'Corn snake',r_fage_cs:'Too young (min. 24 months)',r_mage_cs:'Too young (min. 18 months)',gd_eggs_cs:'6–24 per clutch depending on the female’s weight (about 12 on average), sometimes a second clutch from one pairing',
+br_sub_cs:'Pick a corn snake pair (males ≥18 months, females ≥24 months). A paired female has a ~70% chance to ovulate; she lays a month later, 6–24 eggs (more when she’s heavier), and can lay a second clutch a month after that if she’s still heavy enough. After hatching, keep up to 3 babies and the rest are sold automatically. Temperature doesn’t affect sex (50:50).',
+lb_bord:'Saddle border (Okeetee ↔ Sunglow)',lb_gnd:'Ground colour (Miami / Candy Cane)',lbn_bord:'Border',lbn_gnd:'Ground',lbw_0:'Very thin',lbw_1:'Thin',lbw_2:'Normal',lbw_3:'Thick',lbw_4:'Very thick',
+lbc_bord:'saddle border only shows on red-saddled corns (hidden by Anery, Charcoal, Lavender, Caramel, Stripe & Tessera)',lbc_gnd:'ground colour only shows on red-saddled corns (hidden by Anery, Charcoal, Lavender, Caramel, Stripe & Tessera)',
+lb_note_cs:'Estimated from how the animal looks. Offspring values are roughly the average of both parents plus a little randomness. A thick saddle border = Okeetee (normal corns) or Reverse Okeetee (Amel), very thick on Amel = Extreme Reverse Okeetee, very thin on Amel = Sunglow. A high ground colour = Miami (normal corns) or Candy Cane (Amel).',
+guide_cs:`<h3>1. Recessive: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused</h3><p>Almost every corn snake morph is recessive: it needs <b>two copies</b> to show. A corn with one copy is het and looks Normal.</p>
+<ul><li><b>Amel</b> (amelanistic): no black pigment, red-orange with white saddle borders and red eyes.</li><li><b>Anery</b> (anerythristic): no red pigment, grey and black with a yellowish neck.</li><li><b>Charcoal</b>: no red pigment like Anery, but plainer and bluish grey.</li><li><b>Caramel</b>: the red turns caramel yellow.</li><li><b>Lavender</b>: pale pinkish purple.</li><li><b>Hypo</b>, <b>Lava</b>: less black pigment (Lava much less), so the colours are brighter.</li><li><b>Diffused</b>: plain sides without blotches, and a belly without the checkerboard.</li></ul>
+<h3>2. Multiple alleles: Amel / Ultra and Motley / Stripe</h3><p>Two loci have two versions of the gene that pair with each other, like Mojave/Lesser in ball pythons, but they stay recessive:</p>
+<ul><li><b>Ultra</b> × <b>Amel</b>: one Ultra copy + one Amel copy = <b>Ultramel</b> (between the two, lighter than Ultra). Two Ultra = Ultra, two Amel = Amel. Het Amel × het Ultra can make Ultramel (25%).</li>
+<li><b>Motley</b> × <b>Stripe</b>: Motley (saddles merged into a red field) is dominant over Stripe (straight lines down the back). One Motley + one Stripe looks <b>Motley</b> but is secretly het Stripe.</li></ul>
+<h3>3. Dominant: Tessera</h3><p>One copy already shows: a thin line down the back and a fine net pattern on the sides.</p>
+<h3>4. Named combos</h3><ul><li><b>Snow</b> = Amel + Anery · <b>Blizzard</b> = Amel + Charcoal · <b>Butter</b> = Amel + Caramel · <b>Fire</b> = Amel + Diffused · <b>Lavamel</b> = Amel + Lava · <b>Opal</b> = Amel + Lavender</li>
+<li><b>Ghost</b> = Anery + Hypo · <b>Granite</b> = Anery + Diffused · <b>Ice</b> = Anery + Lava · <b>Moonstone</b> = Anery + Lavender · <b>Pewter</b> = Charcoal + Diffused · <b>Phantom</b> = Charcoal + Hypo · <b>Diamond</b> = Charcoal + Lava · <b>Amber</b> = Caramel + Hypo · <b>Topaz</b> = Caramel + Lava · <b>Plasma</b> = Diffused + Lavender</li>
+<li><b>Avalanche</b> = Snow + Diffused · <b>Snopal</b> = Snow + Lavender · <b>Xanthic Snow</b> = Snow + Caramel · <b>Whiteout</b> = Blizzard + Diffused · <b>Sulfur</b> = Butter + Diffused · <b>Lavalanche</b> = Avalanche + Lava · <b>Quartz</b> = Avalanche + Charcoal · <b>Powder</b> = Snow + Charcoal + Hypo</li></ul>
+<p>Pattern genes (Motley, Stripe, Tessera) go last, e.g. <b>Snow Motley</b> or <b>Fire Tessera</b>. Combos only use Amel; Ultra and Ultramel are named on their own (e.g. <b>Ultramel Anery</b>). A corn with no genes is <b>Normal</b>. The Snow family really is almost all white, just like in real life.</p>
+<h3>Line-bred traits (polygenic)</h3><p>Besides genes, every corn snake has 2 trait values that shift slowly through selection (offspring value ≈ average of both parents ± a little randomness). A baby’s traits <b>aren’t clear until 12 months</b>: levels are only a guess marked ?, and the price bonus only counts from then.</p>
+<ul><li><b>Saddle border</b>: thick (60+) = <b>Okeetee</b> on normal corns, <b>Reverse Okeetee</b> on Amel; very thick (85+) on Amel = <b>Extreme Reverse Okeetee</b>; very thin (19 or less) on Amel = <b>Sunglow</b>.</li><li><b>Ground colour</b>: high (60+) = <b>Miami</b> (silver-grey ground) on normal corns, <b>Candy Cane</b> (white ground) on Amel.</li>
+<li>Both only show on red-saddled corns: hidden by Anery, Charcoal, Lavender, Caramel, Stripe and Tessera (the values are still passed on).</li></ul>
+<h3>5. Breeding cycle</h3><ul><li>Males are ready at 18 months, females at 24 months.</li><li>~70% chance to ovulate. The female lays a month after pairing, 6–24 eggs (more when she’s heavier). If she still weighs over 330 g after laying, she can lay a <b>second clutch</b> a month later.</li><li>Eggs hatch <b>2 months</b> later. The female rests 6 months before she can be paired again.</li><li><b>Picking babies</b>: keep up to <b>3</b> from each hatched clutch; the rest are quick-sold automatically (60% of value).</li></ul>
+<h3>6. Temperature &amp; economy</h3><p>Corn snake sex is set by chromosomes, not temperature, so it’s always about 50:50 and the incubator temperature can’t be changed. Corn snakes are a cheap starter species: low shop prices for breeders, lots of eggs, and the priciest genes are Tessera, Lava and Lavender.</p>`,r_fage_rs:'Too young (min. 36 months)',r_mage_rs:'Too young (min. 24 months)',gd_eggs_rs:'6–20 per clutch depending on the female’s weight, 2–4 clutches from one pairing',br_sub_rs:'Pick a red-eared slider pair (males ≥24 months, females ≥36 months). A paired female has a ~65% chance to ovulate; one pairing gives 2–4 clutches in a row (6–20 eggs each, more when she’s heavier), then she rests for 6 months. From each hatched clutch, keep 1 baby; the rest are sold automatically. Incubator temperature: cool gives more males, warm gives more females.',r_fage_axo:'Too young (min. 18 months)',r_mage_axo:'Too young (min. 12 months)',e_brood_gone:'This group of babies has already been handled.',inc_notemp:'Doesn’t set sex (50:50)',
 brood_h:'Pick babies',brood_n:p=>`${p.n} babies · keep up to ${p.k}`,brood_th_n:'Count',brood_th_v:'Value each',brood_th_keep:'Keep',brood_sum:p=>`Keeping ${p.k}/${p.max} · the other ${p.n} are sold automatically ≈ ${p.v}`,brood_go:p=>p.k?`Keep ${p.k} & sell the rest`:'Sell them all',brood_note:p=>`You must pick before “Next month”. Babies you don’t keep are sold automatically (60% of their value).`,t_brood:'🫧 Babies picked; the rest have been sold.',
 l_brood:p=>`🫧 ${p.born} babies hatched from ${p.dam} × ${p.sire} (♀ ${p.nf} · ♂ ${p.nm}${p.dead?`, ${p.dead} failed eggs`:''}). Pick up to ${p.k} in the Incubator tab; the rest are sold automatically.`,l_brood_done:p=>`🫧 Babies from ${p.d}: kept ${p.k}, sold ${p.n} for ${p.v}.`,l_brood_auto:p=>`🫧 Babies from ${p.d} weren’t picked: the ${p.k} most valuable were kept automatically and ${p.n} sold for ${p.v}.`,h_brood:p=>`${p.n} babies hatched, pick ${p.k}`,
 br_sub_axo:'Pick an axolotl pair (males ≥12 months, females ≥18 months). A paired female has a ~60% chance to spawn; she lays a month later, up to 100 eggs (more when she’s heavier), then rests for 4 months. After hatching, keep up to 3 babies and the rest are sold automatically.',
@@ -1411,7 +1449,100 @@ function drawTurtle(cv,tr,seed,lb){
 const TH=new Map();
 // lb = label line-bred yang terlihat (leopard gecko saja), ikut mewarnai gambar
 const sThumb=(s,big)=>thumb(traitsOf(s.g),s.seed,!!big,spOfG(s.g),Core.lbVisibleLabels(s));   // gambar hewan milik siapa pun
-function thumb(tr,seed,big,sp,lb){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'');if(TH.has(k))return TH.get(k);const c=document.createElement('canvas');c.width=big?640:320;c.height=big?296:148;(sp==='leo'?drawGecko:sp==='axo'?drawAxo:sp==='rs'?drawTurtle:drawSnake)(c,tr,seed,lb);const u=c.toDataURL();TH.set(k,u);return u}
+// v65: gambar corn snake. Tampak atas, kepala di kiri.
+// Gambar berlapis: warna (gen pigmen merah: Anery/Charcoal/Caramel/Lavender) → melanin (Amel/Hypo/Lava/Ultra/Ultramel)
+// → pola (normal sadel / Motley / Stripe / Tessera / Diffused) → line-bred (Okeetee, Reverse Okeetee, Sunglow, Miami, Candy Cane).
+function cornLook(tr,lb){const s=new Set(tr),L=new Set(lb||[]);
+ // pasangan [tanpa melanin, dengan melanin penuh]
+ let G=[[250,176,112],[212,128,70]],S=[[230,64,40],[186,44,30]],B=[[250,242,236],[26,18,16]],Kc=[[250,246,240],[22,18,18]];
+ let eye=[150,66,40],mel=1,neck=null,flat=false;
+ if(s.has('cscar')){G=[[252,226,140],[214,176,92]];S=[[236,184,104],[150,98,52]];B=[[252,246,232],[60,40,24]]}
+ if(s.has('cslav')){G=[[248,220,226],[196,170,186]];S=[[236,168,196],[142,106,136]];B=[[252,244,248],[96,80,100]];eye=[170,60,80]}
+ const grey=s.has('csanery')||s.has('cschar');
+ if(grey){const cH=s.has('cschar');
+  // tanpa melanin: Anery jadi putih dengan sadel merah muda pucat & leher kuning (Snow); Charcoal hampir polos putih (Blizzard)
+  G=s.has('cslav')?[[244,230,238],[170,160,172]]:s.has('cscar')?[[250,242,206],[176,168,140]]:cH?[[248,246,232],[150,150,156]]:[[250,240,236],[178,176,174]];
+  S=s.has('cslav')?[[232,196,220],[120,104,124]]:cH?[[236,232,226],[106,104,112]]:[[242,196,200],[96,94,98]];
+  B=[[252,248,246],cH?[66,66,72]:[24,22,24]];if(!cH&&!s.has('cslav'))neck=[240,220,120];flat=cH}
+ if(s.has('cshypo'))mel=Math.min(mel,.5);if(s.has('csultra'))mel=Math.min(mel,.45);if(s.has('cslava'))mel=Math.min(mel,.22);
+ if(s.has('csultramel'))mel=Math.min(mel,.12);if(s.has('csamel'))mel=0;
+ if(s.has('csultramel')){G=[[252,196,170],G[1]];S=[[236,96,92],S[1]]}
+ const at=(p)=>lerp(p[0],p[1],mel>0&&mel<1?Math.max(mel,.38):mel);
+ let g=at(G),sd=at(S),bd=at(B),kk=at(Kc);
+ if(grey&&mel>0&&mel<1){g=lerp(g,[236,214,206],.35);sd=lerp(sd,[150,128,136],.25)}   // Ghost/Ice/Phantom/Diamond: abu-abu hangat kemerahmudaan
+ if(mel<.5&&!s.has('csamel'))eye=lerp([196,92,70],eye,mel*2);
+ if(s.has('csamel')||s.has('csultramel'))eye=s.has('cslav')?[200,50,90]:[206,40,44];
+ const st={pat:'saddle',dif:s.has('csdif'),neck,flat,mel,bw:1,ground:0};
+ if(s.has('cstess'))st.pat='tess';
+ if(s.has('csstripe'))st.pat='stripe';
+ if(s.has('csmotley'))st.pat='motley';   // Motley/Stripe (1 alel masing-masing) tampak Motley
+ if(st.dif){g=lerp(g,sd,.45);}
+ // line-bred
+ if(L.has('Okeetee')||L.has('Reverse Okeetee'))st.bw=1.9;if(L.has('Extreme Reverse Okeetee'))st.bw=2.6;
+ if(L.has('Sunglow')){st.bw=0;g=lerp(g,sd,.25)}
+ if(L.has('Miami'))g=lerp(g,[206,204,198],.6);
+ if(L.has('Candy Cane'))g=lerp(g,[252,250,246],.75);
+ return{g,sd,bd,kk,eye,st,belly:lerp([250,246,238],g,.15)}}
+
+function cornColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);let c=A.g.slice();
+ const bands=13+(seed%3);
+ const ph=t*bands+.18*n1(t*9);
+ const fx=ph-Math.floor(ph),dx=Math.abs(fx-.5)*2;   // 0 di tengah sadel, 1 di antara sadel
+ const bw=.16*st.bw;
+ // sadel = kotak membulat (superellips pangkat 4) dengan pinggiran tebal yang menerus
+ const rect=(ddx,ddy,w,h)=>Math.pow(ddx/w,3)+Math.pow(Math.abs(ddy)/h,3);
+ const paint=(e,isSide)=>{if(e<1){c=A.sd.slice();if(isSide)c=lerp(c,A.g,.15);return true}if(e<Math.pow(1+bw,3)){c=A.bd.slice();return true}return false};
+ const lat=()=>{const ph2=ph+.5,fx2=ph2-Math.floor(ph2),dx2=Math.abs(fx2-.5)*2;return rect(dx2,au-.7,.42,.13)};
+ if(t>.05){
+  if(st.pat==='saddle'){
+   if(!paint(rect(dx,au,.56,.5),false)&&!st.dif)paint(lat(),true);
+  }else if(st.pat==='motley'){
+   // sadel menyambung: bidang merah di punggung dengan oval warna dasar di dalamnya, sisi polos
+   if(au<.52){const e=rect(dx,au,.5,.26);if(e<1)c=A.g.slice();else if(e<Math.pow(1+bw,3))c=A.bd.slice();else c=A.sd.slice()}
+   else if(au<.52+bw*.35)c=A.bd.slice();
+  }else if(st.pat==='stripe'){
+   const d=Math.abs(au-.34-.015*n2(t*14));if(d<.1)c=A.sd.slice();else if(d<.1+bw*.25)c=A.bd.slice();
+  }else if(st.pat==='tess'){
+   if(au<.11)c=A.sd.slice();else if(au<.11+bw*.28)c=A.bd.slice();
+   else if(au<.84){const q=t*75,ci=Math.floor(q),cj=Math.floor((au-.15)*4.5);const ex=q-ci,ey=(au-.15)*4.5-cj;
+    if(hash3(ci,cj,seed)<.38){if(ex>.22&&ex<.78&&ey>.2&&ey<.8)c=lerp(A.sd,A.g,.25);else c=A.bd.slice()}}}
+ }
+ if(st.neck&&t<.2)c=lerp(c,st.neck,.35*(1-t/.2));
+ // perut: kotak-kotak hitam-putih terlihat di tepi (tidak ada pada Diffused/Motley/Stripe)
+ if(au>.86){const clear=st.dif||st.pat==='motley'||st.pat==='stripe';const k=!clear&&Math.floor(t*60)%2===0&&(Math.floor((au-.86)*40)%2===0);
+  c=k?lerp(A.kk,c,.3):lerp(c,A.belly,.55)}
+ if(st.flat)c=lerp(c,[150,150,156],.15);
+ const f=1.1-.32*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
+
+function drawCorn(cv,tr,seed,lb){
+ const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
+ const A=cornLook(tr,lb),n1=noise(seed+1),n2=noise(seed+2),rr=rngSeed(seed+9);
+ const R0=H*.085,amp=H*.24,mx=W*.1,ph=rr()*6.283,fq=1.35+rr()*.3;
+ const pos=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)];
+ const rad=t=>t<.18?R0*(.62+.38*t/.18):t<.7?R0:R0*Math.max(.08,1-(t-.7)/.3*.94);
+ x.fillStyle='rgba(0,0,0,.22)';
+ for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.032,rad(t)*1.05,0,6.283);x.fill()}
+ const N=Math.round(W*1.5),Lw=18;
+ for(let i=N;i>=0;i--){const t=.03+i/N*.97,[px,py]=pos(t),[ax,ay]=pos(t+.002),[bx,by]=pos(t-.002);
+  let dx=ax-bx,dy=ay-by;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const nx=-dy,ny=dx,r=rad(t),sz=Math.max(1.6,2*r/Lw+1.2);
+  for(let j=0;j<Lw;j++){const u=-1+(j+.5)*2/Lw,c=cornColor(t,u,A,n1,n2,seed);
+   x.fillStyle=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;x.fillRect(px+nx*u*r-sz/2,py+ny*u*r-sz/2,sz,sz)}}
+ const[hx,hy]=pos(.03),[ax,ay]=pos(.05);let dx=hx-ax,dy=hy-ay;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
+ const rgb=c=>`rgb(${c.map(v=>clamp(v,0,255)|0).join(',')})`;
+ x.save();x.translate(hx+dx*R0*.6,hy+dy*R0*.6);x.rotate(Math.atan2(dy,dx));
+ const hl=R0*1.45,hw=R0*.95;
+ x.fillStyle=rgb(lerp(A.g,[255,255,255],.05));x.beginPath();x.moveTo(-hl*.9,0);
+ x.bezierCurveTo(-hl*.9,-hw*1.05,hl*.6,-hw*.9,hl,0);x.bezierCurveTo(hl*.6,hw*.9,-hl*.9,hw*1.05,-hl*.9,0);x.fill();
+ // pola kepala: mata tombak (V) di atas kepala + pita melintang di antara mata (Diffused & Stripe lebih pudar)
+ const hp=A.st.dif||A.st.pat==='stripe'?.45:1;
+ x.globalAlpha=hp;x.fillStyle=rgb(A.bd);x.beginPath();x.moveTo(-hl*.85,-hw*.55);x.lineTo(hl*.05,0);x.lineTo(-hl*.85,hw*.55);x.lineTo(-hl*.6,0);x.closePath();x.fill();
+ x.fillStyle=rgb(A.sd);x.beginPath();x.moveTo(-hl*.78,-hw*.36);x.lineTo(-hl*.08,0);x.lineTo(-hl*.78,hw*.36);x.lineTo(-hl*.6,0);x.closePath();x.fill();
+ x.fillStyle=rgb(A.bd);x.fillRect(hl*.22,-hw*.62,hl*.12,hw*1.24);x.globalAlpha=1;
+ x.fillStyle=rgb(A.eye);for(const s of[-1,1]){x.beginPath();x.arc(hl*.36,s*hw*.66,R0*.15,0,6.283);x.fill()}
+ x.fillStyle='rgba(0,0,0,.7)';for(const s of[-1,1]){x.beginPath();x.arc(hl*.37,s*hw*.66,R0*.06,0,6.283);x.fill()}
+ x.fillStyle='rgba(255,255,255,.55)';for(const s of[-1,1]){x.beginPath();x.arc(hl*.4,s*hw*.62,R0*.04,0,6.283);x.fill()}
+ x.restore()}
+function thumb(tr,seed,big,sp,lb){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'');if(TH.has(k))return TH.get(k);const c=document.createElement('canvas');c.width=big?640:320;c.height=big?296:148;(sp==='leo'?drawGecko:sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:drawSnake)(c,tr,seed,lb);const u=c.toDataURL();TH.set(k,u);return u}
 
 /* ========= UI ========= */
 const $=id=>document.getElementById(id);
@@ -1461,7 +1592,7 @@ function tags(s){const o=[];
 const lbLine=s=>lbOf(s)&&!lbRevealed(s)?`<div class="lbtag" style="color:var(--mut)">✨ ${t('lb_young')}</div>`:'';
 // sifat yang tertutup gen penutup / Black Night tampil "Tidak terlihat" (tanpa tingkat & tanpa tebakan)
 const LBK=s=>Core.lbKeysOf(Core.lbSpOf(s))||LB_KEYS;   // kunci sifat per spesies (leopard gecko 7, axolotl 3)
-const lbTierTxt=(s,i)=>{const k=LBK(s)[i];if(lbShownCover(s,k))return t('lb_unseen');const pre=k==='spots'?'lbs_':k==='pattern'?'lbp_':k==='tone'||k==='btone'?'lbx_':'lbt_';return t(pre+lbShownTier(s,i))+(lbRevealed(s)?'':'?')};
+const lbTierTxt=(s,i)=>{const k=LBK(s)[i];if(lbShownCover(s,k))return t('lb_unseen');const pre=k==='spots'?'lbs_':k==='pattern'?'lbp_':k==='tone'||k==='btone'?'lbx_':k==='bord'?'lbw_':'lbt_';return t(pre+lbShownTier(s,i))+(lbRevealed(s)?'':'?')};
 const lbCoverName=c=>c==='dark'?'Black Night':TL[c];
 // teks penutup per sifat untuk axolotl & ball python (gecko memakai nama gen penutupnya)
 const lbCoverTxt=(k,c)=>t(I18N[LANG]['lbc_'+k+'_'+c]!=null?'lbc_'+k+'_'+c:'lbc_'+k);
@@ -1469,7 +1600,7 @@ function lbSection(s,noLine){const v=lbOf(s);if(!v)return'';const lsp=Core.lbSpO
  const covers=x?K.filter(k=>lbShownCover(s,k)).map(k=>lbCoverTxt(k,lbShownCover(s,k))):[...new Set(K.map(k=>lbShownCover(s,k)).filter(Boolean))].map(lbCoverName);
  const row=(k,i)=>{const g=rv?lbGrade(k,v[i]):0,hid=!!lbShownCover(s,k);
   return `<span>${t('lb_'+k)}</span><span class="lbt ${hid?'t0':g>=2?'t4':g?'t3':''}">${lbTierTxt(s,i)}</span>`};
- return `<h3 style="margin:14px 0 6px">✨ ${t('lb_h')}</h3>${noLine?'':lbLine(s)}<div class="lbgrid" id="lbgrid">${K.map(row).join('')}</div>${rv?'':`<p class="kbd" style="margin-top:6px">🥚 ${t('lb_young_note',{a:ra,n:Math.max(1,ra-s.age)})}</p>`}${covers.length?`<p class="kbd" style="margin-top:6px" id="lbcover">🙈 ${t(x?'lb_cover_note_axo':'lb_cover_note',{g:covers.join(x?'; ':', ')})}</p>`:''}<p class="kbd" style="margin-top:6px">${t(lsp==='axo'?'lb_note_axo':lsp==='ball'?'lb_note_ball':'lb_note')}</p>`}
+ return `<h3 style="margin:14px 0 6px">✨ ${t('lb_h')}</h3>${noLine?'':lbLine(s)}<div class="lbgrid" id="lbgrid">${K.map(row).join('')}</div>${rv?'':`<p class="kbd" style="margin-top:6px">🥚 ${t('lb_young_note',{a:ra,n:Math.max(1,ra-s.age)})}</p>`}${covers.length?`<p class="kbd" style="margin-top:6px" id="lbcover">🙈 ${t(x?'lb_cover_note_axo':'lb_cover_note',{g:covers.join(x?'; ':', ')})}</p>`:''}<p class="kbd" style="margin-top:6px">${t(lsp==='axo'?'lb_note_axo':lsp==='ball'?'lb_note_ball':lsp==='cs'?'lb_note_cs':'lb_note')}</p>`}
 // Hewan pemain lain (Pasar Pemain & trade): tombol ✨ membuka tabel 7 sifat line-bred. Data hewannya disimpan di LBV
 // dengan kunci per kartu (ditimpa setiap kali digambar ulang).
 const LBV=new Map();
@@ -1559,11 +1690,15 @@ const isBaby=s=>s.age<(s.sex==='M'?SPECIES[spOf(s)].mAge:SPECIES[spOf(s)].fAge);
 function colStatus(s,st){switch(st){case 'ready':return !readyMsg(s);case 'paired':return !!(s.pairedWith||s.pairs);case 'gravid':return !!s.gravid;
  case 'baby':return isBaby(s);case 'old':return lifeLeft(s)<=OLD_WARN;case 'inbred':return inbOf(s)>0;case 'listed':return !!s.listed}return true}
 // Gen filter: satu pilihan per lokus (Mack Snow = Mack Snow atau Super Snow; Mojave & Lesser terpisah).
-const colGenes=sp=>SPECIES[sp].loci.flatMap(l=>l.t==='bel'?['mojave','lesser']:[l.k]);
+const raOpts=l=>l.al.includes(l.mx)?l.al.slice():l.al.concat(l.mx);   // v65: lokus alel ganda (Amel / Ultra / Ultramel, Motley / Stripe)
+const colGenes=sp=>SPECIES[sp].loci.flatMap(l=>l.t==='bel'?['mojave','lesser']:l.t==='ra'?raOpts(l):[l.k]);
+// gen yang punya pilihan visual / het (resesif biasa & alel resesif lokus alel ganda, kecuali Ultramel)
+const hetGene=k=>{const l=LOCI_ALL.find(x=>x.k===TLOC[k]);return !!l&&(l.t==='rec'||(l.t==='ra'&&l.al.includes(k)))};
 const colGeneLabel=k=>{const l=LOCI_ALL.find(x=>x.k===k);return l&&l.sk?TL[k]+' / '+TL[l.sk]:TL[k]};
 const LOCI_ALL=SPECIES_LIST.flatMap(sp=>SPECIES[sp].loci);
 function colGene(s,k,mode){const l=lociOf(s.g).find(x=>x.k===TLOC[k]);if(!l)return false;const a=s.g[l.k]||[0,0];
  if(l.t==='rec'){if(traitsOf(s.g).includes(k))return true;const h=(s.hp||{})[k]||0;return mode==='het'?h>=.999:mode==='any'?h>0.005:false}
+ if(l.t==='ra'){if(traitsOf(s.g).includes(k))return true;if(!l.al.includes(k))return false;const h=Core.raHid(s,l)[k]||0;return mode==='het'?h>=.999:mode==='any'?h>0.005:false}
  if(l.t==='bel')return a.includes(k==='mojave'?1:2);return !!(a[0]||a[1])}
 function colMatchQ(s,q){if(!q)return true;q=q.toLowerCase().trim();const c=code(s).toLowerCase();
  if(/^\d+$/.test(q))return String(s.id)===String(+q)||c.includes(q);
@@ -1603,7 +1738,7 @@ function vKoleksi(){
   <select id="colsrc" aria-label="${t('col_src')}">${COL_SRC.map(k=>opt(k,COL.src,t('csrc_'+k))).join('')}</select>
   <select id="colgene" aria-label="${t('col_gene')}"><option value="">${t('col_gene_any')}</option>${gsp.map(sp=>`<optgroup label="${t('sp_'+sp)}">${colGenes(sp).map(k=>opt(k,COL.gene,esc(colGeneLabel(k)))).join('')}</optgroup>`).join('')}</select>
   ${projList().length?`<select id="colpj" aria-label="${t('col_pj')}">${opt('',COL.pj,t('col_pj_any'))}${projList().map(p=>opt(String(p.pid),String(COL.pj),'🏷️ '+esc(p.n))).join('')}${opt('none',COL.pj,t('col_pj_none'))}</select>`:''}
-  ${COL.gene&&LOCI_ALL.find(l=>l.k===TLOC[COL.gene]).t==='rec'?`<select id="colgm" aria-label="${t('col_gm')}">${['vis','het','any'].map(k=>opt(k,COL.gm,t('cgm_'+k))).join('')}</select>`:''}
+  ${COL.gene&&hetGene(COL.gene)?`<select id="colgm" aria-label="${t('col_gm')}">${['vis','het','any'].map(k=>opt(k,COL.gm,t('cgm_'+k))).join('')}</select>`:''}
  </div>
  <div class="toolbar"><span class="kbd">${t('sort_by')}</span><select id="sort" style="width:auto">${Object.keys(COL_SORT).map(k=>opt(k,COL.sort,t('sort_'+k))).join('')}</select>
   <button class="ghost sm" data-act="col_dir" title="${t('col_dir')}" aria-label="${t('col_dir')}">${(COL.dir||COL_SORT[COL.sort][1])<0?'↓':'↑'}</button>
@@ -1648,14 +1783,19 @@ function snakeOpts(list,other){const ok=list.filter(x=>!readyMsg(x)&&!x.pairedWi
 const PLAN={open:false,tr:{}};   // v63 (web): filter jenis kelamin dihapus (peluangnya selalu 50:50 untuk semua pasangan, jadi tidak mengubah urutan)
 const planTr=()=>PLAN.tr[BRSP]||(PLAN.tr[BRSP]=[]);
 // Pilihan gen per lokus: lokus co-dominan & BEL punya beberapa bentuk yang saling meniadakan.
-const planOpts=l=>l.t==='id'?[l.k,l.sk]:l.t==='bel'?['mojave','lesser','bel']:[l.k];
+const planOpts=l=>l.t==='id'?[l.k,l.sk]:l.t==='bel'?['mojave','lesser','bel']:l.t==='ra'?raOpts(l):[l.k];
 // Peluang satu bayi punya trait t (bentuk persis, mis. Mack Snow ≠ Super Snow) dari pasangan m × f.
 function planLocusP(m,f,t){const l=SPECIES[BRSP].loci.find(x=>x.k===TLOC[t]);if(!l)return 0;
  if(l.t==='rec')return transmitP(m,l)*transmitP(f,l);
+ if(l.t==='ra')return Core.raPairs(m,f,l).reduce((a,x)=>a+(locusTraits(l,x.g).includes(t)?x.p:0),0);
  let p=0;for(const x of m.g[l.k]||[0,0])for(const y of f.g[l.k]||[0,0])if(locusTraits(l,[x,y]).includes(t))p+=.25;return p}
 // Apakah hewan bisa menurunkan alel untuk trait t, dan labelnya.
 function planCarrier(s,k){const l=SPECIES[BRSP].loci.find(x=>x.k===TLOC[k]),a=s.g[l.k]||[0,0],tr=traitsOf(s.g);
  if(l.t==='rec'){if(tr.includes(k))return TL[k];const h=(s.hp||{})[k]||0;return h>=.999?t('pl_het'):h>0.005?t('pl_pos',{p:Math.round(h*100)}):''}
+ // lokus alel ganda: target Ultramel butuh pembawa Amel atau Ultra; hewan yang tampil di lokus itu ditulis nama tampilannya
+ if(l.t==='ra'){const ks=l.al.includes(k)?[k]:l.al,vt=tr.find(x=>x===l.al[0]||x===l.al[1]||x===l.mx);
+  if(vt&&ks.some(x=>vt===x||(vt===l.mx&&!l.al.includes(l.mx))))return TL[vt];
+  const h=Math.max(0,...ks.map(x=>Core.raHid(s,l)[x]||0));return h>=.999?t('pl_het'):h>0.005?t('pl_pos',{p:Math.round(h*100)}):''}
  if(l.t==='bel'){const ok=k==='mojave'?a.includes(1):k==='lesser'?a.includes(2):!!(a[0]||a[1]);return ok?locusTraits(l,a).map(x=>TL[x]).join(''):''}
  return (a[0]||a[1])?locusTraits(l,a).map(x=>TL[x]).join(''):''}
 // Perkiraan bayi menetas per musim dari betina ini (sebelum dikali peluang target), memperhitungkan inbreeding.
@@ -1663,6 +1803,8 @@ function planHatch(f,F){const P=SPECIES[BRSP],dead=1-Math.min(.95,HATCH_DEAD+INB
  if(BRSP==='leo'){let n=0;for(let i=0;i<5;i++)n+=1.9*sl(i);return{n:n*dead,eggs:9.5}}
  // v60: kura-kura brazil: 2–4 clutch (rata-rata 3), telur per clutch dari berat betina yang turun ±8% tiap clutch
  if(BRSP==='rs'){let n=0,w=f.w,e0=0;for(let i=0;i<4;i++){if(i&&w<P.minLayW)break;const e=clamp(Math.round(6+(w-900)/60),6,20);if(!i)e0=e;n+=(i<2?1:i===2?2/3:1/3)*e*sl(i);w*=P.layLoss}return{n:n*dead,eggs:e0}}
+ // v65: corn snake: 1–2 clutch (clutch kedua kalau berat betina setelah bertelur masih cukup)
+ if(BRSP==='cs'){const e=clamp(Math.round(8+(f.w-400)/40),6,24),w2=f.w*P.layLoss,e2=clamp(Math.round(8+(w2-400)/40),6,24);return{n:(e*sl(0)+(w2>=P.minLayW?.5*e2*sl(1):0))*dead,eggs:e}}
  const eggs=BRSP==='axo'?clamp(Math.round(50+(f.w-70)*1.2),30,100):clamp(Math.round(2+(f.w-1300)/170+.25),2,11);
  return{n:eggs*sl(0)*dead,eggs}}
 function vPlanner(){
@@ -1711,7 +1853,9 @@ function vBreeding(){
  <div class="toolbar" style="margin-top:12px"><button class="pri" data-act="pair" ${can?'':'disabled'}>${t('pair_btn')}</button></div>`;
  const od=odds(m,f);const hp=childHp(m,f);
  const ev=od.reduce((a,o)=>a+o.p*baseValue(o.tr,BRSP),0)*1.175,LC=lociOf(f.g);
- const hn=LC.filter(l=>l.t==='rec'&&hp[l.k]>0.001&&hp[l.k]<.999).map(l=>Math.round(hp[l.k]*100)+'% pos het '+l.a).concat(LC.filter(l=>l.t==='rec'&&hp[l.k]>=.999&&!od.every(o=>o.tr.includes(l.k))).map(l=>'100% het '+l.a));
+ const hn=LC.filter(l=>l.t==='rec'&&hp[l.k]>0.001&&hp[l.k]<.999).map(l=>Math.round(hp[l.k]*100)+'% pos het '+l.a).concat(LC.filter(l=>l.t==='rec'&&hp[l.k]>=.999&&!od.every(o=>o.tr.includes(l.k))).map(l=>'100% het '+l.a))
+  .concat(LC.filter(l=>l.t==='ra').flatMap(l=>l.al.filter(k=>hp[k]>0.001).map(k=>Math.round(hp[k]*100)+'% pos het '+TL[k])))
+  .concat(LC.filter(l=>l.t==='ra'&&hp[l.k+'~']>0.001).map(l=>TL[l.mx]+': '+Math.round(hp[l.k+'~']*100)+'% pos het '+TL[l.al[1]]));
  html+=`<h3>${t('odds_h')}</h3><p class="sub">${t('odds_sub',{v:money(ev),h:esc(hn.join(', '))})}</p>
  <div class="panel" style="padding:4px 8px"><table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('th_chance')}</th><th class="num">${t('th_value')}</th></tr>
  ${od.slice(0,18).map(o=>{const n=nameOf(o.tr,null,BRSP);return `<tr><td style="width:120px"><img class="mini" src="${thumb(o.tr,strHash(n),false,BRSP)}"></td><td>${esc(n)}${S.dex[dexKey(o.tr,BRSP)]?'':` <span class="tag a">${t('tag_new')}</span>`}<div class="bar"><i style="width:${(o.p/od[0].p*100).toFixed(1)}%"></i></div></td><td class="num">${(o.p*100).toFixed(o.p<.01?2:1)}%</td><td class="num">${money(Math.round(baseValue(o.tr,BRSP)/5)*5)}</td></tr>`}).join('')}
@@ -1825,7 +1969,7 @@ function vPasar(){const sub=`<div class="toolbar">${['npc','pm','stud','mine'].m
  <div class="colbar"><input id="pmq" type="search" placeholder="${t('pm_q_ph')}" value="${esc(PM.q)}" autocomplete="off">
   <div class="row" style="gap:5px">${['all','M','F'].map(k=>`<button class="chip ${f.sex===k?'on':''}" data-act="pm_sex" data-v="${k}">${t('f_'+k)}</button>`).join('')}</div>
   <select id="pmgene" aria-label="${t('col_gene')}"><option value="">${t('col_gene_any')}</option>${gsp.map(sp=>`<optgroup label="${t('sp_'+sp)}">${colGenes(sp).map(k=>opt(k,f.gene,esc(colGeneLabel(k)))).join('')}</optgroup>`).join('')}</select>
-  ${f.gene&&LOCI_ALL.find(l=>l.k===TLOC[f.gene]).t==='rec'?`<select id="pmgm" aria-label="${t('col_gm')}">${['vis','het','any'].map(k=>opt(k,f.gm,t('cgm_'+k))).join('')}</select>`:''}
+  ${f.gene&&hetGene(f.gene)?`<select id="pmgm" aria-label="${t('col_gm')}">${['vis','het','any'].map(k=>opt(k,f.gm,t('cgm_'+k))).join('')}</select>`:''}
   <input id="pmmin" type="number" min="0" step="1" style="width:120px" placeholder="${t('pm_min')}" value="${esc(f.min)}"><input id="pmmax" type="number" min="0" step="1" style="width:120px" placeholder="${t('pm_max')}" value="${esc(f.max)}">
   <label class="row" style="gap:5px;white-space:nowrap"><input type="checkbox" id="pmadult" ${f.adult?'checked':''}> ${t('pm_adult')}</label>
  </div>
@@ -1927,7 +2071,7 @@ async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await P
 async function pmSell(id){const el=$('pmprice');if(!el)return;const price=Math.round(+el.value);
  if(!Number.isFinite(price)||price<1){toast(t('e_bad_price'));return}
  closeModal();const r=await game({type:'market_list',id,price});if(r){PM.list=null;PM.mine=null;PM.load()}}
-const SP_ICON={ball:'🐍',leo:'🦎',axo:'💧',rs:'🐢'};
+const SP_ICON={ball:'🐍',leo:'🦎',axo:'💧',rs:'🐢',cs:'🌽'};
 const mkRange=(sp,k)=>{const M=SPECIES[sp].mk[k];const w=v=>v>=1000?(v/1000).toLocaleString(LANG==='id'?'id-ID':'en-US',{maximumFractionDigits:1})+' kg':v+' g';return `${ageTxt(M.a[0])}–${ageTxt(M.a[1])} · ${w(M.w[0])}–${w(M.w[1])}`};
 function repPanel(){const r=S.rep||0,L=repLevel(r),lo=repNeed(L),hi=repNeed(L+1),pc=Math.round((r-lo)/(hi-lo)*100);
  return `<div class="panel reppanel"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>⭐ ${t('rep_h',{r:fmt(r),l:L})}</b><span class="kbd">${t('rep_next',{n:fmt(hi-r),l:L+1})}</span></div>

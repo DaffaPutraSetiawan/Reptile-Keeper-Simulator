@@ -34,7 +34,7 @@ declare me uuid := public._me(); v jsonb;
 begin
   if p_category is null or p_category not in ('wealth', 'dex', 'top', 'hatched', 'orders', 'rep') then
     raise exception 'bad_category'; end if;
-  if p_species is not null and p_species not in ('ball', 'leo', 'axo', 'rs') then raise exception 'bad_species'; end if;
+  if p_species is not null and p_species not in ('ball', 'leo', 'axo', 'rs', 'cs') then raise exception 'bad_species'; end if;
   with base as (
     select s.user_id, p.username, s.rank r, s.dex_at, (s.rank ->> 'turn')::int as turn,
       -- hewan termahal: per spesies, atau yang paling mahal dari semua spesies
