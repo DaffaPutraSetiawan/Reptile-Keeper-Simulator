@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:65.1,d:'2026-11-29',label:'v65 (server)',
+  id:['Perbaikan: het tersembunyi <b>kura-kura brazil</b> (Albino, Caramel Pink, Hypo, Charcoal, Leucistic) sekarang disembunyikan dari pemain lain, sama seperti spesies lain. Het yang sudah kamu ketahui tetap tampil.'],
+  en:['Fix: hidden <b>red-eared slider</b> hets (Albino, Caramel Pink, Hypo, Charcoal, Leucistic) are now hidden from other players, like the other species. Hets you already know about still show.']},
  {v:65,d:'2026-11-29',
   id:['Spesies baru: <b>corn snake</b> 🌽. Spesies murah untuk pemula dengan 12 gen: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, Diffused, Motley, Stripe, Ultra (resesif), dan Tessera (dominan).',
    'Gen <b>alel ganda</b>: Amel × Ultra menghasilkan <b>Ultramel</b>, dan Motley × Stripe tampak Motley tapi diam-diam het Stripe.',

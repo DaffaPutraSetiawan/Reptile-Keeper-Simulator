@@ -6,6 +6,8 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v65 (server) (2026-11-29)
+- Perbaikan privasi (migrasi `v65_hide_rs_hets`, tanpa deploy Edge Function): `_public_snake` sekarang juga menyembunyikan gen resesif kura-kura brazil yang tidak tampil (`realb`, `recar`, `rehyp`, `rechar`, `releu` → `[0, 0]`). Sejak v60 genotipe aslinya ikut terkirim di trade, profil, dan Pasar Pemain. `s.hp` (het yang diketahui pemilik) tetap dikirim seperti spesies lain. Belum ada jualan atau penawaran pejantan kura-kura di database, jadi tidak ada data lama yang perlu diperbaiki.
 ## v65 (2026-11-29)
 **Spesies baru: corn snake (`cs`)**
 - `SPECIES.cs`: kode CS, dewasa ♀ 24 / ♂ 18 bulan, umur maks. 252 bulan (21 tahun), ovulasi ±70%, bertelur 1 bulan setelah kawin, 6–24 telur (`8 + (berat − 400)/40 ± 3`), 1–2 clutch dari sekali kawin (clutch kedua kalau berat setelah bertelur ≥ 330 g), inkubasi 2 bulan, istirahat 6 bulan, `temp: null` (50:50), brood simpan maks. 3. Harga dasar 10 (spesies murah), gen termahal Tessera & Ultramel 45, Lava 40, Lavender 35.

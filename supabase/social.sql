@@ -156,6 +156,7 @@ begin
   foreach k in array array['albino', 'piebald', 'clown', 'axanthic',
                            'tremper', 'bell', 'rainwater', 'eclipse', 'blizzard', 'murphy', 'marble',
                            'axleu', 'axalb', 'axmel', 'axaxa', 'axcop',
+                           'realb', 'recar', 'rehyp', 'rechar', 'releu',   -- v65: kura-kura brazil (sejak v60 belum disembunyikan)
                            'csanery', 'cschar', 'cscar', 'cshypo', 'cslava', 'cslav', 'csdif'] loop
     if g ? k and (g -> k) <> '[1, 1]'::jsonb then
       g := jsonb_set(g, array[k], '[0, 0]'::jsonb);
