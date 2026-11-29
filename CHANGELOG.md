@@ -6,6 +6,8 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v66 (2026-11-29)
+- `SPECIES.cs.brood` 3 → 2: corn snake simpan maks. 2 bayi per clutch (keputusan pemilik game). Brood corn yang belum dipilih saat update juga memakai batas baru (dicek saat aksi `brood`). Teks Kawinkan & Panduan corn diperbarui.
 ## v65 (server) (2026-11-29)
 - Perbaikan privasi (migrasi `v65_hide_rs_hets`, tanpa deploy Edge Function): `_public_snake` sekarang juga menyembunyikan gen resesif kura-kura brazil yang tidak tampil (`realb`, `recar`, `rehyp`, `rechar`, `releu` → `[0, 0]`). Sejak v60 genotipe aslinya ikut terkirim di trade, profil, dan Pasar Pemain. `s.hp` (het yang diketahui pemilik) tetap dikirim seperti spesies lain. Belum ada jualan atau penawaran pejantan kura-kura di database, jadi tidak ada data lama yang perlu diperbaiki.
 ## v65 (2026-11-29)

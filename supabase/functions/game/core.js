@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:65,date:'2026-11-29'};
+const VERSION={v:66,date:'2026-11-29'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -141,11 +141,11 @@ const SPECIES={
   mk:{baby:{a:[1,3],w:[12,22]},F:{a:[36,44],w:[1100,1400]},M:{a:[24,30],w:[450,600]}},
   pool:[['normal',8],['realb',10],['recar',7],['rehyp',8],['rechar',6],['releu',2],['regf',7]],
   orderBase:['realb','rehyp','regf','rechar'],orderSkip:['resgf']},
- // v65: corn snake. Dewasa ±18–36 bulan, 5–34 telur per clutch (rata-rata ±12), inkubasi ±2 bulan, bisa bertelur clutch kedua
+ // v65: corn snake (v66: simpan maks. 2 bayi per clutch). Dewasa ±18–36 bulan, 5–34 telur per clutch (rata-rata ±12), inkubasi ±2 bulan, bisa bertelur clutch kedua
  // dari sekali kawin. Jenis kelamin ditentukan kromosom (ZZ/ZW), jadi suhu tidak berpengaruh (50:50). Umur di penangkaran ±21 tahun.
  cs:{name:'corn snake',orderBonus:12,code:'CS',loci:CS_LOCI,maxAge:252,base:10,fAge:24,mAge:18,recover:6,ovul:.7,layIn:1,slug:.1,layLoss:.8,gravidLoss:1,clutches:[1,2],minLayW:330,slugStep:.05,
   K:{F:560,M:620,H:590},r:{F:.21,M:.21,H:.21},hatchW:[7,12],wBonus:[10,600],foodBase:1,inc:2,
-  temp:null,brood:3,
+  temp:null,brood:2,   // v66: simpan maks. 2 bayi per clutch (keputusan pemilik game; v65: 3)
   eggs:f=>clamp(Math.round(8+(f.w-400)/40+R()*6-3),6,24),
   mk:{baby:{a:[1,3],w:[9,20]},F:{a:[24,30],w:[400,520]},M:{a:[18,24],w:[380,500]}},
   pool:[['normal',8],['csamel',10],['csanery',9],['cshypo',8],['cscar',6],['cschar',6],['csdif',5],['csmotley',7],['csstripe',6],['cslav',4],['cslava',3],['cstess',3],['csultra',4]],

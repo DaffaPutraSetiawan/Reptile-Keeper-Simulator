@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:66,d:'2026-11-29',
+  id:['Corn snake: dari tiap clutch yang menetas sekarang bisa disimpan maksimal <b>2 bayi</b> (sebelumnya 3). Sisanya tetap dijual otomatis (60% nilai).'],
+  en:['Corn snake: you can now keep up to <b>2 babies</b> from each hatched clutch (was 3). The rest are still sold automatically (60% of value).']},
  {v:65.1,d:'2026-11-29',label:'v65 (server)',
   id:['Perbaikan: het tersembunyi <b>kura-kura brazil</b> (Albino, Caramel Pink, Hypo, Charcoal, Leucistic) sekarang disembunyikan dari pemain lain, sama seperti spesies lain. Het yang sudah kamu ketahui tetap tampil.'],
   en:['Fix: hidden <b>red-eared slider</b> hets (Albino, Caramel Pink, Hypo, Charcoal, Leucistic) are now hidden from other players, like the other species. Hets you already know about still show.']},
