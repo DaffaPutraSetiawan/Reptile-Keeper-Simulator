@@ -10,6 +10,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 
 
+
+## v64 (web) (2026-11-29)
+- Tutorial terpandu (`Tut`) untuk akun yang belum pernah menetaskan bayi: sambutan, buka Kawinkan, pasangkan, lanjut bulan (kembali ke Pasangkan dengan penjelasan kalau gagal ovulasi), bunting, inkubator & suhu, menetas, pilih bayi, selesai. Langkah ditentukan dari keadaan game, bukan urutan tetap.
+- Layar dikunci (keputusan pemilik game): event klik/sentuh/keyboard di luar elemen yang disorot ditahan di fase capture; tombol Lewati selalu ada; jendela modal menghentikan tutorial sementara. Kemajuan di `localStorage` `ml_tut_<user id>`; `window.ML_TUT_OFF` / `ml_tut_off` mematikan tutorial (uji otomatis). Tombol "Tampilkan tutorial lagi" di Pengaturan setelah Lewati.
+- Selama tutorial aktif, toast pindah ke atas layar; di layar ≤640px kotak penjelasan menempel di bawah.
 ## v64 (web) (2026-11-25)
 - Dropdown ♂/♀ di tab Kawinkan dikelompokkan dengan `<optgroup>` (`snakeOpts`): siap kawin di atas, belum siap (termasuk betina yang sudah dipasangkan, sekarang bertanda ⏳) di bawah. Tiap pilihan menyebut project hewannya (`· 🏷️ nama`).
 - Tab Kawinkan: baris filter project (`BRPJ`, disimpan di `localStorage` `ml_brpj`, aksi `brpj`). Dropdown ♂/♀ dan breeding planner hanya memakai hewan di project terpilih (`brIn`). Filter dibuang otomatis kalau project-nya dihapus, dan dikembalikan ke Semua saat "Rencanakan kawin" dibuka untuk hewan di luar project.

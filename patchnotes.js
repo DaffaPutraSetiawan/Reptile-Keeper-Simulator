@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:64.2,d:'2026-11-29',label:'v64 (web)',
+  id:['Baru: <b>tutorial terpandu</b> untuk pemain baru. Game menyorot tombol yang perlu ditekan, langkah demi langkah, dari mengawinkan pasangan pertama sampai memilih bayi pertama. Bisa dilewati, dan bisa ditampilkan lagi dari Pengaturan selama belum pernah menetaskan bayi.'],
+  en:['New: a <b>guided tutorial</b> for new players. The game highlights the button to press, step by step, from pairing your first couple to picking your first babies. You can skip it, and show it again from Settings until your first babies hatch.']},
  {v:64.1,d:'2026-11-25',label:'v64 (web)',
   id:['Tab Kawinkan: pilihan ♂/♀ sekarang dikelompokkan <b>Siap kawin</b> dan <b>Belum siap</b>, dan tiap pilihan menampilkan label project hewannya.',
    'Tab Kawinkan: filter <b>Project</b>. Pilih satu project, lalu pilihan ♂/♀ dan breeding planner hanya berisi hewan dari project itu. Pilihan filter diingat di perangkat.'],
