@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:67.1,d:'2026-11-30',label:'v67 (server)',
+  id:['Kontes sekarang ditutup dan hadiahnya dikirim tepat <b>Senin 00.00 WIB</b>, walaupun tidak ada pemain yang sedang online. Hewan yang ikut kontes tetap terkunci sampai 00.10 WIB, supaya peringkatnya tercatat sebelum hewan bisa dijual atau di-trade.'],
+  en:['Contests now close and send their prizes right at <b>Monday 00:00 WIB</b>, even if no player is online. Entered animals stay locked until 00:10 WIB, so the ranking is recorded before the animal can be sold or traded.']},
  {v:67,d:'2026-11-30',
   id:['Baru: tab <b>🏆 Kontes</b>. Tiap minggu ada <b>4 kontes</b> sekaligus (2 Kontes Morph + 2 Kontes Line-bred, beda spesies), berganti tiap <b>Senin 00.00 WIB</b>. Daftarkan 1 hewan per kontes. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir, kecuali pendaftarannya dibatalkan atau diganti hewan lain. Kalau hewannya mati, pendaftarannya gugur.',
    '<b>Kontes Morph</b> (100 poin): Corak 30, Warna 30, Bentuk 15, silsilah bersih 10, hasil breeding sendiri 10, umur 5. <b>Kontes Line-bred</b>: peringkat dari satu sifat line-bred (ada tema yang makin rendah makin bagus, mis. Gecko Bold); kalau seri, dipakai kartu Kontes Morph.',

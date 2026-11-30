@@ -2,8 +2,8 @@
 -- Morph Lab — KONTES MINGGUAN (v67)
 -- * Tiap minggu waktu nyata ada 4 kontes bersamaan: 2 Kontes Morph + 2 Kontes Line-bred, keempatnya beda spesies.
 --   Minggu kontes mulai Senin 00.00 WIB (Asia/Jakarta) dan berakhir Senin berikutnya 00.00 WIB.
--- * Pergantian minggu dijalankan "malas" oleh _ct_tick(): dipanggil setiap kali pemain membuka tab Kontes, mendaftar,
---   atau membuka game (contest_tick). Saat itu kontes yang sudah lewat waktunya ditutup: peserta diurutkan, hadiah
+-- * Pergantian minggu dijalankan oleh _ct_tick(): terjadwal lewat pg_cron (Senin 00.00–00.55 WIB tiap 5 menit, v67) dan
+--   juga dipanggil setiap kali pemain membuka tab Kontes, mendaftar, atau membuka game (contest_tick). Saat itu kontes yang sudah lewat waktunya ditutup: peserta diurutkan, hadiah
 --   dikirim ke save lewat deliveries (uang + reputasi), lalu 4 tema minggu ini dipilih.
 -- * Pemilihan tema: antrean admin untuk minggu itu lebih dulu, sisa slot diundi (Line-bred dulu, karena kura-kura tidak
 --   punya sifat line-bred), spesies tidak dobel, tema yang dipakai 6 minggu terakhir dilewati, dan tema yang lebih lama
@@ -269,7 +269,9 @@ begin
   if not found then raise exception 'ct_not_found'; end if;
   if c.status <> 'open' or c.ends_at <= now() then raise exception 'ct_closed'; end if;
   return jsonb_build_object('cid', c.id, 'kind', c.kind, 'sp', c.sp, 'tr', c.spec -> 'tr', 'lb', c.spec ->> 'lb',
-    'e', floor(extract(epoch from c.ends_at) * 1000)::bigint);   -- waktu berakhir (ms): kunci hewan di save
+    -- kunci hewan di save (ms): sampai 10 menit setelah kontes berakhir, supaya hewan tidak bisa dijual sebelum
+    -- penutupan (pg_cron, di bawah) sempat mencatat peringkatnya
+    'e', floor(extract(epoch from c.ends_at + interval '10 minutes') * 1000)::bigint);
 end $$;
 
 -- Simpan pendaftaran (+ save, yang hanya berisi perbaikan data lama; rev = p_old_rev + 1). Mengembalikan true, atau null
@@ -465,6 +467,21 @@ begin
   if t.kind <> c.kind then raise exception 'ct_kind'; end if;
   if exists (select 1 from public.contests x where x.week_start = c.week_start and x.id <> c.id and x.sp = t.sp) then raise exception 'ct_queue_sp'; end if;
   update public.contests set theme_id = t.id, sp = t.sp, spec = t.spec, name = t.name where id = c.id;
+end $$;
+
+-- ---------------------------------------------------------------------
+-- JADWAL (pg_cron): pergantian minggu tepat Senin 00.00 WIB (= Minggu 17.00 UTC), diulang tiap 5 menit sampai 00.55
+-- supaya hadiah keluar walaupun tidak ada pemain online. Dilewati kalau pg_cron tidak tersedia (mis. Postgres lokal).
+-- Menjalankan ulang file ini memperbarui jadwal yang sama (nama job tetap).
+-- ---------------------------------------------------------------------
+do $$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron with schema pg_catalog;
+    execute 'grant usage on schema cron to postgres';
+    execute 'grant all privileges on all tables in schema cron to postgres';
+    execute $q$select cron.schedule('morphlab-contest-tick', '*/5 17 * * 0', 'select public._ct_tick()')$q$;
+  end if;
 end $$;
 
 -- ---------------------------------------------------------------------

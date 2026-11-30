@@ -6,6 +6,8 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v67 (server) (2026-11-30)
+- Migrasi `v67_contest_cron` (tanpa deploy Edge Function): pg_cron dinyalakan dan job `morphlab-contest-tick` menjalankan `_ct_tick` tiap 5 menit pada Senin 00.00–00.55 WIB (`*/5 17 * * 0` UTC), jadi kontes ditutup & hadiah dikirim tepat waktu walau tidak ada pemain online. `_contest_peek` mengunci hewan sampai 10 menit setelah kontes berakhir (sebelumnya tepat saat berakhir), menutup celah hewan dijual/di-trade/mati setelah 00.00 sebelum penutupan berjalan (pendaftarannya akan gugur).
 ## v67 (2026-11-30)
 **Kontes mingguan & nilai kualitas hewan**
 - Nilai kualitas `s.q = [corak, warna, bentuk]` (0–100) untuk semua spesies: anak = rata-rata kedua induk + acak normal SD 6 (`qChild`, sama seperti line-bred), nilai awal 0–15 (`qInit`) untuk ular awal, hewan toko, dan hewan/bayi brood lama (`addQ` saat `init` dan di setiap aksi). Ikut ke telur (`c.q`), brood, hewan menetas, snapshot jantan (`snap`), dan `_public_snake`. Tampil ★1–5 (`Q_TIERS` 20/40/60/85) setelah `Q_REVEAL_SP` (gecko 6, ball/corn/kura-kura 12, axolotl 0). Tidak memengaruhi harga & gambar.
