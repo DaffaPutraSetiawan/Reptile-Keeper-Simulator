@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · tampilan HP
+- Layar ≤640 px: header satu baris (logo kecil, Saldo, Space, ⚙️; kotak Turn & nama akun disembunyikan), header menempel di atas.
+- Navigasi bawah `#bnav`: Koleksi, Kawinkan, Inkubator, Pasar + Lainnya (lembar pilihan tab lain, angka merah untuk chat/tawaran baru); `#tabs` disembunyikan di HP.
+- Tombol Lanjut bulan mengambang `#fab` dengan perkiraan saldo bulan depan; tutorial menyorot tombol yang terlihat.
+- Filter Koleksi dilipat di tombol ⚙️ Filter (jumlah filter aktif), termasuk urutan & Kartu/Daftar.
+- Semua layar: chip aktif tetap kuning saat disorot kursor.
+
 ## v69 (2026-12-01)
 **Misi mingguan**
 - `core.js`: 3 misi tetap untuk semua pemain (`WQ`), direset tiap Senin 00.00 WIB (`wqWeek`, sama dengan minggu kontes). Progres di `S.wq = {w, p, d}`:
