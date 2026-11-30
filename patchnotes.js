@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:68.3,d:'2026-12-01',label:'v68 (web)',
+  id:['Baru: <b>📤 Bagikan hewan</b> di detail hewan. Kartu gambar berisi foto hewan, nama morph, het, sifat line-bred, bintang kualitas, nilai, umur, nama breeder + medali kontes, dan link morphlab.my.id. Di HP bisa langsung dibagikan ke WhatsApp, Instagram, atau Discord; di komputer bisa diunduh sebagai gambar.'],
+  en:['New: <b>📤 Share animal</b> in the animal details. An image card with the animal’s picture, morph name, hets, line-bred traits, quality stars, value, age, breeder name + contest medals, and the morphlab.my.id link. On phones you can share it straight to WhatsApp, Instagram, or Discord; on computers you can download it as an image.']},
  {v:68.2,d:'2026-12-01',label:'v68 (server)',
   id:['Profil pemain sekarang menampilkan <b>medali kontes</b>: jumlah 🥇 juara 1, 🥈 juara 2, dan 🥉 juara 3 dari kontes yang sudah ditutup. Kontes pertama ditutup Senin 7 Desember.'],
   en:['Player profiles now show <b>contest medals</b>: the number of 🥇 1st, 🥈 2nd, and 🥉 3rd places from closed contests. The first contests close on Monday, December 7.']},

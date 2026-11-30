@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v68 (web) (2026-12-01) · kartu bagikan
+- Kartu **Bagikan hewan** (`Share`): tombol 📤 di detail hewan membuat PNG 1080×1080 di browser (canvas): logo, spesies & kode, gambar hewan, kelamin + nama (nama panggilan + nama morph), het (maks. 2 baris), chip label line-bred, bintang kualitas (kalau sudah terlihat), nilai · umur · berat, breeder + medali kontes (`get_profile`), dan `morphlab.my.id`. Gambar hewan mengecil kalau teksnya panjang. Warna kartu tetap (tidak ikut tema).
+- Bagikan lewat Web Share API (file) di perangkat yang mendukung, unduh PNG, atau salin link. Teks `sh_*` (ID & EN).
+
 ## v68 (server) (2026-12-01)
 - Medali kontes di profil: `get_profile` (`social.sql`, migrasi `v68_profile_medals`) menambah `stats.medals = {g, s, b}`, jumlah juara 1/2/3 dari `contest_entries` di kontes berstatus `closed`. Profil menampilkannya di bawah reputasi (`pf_medals`, ID & EN), juga saat semuanya 0.
 

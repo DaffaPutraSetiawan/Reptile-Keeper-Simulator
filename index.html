@@ -195,7 +195,8 @@ dl{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;margin:12px 0;font-
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}.dot.saved{background:var(--good)}.dot.sync{background:var(--acc);animation:pulse 1s infinite}.dot.error,.dot.conflict{background:var(--bad)}
 @keyframes pulse{50%{opacity:.35}}
 .form{display:grid;gap:10px;margin-top:6px}.form label{display:grid;gap:4px;font-size:12.5px;color:var(--mut)}
-.cfts{min-height:65px;margin:2px 0 4px}   /* v68 (web): verifikasi keamanan Cloudflare Turnstile di form akun */
+.cfts{min-height:65px;margin:2px 0 4px}
+.shimg{display:block;width:100%;max-width:540px;margin:4px auto 12px;border-radius:14px;border:1px solid var(--line)}   /* v68 (web): kartu bagikan hewan */   /* v68 (web): verifikasi keamanan Cloudflare Turnstile di form akun */
 .pwwrap{position:relative;display:block}.pwwrap input{padding-right:44px}
 .pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--mut);padding:6px 8px;line-height:0;border-radius:7px}
 .pweye:hover:not(:disabled){background:var(--panel);color:var(--text)}
@@ -595,6 +596,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  pw_h:'Buat password baru',pw_new:'Password baru',pw_save:'Simpan password',pw_show:'Lihat password',pw_hide:'Sembunyikan password',
  ac_h:'Akun',ac_status:'Status cloud',ac_notset:'<i>belum dipilih</i>',ac_syncing:'Sedang menyimpan…',ac_saved:p=>'Tersimpan'+(p.t?' '+p.t:''),
  ac_error:p=>`Gagal sync: ${p.e}. Dicoba lagi otomatis.`,ac_conflict:'Menunggu pilihan save',ac_syncnow:'Muat ulang dari server',ac_pick:'Pilih username',ac_logout:'Keluar',
+ sh_btn:'Bagikan',sh_h:'Bagikan hewan',sh_sub:'Kartu ini bisa kamu bagikan ke WhatsApp, Instagram, atau Discord. Teman yang membuka link-nya langsung masuk ke Morph Lab.',sh_making:'Membuat kartu…',sh_share:'Bagikan',sh_dl:'Unduh gambar',sh_link:'Salin link',sh_copied:'Link morphlab.my.id disalin.',sh_saved:'Gambar diunduh.',sh_fail:'Kartu tidak bisa dibuat di browser ini.',sh_breeder:'Breeder',sh_text:p=>`Hasil breeding-ku di Morph Lab 🦎 Main gratis: ${p.u}`,
  e_captcha:'Tunggu verifikasi keamanan di atas tombol selesai, lalu coba lagi.',e_captcha_load:'Verifikasi keamanan tidak bisa dimuat. Matikan pemblokir iklan untuk situs ini, lalu muat ulang halaman.',e_captcha_fail:'Verifikasi keamanan gagal atau kedaluwarsa. Coba lagi.',
  e_cred:'Email atau password salah.',e_unconf:'Email belum dikonfirmasi. Buka link di email pendaftaranmu dulu.',e_rate:'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.',
  e_exists:'Email itu sudah terdaftar. Silakan masuk.',e_weak:'Password terlalu lemah (minimal 6 karakter).',e_uname:'Username 3–20 karakter, hanya huruf, angka, dan _.',
@@ -995,6 +997,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  pw_h:'Set a new password',pw_new:'New password',pw_save:'Save password',pw_show:'Show password',pw_hide:'Hide password',
  ac_h:'Account',ac_status:'Cloud status',ac_notset:'<i>not set</i>',ac_syncing:'Saving…',ac_saved:p=>'Saved'+(p.t?' at '+p.t:''),
  ac_error:p=>`Sync failed: ${p.e}. Retrying automatically.`,ac_conflict:'Waiting for you to pick a save',ac_syncnow:'Reload from server',ac_pick:'Choose username',ac_logout:'Log out',
+ sh_btn:'Share',sh_h:'Share animal',sh_sub:'Share this card on WhatsApp, Instagram, or Discord. Friends who open the link go straight to Morph Lab.',sh_making:'Making the card…',sh_share:'Share',sh_dl:'Download image',sh_link:'Copy link',sh_copied:'morphlab.my.id link copied.',sh_saved:'Image downloaded.',sh_fail:'The card can’t be made in this browser.',sh_breeder:'Breeder',sh_text:p=>`Bred in Morph Lab 🦎 Play free: ${p.u}`,
  e_captcha:'Wait for the security check above the button to finish, then try again.',e_captcha_load:'The security check couldn’t load. Turn off your ad blocker for this site, then reload the page.',e_captcha_fail:'The security check failed or expired. Try again.',
  e_cred:'Wrong email or password.',e_unconf:'Your email isn’t confirmed yet. Open the link in your sign-up email first.',e_rate:'Too many attempts. Wait a moment and try again.',
  e_exists:'That email is already registered. Please log in.',e_weak:'Password is too weak (at least 6 characters).',e_uname:'Username must be 3–20 characters: letters, numbers and _ only.',
@@ -2546,11 +2549,11 @@ function openSnake(id){const s=byId(id);if(!s)return;const tr=traitsOf(s.g),r=re
  <dl><dt>${t('d_species')}</dt><dd>${SP_ICON[spOf(s)]} ${t('sp_'+spOf(s))}</dd><dt>${t('d_code')}</dt><dd>${code(s)}</dd><dt>${t('d_agew')}</dt><dd>${ageTxt(s.age)} · ${fmt(s.w)} g</dd><dt>${t('d_life')}</dt><dd>${t('d_life_v',{max:ageTxt(maxAge(s)),left:ageTxt(lifeLeft(s))})}</dd><dt>${t('og_got')}</dt><dd>${srcTxt(s)}</dd><dt>${t('og_origin')}</dt><dd>${(o=>whoTxt(o.u)+` <span class="kbd">(${t(OG_HOW[o.how]||'og_unknown')})</span>`)(originOf(s,null))}</dd>${(s.keepers||[]).length?`<dt>${t('og_chain')}</dt><dd>${s.keepers.map(u=>profLink(u)).join(' → ')} → ${t('og_you')}</dd>`:''}<dt>${t('d_status')}</dt><dd>${r?'⏳ '+esc(t(r)):t('ready_ok')}</dd><dt>${t('d_value')}</dt><dd><b>${money(value(s))}</b></dd></dl>${lbSection(s)}${qSection(s)}${pjDetail(s)}${pedTree(s)}
  <div class="row"><input id="nick" maxlength="24" placeholder="${t('nick_ph')}" value="${esc(s.nick)}"><button data-act="nick" data-id="${s.id}">${t('save')}</button></div>
  <div class="actions"><button class="pri" data-act="list" data-id="${s.id}" ${s.gravid||(!s.listed&&Core.ctLocked(s))?'disabled':''}>${s.listed?t('unlist'):t('list',{v:money(value(s))})}</button><button data-act="quicksell" data-id="${s.id}" ${s.gravid||Core.ctLocked(s)?'disabled':''}>${t('quick',{v:money(value(s)*.6)})}</button><button data-act="tobreed" data-id="${s.id}">${t('plan')}</button><button class="ghost" data-act="close">${t('close')}</button></div>
- <div class="actions"><button data-act="pm_sell" data-id="${s.id}" ${pmBlocked(s)?'disabled':''}>${t('pm_sell')}</button></div>
+ <div class="actions"><button data-act="pm_sell" data-id="${s.id}" ${pmBlocked(s)?'disabled':''}>${t('pm_sell')}</button><button data-act="share_card" data-id="${s.id}">📤 ${t('sh_btn')}</button></div>
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:s.gravid?`<p class="kbd">${t('gravid_nosale')}</p>`:pmBlocked(s)?`<p class="kbd">${t('pm_blocked')}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
 async function game(a){
  if(!Cloud.user||!S)return null;
@@ -2693,6 +2696,10 @@ function act(a,id,el){
   case 'cta_swap':case 'cta_swap_yes':case 'cta_unq':case 'cta_act':case 'cta_q':case 'cta_q_yes':case 'cta_add':ctaAct(a,id,el);return;
   case 'stud_go':TAB='pasar';PM.view='stud';PM.save();STD.load();break;
   case 'pm_sell':pmSellAsk(id);return;
+  case 'share_card':Share.open(id);return;   // v68 (web)
+  case 'share_go':Share.go();return;
+  case 'share_dl':Share.dl();return;
+  case 'share_link':Share.link();return;
   case 'pm_sell_yes':pmSell(id);return;
   case 'brsp':BRSP=el.dataset.v;break;
   case 'brpj':BRPJ=el.dataset.v||'';try{localStorage.setItem('ml_brpj',BRPJ)}catch(e){}break;
@@ -2807,6 +2814,62 @@ var Online={busy:false,server:null,
  }
 };
 
+/* ========= KARTU BAGIKAN HEWAN (v68 web) =========
+   Gambar 1080×1080 dibuat di browser (canvas) dari hewan milikmu: gambar hewan, nama, kelamin, spesies & kode, het, label
+   line-bred, bintang kualitas (kalau sudah terlihat), nilai, umur & berat, nama breeder + medali kontes, dan morphlab.my.id.
+   Dibagikan lewat menu bagikan perangkat (HP) atau diunduh sebagai PNG. Warna kartu tetap (tidak ikut tema). */
+const SHARE_URL='https://morphlab.my.id';
+const Share={id:null,blob:null,url:null,med:null,
+ img(src){return new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src})},
+ rr(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()},
+ fit(x,txt,max){if(x.measureText(txt).width<=max)return txt;let a=txt;while(a.length>1&&x.measureText(a+'…').width>max)a=a.slice(0,-1);return a+'…'},
+ wrap(x,txt,max,lines){const w=String(txt).split(' '),o=[];let cur='';for(const k of w){const n=cur?cur+' '+k:k;if(x.measureText(n).width>max&&cur){o.push(cur);cur=k}else cur=n}if(cur)o.push(cur);
+  if(o.length>lines){o.length=lines;o[lines-1]=this.fit(x,o[lines-1]+' …',max)}return o},
+ async draw(s){const W=1080,c=document.createElement('canvas');c.width=W;c.height=W;const x=c.getContext('2d');
+  try{await document.fonts.load('800 60px Fraunces');await document.fonts.load('700 30px "DM Sans"');await document.fonts.load('400 30px "DM Sans"')}catch(e){}
+  const SER='Fraunces, Georgia, serif',SAN='"DM Sans", system-ui, sans-serif',TX='#efe8d6',MU='#a59d88',AC='#e3a63b';
+  const g=x.createRadialGradient(W*.5,W*.32,40,W*.5,W*.4,W*.85);g.addColorStop(0,'#2e281b');g.addColorStop(1,'#12110d');x.fillStyle=g;x.fillRect(0,0,W,W);
+  const P=64;const logo=await this.img('assets/logo.png');if(logo)x.drawImage(logo,P,P-8,260,260*logo.height/logo.width);
+  x.font='700 26px '+SAN;x.fillStyle=MU;x.textAlign='right';x.fillText(SPECIES_ICON_TXT(s)+' '+t('sp_'+spOf(s))+' · '+code(s),W-P,P+38);x.textAlign='left';
+  // gambar hewan
+  const nm=dispName(s),het=hetText(s),lb=Core.lbVisibleLabels(s),q=Core.qOf(s),qok=!!(q&&Core.qRevealed(s));
+  x.font='400 28px '+SAN;const hetL=het?this.wrap(x,het,W-2*P,2):[];
+  // tinggi teks di bawah gambar; gambar mengecil kalau teksnya banyak supaya tidak menabrak bagian bawah kartu
+  const need=84+(s.nick?44:0)+40*hetL.length+(lb.length?70:0)+(qok?50:0)+48,iy=P+96,iw=W-2*P;
+  const ih=Math.max(300,Math.min(Math.round(iw*296/640),W-P-112-iy-need));
+  this.rr(x,P,iy,iw,ih,28);x.save();x.clip();const bg=x.createLinearGradient(0,iy,0,iy+ih);bg.addColorStop(0,'#3a3324');bg.addColorStop(1,'#211e17');x.fillStyle=bg;x.fillRect(P,iy,iw,ih);
+  const pic=await this.img(sThumb(s,true));if(pic){const pw=Math.min(iw,ih*640/296),ph=pw*296/640;x.drawImage(pic,P+(iw-pw)/2,iy+(ih-ph)/2,pw,ph)}x.restore();x.strokeStyle='#3d372b';x.lineWidth=2;this.rr(x,P,iy,iw,ih,28);x.stroke();
+  // nama
+  let y=iy+ih+84;const title=s.nick||nm;x.font='800 60px '+SER;const sx=s.sex==='M'?'♂':'♀';
+  x.fillStyle=s.sex==='M'?'#6fa8e6':'#e88fb4';x.fillText(sx,P,y);const sw=x.measureText(sx+' ').width;x.fillStyle=TX;x.fillText(this.fit(x,title,iw-sw),P+sw,y);
+  if(s.nick){y+=44;x.font='500 30px '+SAN;x.fillStyle=MU;x.fillText(this.fit(x,nm,iw),P,y)}
+  if(hetL.length){x.font='400 28px '+SAN;x.fillStyle=MU;for(const L of hetL){y+=40;x.fillText(L,P,y)}}
+  // label line-bred (chip)
+  if(lb.length){y+=24;let cx=P;x.font='700 26px '+SAN;
+   for(const L of lb){const w=x.measureText(L).width+36;if(cx+w>W-P)break;this.rr(x,cx,y,w,46,23);x.fillStyle='rgba(227,166,59,.16)';x.fill();x.strokeStyle='rgba(227,166,59,.55)';x.lineWidth=2;x.stroke();x.fillStyle=AC;x.fillText(L,cx+18,y+32);cx+=w+12}y+=46}
+  // kualitas & info
+  const qs=qok?[['q_corak',q[0]],['q_warna',q[1]],['q_bentuk',q[2]]].map(([k,v])=>t(k)+' ★'+Core.qStars(v)).join('   ·   '):'';
+  if(qs){y+=50;x.font='700 30px '+SAN;x.fillStyle=TX;x.fillText('🏅 '+qs,P,y)}
+  y+=48;x.font='500 28px '+SAN;x.fillStyle=MU;x.fillText(this.fit(x,'≈ '+money(value(s))+'   ·   '+ageTxt(s.age)+'   ·   '+fmt(s.w)+' g',iw),P,y);
+  // kaki: breeder + link
+  const fy=W-P;x.font='700 30px '+SAN;x.fillStyle=AC;x.textAlign='right';const url='morphlab.my.id',uw=x.measureText(url).width+44;
+  this.rr(x,W-P-uw,fy-48,uw,64,32);x.fillStyle=AC;x.fill();x.fillStyle='#1b1407';x.fillText(url,W-P-22,fy-5);x.textAlign='left';
+  const u=Cloud.profile&&Cloud.profile.username;if(u){x.font='400 26px '+SAN;x.fillStyle=MU;x.fillText(t('sh_breeder'),P,fy-30);x.font='700 34px '+SAN;x.fillStyle=TX;
+   const m=this.med,mt=m?`   🥇 ${m.g}  🥈 ${m.s}  🥉 ${m.b}`:'';x.fillText(this.fit(x,u+mt,W-2*P-uw-24),P,fy+6)}
+  return c},
+ async open(id){const s=byId(id);if(!s)return;this.id=id;modal(`<div class="shcard"><h2>📤 ${t('sh_h')}</h2><div class="empty" style="border:none">${t('sh_making')}</div></div>`);
+  if(Cloud.profile&&!this.med&&Cloud.sb){try{const{data}=await Cloud.sb.rpc('get_profile',{p_username:Cloud.profile.username});if(data&&data.stats&&data.stats.medals)this.med=data.stats.medals}catch(e){}}
+  const c=await this.draw(s);if(this.id!==id)return;
+  this.blob=await new Promise(ok=>c.toBlob(ok,'image/png'));if(this.url)URL.revokeObjectURL(this.url);this.url=this.blob?URL.createObjectURL(this.blob):null;
+  const can=!!(this.blob&&navigator.canShare&&navigator.canShare({files:[new File([this.blob],'x.png',{type:'image/png'})]}));
+  modal(`<div class="shcard"><h2>📤 ${t('sh_h')}</h2><p class="sub">${t('sh_sub')}</p>${this.url?`<img class="shimg" src="${this.url}" alt="${esc(dispName(s))}">`:`<p class="warn">${t('sh_fail')}</p>`}
+   <div class="actions">${can?`<button class="pri" data-act="share_go">📤 ${t('sh_share')}</button>`:''}${this.url?`<button ${can?'':'class="pri"'} data-act="share_dl">⬇️ ${t('sh_dl')}</button>`:''}<button data-act="share_link">🔗 ${t('sh_link')}</button><button class="ghost" data-act="close">${t('close')}</button></div></div>`)},
+ file(){const s=byId(this.id);return new File([this.blob],('morphlab-'+(s?code(s):'hewan')).toLowerCase()+'.png',{type:'image/png'})},
+ async go(){try{await navigator.share({files:[this.file()],text:t('sh_text',{u:SHARE_URL})})}catch(e){if(e&&e.name!=='AbortError')toast(t('sh_fail'))}},
+ dl(){if(!this.url)return;const a=document.createElement('a');a.href=this.url;a.download=this.file().name;document.body.appendChild(a);a.click();a.remove();toast(t('sh_saved'))},
+ async link(){try{await navigator.clipboard.writeText(SHARE_URL);toast(t('sh_copied'))}catch(e){toast(SHARE_URL)}}
+};
+const SPECIES_ICON_TXT=s=>SP_ICON[spOf(s)]||'';
 /* ========= VERIFIKASI KEAMANAN (v68 web) =========
    Cloudflare Turnstile di form Masuk, Daftar & Lupa password, untuk menahan akun bot. Aktif kalau config.js punya
    turnstileSiteKey (kunci situs, aman untuk publik). Tokennya dikirim ke Supabase Auth (captchaToken), yang memeriksanya
