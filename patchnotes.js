@@ -2,6 +2,11 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:67.3,d:'2026-11-30',label:'v67 (web)',
+  id:['Tab <b>Panduan spesies</b> sekarang bernama <b>Panduan</b> dan punya dua halaman baru: <b>📖 Cara bermain</b> (ringkasan semua dasar permainan, dari pasangan pertama sampai jual-beli dengan pemain lain) dan <b>🏆 Kontes & Kualitas</b> (nilai kualitas, jadwal, cara mendaftar, penilaian, dan hadiah kontes). Panduan per spesies tetap ada.',
+   'Tab Kontes punya tombol <b>📖 Cara kerja kontes</b> yang langsung membuka panduan kontes.'],
+  en:['The <b>Species guide</b> tab is now called <b>Guide</b> and has two new pages: <b>📖 How to play</b> (all the basics, from your first pair to trading with other players) and <b>🏆 Contests & Quality</b> (quality values, schedule, entering, judging, and prizes). The per-species guides are still there.',
+   'The Contests tab has a <b>📖 How contests work</b> button that opens the contest guide.']},
  {v:67.2,d:'2026-11-30',label:'v67 (web)',
   id:['Baru: jendela <b>🏆 Hasil kontes</b> muncul sekali setelah kontes yang kamu ikuti ditutup: peringkat, hadiah, dan juara 1 tiap kontes.',
    'Bintang kualitas (🏅 Corak · Warna · Bentuk) tampil di kartu Koleksi, tabel <b>Kualitas induk</b> di Kawinkan, dan planner breeding. Koleksi punya filter "Ada ★3+" dan urutan "Kualitas (bintang)".'],
