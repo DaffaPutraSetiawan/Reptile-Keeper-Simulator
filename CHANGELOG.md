@@ -6,6 +6,14 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · Inkubator
+- Ringkasan (kelompok bayi, clutch & telur, telur menetas bulan depan, betina bunting); penjelasan `inc_sub` dilipat di `<details>`.
+- Clutch sebagai kartu (`clutchCard`), urut `hatchIn`: ikon telur subur/slug (maks. 30 + "+N"), bar progres, label Menetas bulan depan.
+- Pengatur suhu − / + (`temp_step` → aksi `incubate`) dengan bar ♀/♂ (`sexBar`); dropdown `select[data-temp]` diganti `[data-tempctl]` (tutorial ikut).
+- Betina bunting sebagai baris ringkas; tampilan kosong dengan tombol Ke Kawinkan.
+- Pilih bayi: sifat line-bred sebagai bar (`lbBars`), tanda ⭐ Nilai tertinggi; di HP kolom Jumlah diganti "×N".
+- Perbaikan: `main` di layar ≤920 px memakai `minmax(0,1fr)` supaya tabel lebar tidak melebarkan halaman.
+
 ## v69 (web) (2026-12-01) · tampilan HP
 - Layar ≤640 px: header satu baris (logo kecil, Saldo, Space, ⚙️; kotak Turn & nama akun disembunyikan), header menempel di atas.
 - Navigasi bawah `#bnav`: Koleksi, Kawinkan, Inkubator, Pasar + Lainnya (lembar pilihan tab lain, angka merah untuk chat/tawaran baru); `#tabs` disembunyikan di HP.

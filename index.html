@@ -78,7 +78,7 @@ nav button:hover:not(:disabled){background:none;color:var(--text)}
 nav button.on{color:var(--text);border-bottom-color:var(--acc)}
 nav .cnt{font-size:11px;background:var(--panel2);border-radius:20px;padding:1px 7px;margin-left:4px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:18px 20px 40px;max-width:1500px;margin:0 auto}
-@media(max-width:920px){main{grid-template-columns:1fr}aside .panel{position:static;max-height:420px}}
+@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}aside .panel{position:static;max-height:420px}}
 @media(max-width:640px){header{position:static}main{padding:14px 12px 40px}}
 h2{font-family:Fraunces,serif;font-weight:700;font-size:21px;margin:0 0 4px}
 h3{font-family:Fraunces,serif;font-weight:600;font-size:16px;margin:18px 0 8px}
@@ -307,12 +307,32 @@ table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background
 .ctweek{padding:8px 12px;margin-bottom:8px}.ctweek summary{cursor:pointer;font-weight:600}.tblwrap{overflow-x:auto;contain:inline-size}
 .mbox.wide{width:min(980px,96vw);max-width:980px}.ctaform{padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 @media (max-width:640px){.cthead{flex-direction:column;align-items:flex-start}.ctgrid{grid-template-columns:1fr}}
+/* v69 web: Inkubator */
+.incsum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.incsum .tag{font-size:12.5px;padding:4px 10px}
+.incinfo{margin:0 0 6px}.incinfo summary{cursor:pointer;color:var(--mut);font-size:13px;width:max-content}.incinfo summary:hover{color:var(--text)}.incinfo p{margin:6px 0 0}
+.incempty{text-align:center;padding:28px 16px}.incempty .incegg{font-size:42px;line-height:1}.incempty h3{margin:10px 0 4px}.incempty p{margin:0 auto 14px;max-width:440px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.ccard{padding:12px 14px;display:flex;flex-direction:column;gap:6px}.ccard.soon{border-color:var(--tg)}
+.cch{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cnames{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cegg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:2px}.eggs{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center}
+.egg{display:inline-block;width:11px;height:14px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:#efe3c6;box-shadow:inset -2px -2px 0 rgba(0,0,0,.12)}
+.egg.slug{background:none;border:1.5px dashed var(--mut);opacity:.7;box-shadow:none}.eggs em{font-style:normal;font-size:11px;color:var(--mut);margin-left:2px}
+.ibar{height:6px;border-radius:6px;background:var(--panel2);overflow:hidden;margin-top:4px}.ibar i{display:block;height:100%;background:var(--acc);border-radius:6px}.ccard.soon .ibar i{background:var(--good)}
+.tcell{display:flex;flex-direction:column;gap:5px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}.trow{display:flex;align-items:center;gap:8px}.tval{font-size:15px}
+.tstep{width:34px;height:32px;padding:0;font-size:17px;font-weight:700}
+.sexbar{display:flex;height:20px;border-radius:7px;overflow:hidden;font-size:11px;font-weight:700;line-height:20px}.sexbar i{font-style:normal;text-align:center;color:#1c1712;transition:width .2s}
+.sexbar .f{background:var(--pink)}.sexbar .m{background:var(--blue)}
+.glist{padding:4px 10px}.grow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.grow:last-child{border-bottom:0}
+.grow .mini{width:74px}.grow .gtx{flex:1;min-width:0}.grow .tags{margin:0;justify-content:flex-end}
+.bcount{display:none;color:var(--mut);font-size:12px}.lbbars{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}.lbb{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--mut)}.lbb em{font-style:normal}
+.pips{display:inline-flex;gap:2px}.pips i{width:8px;height:8px;border-radius:2px;background:var(--panel2);border:1px solid var(--line)}.pips i.on{background:var(--acc);border-color:var(--acc)}.lbb sup{font-size:10px;margin-left:-2px}
+@media (max-width:640px){.cgrid{grid-template-columns:minmax(0,1fr)}.grow{flex-wrap:wrap}.grow .tags{width:100%;justify-content:flex-start;padding-left:84px}.brood table th:first-child,.brood table td:first-child{width:76px!important}.brood table th:nth-child(3),.brood table td:nth-child(3){display:none}.brood table td,.brood table th{padding-left:4px;padding-right:4px}.bcount{display:inline}.brood table td.num button{width:28px;height:30px;padding:0}.brood .mini{width:58px!important}.brood table th:first-child,.brood table td:first-child{width:60px!important}.brood .tag{white-space:nowrap}.lbbars{gap:1px 10px}.lbb{font-size:11px}.lbb em{min-width:40px}.pips i{width:7px;height:7px}.brood .mini{width:70px}}
 /* v69 web: tampilan HP (header ramping, navigasi bawah, tombol Lanjut bulan mengambang, filter Koleksi bisa dilipat) */
 #bnav,#fab,.colfbtn{display:none}.colx{display:contents}.bmore{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}.bmore button{text-align:left;padding:12px}.bmore button.on{border-color:var(--acc)}.bmore button{display:flex;justify-content:space-between;align-items:center}.bmore .cnt{font-size:11px;background:var(--panel);border-radius:20px;padding:1px 7px}.bmore .cnt.hot{background:var(--bad);color:#fff}
 @media (max-width:640px){
  header{position:sticky;top:0;flex-wrap:nowrap;gap:6px;padding:8px 10px}.brand img{height:30px}
  .st-turn,#hdr>button[data-act=advance]{display:none}
- #hdr .stat{padding:3px 9px;min-width:0;border-radius:8px}#hdr .stat span{font-size:9.5px;letter-spacing:.03em}#hdr .stat b{font-size:13.5px}#hdr .stat small{display:none}
+ #hdr .stat{padding:3px 9px;min-width:0;border-radius:8px}#hdr .stat span{font-size:9.5px;letter-spacing:.03em;white-space:nowrap}#hdr .stat b{font-size:13.5px}#hdr .stat small{display:none}
  #acct .gname{display:none}#acct .acct{padding:7px 9px}
  #tabs{display:none}
  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--hdr);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
@@ -1236,7 +1256,7 @@ Object.assign(I18N.en,{
 });
 // v67: kontes & nilai kualitas
 Object.assign(I18N.id,{
- tab_more:'Lainnya',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
+ tab_more:'Lainnya',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
  ct_kind_morph:'Kontes Morph',ct_kind_lb:'Kontes Line-bred',
  ct_sub:p=>`Minggu ${p.w} · berakhir <b>${p.e}</b> (${p.l}). Ada ${p.n} kontes minggu ini. Kamu boleh ikut semuanya, masing-masing dengan 1 hewan. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti).`,
  ct_rule_morph:p=>`Syarat: ${p.sp} yang tampil ${p.n} (gen lain boleh)${p.a}. Dinilai dari Corak, Warna, Bentuk, silsilah, hasil breeding sendiri, dan umur.`,
@@ -1275,7 +1295,7 @@ Object.assign(I18N.id,{
  t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.',t_cta_added:'Tema ditambahkan.'
 });
 Object.assign(I18N.en,{
- tab_more:'More',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
+ tab_more:'More',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
  ct_kind_morph:'Morph Contest',ct_kind_lb:'Line-bred Contest',
  ct_sub:p=>`Week ${p.w} · ends <b>${p.e}</b> (${p.l}). There are ${p.n} contests this week. You can enter all of them, with 1 animal each. An entered animal can still be bred, but can’t be sold or traded until the contest ends (unless you withdraw or swap the entry).`,
  ct_rule_morph:p=>`Entry: a ${p.sp} that shows ${p.n} (other genes allowed)${p.a}. Judged on Pattern, Color, Build, pedigree, self-bred, and age.`,
@@ -1839,6 +1859,9 @@ function qPlan(m,f){if(!Core.qOf(m)||!Core.qOf(f))return '';
 const lbLine=s=>lbOf(s)&&!lbRevealed(s)?`<div class="lbtag" style="color:var(--mut)">✨ ${t('lb_young')}</div>`:'';
 // sifat yang tertutup gen penutup / Black Night tampil "Tidak terlihat" (tanpa tingkat & tanpa tebakan)
 const LBK=s=>Core.lbKeysOf(Core.lbSpOf(s))||LB_KEYS;   // kunci sifat per spesies (leopard gecko 7, axolotl 3)
+// v69 (web): sifat line-bred sebagai bar kecil (tingkat yang terlihat; tanda ? = masih tebakan)
+function lbBars(s){const K=LBK(s),rv=lbRevealed(s);return `<div class="lbbars">${K.map((k,j)=>{if(lbShownCover(s,k))return '';const L=(Core.LB_TIERS[k]||Core.LB_TIERS.def).length+1,v=lbShownTier(s,j)+1;
+ return `<span class="lbb" title="${esc(t('lbn_'+k)+': '+lbTierTxt(s,j))}"><em>${esc(t('lbn_'+k))}</em><span class="pips">${Array.from({length:L},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>${rv?'':'<sup>?</sup>'}</span>`}).join('')}</div>`}
 const lbTierTxt=(s,i)=>{const k=LBK(s)[i];if(lbShownCover(s,k))return t('lb_unseen');const pre=k==='spots'?'lbs_':k==='pattern'?'lbp_':k==='tone'||k==='btone'?'lbx_':k==='bord'?'lbw_':'lbt_';return t(pre+lbShownTier(s,i))+(lbRevealed(s)?'':'?')};
 const lbCoverName=c=>c==='dark'?'Black Night':TL[c];
 // teks penutup per sifat untuk axolotl & ball python (gecko memakai nama gen penutupnya)
@@ -2137,10 +2160,11 @@ function vBreeding(){
 // Suhu inkubasi: pilihan 29–33 °C, hanya bisa diubah selama sepertiga pertama masa inkubasi
 const fmtTemp=x=>(+x).toFixed(1).replace('.',LANG==='id'?',':'.')+' °C';
 const sexOdds=(temp,sp)=>{const f=Math.round(femaleChance(temp,sp)*100);return `♀ ${f}% · ♂ ${100-f}%`};
-function tempCell(c){const sp=spOf(c),T=tempRange(sp);if(!T)return `<div class="tcell kbd">${t('inc_notemp')}</div>`;const cur=c.temp==null?T.mid:c.temp;
- if(!tempOpen(c))return `<div class="tcell"><b>${fmtTemp(cur)}</b> <span class="odds">${sexOdds(cur,sp)}</span><div class="kbd">🔒 ${t('inc_locked')}</div></div>`;
- const opts=[];for(let x=T.min;x<=T.max+1e-9;x+=T.step){const v=Math.round(x*10)/10;opts.push(`<option value="${v}" ${v===cur?'selected':''}>${fmtTemp(v)} — ${sexOdds(v,sp)}${v===T.mid?' ('+t('inc_default')+')':''}</option>`)}
- return `<div class="tcell"><select data-temp="${c.cid}" aria-label="${t('th_temp')}">${opts.join('')}</select><div class="kbd">🔓 ${t('inc_open',{n:tempMonthsLeft(c)})}</div></div>`}
+function sexBar(f){return `<div class="sexbar" aria-hidden="true"><i class="f" style="width:${f}%">${f>=18?'♀ '+f+'%':''}</i><i class="m" style="width:${100-f}%">${100-f>=18?'♂ '+(100-f)+'%':''}</i></div>`}
+function tempCell(c){const sp=spOf(c),T=tempRange(sp);if(!T)return `<div class="tcell">${sexBar(50)}<div class="kbd">${t('inc_notemp')}</div></div>`;const cur=c.temp==null?T.mid:c.temp,f=Math.round(femaleChance(cur,sp)*100);
+ const val=`<b class="tval">🌡️ ${fmtTemp(cur)}</b>${cur===T.mid?` <span class="kbd">(${t('inc_default')})</span>`:''}`;
+ if(!tempOpen(c))return `<div class="tcell"><div class="trow">${val}</div>${sexBar(f)}<div class="kbd">🔒 ${t('inc_locked')}</div></div>`;
+ return `<div class="tcell" data-tempctl="${c.cid}"><div class="trow"><button class="ghost tstep" data-act="temp_step" data-id="${c.cid}" data-d="-1" ${cur<=T.min?'disabled':''} aria-label="${t('th_temp')} −">−</button>${val}<button class="ghost tstep" data-act="temp_step" data-id="${c.cid}" data-d="1" ${cur>=T.max?'disabled':''} aria-label="${t('th_temp')} +">+</button></div>${sexBar(f)}<div class="kbd">🔓 ${t('inc_open',{n:tempMonthsLeft(c)})}</div></div>`}
 // Brood (axolotl, ball python, kura-kura): bayi dikelompokkan per morph & jenis kelamin; pemain memilih sampai SPECIES.brood ekor.
 const BSEL={};
 // v56: sifat line-bred axolotl langsung terlihat, jadi kelompoknya juga dibedakan per tingkat sifat yang terlihat
@@ -2149,7 +2173,7 @@ function broodGroups(b){const G=new Map();b.items.forEach((it,i)=>{const s=brood
  // v67 (web): bintang kualitas yang sudah terlihat (saat menetas hanya axolotl) ikut memisah kelompok, seperti tingkat line-bred
  const q=Core.qRevealed(s)&&Core.qOf(s),qs=q?q.map(x=>Core.qStars(x)).join(''):'',qn=q?q.reduce((a,x)=>a+Core.qStars(x),0):0;
  const k=n+'|'+it.sex+'|'+lt+'|'+qs,v=broodValue(b,i);let x=G.get(k);
- if(!x){x={k,n,tr,lb:lbVisibleLabels(s),lt,qm:q?qMini(s):'',qn,sex:it.sex,idx:[],v,het:hetText(s)};G.set(k,x)}x.idx.push(i);if(v>x.v)x.v=v});
+ if(!x){x={k,n,s,tr,lb:lbVisibleLabels(s),lt,qm:q?qMini(s):'',qn,sex:it.sex,idx:[],v,het:hetText(s)};G.set(k,x)}x.idx.push(i);if(v>x.v)x.v=v});
  for(const x of G.values())x.idx.sort((a,c)=>broodValue(b,c)-broodValue(b,a));
  return[...G.values()].sort((a,c)=>c.v-a.v||a.n.localeCompare(c.n)||a.lt.localeCompare(c.lt)||c.qn-a.qn)}
 function broodKeep(b){const sel=BSEL[b.bid]||{},keep=[];broodGroups(b).forEach(g=>g.idx.slice(0,sel[g.k]||0).forEach(i=>keep.push(i)));return keep}
@@ -2157,17 +2181,37 @@ function broodPanel(b){const P=SPECIES[b.sp],sel=BSEL[b.bid]||(BSEL[b.bid]={}),g
  const sale=b.items.reduce((a,_,i)=>a+(keep.has(i)?0:Math.round(broodValue(b,i)*.6)),0);
  return `<div class="panel brood"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${SP_ICON[b.sp]} ${esc(b.damLabel)} × ${esc(b.sireLabel)}</b><span class="kbd">${t('brood_n',{n:b.items.length,k:P.brood})}</span></div>${pjBadges(b.pj)?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 0"><span class="kbd">${t('pj_kids')}:</span>${pjBadges(b.pj)}</div>`:''}
  <table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('brood_th_n')}</th><th class="num">${t('brood_th_v')}</th><th class="num">${t('brood_th_keep')}</th></tr>
- ${gs.map(g=>{const c=sel[g.k]||0;return `<tr><td style="width:110px"><img class="mini" src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt=""></td><td>${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.lt?`<div class="kbd">✨ ${esc(g.lt)}</div>`:''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}</td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
+ ${gs.map((g,gi)=>{const c=sel[g.k]||0;return `<tr><td style="width:110px"><img class="mini" src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt=""></td><td>${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.idx.length>1?` <b class="bcount">×${g.idx.length}</b>`:''}${gi===0&&gs.length>1?` <span class="tag a">${t('brood_best')}</span>`:''}${g.lt?lbBars(g.s):''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}</td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
  <td class="num" style="white-space:nowrap"><button class="ghost" data-act="bs_dec" data-id="${b.bid}" data-k="${esc(g.k)}" ${c?'':'disabled'} aria-label="−">−</button> <b>${c}</b> <button class="ghost" data-act="bs_inc" data-id="${b.bid}" data-k="${esc(g.k)}" ${picked>=P.brood||c>=g.idx.length?'disabled':''} aria-label="+">+</button></td></tr>`}).join('')}</table>
  <div class="toolbar" style="margin-top:10px"><span>${t('brood_sum',{k:picked,max:P.brood,n:b.items.length-picked,v:money(sale)})}</span><button class="pri" data-act="brood_go" data-id="${b.bid}">${t('brood_go',{k:picked})}</button></div>
  <p class="kbd">${t('brood_note',{k:P.brood})}</p></div>`}
+// v69 (web): ringkasan, penjelasan dilipat, clutch sebagai kartu (urut paling cepat menetas), betina bunting ringkas
 function vInkubator(){
- const Gv=S.snakes.filter(s=>s.gravid),B=S.broods||[];
- let h=`<h2>${t('tab_inkubator')}</h2><p class="sub">${t('inc_sub')}</p>`;
+ const Gv=S.snakes.filter(s=>s.gravid).sort((a,b)=>a.gravid.layIn-b.gravid.layIn),B=S.broods||[],C=S.clutches.slice().sort((a,b)=>a.hatchIn-b.hatchIn||b.eggs.length-a.eggs.length);
+ let h=`<h2>${t('tab_inkubator')}</h2>`;
+ if(!B.length&&!C.length&&!Gv.length)return h+`<div class="panel incempty"><div class="incegg" aria-hidden="true">🥚</div><h3>${t('inc_none_h')}</h3><p class="sub">${t('inc_none')}</p><button class="pri" data-act="tab" data-tab="breeding">${t('inc_go_breed')}</button></div>
+  <details class="incinfo"><summary>ℹ️ ${t('inc_info')}</summary><p class="sub">${t('inc_sub')}</p></details>`;
+ const eggs=C.reduce((a,c)=>a+c.eggs.length,0),soon=C.filter(c=>c.hatchIn<=1).reduce((a,c)=>a+c.eggs.length,0),sum=[];
+ if(B.length)sum.push(`<span class="tag a">🫧 ${t('inc_sum_brood',{n:B.length})}</span>`);
+ if(C.length)sum.push(`<span class="tag">🥚 ${t('inc_sum_clutch',{n:C.length,e:eggs})}</span>`);
+ if(soon)sum.push(`<span class="tag g">🐣 ${t('inc_sum_soon',{e:soon})}</span>`);
+ if(Gv.length)sum.push(`<span class="tag p">🤰 ${t('inc_sum_gravid',{n:Gv.length})}</span>`);
+ h+=`<div class="incsum">${sum.join('')}</div><details class="incinfo"><summary>ℹ️ ${t('inc_info')}</summary><p class="sub">${t('inc_sub')}</p></details>`;
  if(B.length)h+=`<h3>${t('brood_h')}</h3>`+B.map(broodPanel).join('');
- h+=`<h3>${t('inc_gravid_h')}</h3>`+(Gv.length?`<div class="grid">${Gv.map(card).join('')}</div>`:`<div class="empty">${t('inc_gravid_empty')}</div>`);
- h+=`<h3>${t('inc_clutch_h')}</h3>`+(S.clutches.length?`<div class="panel" style="padding:4px 8px"><table><tr><th>${t('th_dam')}</th><th>${t('th_sire')}</th><th class="num">${t('th_fertile')}</th><th class="num">${t('th_slug')}</th><th class="num">${t('th_hatch')}</th><th>${t('th_temp')}</th></tr>${S.clutches.map(c=>`<tr><td>${esc(c.damLabel)}${(b=>b?`<div>${b}</div>`:'')(pjBadges(Core.pjUnion(c.pj,(byId(c.damId)||{}).pj,c.sireId!=null?(byId(c.sireId)||{}).pj:null)))}</td><td>${esc(c.sireLabel)}</td><td class="num">${c.eggs.length}</td><td class="num">${c.slugs}</td><td class="num">${t('mo',{n:c.hatchIn})}</td><td>${tempCell(c)}</td></tr>`).join('')}</table></div>`:`<div class="empty">${t('inc_empty')}</div>`);
+ h+=`<h3>${t('inc_clutch_h')}</h3>`+(C.length?`<div class="cgrid">${C.map(clutchCard).join('')}</div>`:`<div class="empty">${t('inc_empty')}</div>`);
+ h+=`<h3>${t('inc_gravid_h')}</h3>`+(Gv.length?`<div class="panel glist">${Gv.map(s=>`<div class="grow click" data-open="${s.id}"><img class="mini" src="${sThumb(s)}" alt=""><div class="gtx"><b>${sexIcon(s.sex)} ${esc(dispName(s))}</b><div class="kbd">${code(s)} · ${ageTxt(s.age)} · ${fmt(s.w)} g</div></div><div class="tags">${tags(s)}</div></div>`).join('')}</div>`:`<div class="empty">${t('inc_gravid_empty')}</div>`);
  return h}
+const EGG_MAX=30;
+function clutchCard(c){const sp=spOf(c),tot=Core.incTotal(c),done=tot-c.hatchIn,sp1=l=>{const i=l.indexOf(' ');return i<0?[l,'']:[l.slice(0,i),l.slice(i+1)]};
+ const [dc,dn]=sp1(c.damLabel),[sc,sn]=sp1(c.sireLabel),pj=pjBadges(Core.pjUnion(c.pj,(byId(c.damId)||{}).pj,c.sireId!=null?(byId(c.sireId)||{}).pj:null));
+ const n=c.eggs.length+c.slugs,shown=Math.min(n,EGG_MAX),ef=Math.min(c.eggs.length,shown);
+ const egg=`<span class="eggs" aria-hidden="true">${'<i class="egg"></i>'.repeat(ef)}${'<i class="egg slug"></i>'.repeat(shown-ef)}${n>shown?`<em>+${n-shown}</em>`:''}</span>`;
+ return `<div class="panel ccard${c.hatchIn<=1?' soon':''}"><div class="cch"><b>${SP_ICON[sp]} ${esc(dc)} × ${esc(sc)}</b>${c.hatchIn<=1?`<span class="tag g">🐣 ${t('inc_soon')}</span>`:`<span class="tag">${t('inc_left',{n:c.hatchIn})}</span>`}</div>
+ <div class="kbd cnames">♀ ${esc(dn)} × ♂ ${esc(sn)}</div>${pj?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${pj}</div>`:''}
+ <div class="cegg">${egg}<span class="kbd">${t('inc_eggs',{f:c.eggs.length,s:c.slugs})}</span></div>
+ <div class="ibar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${done}"><i style="width:${Math.round(done/tot*100)}%"></i></div><div class="kbd">${t('inc_prog',{a:done,b:tot})}</div>
+ ${tempCell(c)}</div>`}
+
 function eventText(e){return e.e?t(e.e,e):(e.txt||'')}
 // Pasar: 3 ular bergen tunggal; tiap ular bisa dibeli berkali-kali sebagai bayi atau siap kawin, ♂/♀
 const MKSEX={};
@@ -2635,7 +2679,7 @@ const Tut={
   if(B.length)return TAB==='inkubator'?['brood','.brood',['.brood'],{},6]:['tab_brood','[data-tab=inkubator]',['[data-tab=inkubator]'],{},6];
   if(hatched>0)return['done',null,[],{},7];
   if(C.length){const n=Math.max(1,Math.min(...C.map(c=>c.hatchIn)));
-   if(!o.inc)return TAB==='inkubator'?['temp',C.some(tempOpen)?'select[data-temp]':'#view table',['select[data-temp]'],{},4]:['tab_inc','[data-tab=inkubator]',['[data-tab=inkubator]'],{},4];
+   if(!o.inc)return TAB==='inkubator'?['temp',C.some(tempOpen)?'[data-tempctl]':'.cgrid',['[data-tempctl]'],{},4]:['tab_inc','[data-tab=inkubator]',['[data-tab=inkubator]'],{},4];
    return['hatch','[data-act=advance]',['[data-act=advance]'],{n},5]}
   const g=S.snakes.find(s=>s.gravid);if(g)return['gravid','[data-act=advance]',['[data-act=advance]'],{n:Math.max(1,g.gravid.layIn)},3];
   if(S.snakes.some(s=>s.pairedWith))return['adv','[data-act=advance]',['[data-act=advance]'],{},2];
@@ -2709,6 +2753,9 @@ function act(a,id,el){
  if(a==='tab'&&el.dataset.tab==='teman'&&Social.ch)Social.refresh();
  switch(a){
   case 'bnav_more':modal(`<h2>${t('tab_more')}</h2><div class="bmore">${BNAV_REST.map(([k,c,hot])=>`<button class="${TAB===k?'on':''}" data-act="tab" data-tab="${k}">${t('tab_'+k)}${c!=null?`<span class="cnt${hot?' hot':''}">${c}</span>`:''}</button>`).join('')}</div><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return;
+  case 'temp_step':{const c=S.clutches.find(x=>x.cid===+el.dataset.id);if(!c)return;const sp=spOf(c),T=tempRange(sp);if(!T)return;
+   const cur=c.temp==null?T.mid:c.temp,temp=Math.round(clamp(cur+(+el.dataset.d)*T.step,T.min,T.max)*10)/10;if(temp===cur)return;
+   game({type:'incubate',cid:c.cid,temp}).then(r=>{if(r)toast(t('t_temp',{t:fmtTemp(temp),o:sexOdds(temp,sp)}))});return}
   case 'col_filt':COL.fopen=!COL.fopen;render();return;
   case 'tab':if(el.closest('#modal'))closeModal();TAB=el.dataset.tab;if(TAB==='pasar'&&PM.view!=='npc')PM.load();if(TAB==='bugs'){Bugs.loaded=false;Bugs.count()}if(TAB==='admin'){Mod.load();if(ADMV==='ct')CTA.load()}if(TAB==='kontes')CT.load();if(TAB==='global'){if(Global.view==='chat')Global.unread=0;else Rank.load();Global.focus=false;if(!Global.loaded)Global.load()}break;
   case 'lang':{const reopen=settingsOpen();setLang(el.dataset.v);if(reopen){render();showSettings();return}break}
