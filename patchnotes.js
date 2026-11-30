@@ -2,6 +2,11 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:67.2,d:'2026-11-30',label:'v67 (web)',
+  id:['Baru: jendela <b>🏆 Hasil kontes</b> muncul sekali setelah kontes yang kamu ikuti ditutup: peringkat, hadiah, dan juara 1 tiap kontes.',
+   'Bintang kualitas (🏅 Corak · Warna · Bentuk) tampil di kartu Koleksi, tabel <b>Kualitas induk</b> di Kawinkan, dan planner breeding. Koleksi punya filter "Ada ★3+" dan urutan "Kualitas (bintang)".'],
+  en:['New: a <b>🏆 Contest results</b> window appears once after a contest you entered closes: your rank, prize, and each contest’s winner.',
+   'Quality stars (🏅 Pattern · Color · Build) now show on Collection cards, in a <b>Parent quality</b> table in Breed, and in the breeding planner. The Collection has a "Has ★3+" filter and a "Quality (stars)" sort.']},
  {v:67.1,d:'2026-11-30',label:'v67 (server)',
   id:['Kontes sekarang ditutup dan hadiahnya dikirim tepat <b>Senin 00.00 WIB</b>, walaupun tidak ada pemain yang sedang online. Hewan yang ikut kontes tetap terkunci sampai 00.10 WIB, supaya peringkatnya tercatat sebelum hewan bisa dijual atau di-trade.'],
   en:['Contests now close and send their prizes right at <b>Monday 00:00 WIB</b>, even if no player is online. Entered animals stay locked until 00:10 WIB, so the ranking is recorded before the animal can be sold or traded.']},

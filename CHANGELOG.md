@@ -6,7 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
-## v67 (server) (2026-11-30)
+## v67 (web) (2026-11-30)
+- Jendela hasil kontes (`ctResultsCheck`): muncul sekali per minggu per perangkat (`localStorage` `ml_ctseen_<user>`) kalau pemain ikut kontes minggu terakhir yang ditutup; menunggu jendela lain/tutorial tertutup. Dipicu saat login (`get_contests` menggantikan `contest_tick`) dan setelah kiriman hadiah kontes diklaim.
+- Bintang kualitas: `qMini`/`qLine` di kartu & daftar Koleksi, filter `colqm` (minimal satu nilai ≥ ★N) dan urutan `qual` (jumlah bintang yang terlihat; belum terlihat paling akhir), tabel Kualitas induk (`qPlan`) di Kawinkan, bintang induk di pasangan terbaik planner. Tidak ada perkiraan bintang anak (sama seperti line-bred).
 - Migrasi `v67_contest_cron` (tanpa deploy Edge Function): pg_cron dinyalakan dan job `morphlab-contest-tick` menjalankan `_ct_tick` tiap 5 menit pada Senin 00.00–00.55 WIB (`*/5 17 * * 0` UTC), jadi kontes ditutup & hadiah dikirim tepat waktu walau tidak ada pemain online. `_contest_peek` mengunci hewan sampai 10 menit setelah kontes berakhir (sebelumnya tepat saat berakhir), menutup celah hewan dijual/di-trade/mati setelah 00.00 sebelum penutupan berjalan (pendaftarannya akan gugur).
 ## v67 (2026-11-30)
 **Kontes mingguan & nilai kualitas hewan**
