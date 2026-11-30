@@ -182,3 +182,12 @@ Setiap spesies baru perlu dikenali database. Untuk kura-kura brazil (`rs`), jala
 - Semua aksi divalidasi di server: umur dan kesiapan ular, uang cukup, listing pasar masih ada, ular cocok dengan pesanan, dan seterusnya. Aksi karangan ditolak.
 - Pertemanan, pesan, dan trade hanya bisa diubah lewat fungsi server yang memeriksa siapa pemanggilnya. Chat dibatasi 30 pesan per menit.
 - Yang masih bisa dilakukan pemain hanyalah mengatur waktu klik, misalnya menekan "Lanjut bulan" berkali-kali. Itu memang bagian dari permainan.
+
+## 15. Verifikasi keamanan (CAPTCHA, v68 web)
+Menahan akun bot di form Masuk, Daftar & Lupa password memakai Cloudflare Turnstile (gratis).
+1. Di https://dash.cloudflare.com → **Turnstile** → **Add widget**: hostname `morphlab.my.id`, Widget Mode **Managed**.
+2. Salin **Site Key** ke `config.js` (`turnstileSiteKey`). Kunci ini publik.
+3. Deploy web-nya dulu dan pastikan login berhasil dengan kotak verifikasi.
+4. Baru setelah itu buka Supabase Dashboard → **Authentication → Attack Protection** → **Enable CAPTCHA protection**, pilih **Turnstile**, tempel **Secret Key**, lalu Save. Secret Key **jangan pernah** ditaruh di repo.
+
+Kalau langkah 4 dilakukan sebelum web punya kotak verifikasi, semua pemain tidak bisa login. Untuk mematikan, kosongkan `turnstileSiteKey` **setelah** CAPTCHA dimatikan di Dashboard.

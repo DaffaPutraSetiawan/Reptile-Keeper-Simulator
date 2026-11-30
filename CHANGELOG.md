@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v68 (web) (2026-12-01)
+- Verifikasi keamanan Cloudflare Turnstile (`Captcha`) di form Masuk, Daftar & Lupa password. Aktif kalau `config.js` punya `turnstileSiteKey` (kunci publik); token dikirim sebagai `captchaToken` ke `signInWithPassword`, `signUp`, dan `resetPasswordForEmail`, lalu widget di-reset (token sekali pakai). Tanpa token, tombol ditolak di browser (`e_captcha`); gagal memuat (`e_captcha_load`) dan ditolak Supabase (`e_captcha_fail`), ID & EN.
+- Supabase Auth baru memeriksa token setelah CAPTCHA dinyalakan di Dashboard (Authentication → Attack Protection, provider Turnstile, Secret Key). Urutan wajib: web dulu, baru Dashboard.
+
 ## v68 (2026-11-30)
 **Keamanan: batas kecepatan aksi**
 - Tabel baru `action_rate` (RLS aktif, tanpa akses pemain) dan fungsi `_rate_hit(p_user)` (`schema.sql`, migrasi `v68_action_rate`, hanya `service_role`): jendela tetap per menit, jam, dan hari. Hasil 0 = boleh, angka > 0 = detik tunggu.

@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:68.1,d:'2026-12-01',label:'v68 (web)',
+  id:['Keamanan: form <b>Masuk</b>, <b>Daftar</b>, dan <b>Lupa password</b> sekarang punya verifikasi keamanan dari Cloudflare untuk menahan akun bot. Biasanya selesai sendiri dalam beberapa detik; tunggu sampai tanda centang muncul, lalu tekan tombolnya. Kalau kotaknya tidak muncul, matikan pemblokir iklan untuk situs ini.'],
+  en:['Security: the <b>Log in</b>, <b>Sign up</b>, and <b>Forgot password</b> forms now have a Cloudflare security check to keep out bot accounts. It usually finishes by itself in a few seconds; wait for the check mark, then press the button. If the box doesn’t appear, turn off your ad blocker for this site.']},
  {v:68,d:'2026-11-30',
   id:['Keamanan: server sekarang membatasi jumlah aksi per akun (60 per menit, 1.000 per jam, 5.000 per hari). Saat main normal batas ini tidak akan terasa. Gunanya menghentikan script atau bot yang mengirim aksi terus-menerus dan bisa membuat server penuh untuk semua pemain. Kalau kena batas, muncul pesan "Terlalu banyak aksi", tunggu sebentar lalu lanjutkan.'],
   en:['Security: the server now limits how many actions each account can send (60 per minute, 1,000 per hour, 5,000 per day). You won’t notice it during normal play. It stops scripts or bots that send actions nonstop and could overload the server for everyone. If you hit the limit, you’ll see a "Too many actions" message; wait a moment and continue.']},

@@ -195,6 +195,7 @@ dl{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;margin:12px 0;font-
 .dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}.dot.saved{background:var(--good)}.dot.sync{background:var(--acc);animation:pulse 1s infinite}.dot.error,.dot.conflict{background:var(--bad)}
 @keyframes pulse{50%{opacity:.35}}
 .form{display:grid;gap:10px;margin-top:6px}.form label{display:grid;gap:4px;font-size:12.5px;color:var(--mut)}
+.cfts{min-height:65px;margin:2px 0 4px}   /* v68 (web): verifikasi keamanan Cloudflare Turnstile di form akun */
 .pwwrap{position:relative;display:block}.pwwrap input{padding-right:44px}
 .pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--mut);padding:6px 8px;line-height:0;border-radius:7px}
 .pweye:hover:not(:disabled){background:var(--panel);color:var(--text)}
@@ -594,6 +595,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  pw_h:'Buat password baru',pw_new:'Password baru',pw_save:'Simpan password',pw_show:'Lihat password',pw_hide:'Sembunyikan password',
  ac_h:'Akun',ac_status:'Status cloud',ac_notset:'<i>belum dipilih</i>',ac_syncing:'Sedang menyimpan…',ac_saved:p=>'Tersimpan'+(p.t?' '+p.t:''),
  ac_error:p=>`Gagal sync: ${p.e}. Dicoba lagi otomatis.`,ac_conflict:'Menunggu pilihan save',ac_syncnow:'Muat ulang dari server',ac_pick:'Pilih username',ac_logout:'Keluar',
+ e_captcha:'Tunggu verifikasi keamanan di atas tombol selesai, lalu coba lagi.',e_captcha_load:'Verifikasi keamanan tidak bisa dimuat. Matikan pemblokir iklan untuk situs ini, lalu muat ulang halaman.',e_captcha_fail:'Verifikasi keamanan gagal atau kedaluwarsa. Coba lagi.',
  e_cred:'Email atau password salah.',e_unconf:'Email belum dikonfirmasi. Buka link di email pendaftaranmu dulu.',e_rate:'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.',
  e_exists:'Email itu sudah terdaftar. Silakan masuk.',e_weak:'Password terlalu lemah (minimal 6 karakter).',e_uname:'Username 3–20 karakter, hanya huruf, angka, dan _.',
  e_email:'Masukkan email yang valid.',e_pw:'Password minimal 6 karakter.',e_taken:'Username itu sudah dipakai. Coba yang lain.',e_unamechk:'Username hanya boleh huruf, angka, dan _ (3–20 karakter).',
@@ -993,6 +995,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  pw_h:'Set a new password',pw_new:'New password',pw_save:'Save password',pw_show:'Show password',pw_hide:'Hide password',
  ac_h:'Account',ac_status:'Cloud status',ac_notset:'<i>not set</i>',ac_syncing:'Saving…',ac_saved:p=>'Saved'+(p.t?' at '+p.t:''),
  ac_error:p=>`Sync failed: ${p.e}. Retrying automatically.`,ac_conflict:'Waiting for you to pick a save',ac_syncnow:'Reload from server',ac_pick:'Choose username',ac_logout:'Log out',
+ e_captcha:'Wait for the security check above the button to finish, then try again.',e_captcha_load:'The security check couldn’t load. Turn off your ad blocker for this site, then reload the page.',e_captcha_fail:'The security check failed or expired. Try again.',
  e_cred:'Wrong email or password.',e_unconf:'Your email isn’t confirmed yet. Open the link in your sign-up email first.',e_rate:'Too many attempts. Wait a moment and try again.',
  e_exists:'That email is already registered. Please log in.',e_weak:'Password is too weak (at least 6 characters).',e_uname:'Username must be 3–20 characters: letters, numbers and _ only.',
  e_email:'Enter a valid email address.',e_pw:'Password must be at least 6 characters.',e_taken:'That username is taken. Try another.',e_unamechk:'Usernames may only use letters, numbers and _ (3–20 characters).',
@@ -2804,10 +2807,32 @@ var Online={busy:false,server:null,
  }
 };
 
+/* ========= VERIFIKASI KEAMANAN (v68 web) =========
+   Cloudflare Turnstile di form Masuk, Daftar & Lupa password, untuk menahan akun bot. Aktif kalau config.js punya
+   turnstileSiteKey (kunci situs, aman untuk publik). Tokennya dikirim ke Supabase Auth (captchaToken), yang memeriksanya
+   kalau CAPTCHA dinyalakan di Dashboard (Authentication → Attack Protection) dengan secret key Turnstile.
+   Token hanya bisa dipakai sekali, jadi widget di-reset setelah setiap percobaan. */
+const Captcha={key:'',tok:null,wid:null,p:null,
+ on(){return !!this.key},
+ load(){if(this.p)return this.p;
+  this.p=new Promise((ok,no)=>{if(window.turnstile)return ok();const sc=document.createElement('script');
+   sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=()=>ok();sc.onerror=()=>{this.p=null;no(new Error('captcha_load'))};document.head.appendChild(sc)});
+  return this.p},
+ html(){return this.on()?'<div class="cfts" id="cfts"></div>':''},
+ mount(){this.tok=null;if(this.wid!=null){try{window.turnstile.remove(this.wid)}catch(e){}this.wid=null}
+  if(!this.on())return;const el=document.getElementById('cfts');if(!el)return;
+  this.load().then(()=>{if(!document.body.contains(el))return;
+   this.wid=window.turnstile.render(el,{sitekey:this.key,theme:LIGHT_THEMES.has(THEME)?'light':'dark',language:LANG,size:'flexible',
+    callback:tok=>{this.tok=tok},'expired-callback':()=>{this.tok=null},'error-callback':()=>{this.tok=null}})})
+   .catch(()=>{el.innerHTML=`<span class="warn">${t('e_captcha_load')}</span>`})},
+ reset(){this.tok=null;try{if(window.turnstile&&this.wid!=null)window.turnstile.reset(this.wid)}catch(e){}},
+ opt(){return this.on()&&this.tok?{captchaToken:this.tok}:{}}
+};
 /* ========= AKUN & CLOUD (Supabase) ========= */
 var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,rpcBusy:false,
  init(){
   const C=window.MORPHLAB_CONFIG||{};
+  Captcha.key=String(C.turnstileSiteKey||'');   // v68 (web)
   if(!C.supabaseUrl||!C.supabasePublishableKey){this.status='off';render();return}
   if(!window.supabase||!window.supabase.createClient){this.status='nolib';render();return}
   try{this.sb=window.supabase.createClient(C.supabaseUrl,C.supabasePublishableKey)}catch(e){this.status='nolib';render();return}
@@ -2890,8 +2915,8 @@ function showAuth(mode,msg){mode=mode||'login';
  ${mode==='signup'?`<label>Username<input name="username" maxlength="20" autocomplete="username" placeholder="${t('au_uname_ph')}"></label>`:''}
  <label>Email<input name="email" type="email" autocomplete="email" placeholder="${t('au_email_ph')}"></label>
  ${pwField('Password',mode==='login'?'current-password':'new-password',mode==='login'?'':t('au_pw_ph'))}
- <div class="msg">${msg||''}</div>
- <div class="actions"><button class="pri" type="submit">${mode==='login'?t('au_login'):t('au_create')}</button>${mode==='login'?`<button type="button" class="ghost" data-act="forgot">${t('au_forgot')}</button>`:''}<button type="button" class="ghost" data-act="close">${t('btn_cancel')}</button></div></form>`)}
+ ${Captcha.html()}<div class="msg">${msg||''}</div>
+ <div class="actions"><button class="pri" type="submit">${mode==='login'?t('au_login'):t('au_create')}</button>${mode==='login'?`<button type="button" class="ghost" data-act="forgot">${t('au_forgot')}</button>`:''}<button type="button" class="ghost" data-act="close">${t('btn_cancel')}</button></div></form>`);Captcha.mount()}
 function showUsername(msg){modal(`<h2>${t('un_h')}</h2><p class="sub">${t('un_sub')}</p>
  <form data-form="username" class="form" novalidate><label>Username<input name="username" maxlength="20" placeholder="${t('au_uname_ph')}"></label><div class="msg">${msg||''}</div><div class="actions"><button class="pri" type="submit">${t('un_save')}</button></div></form>`,true)}
 function showSetPassword(){modal(`<h2>${t('pw_h')}</h2><form data-form="setpw" class="form" novalidate>${pwField(t('pw_new'),'new-password',t('au_pw_ph'))}<div class="msg"></div><div class="actions"><button class="pri" type="submit">${t('pw_save')}</button></div></form>`,true)}
@@ -2939,7 +2964,7 @@ async function dangerGo(k,f){const d=DZ[k];const v=f.querySelector('[name=confir
  if(error){btn.disabled=false;m.innerHTML=`<span class="warn">${errText(error)}</span>`;return}
  Social.stop();try{await Cloud.sb.auth.signOut({scope:'local'})}catch(e){}
  Cloud.toGate();toast(t('t_deleted'))}
-const AUTH_ERR=m=>{m=String(m||'');if(/invalid login/i.test(m))return t('e_cred');if(/not confirmed/i.test(m))return t('e_unconf');if(/rate limit|too many/i.test(m))return t('e_rate');if(/already registered|already exists/i.test(m))return t('e_exists');if(/password/i.test(m)&&/6|short|weak/i.test(m))return t('e_weak');return esc(m)};
+const AUTH_ERR=m=>{m=String(m||'');if(/invalid login/i.test(m))return t('e_cred');if(/not confirmed/i.test(m))return t('e_unconf');if(/rate limit|too many/i.test(m))return t('e_rate');if(/already registered|already exists/i.test(m))return t('e_exists');if(/password/i.test(m)&&/6|short|weak/i.test(m))return t('e_weak');if(/captcha/i.test(m))return t('e_captcha_fail');return esc(m)};
 async function handleForm(kind,f){
  const v=n=>{const i=f.querySelector(`[name="${n}"]`);return i?i.value.trim():''};const msg=h=>{f.querySelector('.msg').innerHTML=h};
  const warn=k=>msg(`<span class="warn">${t(k)}</span>`);
@@ -2948,16 +2973,18 @@ async function handleForm(kind,f){
  if((kind==='signup'||kind==='username')&&!/^[A-Za-z0-9_]{3,20}$/.test(un))return warn('e_uname');
  if((kind==='login'||kind==='signup')&&!/^\S+@\S+\.\S+$/.test(email))return warn('e_email');
  if((kind==='login'||kind==='signup'||kind==='setpw')&&pw.length<6)return warn('e_pw');
+ if((kind==='login'||kind==='signup')&&Captcha.on()&&!Captcha.tok)return warn('e_captcha');
  btn.disabled=true;msg(`<span class="kbd">${t('processing')}</span>`);
  try{
-  if(kind==='login'){const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error;closeModal(true);toast(t('t_login'))}
-  else if(kind==='signup'){const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{username:un},emailRedirectTo:URL_HERE()}});if(error)throw error;
+  if(kind==='login'){const{error}=await sb.auth.signInWithPassword({email,password:pw,options:Captcha.opt()});if(error)throw error;closeModal(true);toast(t('t_login'))}
+  else if(kind==='signup'){const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{username:un},emailRedirectTo:URL_HERE(),...Captcha.opt()}});if(error)throw error;
    if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){btn.disabled=false;return warn('e_exists')}
    if(data.session){closeModal(true);toast(t('t_signup'))}
    else msg(`<span class="ok">${t('su_confirm',{e:esc(email)})}</span>`)}
   else if(kind==='username'){const e=await Cloud.setUsername(un);if(e)throw new Error(e);closeModal(true);toast(t('t_uname',{u:esc(un)}))}
   else if(kind==='setpw'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;closeModal(true);toast(t('t_pw'))}
  }catch(e){msg('<span class="warn">'+AUTH_ERR(e.message||e)+'</span>')}
+ if(kind==='login'||kind==='signup')Captcha.reset();   // token hanya sekali pakai
  btn.disabled=false}
 function cloudAct(a,el){
  const map={
@@ -2977,7 +3004,8 @@ function cloudAct(a,el){
   dz_next:()=>dangerStep2(el.dataset.k),
   forgot:async()=>{const f=el.closest('form');const email=f.querySelector('[name=email]').value.trim();const m=f.querySelector('.msg');
    if(!/^\S+@\S+\.\S+$/.test(email)){m.innerHTML=`<span class="warn">${t('fg_need')}</span>`;return}
-   const{error}=await Cloud.sb.auth.resetPasswordForEmail(email,{redirectTo:URL_HERE()});
+   if(Captcha.on()&&!Captcha.tok){m.innerHTML=`<span class="warn">${t('e_captcha')}</span>`;return}
+   const{error}=await Cloud.sb.auth.resetPasswordForEmail(email,{redirectTo:URL_HERE(),...Captcha.opt()});Captcha.reset();
    m.innerHTML=error?'<span class="warn">'+AUTH_ERR(error.message)+'</span>':`<span class="ok">${t('fg_sent',{e:esc(email)})}</span>`}
  };
  if(!map[a])return false;map[a]();return true}
