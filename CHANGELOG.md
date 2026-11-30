@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v68 (server) (2026-12-01)
+- Medali kontes di profil: `get_profile` (`social.sql`, migrasi `v68_profile_medals`) menambah `stats.medals = {g, s, b}`, jumlah juara 1/2/3 dari `contest_entries` di kontes berstatus `closed`. Profil menampilkannya di bawah reputasi (`pf_medals`, ID & EN), juga saat semuanya 0.
+
 ## v68 (web) (2026-12-01)
 - Verifikasi keamanan Cloudflare Turnstile (`Captcha`) di form Masuk, Daftar & Lupa password. Aktif kalau `config.js` punya `turnstileSiteKey` (kunci publik); token dikirim sebagai `captchaToken` ke `signInWithPassword`, `signUp`, dan `resetPasswordForEmail`, lalu widget di-reset (token sekali pakai). Tanpa token, tombol ditolak di browser (`e_captcha`); gagal memuat (`e_captcha_load`) dan ditolak Supabase (`e_captcha_fail`), ID & EN.
 - Supabase Auth baru memeriksa token setelah CAPTCHA dinyalakan di Dashboard (Authentication → Attack Protection, provider Turnstile, Secret Key). Urutan wajib: web dulu, baru Dashboard.

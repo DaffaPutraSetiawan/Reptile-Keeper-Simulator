@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:68.2,d:'2026-12-01',label:'v68 (server)',
+  id:['Profil pemain sekarang menampilkan <b>medali kontes</b>: jumlah 🥇 juara 1, 🥈 juara 2, dan 🥉 juara 3 dari kontes yang sudah ditutup. Kontes pertama ditutup Senin 7 Desember.'],
+  en:['Player profiles now show <b>contest medals</b>: the number of 🥇 1st, 🥈 2nd, and 🥉 3rd places from closed contests. The first contests close on Monday, December 7.']},
  {v:68.1,d:'2026-12-01',label:'v68 (web)',
   id:['Keamanan: form <b>Masuk</b>, <b>Daftar</b>, dan <b>Lupa password</b> sekarang punya verifikasi keamanan dari Cloudflare untuk menahan akun bot. Biasanya selesai sendiri dalam beberapa detik; tunggu sampai tanda centang muncul, lalu tekan tombolnya. Kalau kotaknya tidak muncul, matikan pemblokir iklan untuk situs ini.'],
   en:['Security: the <b>Log in</b>, <b>Sign up</b>, and <b>Forgot password</b> forms now have a Cloudflare security check to keep out bot accounts. It usually finishes by itself in a few seconds; wait for the check mark, then press the button. If the box doesn’t appear, turn off your ad blocker for this site.']},

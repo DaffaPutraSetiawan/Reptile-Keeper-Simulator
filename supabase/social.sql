@@ -608,7 +608,12 @@ begin
       'hatched', coalesce((v_data -> 'stats' ->> 'hatched')::int, 0),
       -- reputasi breeder (save lama tanpa 'rep': sama dengan jumlah pesanan yang dipenuhi)
       'rep', coalesce((v_data ->> 'rep')::int, (v_data -> 'stats' ->> 'orders')::int, 0),
-      'friends', (select count(*) from public.friendships where status = 'accepted' and p.id in (requester, addressee))),
+      'friends', (select count(*) from public.friendships where status = 'accepted' and p.id in (requester, addressee)),
+      -- v68 (server): medali kontes yang sudah ditutup (juara 1, 2, 3); tabel kontes ada di contest.sql
+      'medals', (select jsonb_build_object('g', count(*) filter (where e.rank = 1), 's', count(*) filter (where e.rank = 2),
+                                           'b', count(*) filter (where e.rank = 3))
+                   from public.contest_entries e join public.contests c on c.id = e.contest_id
+                  where e.user_id = p.id and c.status = 'closed')),
     'showcase', coalesce((
       select jsonb_agg(public._public_snake(e) order by array_position(p.showcase, (e ->> 'id')::int))
         from jsonb_array_elements(coalesce(v_data -> 'snakes', '[]'::jsonb)) e
