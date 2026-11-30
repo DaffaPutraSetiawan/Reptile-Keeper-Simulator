@@ -2029,16 +2029,18 @@ const BSEL={};
 // v56: sifat line-bred axolotl langsung terlihat, jadi kelompoknya juga dibedakan per tingkat sifat yang terlihat
 function broodGroups(b){const G=new Map();b.items.forEach((it,i)=>{const s=broodSnake(b,it),tr=traitsOf(it.g),n=dispName(s);
  const lt=lbOf(s)?LBK(s).map((kk,j)=>lbShownCover(s,kk)?'':t('lbn_'+kk)+': '+lbTierTxt(s,j)).filter(Boolean).join(' · '):'';
- const k=n+'|'+it.sex+'|'+lt,v=broodValue(b,i);let x=G.get(k);
- if(!x){x={k,n,tr,lb:lbVisibleLabels(s),lt,sex:it.sex,idx:[],v,het:hetText(s)};G.set(k,x)}x.idx.push(i);if(v>x.v)x.v=v});
+ // v67 (web): bintang kualitas yang sudah terlihat (saat menetas hanya axolotl) ikut memisah kelompok, seperti tingkat line-bred
+ const q=Core.qRevealed(s)&&Core.qOf(s),qs=q?q.map(x=>Core.qStars(x)).join(''):'',qn=q?q.reduce((a,x)=>a+Core.qStars(x),0):0;
+ const k=n+'|'+it.sex+'|'+lt+'|'+qs,v=broodValue(b,i);let x=G.get(k);
+ if(!x){x={k,n,tr,lb:lbVisibleLabels(s),lt,qm:q?qMini(s):'',qn,sex:it.sex,idx:[],v,het:hetText(s)};G.set(k,x)}x.idx.push(i);if(v>x.v)x.v=v});
  for(const x of G.values())x.idx.sort((a,c)=>broodValue(b,c)-broodValue(b,a));
- return[...G.values()].sort((a,c)=>c.v-a.v||a.n.localeCompare(c.n)||a.lt.localeCompare(c.lt))}
+ return[...G.values()].sort((a,c)=>c.v-a.v||a.n.localeCompare(c.n)||a.lt.localeCompare(c.lt)||c.qn-a.qn)}
 function broodKeep(b){const sel=BSEL[b.bid]||{},keep=[];broodGroups(b).forEach(g=>g.idx.slice(0,sel[g.k]||0).forEach(i=>keep.push(i)));return keep}
 function broodPanel(b){const P=SPECIES[b.sp],sel=BSEL[b.bid]||(BSEL[b.bid]={}),gs=broodGroups(b),keep=new Set(broodKeep(b)),picked=keep.size;
  const sale=b.items.reduce((a,_,i)=>a+(keep.has(i)?0:Math.round(broodValue(b,i)*.6)),0);
  return `<div class="panel brood"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${SP_ICON[b.sp]} ${esc(b.damLabel)} × ${esc(b.sireLabel)}</b><span class="kbd">${t('brood_n',{n:b.items.length,k:P.brood})}</span></div>${pjBadges(b.pj)?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 0"><span class="kbd">${t('pj_kids')}:</span>${pjBadges(b.pj)}</div>`:''}
  <table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('brood_th_n')}</th><th class="num">${t('brood_th_v')}</th><th class="num">${t('brood_th_keep')}</th></tr>
- ${gs.map(g=>{const c=sel[g.k]||0;return `<tr><td style="width:110px"><img class="mini" src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt=""></td><td>${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.lt?`<div class="kbd">✨ ${esc(g.lt)}</div>`:''}</td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
+ ${gs.map(g=>{const c=sel[g.k]||0;return `<tr><td style="width:110px"><img class="mini" src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt=""></td><td>${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.lt?`<div class="kbd">✨ ${esc(g.lt)}</div>`:''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}</td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
  <td class="num" style="white-space:nowrap"><button class="ghost" data-act="bs_dec" data-id="${b.bid}" data-k="${esc(g.k)}" ${c?'':'disabled'} aria-label="−">−</button> <b>${c}</b> <button class="ghost" data-act="bs_inc" data-id="${b.bid}" data-k="${esc(g.k)}" ${picked>=P.brood||c>=g.idx.length?'disabled':''} aria-label="+">+</button></td></tr>`}).join('')}</table>
  <div class="toolbar" style="margin-top:10px"><span>${t('brood_sum',{k:picked,max:P.brood,n:b.items.length-picked,v:money(sale)})}</span><button class="pri" data-act="brood_go" data-id="${b.bid}">${t('brood_go',{k:picked})}</button></div>
  <p class="kbd">${t('brood_note',{k:P.brood})}</p></div>`}

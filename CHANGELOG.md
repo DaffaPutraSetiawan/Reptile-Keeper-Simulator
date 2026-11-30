@@ -7,6 +7,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 ---
 
 ## v67 (web) (2026-11-30)
+- Pilih bayi: `broodGroups` ikut memisah kelompok berdasarkan bintang kualitas yang sudah terlihat (`qRevealed`; saat menetas hanya axolotl) dan menampilkan `qMini` di tiap baris. Kelompok morph & kelamin yang sama diurutkan dari jumlah bintang tertinggi.
 - Tab Panduan (`tab_panduan` "Panduan spesies" → "Panduan" / "Guide"): chip baru 📖 Cara bermain (`guide_play`, 9 bagian: awal, waktu & biaya bulanan, kawin, inkubator & brood, genetika, menjual, membeli & rak, reputasi/Dex/kontes, teman & fitur lain) dan 🏆 Kontes & Kualitas (`guide_contest`, 6 bagian dengan tabel kartu nilai & hadiah) di depan chip spesies. `GUIDESP` bawaan `'play'`. Tombol 📖 Cara kerja kontes di tab Kontes (aksi `guide_go`). Teks ID & EN.
 - Jendela hasil kontes (`ctResultsCheck`): muncul sekali per minggu per perangkat (`localStorage` `ml_ctseen_<user>`) kalau pemain ikut kontes minggu terakhir yang ditutup; menunggu jendela lain/tutorial tertutup. Dipicu saat login (`get_contests` menggantikan `contest_tick`) dan setelah kiriman hadiah kontes diklaim.
 - Bintang kualitas: `qMini`/`qLine` di kartu & daftar Koleksi, filter `colqm` (minimal satu nilai ≥ ★N) dan urutan `qual` (jumlah bintang yang terlihat; belum terlihat paling akhir), tabel Kualitas induk (`qPlan`) di Kawinkan, bintang induk di pasangan terbaik planner. Tidak ada perkiraan bintang anak (sama seperti line-bred).

@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:67.4,d:'2026-11-30',label:'v67 (web)',
+  id:['Saat memilih bayi <b>axolotl</b>, bintang kualitas (🏅 Corak · Warna · Bentuk) sekarang tampil, dan bayi dengan bintang berbeda dipisah ke baris sendiri. Jadi kamu bisa menyimpan bayi terbaik untuk kontes. Spesies lain tidak berubah karena bintangnya baru terlihat setelah umur 6–12 bulan.'],
+  en:['When picking <b>axolotl</b> babies, quality stars (🏅 Pattern · Color · Build) now show, and babies with different stars get their own row. So you can keep the best babies for contests. Other species are unchanged because their stars only show at 6–12 months.']},
  {v:67.3,d:'2026-11-30',label:'v67 (web)',
   id:['Tab <b>Panduan spesies</b> sekarang bernama <b>Panduan</b> dan punya dua halaman baru: <b>📖 Cara bermain</b> (ringkasan semua dasar permainan, dari pasangan pertama sampai jual-beli dengan pemain lain) dan <b>🏆 Kontes & Kualitas</b> (nilai kualitas, jadwal, cara mendaftar, penilaian, dan hadiah kontes). Panduan per spesies tetap ada.',
    'Tab Kontes punya tombol <b>📖 Cara kerja kontes</b> yang langsung membuka panduan kontes.'],
