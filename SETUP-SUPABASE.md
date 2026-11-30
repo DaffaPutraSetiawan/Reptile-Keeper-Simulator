@@ -19,8 +19,8 @@ Row Level Security memastikan setiap pemain hanya bisa membaca dan mengubah save
 ## 3. Atur login email
 
 1. Buka **Authentication → URL Configuration**.
-   - **Site URL**: `https://daffaputrasetiawan.github.io/Reptile-Keeper-Simulator/`
-   - **Redirect URLs**: tambahkan URL yang sama. Kalau kamu juga mengetes di komputer sendiri, tambahkan juga alamat lokalnya (misalnya `http://localhost:5500/`).
+   - **Site URL**: `https://morphlab.my.id/`
+   - **Redirect URLs**: tambahkan `https://morphlab.my.id/**`. Alamat lama `https://daffaputrasetiawan.github.io/Reptile-Keeper-Simulator/` tetap didaftarkan supaya link email lama masih jalan. Kalau kamu juga mengetes di komputer sendiri, tambahkan juga alamat lokalnya (misalnya `http://localhost:5500/`).
 2. Buka **Authentication → Sign In / Providers → Email**, pastikan aktif.
    - **Confirm email** aktif: pemain harus klik link di email sebelum bisa masuk (disarankan untuk versi publik).
    - **Confirm email** dimatikan: pemain langsung masuk setelah daftar (praktis untuk tahap tes).

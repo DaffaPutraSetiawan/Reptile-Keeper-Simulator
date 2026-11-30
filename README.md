@@ -17,7 +17,7 @@ Buka game lewat GitHub Pages, lalu daftar gratis dengan email dan pilih username
 
 Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang menghitung hasil breeding, pasar, dan uang. Save tidak bisa diubah dari browser, jadi aman dari kecurangan, bisa dilanjutkan dari perangkat mana pun, dan dipakai untuk trading serta papan peringkat.
 
-**Hosting:** game ini berupa halaman statis, jadi bisa dijalankan lewat GitHub Pages (**Settings → Pages → Deploy from a branch → `main` / root**). Panduan menyiapkan server Supabase ada di [SETUP-SUPABASE.md](SETUP-SUPABASE.md).
+**Hosting:** game ini berupa halaman statis, jadi bisa dijalankan lewat GitHub Pages (**Settings → Pages → Deploy from a branch → `main` / root**). Domain game: **https://morphlab.my.id** (file `CNAME`; DNS di IDCloudHost: 4 record A @ ke IP GitHub Pages 185.199.108–111.153 dan CNAME `www` ke `daffaputrasetiawan.github.io`). Panduan menyiapkan server Supabase ada di [SETUP-SUPABASE.md](SETUP-SUPABASE.md).
 
 ## Fitur
 
