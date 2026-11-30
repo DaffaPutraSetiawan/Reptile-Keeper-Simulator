@@ -77,6 +77,12 @@ const db = {
     if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
     return data || null;
   },
+  // v68: catat satu aksi; hasil > 0 = terlalu cepat, tunggu sekian detik
+  async rate(uid: string) {
+    const { data, error } = await admin.rpc('_rate_hit', { p_user: uid });
+    if (error) throw new Error('db_error');
+    return Number(data) || 0;
+  },
   async update(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown) {
     const { data, error } = await admin.from('saves')
       .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank })
@@ -97,7 +103,8 @@ Deno.serve(async (req: Request) => {
     return json(await handle(body, auth.user.id, db));
   } catch (e) {
     const code = e instanceof Error ? e.message : String(e);
+    const wait = Number((e as { wait?: number })?.wait) || 0;
     // Kode error dari game berupa huruf kecil + garis bawah; selain itu jangan bocorkan detail
-    return json({ error: /^[a-z_]{2,40}$/.test(code) ? code : 'server_error' });
+    return json({ error: /^[a-z_]{2,40}$/.test(code) ? code : 'server_error', ...(wait > 0 ? { wait } : {}) });
   }
 });

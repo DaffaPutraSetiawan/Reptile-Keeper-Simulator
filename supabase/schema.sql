@@ -88,3 +88,42 @@ drop trigger if exists saves_touch_updated_at on public.saves;
 create trigger saves_touch_updated_at
   before update on public.saves
   for each row execute function public.touch_updated_at();
+
+-- v68: batas kecepatan aksi game per akun. Dipanggil Edge Function "game" sebelum setiap aksi.
+-- Jendela tetap per menit, jam, dan hari. Pemain paling aktif saat ini ±150 aksi/hari, jadi batas ini
+-- tidak terasa saat main normal, tapi menghentikan script yang mengirim aksi terus-menerus.
+create table if not exists public.action_rate (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  m_start timestamptz not null default now(), m_n integer not null default 0,
+  h_start timestamptz not null default now(), h_n integer not null default 0,
+  d_start timestamptz not null default now(), d_n integer not null default 0
+);
+alter table public.action_rate enable row level security;
+revoke all on public.action_rate from anon, authenticated;
+
+-- Catat satu aksi. Hasil 0 = boleh; angka > 0 = ditolak, tunggu sekian detik.
+create or replace function public._rate_hit(p_user uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare r public.action_rate; t timestamptz := clock_timestamp();
+begin
+  insert into public.action_rate as a (user_id, m_start, m_n, h_start, h_n, d_start, d_n)
+  values (p_user, t, 1, t, 1, t, 1)
+  on conflict (user_id) do update set
+    m_n     = case when a.m_start > t - interval '1 minute' then a.m_n + 1 else 1 end,
+    m_start = case when a.m_start > t - interval '1 minute' then a.m_start else t end,
+    h_n     = case when a.h_start > t - interval '1 hour' then a.h_n + 1 else 1 end,
+    h_start = case when a.h_start > t - interval '1 hour' then a.h_start else t end,
+    d_n     = case when a.d_start > t - interval '1 day' then a.d_n + 1 else 1 end,
+    d_start = case when a.d_start > t - interval '1 day' then a.d_start else t end
+  returning * into r;
+  if r.d_n > 5000 then return greatest(1, ceil(extract(epoch from r.d_start + interval '1 day' - t)))::integer; end if;
+  if r.h_n > 1000 then return greatest(1, ceil(extract(epoch from r.h_start + interval '1 hour' - t)))::integer; end if;
+  if r.m_n > 60 then return greatest(1, ceil(extract(epoch from r.m_start + interval '1 minute' - t)))::integer; end if;
+  return 0;
+end $$;
+revoke all on function public._rate_hit(uuid) from public, anon, authenticated;
+grant execute on function public._rate_hit(uuid) to service_role;

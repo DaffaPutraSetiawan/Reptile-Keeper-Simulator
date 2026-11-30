@@ -17,7 +17,8 @@ const MAX_RETRY = 4;
  *                         studBook(uid, data, oldRev, rank, {lid, fee, f}) -> true | null (save berubah),
  *                         contestPeek(uid, contestId) -> {cid, kind, sp, tr, lb, e} (kontes yang masih berjalan),
  *                         contestEnter(uid, data, oldRev, rank, entry) -> true | null (save berubah),
- *                         contestCancel(uid, data, oldRev, rank, contestId) -> true | null (save berubah) }
+ *                         contestCancel(uid, data, oldRev, rank, contestId) -> true | null (save berubah),
+ *                         rate(uid) -> 0 (boleh) | detik tunggu (opsional; v68) }
  * @returns {Promise<object>} { state, rev, head?, toast? }  (melempar Error(kode) kalau gagal)
  */
 export async function handle(body, uid, db) {
@@ -28,6 +29,11 @@ export async function handle(body, uid, db) {
 async function run(body, uid, db) {
   const action = body && body.action;
   if (!action || typeof action !== 'object' || typeof action.type !== 'string') throw new Error('bad_action');
+  // v68: batas kecepatan aksi per akun (action_rate di schema.sql): 60/menit, 1.000/jam, 5.000/hari
+  if (db.rate) {
+    const wait = await db.rate(uid);
+    if (wait > 0) { const e = new Error('rate_limited'); e.wait = wait; throw e; }
+  }
   // Data pejantan sewaan hanya boleh berasal dari database (diisi di bawah), bukan dari browser.
   delete action.studData;
   delete action.ctData;     // v67: tema kontes juga hanya dari database

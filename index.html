@@ -703,7 +703,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  e_not_ready:'Hewan belum siap kawin.',e_brood_pending:'Pilih dulu bayi yang mau disimpan di tab Inkubator sebelum lanjut bulan.',e_already_paired:'Betina ini sudah dipasangkan bulan ini.',
  e_gravid_locked:'Betina bunting tidak bisa dijual atau diiklankan sampai bertelur.',e_listing_gone:'Hewan di pasar ini sudah tidak tersedia.',
  e_order_gone:'Pesanan ini sudah tidak berlaku.',e_order_mismatch:'Hewan ini tidak cocok dengan pesanan.',e_bad_action:'Aksi tidak valid.',
- e_busy_retry:'Server sedang sibuk. Coba lagi.',e_network:'Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.',
+ e_busy_retry:'Server sedang sibuk. Coba lagi.',e_rate_limited:'Terlalu banyak aksi dalam waktu singkat. Tunggu sebentar, lalu coba lagi.',e_network:'Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.',
  e_db_error:'Server gagal menyimpan. Coba lagi.',e_server_error:'Terjadi kesalahan di server. Coba lagi.',
  gate_title:'Selamat datang di Morph Lab',gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase());return `Simulasi breeding hewan eksotis (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) dengan genetika morph seperti dunia nyata. Masuk atau buat akun gratis untuk mulai main.`},
  gate_f1:()=>`🧬 ${SPECIES_LIST.length} spesies, ${SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0)} gen asli (resesif, co-dominan, dominan, kompleks BEL) + sifat line-bred`,gate_f2:'🥚 Kawinkan kapan saja, ovulasi, inkubasi, dan het yang harus dibuktikan',
@@ -1102,7 +1102,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  e_not_ready:'This animal isn’t ready to breed.',e_brood_pending:'Pick which babies to keep in the Incubator tab before moving to next month.',e_already_paired:'This female is already paired this month.',
  e_gravid_locked:'Gravid females can’t be sold or listed until they lay.',e_listing_gone:'That market listing is no longer available.',
  e_order_gone:'This order is no longer available.',e_order_mismatch:'This animal doesn’t match the order.',e_bad_action:'Invalid action.',
- e_busy_retry:'The server is busy. Try again.',e_network:'Can’t reach the server. Check your internet and try again.',
+ e_busy_retry:'The server is busy. Try again.',e_rate_limited:'Too many actions in a short time. Wait a moment, then try again.',e_network:'Can’t reach the server. Check your internet and try again.',
  e_db_error:'The server couldn’t save. Try again.',e_server_error:'Something went wrong on the server. Try again.',
  gate_title:'Welcome to Morph Lab',gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase()+'s');return `An exotic animal breeding sim (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) with real-world morph genetics. Log in or create a free account to start playing.`},
  gate_f1:()=>`🧬 ${SPECIES_LIST.length} species, ${SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0)} real genes (recessive, co-dominant, dominant, BEL complex) + line-bred traits`,gate_f2:'🥚 Breed any time, ovulation, incubation, and hets you have to prove',
@@ -2795,7 +2795,7 @@ var Online={busy:false,server:null,
   try{
    const{data,error}=await Cloud.sb.functions.invoke('game',{body:{action}});
    if(error||!data)throw new Error('network');
-   if(data.error){if(data.error==='not_authenticated')Cloud.expired();throw new Error(data.error)}
+   if(data.error){if(data.error==='not_authenticated')Cloud.expired();throw new Error(data.error)}   // v68: rate_limited = terlalu banyak aksi (60/menit, 1.000/jam, 5.000/hari)
    if(data.server)Online.server=data.server;
    Cloud.adopt({data:data.state,rev:data.rev});
    return data;

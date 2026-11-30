@@ -123,6 +123,7 @@ Sudah selesai:
 - [x] Login & cloud save (Supabase)
 - [x] Teman, chat & trading antar teman (escrow, divalidasi server)
 - [x] Mode online server-authoritative (breeding & ekonomi dihitung server)
+- [x] Batas kecepatan aksi per akun: 60/menit, 1.000/jam, 5.000/hari (v68)
 - [x] Spesies baru: leopard gecko, axolotl & kura-kura brazil (v60)
 - [x] Silsilah 3 generasi & kawin sedarah
 - [x] Penyeimbangan ekonomi dengan simulasi (`scripts/sim-economy.cjs`)

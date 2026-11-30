@@ -12,7 +12,7 @@ Langkah ini cukup dilakukan sekali. Game wajib login, jadi `config.js` harus ter
 
 1. Buka **SQL Editor → New query**.
 2. Salin seluruh isi file [`supabase/schema.sql`](supabase/schema.sql), tempel, lalu klik **Run**.
-3. Cek di **Table Editor**: sekarang ada tabel `profiles` dan `saves`, masing-masing dengan Row Level Security aktif.
+3. Cek di **Table Editor**: sekarang ada tabel `profiles`, `saves`, dan `action_rate` (batas kecepatan aksi, v68), masing-masing dengan Row Level Security aktif.
 
 Row Level Security memastikan setiap pemain hanya bisa membaca dan mengubah save miliknya sendiri.
 

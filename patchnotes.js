@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:68,d:'2026-11-30',
+  id:['Keamanan: server sekarang membatasi jumlah aksi per akun (60 per menit, 1.000 per jam, 5.000 per hari). Saat main normal batas ini tidak akan terasa. Gunanya menghentikan script atau bot yang mengirim aksi terus-menerus dan bisa membuat server penuh untuk semua pemain. Kalau kena batas, muncul pesan "Terlalu banyak aksi", tunggu sebentar lalu lanjutkan.'],
+  en:['Security: the server now limits how many actions each account can send (60 per minute, 1,000 per hour, 5,000 per day). You won’t notice it during normal play. It stops scripts or bots that send actions nonstop and could overload the server for everyone. If you hit the limit, you’ll see a "Too many actions" message; wait a moment and continue.']},
  {v:67.5,d:'2026-11-30',label:'v67 (web)',
   id:['Morph Lab sekarang punya alamat sendiri: <b>morphlab.my.id</b>. Alamat lama otomatis dialihkan ke sini. Kalau diminta, login ulang sekali saja.',
    'Halaman depan baru untuk pengunjung yang belum masuk: galeri morph tiap spesies, fitur utama, dan cara mainnya. Link game yang dibagikan di WhatsApp, Discord, dan media sosial sekarang tampil dengan gambar preview.'],

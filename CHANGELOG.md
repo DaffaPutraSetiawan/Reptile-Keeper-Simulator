@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v68 (2026-11-30)
+**Keamanan: batas kecepatan aksi**
+- Tabel baru `action_rate` (RLS aktif, tanpa akses pemain) dan fungsi `_rate_hit(p_user)` (`schema.sql`, migrasi `v68_action_rate`, hanya `service_role`): jendela tetap per menit, jam, dan hari. Hasil 0 = boleh, angka > 0 = detik tunggu.
+- Edge Function `game` memanggil `db.rate(uid)` sebelum setiap aksi (`handler.js`); kalau melewati 60 aksi/menit, 1.000/jam, atau 5.000/hari, aksi ditolak dengan `rate_limited` + `wait` (detik). Pemain paling aktif saat ini ±150 aksi/hari. Aksi yang ditolak tetap dihitung.
+- Browser: pesan `e_rate_limited` (ID & EN).
+- Catatan: batas ini per akun dan menghentikan script/bot pada satu akun; panggilan yang ditolak tetap dihitung sebagai pemanggilan Edge Function.
+
 ## v67 (web) (2026-11-30)
 - Domain sendiri `morphlab.my.id` (file `CNAME`, DNS di IDCloudHost). Halaman depan (`vLanding`, menggantikan kartu sambutan untuk pengunjung yang belum masuk): hero dengan tombol Daftar gratis / Masuk, galeri satu morph per spesies (`LP_GAL`, gambar dari `thumb`), 4 fitur, 3 langkah cara main, ajakan daftar. Meta tag `description`, `canonical`, Open Graph & Twitter card dengan gambar `assets/og-image.jpg` (1200×630). Teks preview link, gambar, dan deskripsi pencarian dalam bahasa Inggris (`og:locale` en_US, alternatif id_ID).
 - Pilih bayi: `broodGroups` ikut memisah kelompok berdasarkan bintang kualitas yang sudah terlihat (`qRevealed`; saat menetas hanya axolotl) dan menampilkan `qMini` di tiap baris. Kelompok morph & kelamin yang sama diurutkan dari jumlah bintang tertinggi.
