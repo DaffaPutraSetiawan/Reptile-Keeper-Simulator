@@ -61,6 +61,22 @@ const db = {
     if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
     return data || null;
   },
+  // Kontes (contest.sql, v67): tema kontes yang masih berjalan, lalu simpan save + pendaftaran
+  async contestPeek(uid: string, cid: number) {
+    const { data, error } = await admin.rpc('_contest_peek', { p_user: uid, p_contest: cid });
+    if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
+    return data;
+  },
+  async contestEnter(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown, e: Record<string, unknown>) {
+    const { data, error } = await admin.rpc('_contest_enter', { p_user: uid, p_data: state, p_old_rev: oldRev, p_rank: rank, p_entry: e });
+    if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
+    return data || null;
+  },
+  async contestCancel(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown, cid: number) {
+    const { data, error } = await admin.rpc('_contest_cancel', { p_user: uid, p_data: state, p_old_rev: oldRev, p_rank: rank, p_contest: cid });
+    if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
+    return data || null;
+  },
   async update(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown) {
     const { data, error } = await admin.from('saves')
       .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank })

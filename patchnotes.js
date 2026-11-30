@@ -2,6 +2,17 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:67,d:'2026-11-30',
+  id:['Baru: tab <b>🏆 Kontes</b>. Tiap minggu ada <b>4 kontes</b> sekaligus (2 Kontes Morph + 2 Kontes Line-bred, beda spesies), berganti tiap <b>Senin 00.00 WIB</b>. Daftarkan 1 hewan per kontes. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir, kecuali pendaftarannya dibatalkan atau diganti hewan lain. Kalau hewannya mati, pendaftarannya gugur.',
+   '<b>Kontes Morph</b> (100 poin): Corak 30, Warna 30, Bentuk 15, silsilah bersih 10, hasil breeding sendiri 10, umur 5. <b>Kontes Line-bred</b>: peringkat dari satu sifat line-bred (ada tema yang makin rendah makin bagus, mis. Gecko Bold); kalau seri, dipakai kartu Kontes Morph.',
+   'Selama kontes berjalan hanya daftar pendaftar yang terlihat. Peringkat & rincian poin diumumkan setelah ditutup, dan pemenang 3 minggu terakhir tampil di tab Kontes.',
+   'Hadiah otomatis ke save: juara 1 <b>$5,000 +5 reputasi</b>, juara 2 $3,000 +3, juara 3 $1,000 +2, peserta lain +1 reputasi.',
+   'Baru: <b>🏅 Kualitas</b> di detail hewan, untuk semua spesies: Corak, Warna, dan Bentuk (★1–5). Diturunkan dari induk seperti sifat line-bred, terlihat setelah umur tertentu (gecko 6 bulan; ball python, corn snake & kura-kura 12 bulan; axolotl langsung), dan tidak memengaruhi harga. Semua hewan yang sudah ada dan hewan toko mulai dari ★1.'],
+  en:['New: the <b>🏆 Contests</b> tab. Every week there are <b>4 contests</b> at once (2 Morph Contests + 2 Line-bred Contests, different species), changing every <b>Monday 00:00 WIB</b>. Enter 1 animal per contest. An entered animal can still be bred, but can’t be sold or traded until the contest ends, unless you withdraw or swap the entry. If the animal dies, its entry is dropped.',
+   '<b>Morph Contest</b> (100 points): Pattern 30, Color 30, Build 15, clean pedigree 10, self-bred 10, age 5. <b>Line-bred Contest</b>: ranked by one line-bred trait (some themes reward lower values, e.g. Gecko Bold); ties use the Morph Contest card.',
+   'While a contest runs only the entry list is visible. Rankings & point breakdowns are announced after it closes, and the winners of the last 3 weeks show in the Contests tab.',
+   'Prizes go to your save automatically: 1st <b>$5,000 +5 reputation</b>, 2nd $3,000 +3, 3rd $1,000 +2, every other entrant +1 reputation.',
+   'New: <b>🏅 Quality</b> in the animal details, for every species: Pattern, Color and Build (★1–5). Inherited from the parents like line-bred traits, visible after a certain age (gecko 6 months; ball python, corn snake & slider 12 months; axolotl right away), and doesn’t affect price. All existing and shop animals start at ★1.']},
  {v:66,d:'2026-11-29',
   id:['Corn snake: dari tiap clutch yang menetas sekarang bisa disimpan maksimal <b>2 bayi</b> (sebelumnya 3). Sisanya tetap dijual otomatis (60% nilai).'],
   en:['Corn snake: you can now keep up to <b>2 babies</b> from each hatched clutch (was 3). The rest are still sold automatically (60% of value).']},

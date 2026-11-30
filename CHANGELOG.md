@@ -6,6 +6,14 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v67 (2026-11-30)
+**Kontes mingguan & nilai kualitas hewan**
+- Nilai kualitas `s.q = [corak, warna, bentuk]` (0–100) untuk semua spesies: anak = rata-rata kedua induk + acak normal SD 6 (`qChild`, sama seperti line-bred), nilai awal 0–15 (`qInit`) untuk ular awal, hewan toko, dan hewan/bayi brood lama (`addQ` saat `init` dan di setiap aksi). Ikut ke telur (`c.q`), brood, hewan menetas, snapshot jantan (`snap`), dan `_public_snake`. Tampil ★1–5 (`Q_TIERS` 20/40/60/85) setelah `Q_REVEAL_SP` (gecko 6, ball/corn/kura-kura 12, axolotl 0). Tidak memengaruhi harga & gambar.
+- Kontes (`contest.sql`, baru): 4 kontes per minggu waktu nyata (2 Morph + 2 Line-bred, beda spesies), minggu mulai Senin 00.00 WIB. Pergantian "malas" `_ct_tick` (tutup → peringkat → hadiah lewat `deliveries` → pilih tema). Pemilihan tema: antrean admin, lalu undian berbobot (Line-bred dulu), tanpa spesies dobel, tema 6 minggu terakhir dilewati. 41 tema awal.
+- Skor dihitung server (`contestCheck`, `contestScore`): Kontes Morph = Corak 30 + Warna 30 + Bentuk 15 + silsilah 10 × maks(0, 1 − 2F) + breeding sendiri 10 + umur 5 (dibulatkan 0,1). Kontes Line-bred = nilai sifat (`CT_LB`: sifat, arah, gen wajib/dilarang), seri → total kartu Morph, lalu waktu daftar. Skor dikunci saat mendaftar.
+- Aksi baru `contest_enter` (tema dari `_contest_peek`, data tema dari browser dibuang) dan `contest_cancel`. Hewan terdaftar dikunci (`s.ct = {cid, e}`, `ctLocked`): ditolak `ct_locked` untuk jual cepat, iklan, aksi sekaligus, Pasar Pemain, dan pesanan; `_tradeable` menolak trade. Kunci lepas saat kontes berakhir, diganti, atau dibatalkan. Pendaftaran yang hewannya hilang dari save gugur (`_ct_sweep`); satu seed hanya sekali per kontes (`ct_dup_animal`).
+- Hadiah (`CT_PRIZE`): juara 1 $5,000 +5 reputasi, juara 2 $3,000 +3, juara 3 $1,000 +2, peserta lain +1. Kolom baru `deliveries.rep` + `_add_rep`, diklaim oleh `claim_deliveries`. Mulai ulang akun membuang pendaftaran yang berjalan (`_contest_reset`).
+- Tampilan: tab 🏆 Kontes (kartu kontes, pendaftar terbaru, pemenang 3 minggu terakhir, hasil lengkap), jendela daftar dengan perkiraan skor & peringatan sisa umur, tombol Batalkan pendaftaran, bagian 🏅 Kualitas di detail hewan, tanda 🏆 Ikut kontes, chip 🏆 Kontes di tab Admin (ganti tema, antrean, tambah tema, matikan/aktifkan). Teks ID & EN.
 ## v66 (2026-11-29)
 - `SPECIES.cs.brood` 3 → 2: corn snake simpan maks. 2 bayi per clutch (keputusan pemilik game). Brood corn yang belum dipilih saat update juga memakai batas baru (dicek saat aksi `brood`). Teks Kawinkan & Panduan corn diperbarui.
 ## v65 (server) (2026-11-29)

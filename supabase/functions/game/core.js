@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:66,date:'2026-11-29'};
+const VERSION={v:67,date:'2026-11-30'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -537,6 +537,79 @@ function displayName(s){const n=fullName(s),sp=spOfG(s.g);if(!hasLb(sp))return n
 const lbOk=()=>S.snakes.every(s=>!hasLb(spOf(s))||lbOf(s));
 function addLb(){let n=0;for(const s of S.snakes)if(hasLb(spOf(s))&&!lbOf(s)){s.lb=lbInit(spOf(s));n++}return n}
 
+/* ========= NILAI KUALITAS (v67) =========
+   Setiap hewan (semua spesies) punya 3 nilai 0–100 di s.q = [corak, warna, bentuk]: Corak = kerapian & simetri pola,
+   Warna = kecerahan & kebersihan warna, Bentuk = proporsi tubuh. Sistemnya sama dengan line-bred:
+    nilai anak = rata-rata kedua induk + acak normal (simpangan baku Q_SD = 6), dibulatkan, dibatasi 0–100.
+   Nilai awal (hewan toko, ular awal, hewan yang sudah ada sebelum v67): acak 0–15, jadi semua mulai ★1.
+   Pemain hanya melihat bintang ★1–5 (batas 20/40/60/85), dan baru setelah umur Q_REVEAL_SP (gecko 6 bulan, ball python,
+   corn snake & kura-kura 12 bulan, axolotl langsung). Tidak memengaruhi harga & gambar; dipakai di Kontes Morph. */
+const Q_KEYS=['corak','warna','bentuk'],Q_SD=6,Q_INIT=[0,15],Q_TIERS=[20,40,60,85];
+const Q_REVEAL_SP={leo:6,ball:12,axo:0,cs:12,rs:12};
+const qRevealAge=sp=>Q_REVEAL_SP[sp]!=null?Q_REVEAL_SP[sp]:12;
+const qInit=()=>Q_KEYS.map(()=>rint(Q_INIT));
+const qOf=s=>s&&Array.isArray(s.q)&&s.q.length===Q_KEYS.length&&s.q.every(x=>Number.isInteger(x)&&x>=0&&x<=100)?s.q:null;
+// nilai anak dari dua induk (induk tanpa nilai, mis. snapshot jantan dari save lama, memakai nilai awal acak)
+function qChild(m,f){const a=qOf(m)||qInit(),b=qOf(f)||qInit();return Q_KEYS.map((_,i)=>clamp(Math.round((a[i]+b[i])/2+gauss()*Q_SD),0,100))}
+const qStars=x=>1+Q_TIERS.filter(b=>x>=b).length;            // 1..5
+const qSpOf=s=>s&&s.g?spOfG(s.g):spOf(s);
+const qRevealed=s=>{const a=qRevealAge(qSpOf(s));return !a||!(s&&typeof s.age==='number'&&s.age<a)};
+// hewan & bayi brood tanpa nilai (save sebelum v67): diberi nilai awal acak sekali
+const qOk=()=>S.snakes.every(s=>qOf(s))&&(S.broods||[]).every(b=>(b.items||[]).every(it=>qOf(it)));
+function addQ(){let n=0;for(const s of S.snakes)if(!qOf(s)){s.q=qInit();n++}
+ for(const b of S.broods||[])for(const it of b.items||[])if(!qOf(it)){it.q=qInit();n++}return n}
+
+/* ========= KONTES (v67) =========
+   4 kontes per minggu waktu nyata (database: contest.sql). Yang didaftarkan hanya salinan data hewan; skor dihitung di
+   sini saat mendaftar (Edge Function, aksi contest_enter) lalu dikunci. Tema = {kind:'morph'|'lb', sp, tr:[gen], lb:nama}.
+   Kontes Morph (100 poin): Corak 30 · Warna 30 · Bentuk 15 (masing-masing nilai/100) · Silsilah 10 × maks(0, 1 − 2F)
+     · hasil breeding sendiri 10 (s.src.t = 'bred') · umur 5 (penuh setelah siap kawin; sebelum itu & di 24 bulan terakhir
+     sebelum batas umur turun lurus). Gen tema hanya syarat ikut (gen lain boleh); genetik & line-bred tidak dinilai.
+   Kontes Line-bred: nilai utama = angka satu sifat line-bred (atau 100 − angka untuk tema "makin rendah makin bagus").
+     Sifat harus sudah terlihat & tidak tertutup gen lain. Kalau seri, dipakai total kartu Kontes Morph. Kura-kura tidak ikut.
+   Hewan yang bintang kualitasnya belum terlihat tidak bisa didaftarkan. */
+const CT_PTS={c:30,w:30,b:15,p:10,o:10,a:5},CT_OLD=24;
+const CT_PRIZE=[[5000,5],[3000,3],[1000,2]],CT_REP_JOIN=1;   // juara 1–3: [uang, reputasi]; peserta lain +1 reputasi
+// Pilihan tema Kontes Line-bred: k = kunci sifat, d = 1 makin tinggi makin bagus / -1 makin rendah, req / ex = gen wajib / dilarang
+const CT_LB={
+ leo:[{n:'High Yellow',k:'yellow',d:1},{n:'Tangerine',k:'orange',d:1},{n:'Lavender',k:'lav',d:1},{n:'Emerine',k:'emer',d:1},{n:'Black Night',k:'dark',d:1},
+  {n:'Hypo',k:'spots',d:1},{n:'Bold',k:'spots',d:-1},{n:'Jungle',k:'pattern',d:1}],
+ ball:[{n:'Fader',k:'fade',d:1},{n:'High Intensity',k:'inten',d:1},{n:'Light Line',k:'btone',d:-1},{n:'Dark Line',k:'btone',d:1}],
+ axo:[{n:'High Iridophore',k:'iri',d:1},{n:'Dirty Leucistic',k:'dspot',d:1},{n:'Light Wild',k:'tone',d:-1},{n:'Dark Wild',k:'tone',d:1}],
+ cs:[{n:'Okeetee',k:'bord',d:1,ex:['csamel']},{n:'Reverse Okeetee',k:'bord',d:1,req:['csamel']},{n:'Sunglow',k:'bord',d:-1,req:['csamel']},
+  {n:'Miami',k:'gnd',d:1,ex:['csamel']},{n:'Candy Cane',k:'gnd',d:1,req:['csamel']}]};
+const ctLbOpt=th=>th&&th.kind==='lb'?(CT_LB[th.sp]||[]).find(o=>o.n===th.lb)||null:null;
+// nama tema tanpa nama spesies, mis. "Ultramel", "Tangerine"
+const ctName=th=>th.kind==='lb'?th.lb:nameOf(th.tr||[],null,th.sp);
+// '' = boleh ikut, selain itu kode alasan
+function contestCheck(s,th){if(!s||!s.g||!th||spOfG(s.g)!==th.sp)return 'ct_species';
+ if(!qOf(s))return 'ct_noq';if(!qRevealed(s))return 'ct_young';
+ const tr=traitsOf(s.g);
+ if(th.kind==='morph')return Array.isArray(th.tr)&&th.tr.length&&th.tr.every(t=>tr.includes(t))?'':'ct_morph';
+ const o=ctLbOpt(th);if(!o)return 'ct_theme';const i=(lbKeysOf(th.sp)||[]).indexOf(o.k);if(i<0||!lbOf(s))return 'ct_theme';
+ if(!lbRevealed(s))return 'ct_young';if(lbCover(s,o.k))return 'ct_cover';
+ if((o.req||[]).some(t=>!tr.includes(t))||(o.ex||[]).some(t=>tr.includes(t)))return 'ct_req';
+ return ''}
+const r1=x=>Math.round(x*10)/10;
+// umur: 1 = penuh
+function ctAgeF(s){const P=SPECIES[spOfG(s.g)],mat=s.sex==='F'?P.fAge:P.mAge,left=P.maxAge-s.age;
+ if(s.age<mat)return clamp(s.age/mat,0,1);if(left<CT_OLD)return clamp(left/CT_OLD,0,1);return 1}
+// skor: {main (dipakai mengurutkan), tot (kartu Kontes Morph), pts: rincian poin, tier (Kontes Line-bred: tingkat sifat)}
+function contestScore(s,th){const q=qOf(s)||[0,0,0],F=inbOf(s),P=CT_PTS;
+ const p={c:r1(P.c*q[0]/100),w:r1(P.w*q[1]/100),b:r1(P.b*q[2]/100),p:r1(P.p*Math.max(0,1-2*F)),o:s.src&&s.src.t==='bred'?P.o:0,a:r1(P.a*ctAgeF(s))};
+ const tot=r1(p.c+p.w+p.b+p.p+p.o+p.a),r={main:tot,tot,pts:p};
+ const o=ctLbOpt(th);if(o){const v=lbOf(s)[lbKeysOf(th.sp).indexOf(o.k)];r.main=o.d>0?v:100-v;r.tier=lbTier(o.k,v)}
+ return r}
+// Hewan yang terdaftar di kontes dikunci (s.ct = {cid, e: waktu kontes berakhir, ms}) sampai kontes berakhir, pendaftarannya
+// diganti hewan lain, atau dibatalkan: tidak bisa di-trade, dijual cepat, diiklankan, dijual di Pasar Pemain, atau dikirim ke
+// pesanan. Tetap bisa dikawinkan & ditawarkan sebagai pejantan. Kalau hewannya mati, pendaftarannya gugur (contest.sql).
+// Waktu dibaca dari jam server saat aksi dijalankan (Edge Function); kunci yang sudah lewat dibuang otomatis.
+const ctLocked=s=>!!(s&&s.ct&&typeof s.ct.e==='number'&&s.ct.e>Date.now());
+function ctUnlock(cid){for(const s of S.snakes)if(s.ct&&(cid==null?!ctLocked(s):s.ct.cid===cid))delete s.ct}
+const noCt=s=>{if(ctLocked(s))fail('ct_locked');return s};
+// salinan data hewan yang dikirim ke kontes (tanpa data breeding & penanda pribadi)
+function ctSnap(s){const o={};for(const k of ['id','sp','sex','age','w','g','hp','gen','seed','nick','src','origin','keepers','sire','dam','lb','q','inb'])if(s[k]!==undefined)o[k]=JSON.parse(JSON.stringify(s[k]));return o}
+
 /* ========= EKONOMI ========= */
 const mm=t=>S.mm[t]||1;
 function baseValue(tr,sp){let sum=0;for(const t of tr)sum+=TV[t]*mm(t);return SPECIES[sp||spOfTr(tr)].base+sum*(1+0.35*Math.max(0,tr.length-1))}
@@ -559,7 +632,7 @@ const lifeLeft=s=>Math.max(0,maxAge(s)-s.age);
 function femaleReady(s){const sp=spOf(s),P=SPECIES[sp];if(s.gravid)return 'r_gravid';if(s.age<P.fAge)return sp==='ball'?'r_fage':'r_fage_'+sp;if(S.turn-s.lastLaid<P.recover)return 'r_recover';if(s.listed)return 'r_listed';return ''}
 function maleReady(s){const sp=spOf(s);if(s.age<SPECIES[sp].mAge)return sp==='ball'?'r_mage':'r_mage_'+sp;if(s.pairs>=4)return 'r_mpairs';if(s.listed)return 'r_listed';return ''}
 const readyMsg=s=>s.sex==='M'?maleReady(s):femaleReady(s);
-function snap(s){return{id:s.id,g:JSON.parse(JSON.stringify(s.g)),hp:{...s.hp},label:code(s)+' '+displayName(s),gen:s.gen,pn:pedNode(s),ar:ancRec(s),lb:lbOf(s)?lbOf(s).slice():undefined,pj:Array.isArray(s.pj)&&s.pj.length?s.pj.slice():undefined}}
+function snap(s){return{id:s.id,g:JSON.parse(JSON.stringify(s.g)),hp:{...s.hp},label:code(s)+' '+displayName(s),gen:s.gen,pn:pedNode(s),ar:ancRec(s),lb:lbOf(s)?lbOf(s).slice():undefined,q:qOf(s)?qOf(s).slice():undefined,pj:Array.isArray(s.pj)&&s.pj.length?s.pj.slice():undefined}}
 /* ========= PROJECT (v64) =========
    Penanda pribadi pemain. S.projects = [{pid, n: nama (maks. PROJ_NAME huruf), c: warna 0..PROJ_COLORS-1}], maks. PROJ_MAX.
    Hewan menyimpan s.pj = [pid, ...] (boleh lebih dari satu project). Anak mewarisi SEMUA project kedua induknya:
@@ -741,7 +814,7 @@ function ensureMarket(){if(marketOk())return;
   for(const L of S.market.filter(x=>spOf(x)===sp))if(lotOk(sp,L)&&!seen.has(L.gene)&&keep.length<MARKET_SIZE){seen.add(L.gene);keep.push(L)}
   fillMarket(sp,keep)}}
 function makeMarketSnake(L,age,sex){const sp=spOf(L),{g,hp}=listingGeno(L.gene,sp),M=SPECIES[sp].mk[age==='baby'?'baby':sex];
- const s=newSnake({sex,age:rint(M.a),w:rint(M.w),g,hp});if(sp!=='ball')s.sp=sp;if(hasLb(sp))s.lb=lbInit(sp);return s}
+ const s=newSnake({sex,age:rint(M.a),w:rint(M.w),g,hp});if(sp!=='ball')s.sp=sp;if(hasLb(sp))s.lb=lbInit(sp);s.q=qInit();return s}
 function orderSpec(){
  // pesanan untuk spesies lain lebih sering muncul kalau pemain memeliharanya
  let sp='ball';for(const x of SPECIES_LIST)if(x!=='ball'&&R()<(S.snakes.some(s=>spOf(s)===x)?.35:.1)){sp=x;break}
@@ -788,7 +861,7 @@ const ORDER_PREMIUM=2;   // v59: 200% (sebelumnya 125%)
 const MKT_MIN=.5,MKT_MAX=100000000,MKT_DAYS=14;   // Pasar Pemain: harga minimal 50% nilai, tayang 14 hari
 const STUD_MAX=5;   // v58 sewa pejantan: satu penawaran bisa disewa 5 kali (biaya minimal juga 50% nilai jantan)
 const orderPay=(o,s)=>Math.max(o.reward,Math.ceil(value(s)*ORDER_PREMIUM/5)*5);   // dibulatkan ke atas: selalu ≥200%
-function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter(s=>{const tr=traitsOf(s.g);return spOf(s)===sp&&o.tr.every(t=>hasTrait(s,tr,t))&&(!o.sex||s.sex===o.sex)&&!s.gravid&&!s.listed})}
+function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter(s=>{const tr=traitsOf(s.g);return spOf(s)===sp&&o.tr.every(t=>hasTrait(s,tr,t))&&(!o.sex||s.sex===o.sex)&&!s.gravid&&!s.listed&&!ctLocked(s)})}
 
 /* ========= STATISTIK PRIBADI =========
    S.ps (hanya untuk pemilik save, tampil di profil sendiri). Mulai dicatat sejak v36 (ps.since = turn pertama tercatat).
@@ -855,7 +928,7 @@ function newGame(){
  // Ular awal: sepasang yang sudah cukup umur untuk langsung dikawinkan
  addSnake(newSnake({sex:'M',age:14,w:760,g:G({albino:[1,0]}),hp:{albino:1}}));   // jantan Normal het Albino
  addSnake(newSnake({sex:'F',age:30,w:1750,g:G({albino:[1,1]}),hp:{albino:1}}));   // betina Albino
- S.snakes.forEach(s=>{s.src={t:'starter',turn:0};s.lb=lbInit('ball');dexAdd(traitsOf(s.g),'ball')});
+ S.snakes.forEach(s=>{s.src={t:'starter',turn:0};s.lb=lbInit('ball');s.q=qInit();dexAdd(traitsOf(s.g),'ball')});
  refreshMarket();S.orders=[genOrder(),genOrder()];
  log('l_welcome',{v:money(5000)},'star');
  return S;
@@ -914,6 +987,7 @@ function broodSnake(b,it){const P=SPECIES[b.sp],o={sp:b.sp,sex:it.sex,age:0,w:it
  if(typeof it.seed==='number')o.seed=it.seed;
  if(b.sp==='ball')delete o.sp;   // ball python tanpa sp (format lama)
  if(hasLb(b.sp)){if(!lbOf({lb:it.lb,g:it.g}))it.lb=lbInit(b.sp);o.lb=it.lb.slice()}   // brood lama tanpa nilai: diberi sekali (tetap sama setelahnya)
+ if(!qOf(it))it.q=qInit();o.q=it.q.slice();   // v67
  {const pj=pjUnion(b.pj);if(pj)o.pj=pj}   // v64: project dari kedua induk
  if(b.ped)o.ped=b.ped;if(b.ca)Object.assign(o,b.ca);settleHp(o.hp,it.g,b.sp);return newSnake(o)}
 const broodValue=(b,i)=>value(broodSnake(b,b.items[i]));
@@ -942,10 +1016,11 @@ function advance(){
   for(let ei=0;ei<c.eggs.length;ei++){const g=c.eggs[ei];if(R()<deadP){dead++;continue}
    const sex=R()<femaleChance(c.temp,sp)?'F':'M';
    const lbv=hasLb(sp)?((c.lb&&lbOf({lb:c.lb[ei],g}))?c.lb[ei]:lbInit(sp)):null;
+   const qv=c.q&&qOf({q:c.q[ei]})?c.q[ei]:qInit();   // v67
    // sifat line-bred axolotl langsung terlihat: labelnya tercatat di Morph Dex saat menetas
    if(lbv)for(const L of lbVisibleLabels({g,lb:lbv,age:0}))if(dexAddLb(L,sp))newNames.push('✨ '+L);
-   if(brood){const it={g,sex,w:rint(P.hatchW),seed:Math.floor(R()*1e9)};if(lbv)it.lb=lbv;brood.items.push(it)}
-   else{const o={sex,w:rint(P.hatchW),g,hp:{...c.hp},sire:c.sireLabel,dam:c.damLabel,gen:c.gen,src:{t:'bred',turn:S.turn}};if(sp!=='ball')o.sp=sp;if(c.ped)o.ped=c.ped;if(c.ca)Object.assign(o,c.ca);if(lbv)o.lb=lbv;if(pj)o.pj=pj.slice();
+   if(brood){const it={g,sex,w:rint(P.hatchW),seed:Math.floor(R()*1e9)};if(lbv)it.lb=lbv;it.q=qv;brood.items.push(it)}
+   else{const o={sex,w:rint(P.hatchW),g,hp:{...c.hp},sire:c.sireLabel,dam:c.damLabel,gen:c.gen,src:{t:'bred',turn:S.turn}};if(sp!=='ball')o.sp=sp;if(c.ped)o.ped=c.ped;if(c.ca)Object.assign(o,c.ca);if(lbv)o.lb=lbv;o.q=qv;if(pj)o.pj=pj.slice();
     const s=addSnake(newSnake(o));settleHp(s.hp,g,sp)}
    const tr=traitsOf(g);tr.forEach(t=>{if(isRec1(t))vis.add(t)});hg.push(g);
    if(sex==='F')nf++;else nm++;
@@ -963,9 +1038,9 @@ function advance(){
  for(const f of S.snakes){if(!f.gravid)continue;f.gravid.layIn--;if(f.gravid.layIn>0)continue;
   const sp=spOf(f),P=SPECIES[sp],no=f.gravid.no||1,tot=f.gravid.tot||1;
   const m=f.gravid.sire,F=f.gravid.inb||0;const n=P.eggs(f),slugP=Math.min(.95,P.slug+P.slugStep*(no-1)+INB_SLUG*F);
-  const eggs=[],lbs=hasLb(sp)?[]:null;let slugs=0;for(let i=0;i<n;i++){if(R()>=slugP){eggs.push(breedGeno(m,f));if(lbs)lbs.push(lbChild(m,f))}else slugs++}
+  const eggs=[],lbs=hasLb(sp)?[]:null,qs=[];let slugs=0;for(let i=0;i<n;i++){if(R()>=slugP){eggs.push(breedGeno(m,f));if(lbs)lbs.push(lbChild(m,f));qs.push(qChild(m,f))}else slugs++}
   const c={cid:Math.floor(R()*1e9),damId:f.id,sireId:m.id,damLabel:code(f)+' '+displayName(f),sireLabel:m.label,eggs,slugs,hatchIn:P.inc,incTotal:P.inc,temp:P.temp?P.temp.mid:null,hp:childHp(m,f),gen:Math.max(f.gen,m.gen)+1,ped:{s:m.pn||labelNode(m.label,'M'),d:pedNode(f)},inb:F,ca:m.ar?childAnc(m.ar,ancRec(f),F):null};
-  if(sp!=='ball')c.sp=sp;if(lbs)c.lb=lbs;{const pj=pjUnion(f.pj,m.pj);if(pj)c.pj=pj}S.clutches.push(c);
+  if(sp!=='ball')c.sp=sp;if(lbs)c.lb=lbs;c.q=qs;{const pj=pjUnion(f.pj,m.pj);if(pj)c.pj=pj}S.clutches.push(c);
   S.stats.clutches++;{const p=ps();p.cl++;p.laid+=n;p.slug+=slugs}
   log('l_laid',tot>1?{c:code(f),n,good:eggs.length,slug:slugs,m:P.inc,no,tot}:{c:code(f),n,good:eggs.length,slug:slugs,m:P.inc},'good');head.push(['h_laid',{c:code(f),n:eggs.length}]);
   f.lastLaid=S.turn;f.w=Math.round(f.w*P.layLoss);
@@ -1029,12 +1104,12 @@ const ACTIONS={
   if(f.pairedWith)fail('already_paired');
   f.pairedWith=m.id;m.pairs++;log('l_paired',{m:code(m),f:code(f)});return{toast:'t_paired'}},
  unpair(a){const f=mustSnake(a.f);if(!f.pairedWith)return{};if(f.stud)fail('stud_booked');const m=byId(f.pairedWith);if(m)m.pairs=Math.max(0,m.pairs-1);f.pairedWith=null;return{}},
- list(a){const s=mustSnake(a.id);if(s.gravid)fail('gravid_locked');if(!s.listed&&s.stud)fail('stud_booked');
+ list(a){const s=mustSnake(a.id);if(s.gravid)fail('gravid_locked');if(!s.listed)noCt(s);if(!s.listed&&s.stud)fail('stud_booked');
   s.listed=!s.listed;
   if(s.listed&&s.pairedWith){const m=byId(s.pairedWith);if(m)m.pairs=Math.max(0,m.pairs-1);s.pairedWith=null}
   if(s.listed&&s.sex==='M'){S.snakes.forEach(f=>{if(f.pairedWith===s.id)f.pairedWith=null});s.pairs=0}
   log(s.listed?'l_listed':'l_unlisted',{c:code(s)});return{}},
- quicksell(a){const s=mustSnake(a.id);if(s.gravid)fail('gravid_locked');
+ quicksell(a){const s=noCt(mustSnake(a.id));if(s.gravid)fail('gravid_locked');
   const v=Math.round(value(s)*.6);S.money+=v;S.stats.sold++;S.stats.earned+=v;psSale('quick',s,v);traitsOf(s.g).forEach(g=>S.mm[g]=mm(g)*.97);
   log('l_quick',{c:code(s),n:displayName(s),v:money(v)},'good');removeSnake(s);return{}},
  // Aksi sekaligus dari tampilan daftar koleksi: op = 'list' (iklankan), 'unlist' (batalkan iklan), 'quicksell' (jual cepat 60%).
@@ -1042,7 +1117,7 @@ const ACTIONS={
  bulk(a){const op=a.op;if(!['list','unlist','quicksell'].includes(op))fail('bad_action');
   if(!Array.isArray(a.ids)||!a.ids.length||a.ids.length>200)fail('bad_action');
   const ids=a.ids.map(toId);if(new Set(ids).size!==ids.length)fail('bad_action');
-  const list=ids.map(mustSnake);if(list.some(s=>s.gravid))fail('gravid_locked');if(op==='list'&&list.some(s=>s.stud&&!s.listed))fail('stud_booked');
+  const list=ids.map(mustSnake);if(list.some(s=>s.gravid))fail('gravid_locked');if(op!=='unlist'&&list.some(ctLocked))fail('ct_locked');if(op==='list'&&list.some(s=>s.stud&&!s.listed))fail('stud_booked');
   if(op==='quicksell'){let tot=0;for(const s of list){const v=Math.round(value(s)*.6);tot+=v;S.money+=v;S.stats.sold++;S.stats.earned+=v;psSale('quick',s,v);traitsOf(s.g).forEach(g=>S.mm[g]=mm(g)*.97);removeSnake(s)}
    log('l_bulk_sell',{n:list.length,v:money(tot)},'good');return{toast:'t_bulk_sell'}}
   let n=0;for(const s of list){const on=op==='list';if(s.listed===on)continue;s.listed=on;n++;
@@ -1073,7 +1148,7 @@ const ACTIONS={
  // Pasar Pemain: pasang hewan dengan harga pas. Harga minimal 50% dari nilai pasar hewan (dihitung di sini, di server),
  // maksimal $100.000.000 (batas teknis). Hewan keluar dari save; Edge Function menyimpannya ke escrow & daftar jualan
  // dalam satu transaksi. Tayang 14 hari, tanpa biaya.
- market_list(a){const s=mustSnake(a.id);if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
+ market_list(a){const s=noCt(mustSnake(a.id));if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
   const price=Number(a.price);if(!Number.isInteger(price))fail('bad_price');
   const v=value(s),min=Math.max(1,Math.ceil(v*MKT_MIN));if(price<min)fail('price_too_low');if(price>MKT_MAX)fail('price_too_high');
   const snakeCopy=JSON.parse(JSON.stringify(s));delete snakeCopy.pj;snakeCopy.xferAgo=Math.max(0,S.turn-(typeof s.lastLaid==='number'?s.lastLaid:-99));
@@ -1112,16 +1187,26 @@ const ACTIONS={
  // statistik pengeluaran rak dicatat bersih (dikurangi uang kembali, tidak kurang dari 0)
  rack_sell(){if(S.racks<=START_RACKS)fail('rack_min');const v=rackRefund();S.racks--;S.money+=v;{const e=ps().ex;e.rack=Math.max(0,(e.rack||0)-v)}
   log('l_rack_sell',{cap:cap(),v:money(v)});return{}},
+ // v67 Kontes: a.ctData = {cid, kind, sp, tr, lb} diisi Edge Function dari database (kontes yang masih berjalan; data dari
+ // browser dibuang). Skor dihitung & dikunci di sini, hewannya dikunci (s.ct), lalu Edge Function menyimpan pendaftarannya.
+ contest_enter(a){const c=a.ctData;if(!c||typeof c!=='object'||!c.cid||!['morph','lb'].includes(c.kind))fail('bad_action');
+  const s=mustSnake(a.sid),e=contestCheck(s,c);if(e)fail(e);const sc=contestScore(s,c);
+  const o={cid:c.cid,snake:ctSnap(s),code:code(s),name:displayName(s),main:sc.main,tot:sc.tot,pts:sc.pts};if(sc.tier!=null)o.tier=sc.tier;
+  if(ctLocked(s)&&s.ct.cid!==c.cid)fail('ct_locked');   // sudah terdaftar di kontes lain (spesies beda, jadi seharusnya tidak terjadi)
+  ctUnlock(c.cid);if(typeof c.e==='number'&&c.e>Date.now())s.ct={cid:c.cid,e:c.e};   // hewan lama di kontes ini lepas, hewan baru dikunci
+  return{contest:o,toast:'t_ct_enter'}},
+ // Batalkan pendaftaran (Edge Function menghapus pendaftarannya di database); kunci hewannya lepas.
+ contest_cancel(a){const cid=toId(a.cid);if(!cid)fail('bad_action');ctUnlock(cid);return{contestCancel:{cid},toast:'t_ct_cancel'}},
  fulfill(a){const o=S.orders.find(x=>x.oid===toId(a.oid));if(!o)fail('order_gone');
   if(isBig(o))return bigFulfill(o,a);
-  const s=mustSnake(a.sid);
+  const s=noCt(mustSnake(a.sid));
   if(!matches(o).includes(s))fail('order_mismatch');
   const pay=orderPay(o,s);S.money+=pay;psSale('order',s,pay);S.stats.sold++;S.stats.earned+=pay;S.stats.orders=(S.stats.orders||0)+1;log('l_fulfill',{c:code(s),n:displayName(s),bi:o.bi,b:o.buyer,r:money(pay),rp:REP_ORDER},'star');
   removeSnake(s);S.orders=S.orders.filter(x=>x!==o);addRep(REP_ORDER);return{}},
 };
 // Pembeli besar: a.sids = [id hewan untuk permintaan 1, id hewan untuk permintaan 2], dikirim sekaligus.
 function bigFulfill(o,a){const ids=Array.isArray(a.sids)?a.sids:[];if(ids.length!==2)fail('order_mismatch');
- const list=ids.map(id=>mustSnake(id));if(list[0]===list[1])fail('order_same_animal');
+ const list=ids.map(id=>noCt(mustSnake(id)));if(list[0]===list[1])fail('order_same_animal');
  o.items.forEach((x,i)=>{if(!matches(x).includes(list[i]))fail('order_mismatch')});
  const pay=bigPay(o,list);S.money+=pay;{const tv=list.reduce((a,x)=>a+value(x),0)||1;psCh('big',2,0);list.forEach(x=>{psMorph(x,pay*value(x)/tv);ps().ch.big.v+=Math.round(pay*value(x)/tv)})}S.stats.sold+=2;S.stats.earned+=pay;S.stats.orders=(S.stats.orders||0)+1;S.stats.big=(S.stats.big||0)+1;
  log('l_fulfill_big',{c:list.map(code).join(' + '),bi:o.bi,r:money(pay),rp:REP_BIG},'star');
@@ -1130,7 +1215,7 @@ function bigFulfill(o,a){const ids=Array.isArray(a.sids)?a.sids:[];if(ids.length
 function applyAction(state,a){
  if(!a||typeof a!=='object'||typeof a.type!=='string'||!Object.prototype.hasOwnProperty.call(ACTIONS,a.type))fail('bad_action');
  S=state;if(!Array.isArray(S.broods))S.broods=[];if(typeof S.rep!=='number')S.rep=(S.stats&&S.stats.orders)||0;   // save lama: reputasi = pesanan yang sudah dipenuhi
- syncDex();syncProjects();trimLog();ensureMarket();ps();addLb();
+ syncDex();syncProjects();trimLog();ensureMarket();ps();addLb();addQ();ctUnlock(null);
  if(!S.fx||!S.fx.inb){repairInb();S.fx=Object.assign(S.fx||{},{inb:1})}
  const res=ACTIONS[a.type](a)||{};
  const q=checkQuests();if(q.length)res.quests=q;
@@ -1151,7 +1236,7 @@ root.MorphCore={
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,MARKET_POOL,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
- LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,
+ LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_REP_JOIN,CT_LB,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
  QUESTS,checkQuests,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
  newGame,advance,applyAction,syncDex,isState,ACTION_TYPES:Object.keys(ACTIONS)

@@ -160,7 +160,18 @@ Angka peringkat (kekayaan, Morph Dex, hewan termahal per spesies, bayi menetas, 
 - Fungsi untuk browser: `get_studs` (daftar aktif, het tersembunyi disamarkan), `get_my_studs` (penawaran saya + penyewa), `cancel_stud`.
 - Tabel `stud_listings` dan `stud_bookings` tertutup untuk browser (RLS tanpa policy).
 
-## 13. Spesies baru (v60: kura-kura brazil)
+## 13. Kontes mingguan (v67)
+
+1. Buka **SQL Editor → New query**.
+2. Salin seluruh isi [`supabase/contest.sql`](supabase/contest.sql), tempel, lalu klik **Run**. Jalankan **setelah** `social.sql` (tabel `deliveries` dengan kolom `rep`, `_tradeable`, `_public_snake`) dan `bugs.sql` (`is_admin`), lalu deploy ulang Edge Function `game` (aksi `contest_enter` & `contest_cancel`). Untuk proyek yang sudah berjalan sebelum v67, jalankan ulang juga `social.sql` (aman dijalankan ulang).
+
+- Pergantian minggu berjalan "malas": `_ct_tick` dipanggil saat pemain membuka game (`contest_tick`), membuka tab Kontes (`get_contests`), atau mendaftar. Kontes yang lewat waktunya ditutup, peserta diberi peringkat, hadiah (uang + reputasi) dikirim lewat `deliveries`, lalu 4 tema minggu ini dipilih. Tidak perlu pg_cron; hadiah keluar begitu ada satu pemain online setelah Senin 00.00 WIB.
+- Mendaftar lewat Edge Function: `_contest_peek` memberi tema kontes yang masih berjalan, logika game memeriksa hewan, menghitung & mengunci skornya, dan mengunci hewannya di save (`s.ct`), lalu `_contest_enter` menyimpan save dan pendaftaran dalam satu transaksi. `_contest_cancel` membatalkan pendaftaran.
+- Pendaftaran yang hewannya sudah tidak ada di save pemiliknya (mati, dsb.) gugur (`_ct_sweep`). Satu hewan (seed) hanya boleh terdaftar sekali per kontes.
+- Fungsi untuk browser: `get_contests`, `get_contest_entries`, `contest_tick`; admin: `admin_contests`, `admin_ct_theme_add`, `admin_ct_theme_active`, `admin_ct_queue_add`, `admin_ct_queue_del`, `admin_ct_replace` (semua memeriksa `is_admin`).
+- Tabel `contest_themes`, `contests`, `contest_entries`, `contest_queue` tertutup untuk browser (RLS tanpa policy).
+
+## 14. Spesies baru (v60: kura-kura brazil)
 
 Setiap spesies baru perlu dikenali database. Untuk kura-kura brazil (`rs`), jalankan ulang `social.sql` (`_valid_snake`), `leaderboard.sql`, `market.sql`, dan `stud.sql` (semuanya aman dijalankan ulang), **sebelum** men-deploy Edge Function `game` versi 60. Kalau urutannya terbalik, kura-kura belum bisa di-trade, dijual di Pasar Pemain, atau ditawarkan sebagai pejantan sampai SQL-nya dijalankan.
 

@@ -90,6 +90,8 @@ create table if not exists public.deliveries (
   created_at timestamptz not null default now(),
   claimed_at timestamptz
 );
+-- v67: reputasi ikut dikirim (hadiah kontes, contest.sql)
+alter table public.deliveries add column if not exists rep integer not null default 0;
 create index if not exists deliveries_unclaimed_idx on public.deliveries (user_id) where claimed_at is null;
 
 -- ---------------------------------------------------------------------
@@ -176,7 +178,8 @@ begin
     'g', g, 'hp', coalesce(s -> 'hp', '{}'::jsonb), 'gen', s -> 'gen', 'seed', s -> 'seed',
     'sire', s -> 'sire', 'dam', s -> 'dam', 'nick', coalesce(s -> 'nick', '""'::jsonb),
     'src', s -> 'src', 'origin', s -> 'origin', 'keepers', s -> 'keepers',
-    'lb', s -> 'lb');   -- v50: nilai sifat line-bred (leopard gecko), supaya pemain lain melihat label, tingkat & nilainya
+    'lb', s -> 'lb',    -- v50: nilai sifat line-bred (leopard gecko), supaya pemain lain melihat label, tingkat & nilainya
+    'q', s -> 'q');     -- v67: nilai kualitas (Corak, Warna, Bentuk), tampil sebagai bintang
 end $$;
 
 -- Validasi dasar data ular (menolak data rusak / tidak masuk akal).
@@ -206,11 +209,14 @@ end $$;
 
 -- Ular boleh ditukar kalau tidak bunting, tidak diiklankan, dan tidak sedang dipasangkan.
 create or replace function public._tradeable(s jsonb)
-returns boolean language sql immutable set search_path = '' as $$
+returns boolean language sql stable set search_path = '' as $$
   select coalesce(jsonb_typeof(s -> 'gravid'), 'null') = 'null'
      and coalesce((s ->> 'listed')::boolean, false) = false
      and coalesce(jsonb_typeof(s -> 'pairedWith'), 'null') = 'null'
-     and coalesce((s ->> 'pairs')::int, 0) = 0;
+     and coalesce((s ->> 'pairs')::int, 0) = 0
+     -- v67: hewan yang sedang ikut kontes (s.ct.e = waktu kontes berakhir, ms) dikunci
+     and not coalesce(jsonb_typeof(s -> 'ct' -> 'e') = 'number'
+                      and (s -> 'ct' ->> 'e')::numeric > extract(epoch from now()) * 1000, false);
 $$;
 
 -- Ambil save pemain untuk diubah; menolak kalau versinya tidak cocok.
@@ -299,6 +305,15 @@ declare v numeric := coalesce((p_data ->> 'money')::numeric, 0) + p_amount;
 begin
   if v < 0 then raise exception 'not_enough_money'; end if;
   return jsonb_set(p_data, '{money}', to_jsonb(v));
+end $$;
+
+-- v67: tambah reputasi (S.rep; save lama tanpa rep = jumlah pesanan yang sudah dipenuhi, sama seperti core.js)
+create or replace function public._add_rep(p_data jsonb, p_n numeric)
+returns jsonb language plpgsql immutable set search_path = '' as $$
+begin
+  if coalesce(p_n, 0) = 0 then return p_data; end if;
+  return jsonb_set(p_data, '{rep}', to_jsonb(greatest(0,
+    coalesce((p_data ->> 'rep')::numeric, (p_data -> 'stats' ->> 'orders')::numeric, 0) + p_n)));
 end $$;
 
 -- Statistik pribadi (S.ps di core.js): tambah angka ke p_kind ('ch' penjualan per saluran / 'mp' per morph: {n, v};
@@ -728,6 +743,7 @@ begin
   for d in select * from public.deliveries where user_id = me and claimed_at is null order by id for update loop
     v_data := public._add_snakes(v_data, d.snakes);
     v_data := public._add_money(v_data, d.money);
+    v_data := public._add_rep(v_data, d.rep);   -- v67: hadiah kontes
     if d.log is not null then
       v_data := public._push_log(v_data, d.log ->> 'm', d.log -> 'p', 'star');
       -- uang hasil Pasar Pemain ikut tercatat di statistik pribadi penjual
@@ -775,6 +791,8 @@ begin
   perform public._cancel_pending_trades(p_user, 'reset');
   -- jualan aktif di Pasar Pemain ikut dibuang (market.sql); dilewati kalau file itu belum dijalankan
   if to_regprocedure('public._market_reset(uuid)') is not null then execute 'select public._market_reset($1)' using p_user; end if;
+  -- v67: pendaftaran kontes yang masih berjalan dibuang (contest.sql); hasil kontes yang sudah selesai tetap ada
+  if to_regprocedure('public._contest_reset(uuid)') is not null then execute 'select public._contest_reset($1)' using p_user; end if;
   delete from public.deliveries where user_id = p_user and claimed_at is null;
   -- id ular dimulai lagi dari 1 setelah reset, jadi showcase lama tidak berlaku lagi
   update public.profiles set showcase = '{}' where id = p_user;

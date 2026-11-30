@@ -14,7 +14,10 @@ const MAX_RETRY = 4;
  *                         marketList(uid, data, oldRev, rank, {snake, price, value, name, code, lbl}) -> id listing | null (save berubah),
  *                         studPeek(uid, listingId) -> {id, sp, fee, owner, left, snake} (jantan asli dari save pemilik),
  *                         studList(uid, data, oldRev, rank, {snake, fee, value, name, code}) -> id penawaran | null (save berubah),
- *                         studBook(uid, data, oldRev, rank, {lid, fee, f}) -> true | null (save berubah) }
+ *                         studBook(uid, data, oldRev, rank, {lid, fee, f}) -> true | null (save berubah),
+ *                         contestPeek(uid, contestId) -> {cid, kind, sp, tr, lb, e} (kontes yang masih berjalan),
+ *                         contestEnter(uid, data, oldRev, rank, entry) -> true | null (save berubah),
+ *                         contestCancel(uid, data, oldRev, rank, contestId) -> true | null (save berubah) }
  * @returns {Promise<object>} { state, rev, head?, toast? }  (melempar Error(kode) kalau gagal)
  */
 export async function handle(body, uid, db) {
@@ -27,6 +30,7 @@ async function run(body, uid, db) {
   if (!action || typeof action !== 'object' || typeof action.type !== 'string') throw new Error('bad_action');
   // Data pejantan sewaan hanya boleh berasal dari database (diisi di bawah), bukan dari browser.
   delete action.studData;
+  delete action.ctData;     // v67: tema kontes juga hanya dari database
   if (action.type === 'reset') {
     // Mulai ulang akun hanya kalau pemain mengetik RESET.
     if (action.confirm !== 'RESET') throw new Error('confirm_mismatch');
@@ -47,9 +51,11 @@ async function run(body, uid, db) {
         // save yang belum menjalankan perbaikan inbreeding v31 juga disimpan ulang sekali
         const inbOk = !!(row.data.fx && row.data.fx.inb);
         // leopard gecko tanpa nilai sifat line-bred (save sebelum v42, termasuk susunan lama v41) diberi nilai awal sekali, lalu disimpan
-        if (C.marketOk() && row.rank && inbOk && C.lbOk()) return { state: row.data, rev: row.rev };
+        // v67: hewan tanpa nilai kualitas (Corak/Warna/Bentuk) juga diberi nilai awal sekali
+        if (C.marketOk() && row.rank && inbOk && C.lbOk() && C.qOk()) return { state: row.data, rev: row.rev };
         C.ensureMarket();
         C.addLb();
+        C.addQ();
         if (!inbOk) { C.repairInb(); row.data.fx = Object.assign(row.data.fx || {}, { inb: 1 }); }
         row.data.rev = row.rev + 1;
         if (await db.update(uid, row.data, row.rev, C.rankStats(row.data))) return { state: row.data, rev: row.data.rev };
@@ -73,6 +79,11 @@ async function run(body, uid, db) {
       if (!db.studPeek) throw new Error('bad_action');
       action.studData = await db.studPeek(uid, Number(action.lid));
     }
+    if (action.type === 'contest_enter') {
+      // Kontes (v67): baca tema kontes yang masih berjalan (melempar ct_closed / ct_not_found)
+      if (!db.contestPeek) throw new Error('bad_action');
+      action.ctData = await db.contestPeek(uid, Number(action.cid));
+    }
     const result = C.applyAction(state, action);   // melempar Error(kode) kalau aksi tidak sah
     state.rev = row.rev + 1;
     if (result.market) {
@@ -93,6 +104,18 @@ async function run(body, uid, db) {
       // Sewa pejantan: save penyewa + hitungan sewa + uang ke pemilik dalam satu transaksi database
       if (!db.studBook) throw new Error('bad_action');
       if (await db.studBook(uid, state, row.rev, C.rankStats(state), result.studBook)) return { state, rev: state.rev, toast: result.toast || null, quests: result.quests || null };
+      continue;
+    }
+    if (result.contest) {
+      // Kontes: save (kunci hewan) + pendaftaran disimpan dalam satu transaksi database
+      if (!db.contestEnter) throw new Error('bad_action');
+      if (await db.contestEnter(uid, state, row.rev, C.rankStats(state), result.contest)) return { state, rev: state.rev, toast: result.toast || null };
+      continue;
+    }
+    if (result.contestCancel) {
+      // Batalkan pendaftaran kontes: save (kunci hewan lepas) + hapus pendaftaran dalam satu transaksi database
+      if (!db.contestCancel) throw new Error('bad_action');
+      if (await db.contestCancel(uid, state, row.rev, C.rankStats(state), result.contestCancel.cid)) return { state, rev: state.rev, toast: result.toast || null };
       continue;
     }
     if (await db.update(uid, state, row.rev, C.rankStats(state))) return { state, rev: state.rev, head: result.head || null, toast: result.toast || null, quests: result.quests || null };

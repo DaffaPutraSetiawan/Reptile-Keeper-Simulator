@@ -71,6 +71,14 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 - **Teman, chat & trading**: tambah teman lewat username, chat real-time & global chat (bisa membalas pesan tertentu dengan tombol ↩: kutipan disimpan bersama balasan, klik kutipan untuk melompat ke pesan asli, kutipan pesan yang dihapus admin atau milik akun yang dihapus jadi "pesan dihapus"), profil dengan etalase, dan tukar hewan/uang dengan sistem escrow yang dijalankan server. Menu trade menampilkan ID hewan, dan setiap tawaran maupun penerimaan trade punya langkah konfirmasi dengan peringatan (nilai timpang, hadiah, hewan terakhir satu spesies, kapasitas rak penuh, uang besar). Riwayat pemilik hewan (origin keeper) ikut tercatat.
 - **Pasar Pemain** (di tab Pasar): jual hewan ke pemain lain dengan harga pas, tanpa biaya. Harga minimal 50% dari nilai hewan (dicek server), tanpa batas atas, dan tidak ada batas jumlah jualan. Jualan tayang 14 hari; kalau tidak laku atau dibatalkan, hewannya kembali otomatis. Pembeli bisa menyaring spesies, kelamin, gen (termasuk het), rentang harga, dan hewan dewasa, lalu mengurutkan berdasarkan terbaru, termurah, segera berakhir, atau nilai. Setiap jualan menampilkan ID, het, penjual + level reputasi, sisa waktu, dan **riwayat harga** 30 hari untuk morph & kelamin yang sama: **median** (harga tengah), **rentang tengah** (harga yang paling sering terjadi, yaitu kuartil 25%–75%; seperempat termurah & termahal tidak dihitung, tampil mulai 5 penjualan), dan **penjualan termahal**. Sebelum membeli ada konfirmasi "Yakin beli?" (dengan peringatan kalau rak jadi penuh). Saat memasang jualan, kolom harga dibiarkan kosong supaya penjual menentukan harganya sendiri (harga minimum dan riwayat harga tampil sebagai panduan). Bagian **Jualan saya** berisi jualan aktif dan riwayatnya.
 - **Sewa pejantan** (di tab Pasar → 🧬 Pejantan): tawarkan jantan dewasa untuk disewa pemain lain dengan biaya per kawin (minimal 50% nilai jantan, tanpa batas atas). Satu penawaran bisa disewa sampai 5 kali tanpa batas waktu; jantan tetap di koleksi pemilik dan tetap bisa dikawinkan sendiri. Penyewa memilih betinanya, melihat peluang anak & peringatan kawin sedarah, lalu membayar di muka (tidak kembali kalau gagal ovulasi). Anaknya milik penyewa, silsilahnya mencatat jantan & pemiliknya. Uang sewa masuk ke pemilik lewat kiriman.
+- **Kontes mingguan (v67)** (tab 🏆 Kontes): tiap minggu ada 4 kontes bersamaan (2 Kontes Morph + 2 Kontes Line-bred, beda spesies), berganti tiap Senin 00.00 WIB. Tema bergiliran otomatis dari ±40 tema (antrean admin didahulukan, tema 6 minggu terakhir dilewati). Daftarkan 1 hewan per kontes; yang dikirim salinan datanya dan skornya dikunci saat mendaftar.
+  - **Kontes Morph** (100 poin): Corak 30, Warna 30, Bentuk 15, silsilah bersih 10 (inbreeding 0% penuh, 25% separuh, 50%+ nol), hasil breeding sendiri 10, umur 5. Gen tema hanya syarat ikut
+  - **Kontes Line-bred**: peringkat dari satu sifat line-bred (ada tema yang makin rendah makin bagus, mis. Gecko Bold); kalau seri dipakai kartu Kontes Morph. Hasil hanya menampilkan tingkat sifat, bukan angkanya
+  - Selama kontes berjalan hanya daftar pendaftar yang terlihat. Peringkat & rincian poin diumumkan setelah ditutup; pemenang 3 minggu terakhir tampil di tab Kontes
+  - Hewan yang terdaftar dikunci (tidak bisa di-trade, dijual, diiklankan, atau dikirim ke pesanan) sampai kontes berakhir, kecuali pendaftarannya dibatalkan atau diganti. Kalau hewannya mati, pendaftarannya gugur. Satu hewan hanya bisa terdaftar sekali per kontes
+  - Hadiah otomatis ke save: juara 1 $5,000 +5 reputasi, juara 2 $3,000 +3, juara 3 $1,000 +2, peserta lain +1 reputasi
+  - Admin (tab Admin → 🏆 Kontes): ganti tema minggu ini (selama belum ada peserta), antrean tema per minggu, tambah tema (morph dari Morph Dex atau sifat line-bred), matikan/aktifkan tema
+- **Nilai kualitas (v67)**: setiap hewan semua spesies punya Corak, Warna, dan Bentuk (0–100, tampil ★1–5 setelah umur 6–12 bulan; axolotl langsung). Diturunkan seperti sifat line-bred (rata-rata kedua induk ± acak SD 6), mulai ★1 untuk hewan toko & hewan lama, tidak memengaruhi harga & gambar, dipakai di Kontes Morph
 - **Reputasi breeder**: setiap pesanan yang dipenuhi memberi ⭐ +1 reputasi (uang tetap dibayar). Reputasi & level tampil di profil setiap pemain, di bawah namanya. Level naik di 10, 30, 60, 100 … reputasi (kebutuhan tiap level bertambah 10). Mulai level 2 datang **pembeli besar**: pesanan 2 hewan berbeda yang dikirim sekaligus, dibayar hadiah atau 250% nilai kedua hewan, dan memberi ⭐ +3. Maksimal 3 pesanan biasa + 1 pesanan pembeli besar.
 - **Papan peringkat global** (di tab Global): kekayaan, Morph Dex, hewan termahal (per spesies), breeder produktif, pesanan, dan reputasi. Ada top 50, posisi kamu, dan filter teman saja.
 - **Moderasi chat global**: pemain bisa melaporkan pesan (spam, kasar, penipuan trade, lainnya). Kata kasar otomatis disensor jadi ★★★ dan pesan yang sama tidak bisa dikirim lebih dari 3× dalam 5 menit. Admin bisa menghapus pesan dan membisukan pemain di chat global (1 jam, 24 jam, 7 hari, atau selamanya, dengan alasan yang terlihat oleh pemain).
@@ -97,12 +105,13 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `supabase/moderation.sql` | Moderasi chat global (laporan, bisu, sensor kata), log & ringkasan admin |
 | `supabase/market.sql` | Pasar Pemain: jualan harga pas, escrow, beli/batal, riwayat harga |
 | `supabase/stud.sql` | Sewa pejantan: penawaran, sewa atomik, uang ke pemilik, riwayat penyewa |
+| `supabase/contest.sql` | Kontes mingguan: tema, pergantian minggu, pendaftaran, hadiah, menu admin |
 | `scripts/sync-core.sh` | Menyalin `core.js` ke Edge Function |
 | `scripts/sim-economy.cjs` | Simulasi ekonomi: bot memainkan ratusan game untuk menguji keseimbangan harga |
 | `assets/` | Logo, favicon, dan ikon aplikasi |
 | `SETUP-SUPABASE.md` | Panduan menyiapkan login, database, Storage, dan Edge Function |
 
-Urutan menjalankan SQL di Supabase: `schema.sql` → `social.sql` → `bugs.sql` → `leaderboard.sql` → `moderation.sql` → `market.sql` → `stud.sql`, lalu deploy Edge Function `game`.
+Urutan menjalankan SQL di Supabase: `schema.sql` → `social.sql` → `bugs.sql` → `leaderboard.sql` → `moderation.sql` → `market.sql` → `stud.sql` → `contest.sql`, lalu deploy Edge Function `game`.
 
 ## Rencana
 
@@ -122,12 +131,14 @@ Sudah selesai:
 - [x] Reputasi breeder & pembeli besar
 - [x] Planner breeding & alat koleksi (filter, urutkan, aksi sekaligus)
 - [x] Pasar Pemain (jual-beli antarpemain, harga pas, riwayat harga)
+- [x] Kontes mingguan & nilai kualitas hewan (v67)
 
 Berikutnya:
 
 - [ ] Achievement & gelar di profil
 - [ ] Peringkat musiman
-- [ ] Event berkala & kompetisi morph
+- [x] Kompetisi morph: kontes mingguan (v67)
+- [ ] Event berkala lain (target breeding, kontes kecantikan dengan suara pemain)
 - [x] Sifat line-bred (poligenik) untuk leopard gecko: 7 nilai (warna, bintik, pola), pewarisan, label & harga
 - [x] Sifat line-bred di breeding planner (tampilan induk saja, pemain menebak)
 - [x] Sifat line-bred tampil di Pasar Pemain & trade (label, tabel sifat, pencarian, riwayat harga per label)
