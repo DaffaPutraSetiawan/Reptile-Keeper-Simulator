@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:68,date:'2026-11-30'};
+const VERSION={v:69,date:'2026-12-01'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -910,6 +910,28 @@ function checkQuests(){if(!S.quest||!Array.isArray(S.quest.d))S.quest={d:[]};con
   S.quest.d.push(q.k);S.money+=q.r;log('l_quest',{q:q.k,v:money(q.r)},'star');done.push(q.k)}
  return done}
 
+/* ========= MISI MINGGUAN (v69) =========
+   3 misi tetap, sama untuk semua pemain, direset tiap minggu waktu nyata (Senin 00.00 WIB, sama seperti kontes):
+    pair   = 30 perkawinan yang bertahan sampai "Lanjut bulan" (dihitung saat ovulasi dicek, termasuk pejantan sewaan;
+             pasangkan lalu batalkan tidak dihitung) — mudah
+    clutch = 30 clutch yang menetas dengan minimal 1 bayi hidup (semua spesies sama, jadi axolotl tidak lebih mudah) — sedang
+    order  = 6 pesanan dipenuhi (pesanan pembeli besar dihitung 2) — sulit
+   Target dari simulasi bot (60 game × 600 bulan): breeder kecil butuh ±50 bulan game untuk 30 kawin, ±90 untuk 30 clutch,
+   ±90–100 untuk 6 pesanan; pesanan paling lambat untuk semua gaya bermain (±6–7 per 100 bulan).
+   Hadiah masuk otomatis sekali per minggu saat target tercapai; bonus reputasi kalau ketiganya selesai.
+   Minggu dihitung dari jam server (Edge Function). S.wq = {w: nomor minggu, p: {order, pair, clutch}, d: [misi selesai, 'all']} */
+const WQ=[{k:'pair',n:30,m:1000,r:1},{k:'clutch',n:30,m:2000,r:2},{k:'order',n:6,m:3000,r:3}],WQ_BONUS=2;
+const WQ_DAY=864e5,WQ_TZ=7*36e5;
+const wqWeek=ms=>Math.floor((Math.floor(((ms==null?Date.now():ms)+WQ_TZ)/WQ_DAY)-4)/7);   // minggu ke-0 mulai Senin 5 Jan 1970 00.00 WIB
+const wqEnds=w=>((w+1)*7+4)*WQ_DAY-WQ_TZ;                                                   // ms saat minggu w berakhir
+function wqSync(){const w=wqWeek();let q=S.wq;if(!q||typeof q!=='object'||q.w!==w)q=S.wq={w,p:{},d:[]};
+ if(!q.p||typeof q.p!=='object'||Array.isArray(q.p))q.p={};if(!Array.isArray(q.d))q.d=[];return q}
+function wqAdd(k,n){const q=wqSync();q.p[k]=(q.p[k]||0)+n}
+function checkWeekly(){const q=wqSync(),done=[];
+ for(const m of WQ){if(q.d.includes(m.k)||(q.p[m.k]||0)<m.n)continue;q.d.push(m.k);S.money+=m.m;addRep(m.r);log('l_wq',{q:m.k,v:money(m.m),r:m.r},'star');done.push('w_'+m.k)}
+ if(!q.d.includes('all')&&WQ.every(m=>q.d.includes(m.k))){q.d.push('all');addRep(WQ_BONUS);log('l_wq_all',{r:WQ_BONUS},'star');done.push('w_all')}
+ return done}
+
 /* ========= PAPAN PERINGKAT ========= */
 // Angka peringkat pemain, dihitung server setiap kali save disimpan (tidak bisa dipalsukan dari browser).
 //  nw = kekayaan (uang + nilai semua hewan) · dex = jumlah morph di Morph Dex · hatched = total bayi menetas
@@ -1026,6 +1048,7 @@ function advance(){
    if(sex==='F')nf++;else nm++;
    if(dexAdd(tr,sp))newNames.push(nameOf(tr,null,sp));born++;}
   S.stats.hatched+=born;{const p=ps();p.hs[sp]=(p.hs[sp]||0)+born;p.dead+=dead}
+  if(born>0)wqAdd('clutch',1);   // v69: misi mingguan
   if(brood&&brood.items.length){S.broods.push(brood);log('l_brood',{dam:c.damLabel.split(' ')[0],sire:c.sireLabel.split(' ')[0],born,dead,nm,nf,k:P.brood},'star');head.push(['h_brood',{n:born,k:P.brood}])}
   else{log('l_hatch',{dam:c.damLabel.split(' ')[0],sire:c.sireLabel.split(' ')[0],born,dead,nm,nf},'good');head.push(['h_born',{n:born}])}
   newNames.forEach(n=>{log('l_newmorph',{n},'star');head.push(['h_new',{n}])});
@@ -1047,7 +1070,7 @@ function advance(){
   if(no<tot&&f.w>=P.minLayW)f.gravid={sire:m,layIn:1,no:no+1,tot,inb:F};   // F ikut ke clutch berikutnya
   else{f.gravid=null;if(no<tot)log('l_season_light',{c:code(f),n:no},'info');else if(tot>1)log('l_season_end',{c:code(f),n:tot,r:P.recover},'info')}}
  // 3. ovulasi dari perkawinan bulan lalu
- for(const f of S.snakes){if(!f.pairedWith)continue;const P=SPECIES[spOf(f)];
+ for(const f of S.snakes){if(!f.pairedWith)continue;const P=SPECIES[spOf(f)];wqAdd('pair',1);   // v69: misi mingguan
   if(f.stud){   // v58: pejantan sewaan milik pemain lain (salinan datanya disimpan saat menyewa)
    const sm=f.stud.sire,mc=f.stud.c+' ('+f.stud.o+')';
    if(sm&&R()<P.ovul*(1-inbOf(f))){f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};log('l_ovul',{f:code(f),m:mc,n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
@@ -1202,7 +1225,7 @@ const ACTIONS={
   const s=noCt(mustSnake(a.sid));
   if(!matches(o).includes(s))fail('order_mismatch');
   const pay=orderPay(o,s);S.money+=pay;psSale('order',s,pay);S.stats.sold++;S.stats.earned+=pay;S.stats.orders=(S.stats.orders||0)+1;log('l_fulfill',{c:code(s),n:displayName(s),bi:o.bi,b:o.buyer,r:money(pay),rp:REP_ORDER},'star');
-  removeSnake(s);S.orders=S.orders.filter(x=>x!==o);addRep(REP_ORDER);return{}},
+  removeSnake(s);S.orders=S.orders.filter(x=>x!==o);addRep(REP_ORDER);wqAdd('order',1);return{}},
 };
 // Pembeli besar: a.sids = [id hewan untuk permintaan 1, id hewan untuk permintaan 2], dikirim sekaligus.
 function bigFulfill(o,a){const ids=Array.isArray(a.sids)?a.sids:[];if(ids.length!==2)fail('order_mismatch');
@@ -1210,15 +1233,15 @@ function bigFulfill(o,a){const ids=Array.isArray(a.sids)?a.sids:[];if(ids.length
  o.items.forEach((x,i)=>{if(!matches(x).includes(list[i]))fail('order_mismatch')});
  const pay=bigPay(o,list);S.money+=pay;{const tv=list.reduce((a,x)=>a+value(x),0)||1;psCh('big',2,0);list.forEach(x=>{psMorph(x,pay*value(x)/tv);ps().ch.big.v+=Math.round(pay*value(x)/tv)})}S.stats.sold+=2;S.stats.earned+=pay;S.stats.orders=(S.stats.orders||0)+1;S.stats.big=(S.stats.big||0)+1;
  log('l_fulfill_big',{c:list.map(code).join(' + '),bi:o.bi,r:money(pay),rp:REP_BIG},'star');
- list.forEach(removeSnake);S.orders=S.orders.filter(x=>x!==o);addRep(REP_BIG);return{}}
+ list.forEach(removeSnake);S.orders=S.orders.filter(x=>x!==o);addRep(REP_BIG);wqAdd('order',2);return{}}   // v69: pembeli besar dihitung 2
 // Jalankan satu aksi pada state (state diubah langsung). Melempar Error(kode) kalau tidak sah.
 function applyAction(state,a){
  if(!a||typeof a!=='object'||typeof a.type!=='string'||!Object.prototype.hasOwnProperty.call(ACTIONS,a.type))fail('bad_action');
  S=state;if(!Array.isArray(S.broods))S.broods=[];if(typeof S.rep!=='number')S.rep=(S.stats&&S.stats.orders)||0;   // save lama: reputasi = pesanan yang sudah dipenuhi
- syncDex();syncProjects();trimLog();ensureMarket();ps();addLb();addQ();ctUnlock(null);
+ syncDex();syncProjects();trimLog();ensureMarket();ps();addLb();addQ();ctUnlock(null);wqSync();
  if(!S.fx||!S.fx.inb){repairInb();S.fx=Object.assign(S.fx||{},{inb:1})}
  const res=ACTIONS[a.type](a)||{};
- const q=checkQuests();if(q.length)res.quests=q;
+ const q=checkQuests().concat(checkWeekly());if(q.length)res.quests=q;   // v69: misi mingguan selesai = 'w_order' / 'w_pair' / 'w_clutch' / 'w_all'
  return res;
 }
 function isState(x){return !!(x&&typeof x==='object'&&Array.isArray(x.snakes)&&typeof x.turn==='number'&&typeof x.money==='number')}
@@ -1238,7 +1261,7 @@ root.MorphCore={
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
  LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_REP_JOIN,CT_LB,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
- QUESTS,checkQuests,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
+ QUESTS,checkQuests,WQ,WQ_BONUS,wqWeek,wqEnds,wqSync,checkWeekly,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
  newGame,advance,applyAction,syncDex,isState,ACTION_TYPES:Object.keys(ACTIONS)
 };
 })(typeof globalThis!=='undefined'?globalThis:this);

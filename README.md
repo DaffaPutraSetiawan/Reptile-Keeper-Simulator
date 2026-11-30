@@ -125,6 +125,7 @@ Sudah selesai:
 - [x] Mode online server-authoritative (breeding & ekonomi dihitung server)
 - [x] Batas kecepatan aksi per akun: 60/menit, 1.000/jam, 5.000/hari (v68)
 - [x] Medali kontes 🥇🥈🥉 di profil pemain (v68)
+- [x] Misi mingguan: kawinkan 30 pasangan, tetaskan 30 clutch, penuhi 6 pesanan, reset tiap Senin (v69)
 - [x] Kartu **Bagikan hewan** (gambar 1080×1080 untuk WhatsApp/Instagram/Discord) (v68 web)
 - [x] Verifikasi keamanan Cloudflare Turnstile di form Masuk, Daftar & Lupa password (v68 web)
 - [x] Spesies baru: leopard gecko, axolotl & kura-kura brazil (v60)

@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69,d:'2026-12-01',
+  id:['Baru: <b>🗓️ Misi mingguan</b> di panel samping, sama untuk semua pemain dan direset tiap Senin 00.00 WIB:<br>• Kawinkan 30 pasangan: $1,000 + 1 reputasi (dihitung saat Lanjut bulan; pasangan yang dibatalkan tidak dihitung)<br>• Tetaskan 30 clutch: $2,000 + 2 reputasi (clutch dengan minimal 1 bayi hidup, semua spesies)<br>• Penuhi 6 pesanan: $3,000 + 3 reputasi (pesanan pembeli besar dihitung 2)<br>Selesaikan ketiganya untuk bonus +2 reputasi. Hadiah masuk otomatis.'],
+  en:['New: <b>🗓️ Weekly missions</b> in the side panel, the same for every player and reset every Monday 00:00 WIB:<br>• Pair 30 couples: $1,000 + 1 reputation (counted when you move to the next month; cancelled pairings don’t count)<br>• Hatch 30 clutches: $2,000 + 2 reputation (clutches with at least 1 live baby, any species)<br>• Fill 6 orders: $3,000 + 3 reputation (big buyer orders count as 2)<br>Finish all three for a +2 reputation bonus. Rewards are added automatically.']},
  {v:68.3,d:'2026-12-01',label:'v68 (web)',
   id:['Baru: <b>📤 Bagikan hewan</b> di detail hewan. Kartu gambar berisi foto hewan, nama morph, het, sifat line-bred, bintang kualitas, nilai, umur, nama breeder + medali kontes, dan link morphlab.my.id. Di HP bisa langsung dibagikan ke WhatsApp, Instagram, atau Discord; di komputer bisa diunduh sebagai gambar.'],
   en:['New: <b>📤 Share animal</b> in the animal details. An image card with the animal’s picture, morph name, hets, line-bred traits, quality stars, value, age, breeder name + contest medals, and the morphlab.my.id link. On phones you can share it straight to WhatsApp, Instagram, or Discord; on computers you can download it as an image.']},

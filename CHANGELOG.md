@@ -6,6 +6,17 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (2026-12-01)
+**Misi mingguan**
+- `core.js`: 3 misi tetap untuk semua pemain (`WQ`), direset tiap Senin 00.00 WIB (`wqWeek`, sama dengan minggu kontes). Progres di `S.wq = {w, p, d}`:
+  - `pair` 30: perkawinan yang bertahan sampai Lanjut bulan (dihitung di langkah ovulasi `advance`, termasuk pejantan sewaan; pasangkan lalu batalkan tidak dihitung). $1,000 + 1 reputasi.
+  - `clutch` 30: clutch yang menetas dengan minimal 1 bayi hidup. $2,000 + 2 reputasi.
+  - `order` 6: pesanan dipenuhi, pembeli besar dihitung 2. $3,000 + 3 reputasi.
+  - Bonus selesai semua +2 reputasi. Hadiah otomatis sekali per minggu (`checkWeekly`), catatan `l_wq` / `l_wq_all`, dikirim lewat `quests` (`w_pair`, `w_clutch`, `w_order`, `w_all`).
+  - Target dari simulasi bot (60 game × 600 bulan): breeder kecil ±50 bulan game untuk 30 kawin, ±90 untuk 30 clutch, ±90–100 untuk 6 pesanan.
+- Web: panel 🗓️ Misi mingguan di atas Misi pemula (progres, hadiah, sisa waktu, bonus), notifikasi, poin di Panduan → Cara bermain (ID & EN).
+- Edge Function `game` v69 (hanya `core.js` berubah). Tanpa perubahan database.
+
 ## v68 (web) (2026-12-01) · kartu bagikan
 - Kartu **Bagikan hewan** (`Share`): tombol 📤 di detail hewan membuat PNG 1080×1080 di browser (canvas): logo, spesies & kode, gambar hewan, kelamin + nama (nama panggilan + nama morph), het (maks. 2 baris), chip label line-bred, bintang kualitas (kalau sudah terlihat), nilai · umur · berat, breeder + medali kontes (`get_profile`), dan `morphlab.my.id`. Gambar hewan mengecil kalau teksnya panjang. Warna kartu tetap (tidak ikut tema).
 - Bagikan lewat Web Share API (file) di perangkat yang mendukung, unduh PNG, atau salin link. Teks `sh_*` (ID & EN).
