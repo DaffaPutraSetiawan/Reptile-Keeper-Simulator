@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morph Lab — Exotic Breeder Sim</title>
+<meta name="description" content="Game simulasi breeding reptil & amfibi gratis di browser: ball python, leopard gecko, axolotl, kura-kura brazil & corn snake dengan genetika morph seperti dunia nyata, kontes mingguan, dan trading dengan pemain lain.">
+<link rel="canonical" href="https://morphlab.my.id/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Morph Lab">
+<meta property="og:url" content="https://morphlab.my.id/">
+<meta property="og:title" content="Morph Lab — Exotic Breeder Sim">
+<meta property="og:description" content="Breeding reptil & amfibi dengan genetika sungguhan. Gratis, main langsung di browser.">
+<meta property="og:image" content="https://morphlab.my.id/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morph Lab — game simulasi breeding reptil">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13120e">
 <script>try{var _t=localStorage.getItem('morphlab_theme');if(_t&&_t!=='terra')document.documentElement.setAttribute('data-theme',_t)}catch(e){}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -214,6 +229,28 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .gate{padding:26px}.gate h2{font-size:26px}
 .gate-logo{display:block;width:min(340px,78%);height:auto;margin:2px auto 20px}
 .gate-f{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px;color:var(--prose)}
+/* v67 (web): halaman depan untuk pengunjung yang belum masuk */
+.gated main:has(.lp){max-width:1080px}
+.lp{display:grid;gap:18px}.lp h2{font-size:22px;margin:0 0 12px}
+.lp-hero{text-align:center;padding:30px 26px 26px}.lp-hero .gate-logo{margin:0 auto 18px}
+.lp-hero h1{font-family:Fraunces,serif;font-size:clamp(26px,4.2vw,40px);line-height:1.15;margin:0 auto 12px;max-width:22ch}
+.lp-hero .sub{max-width:62ch;margin:0 auto 18px;font-size:15.5px;color:var(--prose)}
+.lp-hero .actions{justify-content:center}.lp-hero .actions button{font-size:15px;padding:10px 20px}
+.lp-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 0}
+.lp-chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}.lp-chips b{color:var(--text)}
+.lp-gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lp-gal figure{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px;text-align:center}
+.lp-gal img{width:100%;height:auto;display:block;border-radius:8px;background:linear-gradient(var(--img1),var(--img2))}
+.lp-gal figcaption{font-size:13px;margin-top:6px;line-height:1.3}.lp-gal figcaption span{display:block;color:var(--mut);font-size:12px}
+.lp-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lp-feat>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lp-feat h3{margin:0 0 6px;font-size:16px}.lp-feat p{margin:0;color:var(--prose);font-size:14px;line-height:1.5}
+.lp-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:lp}
+.lp-steps li{counter-increment:lp;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--prose);font-size:14px;line-height:1.5}
+.lp-steps li::before{content:counter(lp);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onacc);font-weight:700;margin-bottom:8px}
+.lp-steps b{display:block;color:var(--text);margin-bottom:2px}
+.lp-end{text-align:center;padding:24px}.lp-end .actions{justify-content:center}.lp-end p{margin:0 0 14px;color:var(--prose)}
+@media(max-width:760px){.lp-gal{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-gal figure:last-child{grid-column:1/-1;max-width:50%;justify-self:center}.lp-feat,.lp-steps{grid-template-columns:minmax(0,1fr)}.lp-hero{padding:22px 16px}}
 .gchat .chatlog{max-height:460px;min-height:300px}.bub .gname{display:flex;align-items:center;gap:6px}.gacts{margin-left:auto;display:inline-flex;gap:2px}
 .gact{background:none;border:0;padding:0 4px;font-size:12px;line-height:1.4;color:var(--mut);cursor:pointer;opacity:.55;border-radius:6px}.gact:hover{opacity:1;background:var(--hover)}.gact.done{cursor:default;opacity:.7}
 .bub:hover .gact{opacity:.9}
@@ -671,6 +708,16 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  gate_title:'Selamat datang di Morph Lab',gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase());return `Simulasi breeding hewan eksotis (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) dengan genetika morph seperti dunia nyata. Masuk atau buat akun gratis untuk mulai main.`},
  gate_f1:()=>`🧬 ${SPECIES_LIST.length} spesies, ${SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0)} gen asli (resesif, co-dominan, dominan, kompleks BEL) + sifat line-bred`,gate_f2:'🥚 Kawinkan kapan saja, ovulasi, inkubasi, dan het yang harus dibuktikan',
  gate_f3:'🤝 Tambah teman, chat, dan trading hewan dengan escrow',gate_f4:'🌐 Progres disimpan & dihitung di server, main dari perangkat mana pun',
+ lp_h1:'Breeding reptil & amfibi dengan genetika sungguhan',lp_note:'Gratis · main langsung di browser HP atau komputer · butuh email untuk mendaftar',
+ lp_c_sp:'spesies',lp_c_gene:'gen asli',lp_c_ct:'Kontes tiap minggu',lp_c_free:'Gratis',lp_gal_h:'Hasil breeding di Morph Lab',lp_feat_h:'Kenapa seru?',
+ lp_f1_h:'🧬 Genetika seperti dunia nyata',lp_f1:'Gen resesif, co-dominan, dominan, dan sifat line-bred. Hewan het tampak normal, jadi kamu harus membuktikannya lewat anaknya. Tabel peluang dan planner breeding membantu merencanakan morph incaranmu.',
+ lp_f2_h:'🏆 Kontes mingguan',lp_f2:'Tiap Senin ada 4 kontes baru dengan hadiah uang dan reputasi. Naikkan bintang kualitas hewanmu dari generasi ke generasi untuk jadi juara.',
+ lp_f3_h:'🤝 Main bareng pemain lain',lp_f3:'Tambah teman, chat, dan tukar hewan lewat trade yang dijaga server. Jual di Pasar Pemain, sewa pejantan, dan bersaing di papan peringkat.',
+ lp_f4_h:'📱 Main di mana saja',lp_f4:'Save tersimpan dan dihitung di server, jadi aman dari kecurangan dan bisa dilanjutkan dari HP atau komputer mana pun.',
+ lp_steps_h:'Cara mainnya',lp_s1_h:'Kawinkan',lp_s1:'Mulai dengan sepasang ball python dan $5,000. Pasangkan, lihat peluang morph anaknya, lalu lanjut bulan.',
+ lp_s2_h:'Tetaskan & pilih',lp_s2:'Atur suhu inkubator, tetaskan telurnya, dan simpan bayi terbaik untuk generasi berikutnya.',
+ lp_s3_h:'Jual & kembangkan',lp_s3:'Penuhi pesanan pembeli, jual ke pemain lain, beli spesies baru, dan lengkapi Morph Dex-mu.',
+ lp_end_h:'Siap menetaskan morph pertamamu?',lp_end:'Daftar gratis dan mulai dengan pasangan ball python pertamamu.',
  gate_login:'Masuk',gate_signup:'Daftar gratis',gate_loading:'Memuat game dari server…',gate_note:'Butuh email untuk mendaftar.',
  gate_down_h:'Server tidak bisa dihubungi',gate_down:'Game ini butuh koneksi ke server. Periksa internet atau matikan pemblokir iklan untuk situs ini, lalu muat ulang halaman.',
  gate_err_h:'Gagal memuat game',gate_retry:'Coba lagi',gate_reload:'Muat ulang halaman',
@@ -1060,6 +1107,16 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  gate_title:'Welcome to Morph Lab',gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase()+'s');return `An exotic animal breeding sim (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) with real-world morph genetics. Log in or create a free account to start playing.`},
  gate_f1:()=>`🧬 ${SPECIES_LIST.length} species, ${SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0)} real genes (recessive, co-dominant, dominant, BEL complex) + line-bred traits`,gate_f2:'🥚 Breed any time, ovulation, incubation, and hets you have to prove',
  gate_f3:'🤝 Add friends, chat, and trade animals with escrow',gate_f4:'🌐 Progress is saved & calculated on the server, play from any device',
+ lp_h1:'Breed reptiles & amphibians with real genetics',lp_note:'Free · play right in your phone or computer browser · an email is required to sign up',
+ lp_c_sp:'species',lp_c_gene:'real genes',lp_c_ct:'Weekly contests',lp_c_free:'Free',lp_gal_h:'Bred in Morph Lab',lp_feat_h:'Why it’s fun',
+ lp_f1_h:'🧬 Real-world genetics',lp_f1:'Recessive, co-dominant, and dominant genes plus line-bred traits. Hets look normal, so you have to prove them through their babies. Odds tables and a breeding planner help you plan the morphs you want.',
+ lp_f2_h:'🏆 Weekly contests',lp_f2:'Every Monday brings 4 new contests with cash and reputation prizes. Raise your animals’ quality stars generation after generation to become a champion.',
+ lp_f3_h:'🤝 Play with others',lp_f3:'Add friends, chat, and swap animals through server-protected trades. Sell on the Player Market, rent studs, and compete on the leaderboards.',
+ lp_f4_h:'📱 Play anywhere',lp_f4:'Your save is stored and calculated on the server, so it’s cheat-proof and you can continue from any phone or computer.',
+ lp_steps_h:'How it works',lp_s1_h:'Pair',lp_s1:'Start with a pair of ball pythons and $5,000. Pair them, check the babies’ morph odds, then move to the next month.',
+ lp_s2_h:'Hatch & pick',lp_s2:'Set the incubator temperature, hatch the eggs, and keep the best babies for the next generation.',
+ lp_s3_h:'Sell & grow',lp_s3:'Fill buyer orders, sell to other players, buy new species, and complete your Morph Dex.',
+ lp_end_h:'Ready to hatch your first morph?',lp_end:'Sign up free and start with your first pair of ball pythons.',
  gate_login:'Log in',gate_signup:'Sign up free',gate_loading:'Loading your game from the server…',gate_note:'An email address is required to sign up.',
  gate_down_h:'Can’t reach the server',gate_down:'This game needs a connection to the server. Check your internet or turn off ad blockers for this site, then reload the page.',
  gate_err_h:'Couldn’t load the game',gate_retry:'Try again',gate_reload:'Reload page',
@@ -1820,9 +1877,21 @@ function vGate(){
  if(st==='off'||st==='nolib')return `<div class="gate panel"><h2>${t('gate_down_h')}</h2><p class="sub">${t('gate_down')}</p><div class="actions"><button class="pri" data-act="gate_reload">${t('gate_reload')}</button></div></div>`;
  if(st==='checking'||(Cloud.user&&st==='sync'))return `<div class="gate panel"><p class="sub" style="margin:0">⏳ ${t('gate_loading')}</p></div>`;
  if(Cloud.user&&st==='error')return `<div class="gate panel"><h2>${t('gate_err_h')}</h2><p class="warn">${esc(errText(Cloud.err))}</p><div class="actions"><button class="pri" data-act="gate_retry">${t('gate_retry')}</button><button class="ghost" data-act="logout">${t('ac_logout')}</button></div></div>`;
- return `<div class="gate panel"><img class="gate-logo" src="${logoSrc(true)}" width="968" height="704" alt="Morph Lab — Exotic Breeder Sim"><h2>${t('gate_title')}</h2><p class="sub">${t('gate_sub')}</p>
- <ul class="gate-f">${[1,2,3,4].map(i=>`<li>${t('gate_f'+i)}</li>`).join('')}</ul>
- <div class="actions"><button class="pri" data-act="login">${t('gate_login')}</button><button data-act="signup">${t('gate_signup')}</button></div><p class="kbd">${t('gate_note')}</p></div>`}
+ return vLanding()}
+// v67 (web): halaman depan (pengunjung belum masuk). Galeri memakai gambar hewan buatan game sendiri.
+const LP_GAL=[['ball',{pastel:[1,0],banana:[1,0],clown:[1,1]},11],['leo',{tremper:[1,1],eclipse:[1,1],marble:[1,0]},5],['axo',{axleu:[1,1],gfp:[1,0]},3],['rs',{realb:[1,1],recar:[1,1]},8],['cs',{csamel:[1,1],cstess:[1,0]},4]];
+function vLanding(){
+ const cta=`<div class="actions"><button class="pri" data-act="signup">${t('gate_signup')}</button><button data-act="login">${t('gate_login')}</button></div>`;
+ const gal=LP_GAL.map(([sp,set,seed])=>{const g=emptyGeno(sp);Object.assign(g,set);const s={sp,g,sex:'F',age:30,seed};if(sp==='ball')delete s.sp;const n=dispName(s);
+  return `<figure><img src="${thumb(traitsOf(g),seed,false,sp)}" width="320" height="148" alt="${esc(n)}" loading="lazy"><figcaption>${esc(n)}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('');
+ const nGene=SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0);
+ return `<div class="lp">
+ <section class="panel lp-hero"><img class="gate-logo" src="${logoSrc(true)}" width="968" height="704" alt="Morph Lab — Exotic Breeder Sim"><h1>${t('lp_h1')}</h1><p class="sub">${t('gate_sub')}</p>${cta}<p class="kbd" style="margin:10px 0 0">${t('lp_note')}</p>
+ <div class="lp-chips"><span><b>${SPECIES_LIST.length}</b> ${t('lp_c_sp')}</span><span><b>${nGene}</b> ${t('lp_c_gene')}</span><span>🏆 ${t('lp_c_ct')}</span><span>💸 ${t('lp_c_free')}</span></div></section>
+ <section class="panel"><h2>${t('lp_gal_h')}</h2><div class="lp-gal">${gal}</div></section>
+ <section class="panel"><h2>${t('lp_feat_h')}</h2><div class="lp-feat">${[1,2,3,4].map(i=>`<div><h3>${t('lp_f'+i+'_h')}</h3><p>${t('lp_f'+i)}</p></div>`).join('')}</div></section>
+ <section class="panel"><h2>${t('lp_steps_h')}</h2><ol class="lp-steps">${[1,2,3].map(i=>`<li><b>${t('lp_s'+i+'_h')}</b>${t('lp_s'+i)}</li>`).join('')}</ol></section>
+ <section class="panel lp-end"><h2>${t('lp_end_h')}</h2><p>${t('lp_end')}</p>${cta}</section></div>`}
 function renderGate(){
  document.body.classList.add('gated');
  $('hdr').innerHTML=`<div class="langsw" role="group" aria-label="${t('lang_label')}">${['id','en'].map(l=>`<button data-act="lang" data-v="${l}" class="${LANG===l?'on':''}" aria-pressed="${LANG===l}" lang="${l}" title="${l==='id'?'Bahasa Indonesia':'English'}">${l.toUpperCase()}</button>`).join('')}</div><span id="acct"></span>`;

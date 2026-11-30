@@ -22,6 +22,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 ## Fitur
 
 - **5 spesies**, masing-masing dengan genetika, siklus breeding, dan panduan sendiri
+- **Halaman depan** untuk pengunjung yang belum masuk (galeri morph, fitur, cara main) dan **preview link** (Open Graph) saat link game dibagikan
 - **Tab Panduan**: 📖 Cara bermain (semua dasar permainan), 🏆 Kontes & Kualitas, dan panduan tiap spesies. Tab Kontes punya tombol pintas 📖 Cara kerja kontes
   - **Ball python** (12 gen): resesif Albino, Piebald, Clown, Axanthic · co-dominan dengan bentuk super Pastel, Enchi, Yellow Belly (→ Ivory), Cinnamon, Banana · dominan Spider, Pinstripe · kompleks BEL (Mojave + Lesser)
   - **Leopard gecko** (12 gen): tiga strain albino (Tremper, Bell, Rainwater), Eclipse, Blizzard, Murphy Patternless, Marble Eye, Mack Snow, Giant, Lemon Frost, Enigma, White & Yellow · 4–6 clutch dari sekali kawin · suhu inkubasi menentukan jenis kelamin (termasuk pola "hot female")
