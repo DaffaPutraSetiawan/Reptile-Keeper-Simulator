@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · suara & musik
+- Modul `Snd` (Web Audio, tanpa file): efek suara sintetis (`tick`, `pair`, `laid`, `hatch`, `coin`, `buy`, `quest`, `level`, `morph`, `err`, `adv`) dan musik ambient generatif (4 akor 8 detik + nada petik pentatonik acak + gema konvolusi).
+- `Snd.after` memilih satu suara utama per aksi (Lanjut bulan: whoosh + kejadian terpenting); error memutar `err`.
+- AudioContext dibuat saat interaksi pertama; berhenti saat tab disembunyikan. Pengaturan → Suara (nyala/mati & volume, `localStorage` `ml_snd`), musik mati secara bawaan; tombol bisu di header desktop.
+
 ## v69 (web) (2026-12-01) · Google
 - Favicon untuk Google: `favicon.ico` (16/32/48) di root + `assets/favicon-96.png` & `assets/favicon-192.png` (kelipatan 48 px), dari ikon apple-touch tanpa latar.
 - Data terstruktur `WebSite` (JSON-LD) supaya Google menampilkan nama situs "Morph Lab".

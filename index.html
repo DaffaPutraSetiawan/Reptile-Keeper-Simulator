@@ -310,6 +310,10 @@ table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background
 .ctweek{padding:8px 12px;margin-bottom:8px}.ctweek summary{cursor:pointer;font-weight:600}.tblwrap{overflow-x:auto;contain:inline-size}
 .mbox.wide{width:min(980px,96vw);max-width:980px}.ctaform{padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 @media (max-width:640px){.cthead{flex-direction:column;align-items:flex-start}.ctgrid{grid-template-columns:1fr}}
+/* v69 web: suara */
+.sndrow{display:grid;grid-template-columns:120px auto 1fr;align-items:center;gap:10px;margin:8px 0}.sndrow input[type=range]{width:100%;accent-color:var(--acc)}.sndrow input:disabled{opacity:.4}
+.sndbtn{width:40px;height:40px;padding:0;border-radius:10px}.sndbtn[aria-pressed=true]{color:var(--mut)}
+@media (max-width:640px){#sndb{display:none}.sndrow{grid-template-columns:1fr auto}.sndrow input{grid-column:1/-1}}
 /* v69 web: Masuk / Daftar */
 .mbox.mauth{max-width:880px;padding:0;overflow:hidden;animation:authIn .35s cubic-bezier(.2,.9,.3,1.1)}@keyframes authIn{0%{opacity:0;transform:translateY(14px) scale(.98)}}
 .auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px}
@@ -1316,7 +1320,7 @@ Object.assign(I18N.en,{
 });
 // v67: kontes & nilai kualitas
 Object.assign(I18N.id,{
- tab_more:'Lainnya',au_hi_login:'Selamat datang kembali',au_hi_signup:'Mulai jadi breeder',au_sub_s:'Progres disimpan di server, bisa lanjut dari perangkat mana pun.',au_un_hint:'Nama publikmu di game. Tidak bisa diganti.',ck_ulen:'3–20 karakter',ck_uchr:'Hanya huruf, angka, dan _',ck_pw:'Minimal 6 karakter',au_cap:'Verifikasi keamanan',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
+ tab_more:'Lainnya',set_sound:'Suara',snd_sfx:'Efek suara',snd_mus:'Musik',snd_on:'Nyala',snd_off:'Mati',snd_note:'Semua suara & musik dibuat langsung oleh game. Pilihan ini disimpan di perangkat ini.',snd_mute_t:'Bisukan suara',snd_unmute:'Nyalakan suara',au_hi_login:'Selamat datang kembali',au_hi_signup:'Mulai jadi breeder',au_sub_s:'Progres disimpan di server, bisa lanjut dari perangkat mana pun.',au_un_hint:'Nama publikmu di game. Tidak bisa diganti.',ck_ulen:'3–20 karakter',ck_uchr:'Hanya huruf, angka, dan _',ck_pw:'Minimal 6 karakter',au_cap:'Verifikasi keamanan',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
  ct_kind_morph:'Kontes Morph',ct_kind_lb:'Kontes Line-bred',
  ct_sub:p=>`Minggu ${p.w} · berakhir <b>${p.e}</b> (${p.l}). Ada ${p.n} kontes minggu ini. Kamu boleh ikut semuanya, masing-masing dengan 1 hewan. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti).`,
  ct_rule_morph:p=>`Syarat: ${p.sp} yang tampil ${p.n} (gen lain boleh)${p.a}. Dinilai dari Corak, Warna, Bentuk, silsilah, hasil breeding sendiri, dan umur.`,
@@ -1355,7 +1359,7 @@ Object.assign(I18N.id,{
  t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.',t_cta_added:'Tema ditambahkan.'
 });
 Object.assign(I18N.en,{
- tab_more:'More',au_hi_login:'Welcome back',au_hi_signup:'Become a breeder',au_sub_s:'Your progress is saved on the server, so you can continue on any device.',au_un_hint:'Your public name in the game. It can’t be changed.',ck_ulen:'3–20 characters',ck_uchr:'Only letters, numbers and _',ck_pw:'At least 6 characters',au_cap:'Security check',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
+ tab_more:'More',set_sound:'Sound',snd_sfx:'Sound effects',snd_mus:'Music',snd_on:'On',snd_off:'Off',snd_note:'All sounds & music are generated by the game. These settings are saved on this device.',snd_mute_t:'Mute sound',snd_unmute:'Unmute sound',au_hi_login:'Welcome back',au_hi_signup:'Become a breeder',au_sub_s:'Your progress is saved on the server, so you can continue on any device.',au_un_hint:'Your public name in the game. It can’t be changed.',ck_ulen:'3–20 characters',ck_uchr:'Only letters, numbers and _',ck_pw:'At least 6 characters',au_cap:'Security check',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
  ct_kind_morph:'Morph Contest',ct_kind_lb:'Line-bred Contest',
  ct_sub:p=>`Week ${p.w} · ends <b>${p.e}</b> (${p.l}). There are ${p.n} contests this week. You can enter all of them, with 1 animal each. An entered animal can still be bred, but can’t be sold or traded until the contest ends (unless you withdraw or swap the entry).`,
  ct_rule_morph:p=>`Entry: a ${p.sp} that shows ${p.n} (other genes allowed)${p.a}. Judged on Pattern, Color, Build, pedigree, self-bred, and age.`,
@@ -1972,7 +1976,7 @@ function render(){
  $('hdr').innerHTML=` <div class="stat st-turn"><span>${t('hdr_date')}</span><b>${S.turn}</b></div>
  ${(()=>{const pv=previewNext();return `<button class="stat statbtn ${S.money<0?'neg':''}" data-act="preview" title="${t('pv_open')}"><span>${t('hdr_bal')}</span><b>${money(S.money)}</b><small class="${pv.after<0?'bad':''}">→ ${money(pv.after)}</small></button>`})()}
  <div class="stat st-space"><span>${t('hdr_tubs')}</span><b style="color:${S.snakes.length>cap()?'var(--bad)':'inherit'}">${S.snakes.length}/${cap()}</b></div>
- <span id="acct"></span><button class="pri" data-act="advance">${t('advance')}</button>`;
+ <span id="sndb"></span><span id="acct"></span><button class="pri" data-act="advance">${t('advance')}</button>`;renderSndBtn();
  renderAcct();FX.init();FX.bal();
  {const pv=previewNext();$('fab').dataset.act='advance';$('fab').innerHTML=`<b>${t('advance')}</b><small class="${pv.after<0?'bad':''}">→ ${money(pv.after)}</small>`}
  renderTabs();
@@ -2028,6 +2032,8 @@ function vLanding(){
  <section class="panel"><h2>${t('lp_feat_h')}</h2><div class="lp-feat">${[1,2,3,4].map(i=>`<div><h3>${t('lp_f'+i+'_h')}</h3><p>${t('lp_f'+i)}</p></div>`).join('')}</div></section>
  <section class="panel"><h2>${t('lp_steps_h')}</h2><ol class="lp-steps">${[1,2,3].map(i=>`<li><b>${t('lp_s'+i+'_h')}</b>${t('lp_s'+i)}</li>`).join('')}</ol></section>
  <section class="panel lp-end"><h2>${t('lp_end_h')}</h2><p>${t('lp_end')}</p>${cta}</section></div>`}
+function renderSndBtn(){const el=$('sndb');if(!el)return;const off=Snd.cfg.mute||(!Snd.cfg.sfx&&!Snd.cfg.mus);
+ el.innerHTML=`<button class="ghost sndbtn" data-act="snd_mute" aria-pressed="${!!Snd.cfg.mute}" title="${t(Snd.cfg.mute?'snd_unmute':'snd_mute_t')}" aria-label="${t(Snd.cfg.mute?'snd_unmute':'snd_mute_t')}">${ic(off?'mute':'vol').replace('class="ic"','class="ic solo"')}</button>`}
 function renderGate(){FX.reset();
  document.body.classList.add('gated');
  $('hdr').innerHTML=`<div class="langsw" role="group" aria-label="${t('lang_label')}">${['id','en'].map(l=>`<button data-act="lang" data-v="${l}" class="${LANG===l?'on':''}" aria-pressed="${LANG===l}" lang="${l}" title="${l==='id'?'Bahasa Indonesia':'English'}">${l.toUpperCase()}</button>`).join('')}</div><span id="acct"></span>`;
@@ -2715,12 +2721,12 @@ const IC_P={gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.
  edit:'<path d="M4 20l1-5L15.5 4.5l4 4L9 19zM13.5 6.5l4 4"/>',image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 3-3 3.5 3.5"/>',
  tools:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5zM4 4l5 5"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
  grad:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
- x:'<path d="M6 6l12 12M18 6 6 18"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="14.5" cy="7" r="1.1"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',vol:'<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="14.5" cy="7" r="1.1"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const IC_E={'⚙️':'gear','🗑️':'trash','🏷️':'tag','🗓️':'cal','🎯':'target','🔄':'refresh','↻':'refresh','📤':'share','🛒':'cart','🏪':'store','🏬':'store','👥':'users','👤':'user','🧑':'user',
  '🌐':'globe','📊':'chart','🔇':'mute','💬':'chat','🧬':'dna','🏆':'trophy','⚠️':'warn','⚠':'warn','💰':'coins','💵':'coins','💡':'bulb','✨':'spark','🥚':'egg','🐣':'hatch','🫧':'hatch','🤰':'fem',
  '📦':'box','☁️':'cloud','🤝':'hand','🏅':'medal','🛡️':'shield','🗄️':'archive','📜':'book','📖':'book','🐞':'bug','🎉':'party','✅':'check','✓':'check','🔁':'repeat','↩️':'undo','↩':'undo',
  '🌡️':'thermo','🔒':'lock','🔓':'unlock','ℹ️':'info','📢':'mega','📣':'mega','🧾':'receipt','📬':'inbox','📋':'clip','🧹':'broom','💻':'laptop','📱':'phone','✏️':'edit','🖼️':'image',
- '🛠️':'tools','👑':'crown','🚫':'ban','🎓':'grad','⭐':'star','✖':'x','✕':'x','⚑':'flag','🌙':'moon','🎨':'palette'};
+ '🛠️':'tools','👑':'crown','🚫':'ban','🎓':'grad','⭐':'star','✖':'x','✕':'x','⚑':'flag','🌙':'moon','🎨':'palette','🔊':'vol'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC_P[n]||''}</svg>`;
 // v69 (web): animasi kecil. Semua mati kalau perangkat meminta gerak dikurangi (prefers-reduced-motion).
 const FX={money:null,seen:null,seenB:new Set(),
@@ -2768,17 +2774,82 @@ function openSnake(id){const s=byId(id);if(!s)return;const tr=traitsOf(s.g),r=re
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:s.gravid?`<p class="kbd">${t('gravid_nosale')}</p>`:pmBlocked(s)?`<p class="kbd">${t('pm_blocked')}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['snd_tog','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
+
+/* ========= SUARA & MUSIK (v69 web) =========
+   Semua suara dibuat langsung di browser (Web Audio), tanpa file: efek suara pendek untuk momen penting dan musik ambient
+   santai yang terus berubah (akor pelan + nada petik acak di tangga nada pentatonik + gema). Browser baru mengizinkan suara
+   setelah pemain mengklik/menekan tombol, jadi AudioContext dibuat saat interaksi pertama. Musik mati secara bawaan;
+   efek suara nyala pelan. Pengaturan disimpan di perangkat (localStorage ml_snd). Suara berhenti saat tab disembunyikan. */
+const Snd={cfg:Object.assign({sfx:true,sv:.6,mus:false,mv:.5,mute:false},(()=>{try{return JSON.parse(localStorage.getItem('ml_snd')||'{}')}catch(e){return{}}})()),
+ ctx:null,last:{},
+ save(){try{localStorage.setItem('ml_snd',JSON.stringify(this.cfg))}catch(e){}},
+ unlock(){if(this.ctx){if(this.ctx.state==='suspended'&&!document.hidden)this.ctx.resume();return}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=this.ctx=new AC();
+  this.master=c.createGain();this.master.connect(c.destination);this.sg=c.createGain();this.sg.connect(this.master);this.mg=c.createGain();this.mg.gain.value=0;this.mg.connect(this.master);
+  // gema: impuls derau yang meluruh
+  const len=c.sampleRate*2.6,ir=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}
+  this.rev=c.createConvolver();this.rev.buffer=ir;this.revG=c.createGain();this.revG.gain.value=.55;this.rev.connect(this.revG);this.revG.connect(this.master);
+  this.apply();if(this.cfg.mus)this.musStart()},
+ apply(){if(!this.ctx)return;const n=this.ctx.currentTime,m=this.cfg.mute?0:1;this.master.gain.setTargetAtTime(m,n,.05);this.sg.gain.setTargetAtTime(this.cfg.sfx?this.cfg.sv*1.6:0,n,.05);
+  this.mg.gain.setTargetAtTime(this.cfg.mus?this.cfg.mv*.9:0,n,.6)},
+ set(k,v){this.cfg[k]=v;this.save();this.unlock();if(k==='mus'){if(v)this.musStart()}this.apply()},
+ // --- bahan suara
+ tone(f,t0,d,o){o=o||{};const c=this.ctx,os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+(o.slide||d));
+  const v=o.v==null?.3:o.v,a=o.a||.005;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  os.connect(g);g.connect(o.dst||this.sg);if(o.wet){const w=c.createGain();w.gain.value=o.wet;g.connect(w);w.connect(this.rev)}os.start(t0);os.stop(t0+d+.05)},
+ noise(t0,d,o){o=o||{};const c=this.ctx,b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
+  const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||1000,t0);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t0+d);f.Q.value=o.q||1;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(o.v||.2,t0+(o.a||.01));g.gain.exponentialRampToValueAtTime(.0001,t0+d);src.connect(f);f.connect(g);g.connect(this.sg);src.start(t0)},
+ // --- efek suara
+ FX:{
+  tick(n){Snd.tone(1250,n,.04,{v:.05,type:'triangle'})},
+  pair(n){Snd.tone(659,n,.5,{v:.22,type:'triangle',wet:.4});Snd.tone(880,n+.12,.7,{v:.2,type:'triangle',wet:.4})},
+  laid(n){Snd.tone(420,n,.16,{v:.35,to:110,slide:.14});Snd.tone(300,n+.18,.13,{v:.25,to:95,slide:.11})},
+  hatch(n){Snd.noise(n,.05,{f:3200,q:2,v:.35});Snd.noise(n+.11,.06,{f:2600,q:2,v:.3});[0,1].forEach(i=>Snd.tone(1900,n+.26+i*.13,.11,{v:.13,to:2700,slide:.08,wet:.2}))},
+  coin(n){Snd.tone(988,n,.09,{v:.16,type:'square'});Snd.tone(1319,n+.08,.35,{v:.14,type:'square'})},
+  buy(n){Snd.tone(520,n,.12,{v:.2,type:'triangle',to:780,slide:.1})},
+  quest(n){[523,659,784,1047].forEach((f,i)=>Snd.tone(f,n+i*.09,.45,{v:.17,type:'triangle',wet:.35}))},
+  level(n){[392,523,659,784,1047].forEach((f,i)=>Snd.tone(f,n+i*.08,.5,{v:.16,type:'triangle',wet:.4}));[523,659,784].forEach(f=>Snd.tone(f*2,n+.45,1.1,{v:.09,wet:.6}))},
+  morph(n){for(let i=0;i<7;i++)Snd.tone(1400+Math.random()*1800,n+i*.055,.35,{v:.09,wet:.6});Snd.tone(2093,n+.4,.9,{v:.08,wet:.7})},
+  err(n){Snd.tone(150,n,.22,{v:.18,type:'sawtooth',to:110,slide:.2})},
+  adv(n){Snd.noise(n,.4,{f:300,to:2400,q:.7,v:.5,a:.12})}},
+ play(k,delay){if(!this.cfg.sfx||this.cfg.mute)return;this.unlock();if(!this.ctx||this.ctx.state!=='running')return;const now=performance.now();if(now-(this.last[k]||0)<120)return;this.last[k]=now;
+  try{this.FX[k](this.ctx.currentTime+.01+(delay||0))}catch(e){}},
+ // satu suara utama untuk hasil sebuah aksi (banyak kejadian dalam sebulan tetap satu suara)
+ after(a,r,rep0){const H=new Set(((r&&r.head)||[]).map(h=>h[0])),lv=rep0!=null&&S&&repLevel(S.rep)>repLevel(rep0),q=r&&r.quests&&r.quests.length;
+  let k=lv?'level':q?'quest':null;
+  if(a.type==='advance'){this.play('adv');k=k||(H.has('h_new')?'morph':H.has('h_brood')||H.has('h_born')?'hatch':H.has('h_laid')?'laid':H.has('h_sold')?'coin':H.has('h_gravid')?'pair':null);if(k)this.play(k,.32);return}
+  k=k||({pair:'pair',stud_book:'pair',quicksell:'coin',fulfill:'coin',brood:'coin',buy:'buy',rack:'buy',contest_enter:'pair'})[a.type]||(a.type==='bulk'&&a.op==='quicksell'?'coin':null);if(k)this.play(k)},
+ // --- musik ambient
+ musStart(){if(!this.ctx||this.mt)return;this.mNext=this.ctx.currentTime+.3;this.mBar=0;this.mt=setInterval(()=>this.musTick(),250)},
+ musStop(){clearInterval(this.mt);this.mt=null},
+ CH:[[146.83,220,277.18,329.63,440],[123.47,185,246.94,293.66,369.99],[98,196,246.94,293.66,369.99],[110,220,293.66,329.63,369.99]],   // Dmaj9 · Bm7 · Gmaj7 · A6sus
+ PENTA:[587.33,659.25,739.99,880,987.77,1174.66,1318.51],
+ musTick(h){const c=this.ctx;if(!c)return;if(!this.cfg.mus){if(c.currentTime>this.mNext+2)this.musStop();return}if(c.state!=='running'&&!h)return;   // h = jangka penjadwalan (dipakai rekaman uji)
+  const BAR=8;while(this.mNext<c.currentTime+(h||1.2)){const t0=this.mNext,ch=this.CH[this.mBar%this.CH.length];
+   // akor pelan: dua osilator sedikit berbeda nada per nada, lewat filter lowpass
+   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.connect(this.mg);const w=c.createGain();w.gain.value=.6;lp.connect(w);w.connect(this.rev);
+   ch.slice(1).forEach(f=>[-4,4].forEach(dt=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;o.detune.value=dt;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05,t0+2.2);g.gain.setValueAtTime(.05,t0+BAR-1.5);g.gain.linearRampToValueAtTime(0,t0+BAR+1.5);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+BAR+1.6)}));
+   this.tone(ch[0]/2,t0,BAR+.5,{v:.12,a:1.5,dst:this.mg});
+   // nada petik acak
+   for(let b=0;b<BAR*2;b++)if(Math.random()<.32){const f=this.PENTA[Math.floor(Math.random()*this.PENTA.length)];this.tone(f,t0+b*.5+Math.random()*.06,1.6,{v:.07+Math.random()*.04,dst:this.mg,wet:.8})}
+   this.mNext+=BAR;this.mBar++}}};
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>Snd.unlock(),{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!Snd.ctx)return;if(document.hidden)Snd.ctx.suspend();else Snd.ctx.resume()});
+// bunyi klik yang sangat pelan untuk tombol & tab (aksi yang punya suara sendiri tidak ikut)
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-act],[data-tab]');if(!b||b.disabled)return;const a=b.dataset.act;if(['advance','snd_tog','snd_mute'].includes(a))return;Snd.play('tick')},true);
 async function game(a){
  if(!Cloud.user||!S)return null;
  const rep0=typeof S.rep==='number'?S.rep:null;
- let r;try{r=await Online.act(a)}catch(e){toast(errText(e));
+ let r;try{r=await Online.act(a)}catch(e){toast(errText(e));Snd.play('err');
   // aksi ditolak: tampilkan lagi data asli dari server (buang perubahan di layar yang tidak sah)
   if(e.message==='no_save'){try{await Online.act({type:'init'});toast(t('t_reset'));render();return null}catch(_){}}
   if(e.message!=='busy')try{await Cloud.reload()}catch(_){}
   render();return null}
- render();
+ render();Snd.after(a,r,rep0);
  const qd=(r.quests||[]).map(k=>{if(k==='w_all')return t('t_wq_all',{r:Core.WQ_BONUS});if(k.startsWith('w_')){const m=Core.WQ.find(x=>'w_'+x.k===k);return m?t('t_wq',{n:t('wqn_'+m.k,{n:m.n}),v:money(m.m),r:m.r}):''}   // v69
   const q=QUESTS.find(x=>x.k===k);return q?t('t_quest',{n:t('qn_'+k),v:money(q.r)}):''}).filter(Boolean).join(' · ');
  if(a.type==='advance')toast(`<b>${dateTxt()}</b>${r.head&&r.head.length?' — '+esc(r.head.slice(0,3).map(h=>t(h[0],h[1])).join(' · ')):esc(t('h_quiet'))}${qd?'<br>'+esc(qd):''}`);
@@ -2786,7 +2857,7 @@ async function game(a){
  else if(r.toast)toast(t(r.toast));
  if(rep0!=null&&S&&S.rep>rep0){const L=repLevel(S.rep);toast(L>repLevel(rep0)?t(L===BIG_LEVEL?'t_replevel_big':'t_replevel',{l:L}):t('t_rep',{n:S.rep-rep0,r:fmt(S.rep)}))}
  return r}
-const GATE_ACTS=new Set(['settings','theme','dz_open','dz_next','lang','login','signup','authmode','close','togglepw','forgot','acctinfo','gate_retry','gate_reload','logout','account','pickname']);
+const GATE_ACTS=new Set(['snd_tog','snd_mute','settings','theme','dz_open','dz_next','lang','login','signup','authmode','close','togglepw','forgot','acctinfo','gate_retry','gate_reload','logout','account','pickname']);
 /* ========= TUTORIAL TERPANDU (v64 web) =========
    Untuk akun yang belum pernah menetaskan bayi. Langkah ditentukan dari keadaan game (bukan urutan tetap), jadi tutorial
    bisa lanjut di perangkat lain. Selama aktif layar DIKUNCI: hanya elemen yang disorot (dan tombol tutorial) yang bisa
@@ -3260,13 +3331,15 @@ function showSettings(){const c=Cloud;const tm=c.lastSaved?new Date(c.lastSaved)
  <div class="actions">${c.profile?`<button class="pri" data-act="profile_me">👤 ${t('pf_mine')}</button>`:`<button data-act="pickname">${t('ac_pick')}</button>`}${S?`<button data-act="syncnow">${t('ac_syncnow')}</button>`:''}<button data-act="logout">${t('ac_logout')}</button></div></section>`:'';
  const lang=`<section class="set"><div class="lbl">🌐 ${t('set_lang')}</div><div class="opts">${[['id','Bahasa Indonesia'],['en','English']].map(([k,n])=>`<button class="opt ${LANG===k?'on':''}" data-act="lang" data-v="${k}" aria-pressed="${LANG===k}" lang="${k}">${n}${LANG===k?' <span class="chk">✓</span>':''}</button>`).join('')}</div></section>`;
  const theme=`<section class="set"><div class="lbl">🎨 ${t('set_theme')}</div><div class="opts themes">${THEMES.map(x=>`<button class="opt theme ${THEME===x.k?'on':''}" data-act="theme" data-v="${x.k}" aria-pressed="${THEME===x.k}"><span class="sw">${x.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${t('th_'+x.k)}</b><small>${t('th_'+x.k+'_d')}</small>${THEME===x.k?'<span class="chk">✓</span>':''}</button>`).join('')}</div></section>`;
+ const sndRow=(k,vk,lbl)=>`<div class="sndrow"><span>${t(lbl)}</span><button class="chip ${Snd.cfg[k]?'on':''}" data-act="snd_tog" data-k="${k}" aria-pressed="${!!Snd.cfg[k]}">${Snd.cfg[k]?t('snd_on'):t('snd_off')}</button><input type="range" min="0" max="100" step="5" value="${Math.round(Snd.cfg[vk]*100)}" data-snd="${vk}" aria-label="${t(lbl)}" ${Snd.cfg[k]?'':'disabled'}></div>`;
+ const sound=`<section class="set"><div class="lbl">🔊 ${t('set_sound')}</div>${sndRow('sfx','sv','snd_sfx')}${sndRow('mus','mv','snd_mus')}<p class="kbd" style="margin:6px 0 0">${t('snd_note')}</p></section>`;
  const sv=Online.server,wv=Core.VERSION,vtxt=v=>v?`v${v.v} <span class="kbd">(${longDate(v.date+'T12:00:00')})</span>`:'—';
  const about=`<section class="set"><div class="lbl">ℹ️ ${t('set_about')}</div><dl><dt>${t('ver_server')}</dt><dd>${vtxt(sv)}</dd><dt>${t('ver_web')}</dt><dd>${vtxt(wv)}</dd></dl><div class="actions" style="justify-content:flex-start;margin-top:8px"><button class="ghost sm" data-act="patchnotes">${t('pn_btn')}</button>${Tut.canRestart()?` <button class="ghost sm" data-tut="restart">${t('tut_again')}</button>`:''}</div>
   ${sv&&wv&&sv.v!==wv.v?`<p class="warn" style="margin:6px 0 0">${t(sv.v>wv.v?'ver_old_web':'ver_old_server')}</p><div class="actions"><button data-act="gate_reload">${t('ver_reload')}</button></div>`:sv?`<p class="kbd" style="margin:6px 0 0">✓ ${t('ver_ok')}</p>`:''}</section>`;
  const danger=c.user?`<div class="dzone"><div class="lbl">${t('dz_title')}</div>
   ${S?`<div class="dzrow"><div><b>${t('dzr_h')}</b><p>${t('dzr_short')}</p></div><button class="danger sm" data-act="dz_open" data-k="reset">${t('dzr_btn')}</button></div>`:''}
   <div class="dzrow"><div><b>${t('dzd_h')}</b><p>${t('dzd_short')}</p></div><button class="danger sm" data-act="dz_open" data-k="delete">${t('dzd_btn')}</button></div></div>`:'';
- modal(`<div class="settings"><h2>⚙️ ${t('set_title')}</h2>${acct}${lang}${theme}${about}${danger}<div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div></div>`)}
+ modal(`<div class="settings"><h2>⚙️ ${t('set_title')}</h2>${acct}${lang}${theme}${sound}${about}${danger}<div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div></div>`)}
 const showAccount=showSettings;
 // Opsi berbahaya: verifikasi 2 langkah (1. yakin? 2. ketik RESET / DELETE)
 const DZ={reset:{w:'RESET',p:'dzr'},delete:{w:'DELETE',p:'dzd'}};
@@ -3314,6 +3387,8 @@ function cloudAct(a,el){
   account:()=>showSettings(),
   settings:()=>showSettings(),
   theme:()=>{applyTheme(el.dataset.v);if(settingsOpen())showSettings()},
+  snd_tog:()=>{const k=el.dataset.k;Snd.set(k,!Snd.cfg[k]);if(Snd.cfg[k]&&k==='sfx')Snd.play('pair');if(settingsOpen())showSettings();renderSndBtn()},
+  snd_mute:()=>{Snd.set('mute',!Snd.cfg.mute);renderSndBtn()},
   acctinfo:()=>modal(`<h2>${t('nolib_h')}</h2><p class="sub">${t('nolib_b')}</p><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`),
   patchnotes:()=>PN.showAll(),
   syncnow:()=>{closeModal();Online.act({type:'init'}).then(()=>toast(t('t_reloaded'))).catch(e=>toast(errText(e)))},
@@ -4065,6 +4140,7 @@ function boot(){
    else if(el.dataset.sc){const id=+el.dataset.sc,sel=Profile.edit.sel;const i=sel.indexOf(id);if(el.checked&&i<0&&sel.length<SHOW_MAX)sel.push(id);else if(!el.checked&&i>=0)sel.splice(i,1);paintProfileEdit()}}
   else if(el.name==='confirm'&&el.form&&/^dz_/.test(el.form.dataset.form||'')){const d=DZ[el.form.dataset.form.slice(3)];el.form.querySelector('button[type=submit]').disabled=el.value.trim()!==d.w;el.form.querySelector('.msg').innerHTML=''}
   else if(el.form&&el.closest('#modal .auth')){authCheck(el.form)}
+  else if(el.dataset.snd){Snd.set(el.dataset.snd,+el.value/100);if(el.dataset.snd==='sv')Snd.play('coin')}
   else if(el.id==='colq'){COL.q=el.value;paintCol()}
   else if(el.id==='studq'){STD.q=el.value;paintStud()}
   else if(el.name==='title'&&el.form&&el.form.dataset.form==='bug'){Bugs.simSoon(el.form.kind.value,el.value)}
