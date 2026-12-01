@@ -307,6 +307,43 @@ table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background
 .ctweek{padding:8px 12px;margin-bottom:8px}.ctweek summary{cursor:pointer;font-weight:600}.tblwrap{overflow-x:auto;contain:inline-size}
 .mbox.wide{width:min(980px,96vw);max-width:980px}.ctaform{padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 @media (max-width:640px){.cthead{flex-direction:column;align-items:flex-start}.ctgrid{grid-template-columns:1fr}}
+/* v69 web: Masuk / Daftar */
+.mbox.mauth{max-width:880px;padding:0;overflow:hidden;animation:authIn .35s cubic-bezier(.2,.9,.3,1.1)}@keyframes authIn{0%{opacity:0;transform:translateY(14px) scale(.98)}}
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px}
+.auth-art{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;background:radial-gradient(120% 90% at 30% 20%,var(--img1) 0,var(--img2) 80%);border-right:1px solid var(--line)}
+.auth-brand{display:flex;align-items:center;gap:12px}.auth-brand b{display:block;font-size:20px;letter-spacing:.04em;color:var(--acc)}.auth-brand span{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.aeye{width:58px;height:58px;flex:none}.aeye .lid{transform-origin:60px 60px;animation:blink 5.5s infinite}.aeye .pup{transition:transform .25s ease-out}
+@keyframes blink{0%,93%,100%{transform:none}95.5%{transform:scaleY(.08)}}
+.auth-show{position:relative;flex:1;min-height:210px}.auth-show figure{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(18px);transition:opacity .8s,transform .8s}
+.auth-show figure.on{opacity:1;transform:none}.auth-show img{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.auth-show figcaption{text-align:center;font-weight:700;margin-top:6px}.auth-show figcaption span{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.auth-pts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;color:var(--mut)}.auth-pts li::before{content:'✦';color:var(--acc);margin-right:8px}
+.auth-main{position:relative;padding:22px 24px 20px;display:flex;flex-direction:column}.auth-main.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.auth-x{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border-radius:10px}
+.auth-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:4px 46px 16px 0;border-bottom:1px solid var(--line)}
+.auth-tabs button,.auth-tabs button:hover:not(:disabled){background:none;border:0;border-radius:0;padding:10px 0 11px;font-size:15px;font-weight:700;color:var(--mut)}
+.auth-tabs button[aria-selected=true]{color:var(--text)}.auth-ind{position:absolute;left:0;bottom:-1px;width:50%;height:3px;border-radius:3px;background:var(--acc);transition:transform .3s cubic-bezier(.3,.9,.3,1)}
+.auth[data-mode=signup] .auth-ind{transform:translateX(100%)}
+.auth h2{margin:0 0 4px;font-size:24px}.auth .sub{margin:0 0 14px}
+.auth[data-mode=login] .su,.auth[data-mode=signup] .li{display:none}
+.auth-un{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .3s,opacity .25s}.auth-un>div{overflow:hidden}.auth[data-mode=login] .auth-un{grid-template-rows:0fr;opacity:0}
+.auth-hint{margin:5px 0 4px}.auth-ck{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut)}
+.auth-ck li::before{content:'○';display:inline-block;width:14px;margin-right:3px;text-align:center}.auth-ck li.ok{color:var(--good)}.auth-ck li.ok::before{content:'✓';font-weight:800;animation:ckpop .3s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes ckpop{0%{transform:scale(.2)}}
+.auth-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:-4px 0 6px;min-height:18px}
+.linkbtn,.linkbtn:hover:not(:disabled){background:none;border:0;padding:0;color:var(--acc);font-size:12.5px;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.auth-cap{margin:4px 0 2px}.auth-cap>.kbd{display:block;margin-bottom:4px}
+.auth-go{width:100%;margin-top:auto;padding:12px;font-size:15px;position:relative}.auth .msg{min-height:20px;margin:6px 0 10px}
+button.busy{color:transparent!important}button.busy::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2.5px solid var(--onacc);border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tutpair{display:flex;gap:8px;margin:4px 0 10px}.tutpair figure{flex:1;margin:0;background:radial-gradient(120% 90% at 50% 40%,var(--img1) 0,var(--img2) 80%);border-radius:10px;padding:6px 6px 8px;text-align:center;animation:fxpop .5s cubic-bezier(.2,.9,.3,1.4) both}
+.tutpair figure:nth-child(2){animation-delay:.25s}.tutpair img{width:100%;height:auto;display:block}.tutpair figcaption{font-size:12.5px;font-weight:700}.tutpair figcaption .sx{display:inline;margin-right:3px}.tutpair figcaption span{display:block;font-weight:400;font-size:11px;color:var(--acc)}
+@media (max-width:640px){#modal:has(.mauth){padding:0}.mbox.mauth{max-width:none;height:100%;max-height:none;border-radius:0;border:0;overflow:auto}
+ .auth{grid-template-columns:1fr;min-height:100%}.auth-art{flex-direction:row;align-items:center;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line);gap:10px}
+ .auth-brand b{font-size:16px}.auth-brand span{display:none}.aeye{width:40px;height:40px}.auth-show{min-height:74px;flex:1}.auth-show figcaption{display:none}.auth-show img{max-height:74px;object-fit:contain}.auth-pts{display:none}
+ .auth-main{padding:16px 16px 20px}.auth-x{top:10px;right:10px}}
+@media (prefers-reduced-motion:reduce){.mbox.mauth,.aeye .lid,.auth-main.shake,.auth-ck li.ok::before,.tutpair figure{animation:none!important}.auth-show figure,.auth-un,.auth-ind{transition:none}}
 /* v69 web: ikon & animasi kecil */
 .ic{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.38em;flex:none}.ic.solo{margin-right:0}
 .fxdelta{position:fixed;z-index:40;transform:translateX(-100%);font-size:12px;font-weight:800;pointer-events:none;animation:fxfly 1.4s ease-out forwards;white-space:nowrap}
@@ -1276,7 +1313,7 @@ Object.assign(I18N.en,{
 });
 // v67: kontes & nilai kualitas
 Object.assign(I18N.id,{
- tab_more:'Lainnya',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
+ tab_more:'Lainnya',au_hi_login:'Selamat datang kembali',au_hi_signup:'Mulai jadi breeder',au_sub_s:'Progres disimpan di server, bisa lanjut dari perangkat mana pun.',au_un_hint:'Nama publikmu di game. Tidak bisa diganti.',ck_ulen:'3–20 karakter',ck_uchr:'Hanya huruf, angka, dan _',ck_pw:'Minimal 6 karakter',au_cap:'Verifikasi keamanan',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
  ct_kind_morph:'Kontes Morph',ct_kind_lb:'Kontes Line-bred',
  ct_sub:p=>`Minggu ${p.w} · berakhir <b>${p.e}</b> (${p.l}). Ada ${p.n} kontes minggu ini. Kamu boleh ikut semuanya, masing-masing dengan 1 hewan. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti).`,
  ct_rule_morph:p=>`Syarat: ${p.sp} yang tampil ${p.n} (gen lain boleh)${p.a}. Dinilai dari Corak, Warna, Bentuk, silsilah, hasil breeding sendiri, dan umur.`,
@@ -1315,7 +1352,7 @@ Object.assign(I18N.id,{
  t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.',t_cta_added:'Tema ditambahkan.'
 });
 Object.assign(I18N.en,{
- tab_more:'More',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
+ tab_more:'More',au_hi_login:'Welcome back',au_hi_signup:'Become a breeder',au_sub_s:'Your progress is saved on the server, so you can continue on any device.',au_un_hint:'Your public name in the game. It can’t be changed.',ck_ulen:'3–20 characters',ck_uchr:'Only letters, numbers and _',ck_pw:'At least 6 characters',au_cap:'Security check',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
  ct_kind_morph:'Morph Contest',ct_kind_lb:'Line-bred Contest',
  ct_sub:p=>`Week ${p.w} · ends <b>${p.e}</b> (${p.l}). There are ${p.n} contests this week. You can enter all of them, with 1 animal each. An entered animal can still be bred, but can’t be sold or traded until the contest ends (unless you withdraw or swap the entry).`,
  ct_rule_morph:p=>`Entry: a ${p.sp} that shows ${p.n} (other genes allowed)${p.a}. Judged on Pattern, Color, Build, pedigree, self-bred, and age.`,
@@ -2791,7 +2828,9 @@ const Tut={
   const btns=id==='welcome'?`<button class="ghost sm" data-tut="skip">${t('tut_skip')}</button><button class="pri sm" data-tut="start">${t('tut_start')}</button>`
    :id==='done'?`<span></span><button class="pri sm" data-tut="done">${t('tut_close')}</button>`
    :`<button class="ghost sm" data-tut="skip">${t('tut_skip')}</button>${id==='temp'?`<button class="pri sm" data-tut="next">${t('tut_next')}</button>`:''}`;
-  const html=`${i?`<div class="tutn">${t('tut_step',{i,n:7})}</div>`:''}<h4>${t('tut_'+id+'_h')}</h4><p>${txt}</p><div class="tutf">${btns}</div>`;
+  // v69 (web): sambutan menampilkan pasangan pertama pemain (muncul satu per satu)
+  const pair=id==='welcome'?`<div class="tutpair">${S.snakes.slice(0,2).map(x=>`<figure><img src="${sThumb(x)}" alt=""><figcaption>${sexIcon(x.sex)} ${esc(dispName(x))}${hetText(x)?`<span>${esc(hetText(x))}</span>`:''}</figcaption></figure>`).join('')}</div>`:'';
+  const html=`${i?`<div class="tutn">${t('tut_step',{i,n:7})}</div>`:''}<h4>${t('tut_'+id+'_h')}</h4>${pair}<p>${txt}</p><div class="tutf">${btns}</div>`;
   if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}
   if(!tg){ring&&ring.remove();if(!dim){dim=document.createElement('div');dim.id='tutd';dim.className='tutdim';document.body.appendChild(dim)}box.classList.add('center');box.style.left=box.style.top='';this.last=id;return}
   dim&&dim.remove();box.classList.remove('center');
@@ -3154,15 +3193,47 @@ function renderAcct(){const el=$('acct');if(!el)return;const c=Cloud;let h='';
 const EYE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 19C5.5 19 2 12 2 12a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M2 2l20 20"/></svg>';
 function pwField(label,ac,ph){return `<label>${label}<span class="pwwrap"><input name="password" type="password" autocomplete="${ac}" placeholder="${ph||''}"><button type="button" class="pweye" data-act="togglepw" aria-label="${t('pw_show')}" title="${t('pw_show')}">${EYE}</button></span></label>`}
-function showAuth(mode,msg){mode=mode||'login';
- modal(`<h2>${mode==='login'?t('au_login'):t('au_signup_h')}</h2><p class="sub">${t('au_sub')}${mode==='signup'?t('au_note'):''}</p>
- <div class="toolbar"><button class="chip ${mode==='login'?'on':''}" data-act="authmode" data-v="login">${t('au_login')}</button><button class="chip ${mode==='signup'?'on':''}" data-act="authmode" data-v="signup">${t('au_signup')}</button></div>
- <form data-form="${mode}" class="form" novalidate>
- ${mode==='signup'?`<label>Username<input name="username" maxlength="20" autocomplete="username" placeholder="${t('au_uname_ph')}"></label>`:''}
- <label>Email<input name="email" type="email" autocomplete="email" placeholder="${t('au_email_ph')}"></label>
- ${pwField('Password',mode==='login'?'current-password':'new-password',mode==='login'?'':t('au_pw_ph'))}
- ${Captcha.html()}<div class="msg">${msg||''}</div>
- <div class="actions"><button class="pri" type="submit">${mode==='login'?t('au_login'):t('au_create')}</button>${mode==='login'?`<button type="button" class="ghost" data-act="forgot">${t('au_forgot')}</button>`:''}<button type="button" class="ghost" data-act="close">${t('btn_cancel')}</button></div></form>`);Captcha.mount()}
+// v69 (web): Masuk / Daftar baru. Desktop: panel bergambar (hewan dari game, berganti pelan) + form; HP: layar penuh.
+// Ganti tab tidak menggambar ulang modal: isian email & password tetap, kolom username muncul/hilang dengan halus.
+const AUTH_EYE=`<svg class="aeye" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6 106 32v56L60 114 14 88V32z" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linejoin="round"/>
+ <g class="lid"><path d="M22 60c10-17 23-26 38-26s28 9 38 26c-10 17-23 26-38 26S32 77 22 60z" fill="#d7b25a" stroke="#3a2a10" stroke-width="3"/>
+ <circle cx="42" cy="54" r="2.6" fill="#a8432f"/><circle cx="79" cy="66" r="2.2" fill="#a8432f"/><circle cx="74" cy="49" r="1.8" fill="#a8432f"/>
+ <g class="pup"><ellipse cx="60" cy="60" rx="5.5" ry="21" fill="#1b140b"/></g></g></svg>`;
+function authGal(){return LP_GAL.map(([sp,set,seed],i)=>{const g=emptyGeno(sp);Object.assign(g,set);const o={sp,g,sex:'F',age:30,seed};if(sp==='ball')delete o.sp;
+ return `<figure class="${i?'':'on'}"><img src="${thumb(traitsOf(g),seed,false,sp)}" width="320" height="148" alt=""><figcaption>${esc(dispName(o))}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('')}
+function showAuth(mode,msg){mode=mode==='signup'?'signup':'login';
+ const old=document.querySelector('#modal .auth');if(old){authMode(mode);return}
+ const nGene=SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0);
+ modal(`<div class="auth" data-mode="${mode}">
+ <div class="auth-art"><div class="auth-brand">${AUTH_EYE}<div><b>MORPH LAB</b><span>Exotic Breeder Sim</span></div></div>
+  <div class="auth-show">${authGal()}</div>
+  <ul class="auth-pts"><li><b>${SPECIES_LIST.length}</b> ${t('lp_c_sp')} · <b>${nGene}</b> ${t('lp_c_gene')}</li><li>${t('lp_c_ct')}</li><li>${t('lp_c_free')}</li></ul></div>
+ <section class="auth-main"><button type="button" class="ghost auth-x" data-act="close" aria-label="${t('close')}">✕</button>
+  <div class="auth-tabs" role="tablist"><button type="button" role="tab" data-act="authmode" data-v="login" aria-selected="${mode==='login'}">${t('au_login')}</button><button type="button" role="tab" data-act="authmode" data-v="signup" aria-selected="${mode==='signup'}">${t('au_signup')}</button><i class="auth-ind"></i></div>
+  <h2><span class="li">${t('au_hi_login')}</span><span class="su">${t('au_hi_signup')}</span></h2><p class="sub">${t('au_sub_s')}</p>
+  <form data-form="${mode}" class="form" novalidate>
+   <div class="auth-un"${mode==='login'?' inert':''}><div><label>Username<input name="username" maxlength="20" autocomplete="username" placeholder="${t('au_uname_ph')}"></label>
+    <div class="kbd auth-hint">${t('au_un_hint')}</div><ul class="auth-ck"><li data-ck="ulen">${t('ck_ulen')}</li><li data-ck="uchr">${t('ck_uchr')}</li></ul></div></div>
+   <label>Email<input name="email" type="email" autocomplete="email" placeholder="${t('au_email_ph')}"></label>
+   ${pwField('Password',mode==='login'?'current-password':'new-password','')}
+   <div class="auth-row"><ul class="auth-ck su"><li data-ck="pw">${t('ck_pw')}</li></ul><button type="button" class="linkbtn li" data-act="forgot">${t('au_forgot')}</button></div>
+   ${Captcha.on()?`<div class="auth-cap"><span class="kbd">${ic('shield')}${t('au_cap')}</span>${Captcha.html()}</div>`:''}<div class="msg">${msg||''}</div>
+   <button class="pri auth-go" type="submit"><span class="li">${t('au_login')}</span><span class="su">${t('au_create')}</span></button></form></section></div>`);
+ $('modal').querySelector('.mbox').classList.add('mauth');Captcha.mount();authStart()}
+function authMode(mode){const a=document.querySelector('#modal .auth');if(!a)return;a.dataset.mode=mode;const f=a.querySelector('form');f.dataset.form=mode;
+ a.querySelectorAll('.auth-tabs [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===mode));
+ const un=a.querySelector('.auth-un');if(mode==='login')un.setAttribute('inert','');else un.removeAttribute('inert');
+ const pw=f.querySelector('[name=password]');pw.autocomplete=mode==='login'?'current-password':'new-password';f.querySelector('.msg').innerHTML='';authCheck(f)}
+// syarat username & password dicentang saat mengetik
+function authCheck(f){const v=n=>(f.querySelector(`[name="${n}"]`)||{}).value||'',u=v('username').trim(),ok={ulen:u.length>=3&&u.length<=20,uchr:!!u&&/^[A-Za-z0-9_]+$/.test(u),pw:v('password').length>=6};
+ f.querySelectorAll('[data-ck]').forEach(li=>li.classList.toggle('ok',ok[li.dataset.ck]))}
+function authShake(f){const m=f.closest('.auth-main');if(!m)return;m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}
+// galeri berganti tiap 3,2 detik; pupil logo mengikuti kursor (desktop). Berhenti sendiri saat modal ditutup.
+function authStart(){const a=document.querySelector('#modal .auth');if(!a)return;clearInterval(authStart.t);
+ authStart.t=setInterval(()=>{if(!a.isConnected){clearInterval(authStart.t);return}if(!FX.on())return;const fs=[...a.querySelectorAll('.auth-show figure')],i=fs.findIndex(x=>x.classList.contains('on'));
+  fs[i].classList.remove('on');fs[(i+1)%fs.length].classList.add('on')},3200);
+ if(!authStart.mm){authStart.mm=1;document.addEventListener('mousemove',e=>{const p=document.querySelector('#modal .aeye .pup');if(!p||!FX.on())return;const r=p.closest('svg').getBoundingClientRect();
+  const dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/300)),dy=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/300));p.style.transform=`translate(${dx*9}px,${dy*4}px)`})}}
 function showUsername(msg){modal(`<h2>${t('un_h')}</h2><p class="sub">${t('un_sub')}</p>
  <form data-form="username" class="form" novalidate><label>Username<input name="username" maxlength="20" placeholder="${t('au_uname_ph')}"></label><div class="msg">${msg||''}</div><div class="actions"><button class="pri" type="submit">${t('un_save')}</button></div></form>`,true)}
 function showSetPassword(){modal(`<h2>${t('pw_h')}</h2><form data-form="setpw" class="form" novalidate>${pwField(t('pw_new'),'new-password',t('au_pw_ph'))}<div class="msg"></div><div class="actions"><button class="pri" type="submit">${t('pw_save')}</button></div></form>`,true)}
@@ -3213,25 +3284,25 @@ async function dangerGo(k,f){const d=DZ[k];const v=f.querySelector('[name=confir
 const AUTH_ERR=m=>{m=String(m||'');if(/invalid login/i.test(m))return t('e_cred');if(/not confirmed/i.test(m))return t('e_unconf');if(/rate limit|too many/i.test(m))return t('e_rate');if(/already registered|already exists/i.test(m))return t('e_exists');if(/password/i.test(m)&&/6|short|weak/i.test(m))return t('e_weak');if(/captcha/i.test(m))return t('e_captcha_fail');return esc(m)};
 async function handleForm(kind,f){
  const v=n=>{const i=f.querySelector(`[name="${n}"]`);return i?i.value.trim():''};const msg=h=>{f.querySelector('.msg').innerHTML=h};
- const warn=k=>msg(`<span class="warn">${t(k)}</span>`);
+ const auth=kind==='login'||kind==='signup',warn=k=>{msg(`<span class="warn">${t(k)}</span>`);if(auth)authShake(f)};
  const btn=f.querySelector('button[type=submit]');const sb=Cloud.sb;if(!sb)return;
  const email=v('email'),pw=f.querySelector('[name=password]')?f.querySelector('[name=password]').value:'',un=v('username');
  if((kind==='signup'||kind==='username')&&!/^[A-Za-z0-9_]{3,20}$/.test(un))return warn('e_uname');
  if((kind==='login'||kind==='signup')&&!/^\S+@\S+\.\S+$/.test(email))return warn('e_email');
  if((kind==='login'||kind==='signup'||kind==='setpw')&&pw.length<6)return warn('e_pw');
  if((kind==='login'||kind==='signup')&&Captcha.on()&&!Captcha.tok)return warn('e_captcha');
- btn.disabled=true;msg(`<span class="kbd">${t('processing')}</span>`);
+ btn.disabled=true;btn.classList.add('busy');msg(`<span class="kbd">${t('processing')}</span>`);
  try{
   if(kind==='login'){const{error}=await sb.auth.signInWithPassword({email,password:pw,options:Captcha.opt()});if(error)throw error;closeModal(true);toast(t('t_login'))}
   else if(kind==='signup'){const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{username:un},emailRedirectTo:URL_HERE(),...Captcha.opt()}});if(error)throw error;
-   if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){btn.disabled=false;return warn('e_exists')}
+   if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){btn.disabled=false;btn.classList.remove('busy');return warn('e_exists')}
    if(data.session){closeModal(true);toast(t('t_signup'))}
    else msg(`<span class="ok">${t('su_confirm',{e:esc(email)})}</span>`)}
   else if(kind==='username'){const e=await Cloud.setUsername(un);if(e)throw new Error(e);closeModal(true);toast(t('t_uname',{u:esc(un)}))}
   else if(kind==='setpw'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;closeModal(true);toast(t('t_pw'))}
- }catch(e){msg('<span class="warn">'+AUTH_ERR(e.message||e)+'</span>')}
+ }catch(e){msg('<span class="warn">'+AUTH_ERR(e.message||e)+'</span>');if(auth)authShake(f)}
  if(kind==='login'||kind==='signup')Captcha.reset();   // token hanya sekali pakai
- btn.disabled=false}
+ btn.disabled=false;btn.classList.remove('busy')}
 function cloudAct(a,el){
  const map={
   login:()=>showAuth('login'),
@@ -3990,6 +4061,7 @@ function boot(){
    if(el.name==='bio'){Profile.edit.bio=el.value;const c=$('biocnt');if(c)c.textContent=el.value.length+'/'+BIO_MAX}
    else if(el.dataset.sc){const id=+el.dataset.sc,sel=Profile.edit.sel;const i=sel.indexOf(id);if(el.checked&&i<0&&sel.length<SHOW_MAX)sel.push(id);else if(!el.checked&&i>=0)sel.splice(i,1);paintProfileEdit()}}
   else if(el.name==='confirm'&&el.form&&/^dz_/.test(el.form.dataset.form||'')){const d=DZ[el.form.dataset.form.slice(3)];el.form.querySelector('button[type=submit]').disabled=el.value.trim()!==d.w;el.form.querySelector('.msg').innerHTML=''}
+  else if(el.form&&el.closest('#modal .auth')){authCheck(el.form)}
   else if(el.id==='colq'){COL.q=el.value;paintCol()}
   else if(el.id==='studq'){STD.q=el.value;paintStud()}
   else if(el.name==='title'&&el.form&&el.form.dataset.form==='bug'){Bugs.simSoon(el.form.kind.value,el.value)}

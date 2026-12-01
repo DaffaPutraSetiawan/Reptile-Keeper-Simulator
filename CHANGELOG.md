@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · Masuk / Daftar
+- `showAuth`: modal dua sisi (`.mauth`): panel gambar (galeri `LP_GAL` berganti tiap 3,2 detik, logo mata SVG `AUTH_EYE` berkedip & pupil mengikuti kursor, 3 poin) + form; HP layar penuh dengan strip gambar.
+- Tab Masuk | Daftar dengan penanda bergeser; ganti tab lewat `authMode` tanpa menggambar ulang (isian tetap, kolom username `inert` saat Masuk).
+- Cek langsung `authCheck` (username 3–20 karakter & huruf/angka/_, password ≥ 6); `authShake` saat error; tombol `busy` dengan putaran loading.
+- Label "Verifikasi keamanan" di kotak Turnstile; "Lupa password?" jadi link; Batal jadi ✕.
+- Tutorial langkah sambutan menampilkan dua ular awal (`.tutpair`).
+
 ## v69 (web) (2026-12-01) · animasi & ikon
 - `FX`: saldo beranimasi + label +$/−$ (`FX.bal`, tahan terhadap render ulang), hewan baru `.fxpop`, brood baru `.fxhatch`, telur `soon` bergoyang, toast membesar; semua mati dengan `prefers-reduced-motion`.
 - Set ikon garis `IC_P` (60 ikon) + peta emoji `IC_E`; MutationObserver mengganti emoji di awal teks tombol/judul/tag/chip/label (`FX.SEL`), emoji di dalam kalimat tetap.
