@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.93,d:'2026-12-01',label:'v69 (web)',
+  id:['<b>Bayi terlihat seperti bayi</b>: hewan muda digambar lebih kecil & sedikit lebih cerah, dengan kepala atau mata sedikit lebih besar, lalu tumbuh sampai dewasa.','<b>Pose bervariasi</b>: ular bisa bergelombang, melengkung, atau melingkar; gecko & axolotl juga punya beberapa pose. Pose ditentukan dari tiap hewan, jadi selalu sama untuk hewan yang sama.','<b>Hewan bergerak di detail</b>: ular menjulurkan lidah, gecko berkedip, insang axolotl bergoyang, kepala kura-kura keluar-masuk (Animasi: Penuh).','<b>Suara sosial</b>: pesan teman baru, permintaan teman, tawaran trade, dan kiriman yang masuk sekarang berbunyi.'],
+  en:['<b>Babies look like babies</b>: young animals are drawn smaller & slightly brighter, with a slightly bigger head or eyes, then grow into adults.','<b>Varied poses</b>: snakes can wave, curve, or coil; geckos & axolotls have a few poses too. Each animal’s pose comes from the animal itself, so it always stays the same.','<b>Animals move in the details window</b>: snakes flick their tongues, geckos blink, axolotl gills sway, and turtles move their heads in and out (Animation: Full).','<b>Social sounds</b>: new friend messages, friend requests, trade offers, and incoming deliveries now make a sound.']},
  {v:69.92,d:'2026-12-01',label:'v69 (web)',
   id:['<b>Panduan diperbarui</b>: kotak "Baru di v69" di Cara bermain, penjelasan ringkasan bulan, kartu Inkubator & tombol suhu, bar kualitas C / W / B, podium kontes, dan bagian baru <b>Tampilan, suara & animasi</b>.'],
   en:['<b>Updated guide</b>: a "New in v69" box in How to play, plus the monthly recap, Incubator cards & temperature buttons, P / C / B quality bars, the contest podium, and a new <b>Layout, sound & animation</b> section.']},

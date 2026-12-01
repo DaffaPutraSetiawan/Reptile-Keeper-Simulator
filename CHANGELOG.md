@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · gambar hewan: umur, pose, gerak; suara sosial
+- `thumb(..., juv, anim)`: `juvOf` (bayi < 30% umur dewasa, remaja < 70%) menggambar hewan lebih kecil, lebih cerah & jenuh, kepala/mata lebih besar (ular, corn, gecko, axolotl).
+- Pose dari seed (`poseOf`): ular & corn gelombang / lengkung C / melingkar (`snakePath`), gecko lurus / melengkung / ekor melingkar, axolotl lurus / melengkung / miring.
+- `FX.idle` di detail hewan: lidah (ular & corn), kedip (gecko), insang bergoyang (axolotl, `cv._fx.draw`), kepala keluar-masuk di belakang cangkang (kura-kura), badan bernapas; hanya Animasi Penuh.
+- Suara `msg` / `friend` / `trade` dari perubahan `Social.data`, `coin` saat kiriman diklaim; chat Global tanpa suara.
+
 ## v69 (web) (2026-12-01) · Panduan
 - `guide_play` (ID & EN): kotak `.gnew` "Baru di v69" + tombol catatan pembaruan; ringkasan bulan & tombol HP (bagian 2); kartu clutch, suhu − / +, bar line-bred & ⭐ (bagian 4); rincian misi mingguan (bagian 8); bagian 10 baru Tampilan, suara & animasi.
 - `guide_contest`: bar C/W/B (P/C/B), podium di Hasil lengkap.
