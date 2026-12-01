@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.4,d:'2026-12-01',label:'v69 (web)',
+  id:['<b>Animasi kecil</b>: saldo berjalan ke nilai baru dengan label +$ / −$, hewan baru muncul dengan efek, bayi menetas memantul, telur yang hampir menetas bergoyang, dan notifikasi muncul lebih halus. Otomatis mati kalau perangkatmu diatur untuk mengurangi gerakan.','<b>Ikon baru</b> yang seragam di semua perangkat untuk tombol, judul, dan tag (menggantikan emoji).','Di HP, notifikasi tidak lagi tertutup navigasi bawah.'],
+  en:['<b>Small animations</b>: your balance counts up or down with a +$ / −$ label, new animals pop in, hatchlings bounce in, eggs about to hatch wobble, and notifications appear more smoothly. They switch off automatically if your device is set to reduce motion.','<b>New icons</b> that look the same on every device for buttons, titles and tags (replacing emoji).','On phones, notifications are no longer hidden behind the bottom navigation bar.']},
  {v:69.3,d:'2026-12-01',label:'v69 (web)',
   id:['Bintang kualitas di kartu & daftar hewan sekarang tampil sebagai <b>3 bar berlabel</b>: <b>C</b> Corak, <b>W</b> Warna, <b>B</b> Bentuk (5 kotak = ★1–5).','Panel samping lebih ringkas: <b>Misi mingguan</b> hanya menampilkan progres (klik judulnya untuk melihat hadiah), dan <b>Misi pemula</b> dilipat jadi satu baris setelah 3 misi selesai (bisa dibuka lagi).'],
   en:['Quality stars on animal cards & lists now show as <b>3 labelled bars</b>: <b>P</b> Pattern, <b>C</b> Colour, <b>B</b> Body (5 boxes = ★1–5).','A tidier side panel: <b>Weekly missions</b> show just the progress (click the title for the rewards), and <b>Starter missions</b> fold into one line after 3 are done (you can open it again).']},

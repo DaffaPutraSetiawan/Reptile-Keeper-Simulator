@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · animasi & ikon
+- `FX`: saldo beranimasi + label +$/−$ (`FX.bal`, tahan terhadap render ulang), hewan baru `.fxpop`, brood baru `.fxhatch`, telur `soon` bergoyang, toast membesar; semua mati dengan `prefers-reduced-motion`.
+- Set ikon garis `IC_P` (60 ikon) + peta emoji `IC_E`; MutationObserver mengganti emoji di awal teks tombol/judul/tag/chip/label (`FX.SEL`), emoji di dalam kalimat tetap.
+- HP: toast dinaikkan di atas navigasi bawah.
+
 ## v69 (web) (2026-12-01) · panel samping & bar kualitas
 - `qMini`: bintang kualitas jadi 3 bar berlabel (huruf pertama Corak/Warna/Bentuk, 5 kotak); di kartu tersusun 3 baris, di daftar/tabel satu baris; teks lengkap di `title`.
 - Misi mingguan ringkas: rincian hadiah & bonus dibuka lewat judul (`wq_tog`, disimpan di `localStorage` `ml_ui_wq`).
