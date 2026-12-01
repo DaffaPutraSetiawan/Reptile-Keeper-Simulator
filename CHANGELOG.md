@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · Morph Dex tanpa variasi pose
+- `thumb(..., p0)`: pose bawaan (0) untuk kartu Morph Dex; hewan di koleksi tetap berpose sesuai seed.
+
 ## v69 (web) (2026-12-01) · latar terrarium, gambar retina, grafik, cincin Dex, musik depan
 - `terrBg(sp, seed, W, H)` (cache `TBG`, JPEG): kulit kayu (ball, cs), pasir & batu (leo), air, kerikil & pantulan (axo), kolam & batu (rs); dipakai di detail hewan (`FX.idle` memindahkan latar ke pembungkus) dan kartu bagikan.
 - `TH_Q`: di layar ≥ 1,5 dpr, gambar detail 2× dan kartu 1,25×.

@@ -1542,10 +1542,10 @@ function colorAt(t,u,A,st,n1,n2,n3,bands,seed){
  if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
  let f=1.06-.34*au*au;if(u>-.55&&u<-.15)f+=.07;
  return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
-// v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru.
+// v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru. Morph Dex selalu pose 0 (p0).
 const poseOf=(seed,n)=>Math.floor(rngSeed(seed+77)()*n),poseSide=seed=>rngSeed(seed+78)()<.5?-1:1;
 // ular: 0 gelombang S · 1 lengkung C · 2 melingkar (kepala di luar, ekor di tengah)
-function snakePath(seed,W,H,mx,amp,base){const P=poseOf(seed,3),sd=poseSide(seed);
+function snakePath(seed,W,H,mx,amp,base,p0){const P=p0?0:poseOf(seed,3),sd=poseSide(seed);
  if(P===1)return t=>[mx+t*(W-2*mx),H*.5+sd*amp*1.25*(Math.sin(t*Math.PI)-.55)];
  if(P===2)return t=>{const r=H*.37*(1-.66*t),th=Math.PI+sd*t*6.2832*1.1;return[W*.5+r*1.6*Math.cos(th),H*.52+r*.84*Math.sin(th)]};
  return base}
@@ -1553,7 +1553,7 @@ function drawSnake(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=appearance(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9);
  const R0=H*.12,amp=H*.22,mx=W*.12,ph=rr()*6.283,fq=1.2+rr()*.35,bands=8.5+rr()*2;
- const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.5+.5*t)]);
+ const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.5+.5*t)],o.p0);
  const rad=t=>t<.22?R0*(.6+.4*t/.22):t<.66?R0:R0*Math.max(.1,1-(t-.66)/.34*.92);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.035,rad(t)*1.05,0,6.283);x.fill()}
@@ -1654,7 +1654,7 @@ function drawGecko(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=leoLook(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),rr=rngSeed(seed+9);
  const R0=H*.17*st.size,mx=W*.08,ph=rr()*6.283,amp=H*.07;
- const P=poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*5.2+ph)*(.3+.9*Math.max(0,t-.55))];
+ const P=o.p0?0:poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*5.2+ph)*(.3+.9*Math.max(0,t-.55))];
  const pos=P===1?t=>[mx+t*(W-2*mx),H*.5+sd0*amp*2.4*(Math.sin(t*Math.PI*1.1)-.45)]
   :P===2?t=>{if(t<=.6)return base(t);const p0=base(.6),Rc=H*.24,an=(t-.6)/.4*(W-2*mx)*.4/Rc;return[p0[0]+Rc*Math.sin(an),p0[1]+sd0*Rc*(1-Math.cos(an))]}:base;
  const sh=(c,f)=>`rgb(${c.map(v=>clamp(v*f,0,255)|0).join(',')})`;
@@ -1720,7 +1720,7 @@ function axoRad(t){for(let i=1;i<AXO_W.length;i++){const[a,ra]=AXO_W[i-1],[b,rb]
 function drawAxo(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=axoLook(tr,lb),st=A.st,nz=noise(seed+5),nz2=noise(seed+6),rr=rngSeed(seed+9),R0=H*.15,mx=W*.08,ph=rr()*6.283,amp=H*.09;
- const P=poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*4.6+ph)*(.15+1.1*Math.max(0,t-.45))];
+ const P=o.p0?0:poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*4.6+ph)*(.15+1.1*Math.max(0,t-.45))];
  const rot=(f,an)=>t=>{const[px,py]=f(t),cx=W*.5,cy=H*.5,c=Math.cos(an),s=Math.sin(an);return[cx+(px-cx)*c-(py-cy)*s,cy+(px-cx)*s+(py-cy)*c]};
  const pos=P===1?t=>[mx+t*(W-2*mx),H*.5+sd0*amp*1.7*(Math.sin(t*Math.PI)-.5)]:P===2?rot(base,sd0*.16):base;
  const sh=(c,f,a)=>`rgba(${c.map(v=>clamp(v*f,0,255)|0).join(',')},${a==null?1:a})`;
@@ -1925,7 +1925,7 @@ function drawCorn(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=cornLook(tr,lb),n1=noise(seed+1),n2=noise(seed+2),rr=rngSeed(seed+9);
  const R0=H*.085,amp=H*.24,mx=W*.1,ph=rr()*6.283,fq=1.35+rr()*.3;
- const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)]);
+ const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)],o.p0);
  const rad=t=>t<.18?R0*(.62+.38*t/.18):t<.7?R0:R0*Math.max(.08,1-(t-.7)/.3*.94);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.032,rad(t)*1.05,0,6.283);x.fill()}
@@ -1955,9 +1955,9 @@ function drawCorn(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
 const TH_FX=new Map();
 // v69 (web): di layar padat (retina) gambar dilukis lebih besar supaya tajam: detail 2×, kartu 1,25× (dibatasi supaya Koleksi tetap cepat)
 const TH_Q=(()=>{const d=window.devicePixelRatio||1;return d>=1.5?{b:2,s:1.25}:{b:1,s:1}})();
-function thumb(tr,seed,big,sp,lb,juv,anim){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'');if(TH.has(k))return TH.get(k);
+function thumb(tr,seed,big,sp,lb,juv,anim,p0){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'')+(p0?'P0':'');if(TH.has(k))return TH.get(k);
  const q=big?TH_Q.b:TH_Q.s,c=document.createElement('canvas');c.width=Math.round((big?640:320)*q);c.height=Math.round((big?296:148)*q);const W=c.width,H=c.height,d=juv?document.createElement('canvas'):c;if(juv){d.width=W;d.height=H}
- (sp==='leo'?drawGecko:sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:drawSnake)(d,tr,seed,lb,{juv,anim});
+ (sp==='leo'?drawGecko:sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:drawSnake)(d,tr,seed,lb,{juv,anim,p0});
  const sc=1-.3*juv,ox=(W-W*sc)/2,oy=(H-H*sc)/2+H*.04*juv;
  if(juv){const x=c.getContext('2d');x.drawImage(d,ox,oy,W*sc,H*sc);const im=x.getImageData(0,0,W,H),p=im.data,bs=1+.07*juv,sat=1+.16*juv;
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const m=(p[i]+p[i+1]+p[i+2])/3;for(let q=0;q<3;q++)p[i+q]=clamp((m+(p[i+q]-m)*sat)*bs,0,255)}x.putImageData(im,0,0)}
@@ -2774,9 +2774,9 @@ function vDex(){
  // gen contoh untuk gambar kartu label (label yang hanya muncul bersama gen tertentu)
  const LB_DEX_TR={Sunglow:['tremper'],'Bell Sunglow':['bell'],'Rainwater Sunglow':['rainwater'],Sunburst:['axalb'],Moonburst:['axcop'],'Dirty Leucistic':['axleu'],Piebald:['axleu'],'High Intensity':['pastel']};
  const found=TG.filter(x=>S.dex[dexKey(x,sp)]).length+LBT.filter(L=>S.dex[Core.dexLbKey(L,sp)]).length;
- const cell=(tr,e)=>{const n=nameOf(tr,null,sp);return `<div class="card"${e?` data-dex="${esc(dexKey(tr,sp))}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(tr,strHash(n),false,sp)}"></div><div class="nm">${e?esc(n):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}</div>${e?`<div class="val">${money(Math.round(baseValue(tr,sp)/5)*5)}</div>`:''}</div>`};
+ const cell=(tr,e)=>{const n=nameOf(tr,null,sp);return `<div class="card"${e?` data-dex="${esc(dexKey(tr,sp))}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(tr,strHash(n),false,sp,null,0,false,true)}"></div><div class="nm">${e?esc(n):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}</div>${e?`<div class="val">${money(Math.round(baseValue(tr,sp)/5)*5)}</div>`:''}</div>`};
  // label line-bred: gambar gecko biasa + tanda ✨ (gambar belum menampilkan warna line-bred)
- const lbCell=(L,e)=>`<div class="card"${e?` data-dex="${esc(Core.dexLbKey(L,sp))}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(LB_DEX_TR[L]||[],strHash(L),false,sp,[L])}"></div><div class="nm">${e?'✨ '+esc(L):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}${e?'':' · ✨'}</div></div>`;
+ const lbCell=(L,e)=>`<div class="card"${e?` data-dex="${esc(Core.dexLbKey(L,sp))}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(LB_DEX_TR[L]||[],strHash(L),false,sp,[L],0,false,true)}"></div><div class="nm">${e?'✨ '+esc(L):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}${e?'':' · ✨'}</div></div>`;
  // v69 (web): cincin progres spesies ini + total semua spesies
  const tot=SPECIES_LIST.reduce((a,k)=>a+DEX_T[k].length+(Core.DEX_LBS[k]||[]).length,0),totF=SPECIES_LIST.reduce((a,k)=>a+DEX_T[k].filter(x=>S.dex[dexKey(x,k)]).length+(Core.DEX_LBS[k]||[]).filter(L=>S.dex[Core.dexLbKey(L,k)]).length,0);
  const ring=(f,n,big)=>{const r=big?34:22,C=2*Math.PI*r,o=C*(1-(n?f/n:0)),sz=(r+6)*2;return `<svg class="dexring${big?' big':''}" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rb"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rf" style="--c:${C.toFixed(1)};--o:${o.toFixed(1)}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="${big?'41%':'51%'}" text-anchor="middle" dominant-baseline="central">${n?Math.round(f/n*100):0}%</text>${big?`<text x="50%" y="63%" text-anchor="middle" dominant-baseline="central" class="rs">${f}/${n}</text>`:''}</svg>`};
