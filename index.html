@@ -307,6 +307,11 @@ table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background
 .ctweek{padding:8px 12px;margin-bottom:8px}.ctweek summary{cursor:pointer;font-weight:600}.tblwrap{overflow-x:auto;contain:inline-size}
 .mbox.wide{width:min(980px,96vw);max-width:980px}.ctaform{padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 @media (max-width:640px){.cthead{flex-direction:column;align-items:flex-start}.ctgrid{grid-template-columns:1fr}}
+/* v69 web: panel samping ringkas & bar kualitas */
+.qtog{all:unset;box-sizing:border-box;width:100%;cursor:pointer}.qtog:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}.qtog .car{color:var(--mut);margin-left:4px}.qtog:hover b{color:var(--acc)}.quest .qtog,.quest .qtog:hover:not(:disabled){background:none;border:0;padding:0;border-radius:0;color:inherit}
+.wq:not(.open) .wqrw,.wq:not(.open) .wqb{display:none}.wq:not(.open) .wql{gap:7px}.qshut .qbar{margin-top:6px}
+.qbars{display:inline-flex;gap:8px;align-items:center;vertical-align:middle}.qb{display:inline-flex;align-items:center;gap:3px}.qb em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--mut);width:9px}
+.qbars .pips i{width:7px;height:7px}.card .qline .qbars{display:grid;gap:2px;margin:3px 0 1px}
 /* v69 web: Inkubator */
 .incsum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.incsum .tag{font-size:12.5px;padding:4px 10px}
 .incinfo{margin:0 0 6px}.incinfo summary{cursor:pointer;color:var(--mut);font-size:13px;width:max-content}.incinfo summary:hover{color:var(--text)}.incinfo p{margin:6px 0 0}
@@ -1846,9 +1851,11 @@ function tags(s){const o=[];
  return o.join('')+pjBadges(s.pj)}
 // label line-bred sudah masuk nama tampilan (v54); baris ini hanya untuk bayi yang sifatnya belum jelas
 // v67 (web): ringkasan bintang kualitas (Corak · Warna · Bentuk). unseen = tampilkan "?" untuk hewan yang belum terlihat
-function qMini(s,unseen){const q=Core.qOf(s);if(!q)return '';const ti=`${t('q_corak')} · ${t('q_warna')} · ${t('q_bentuk')}`;
+// v69 (web): bintang kualitas sebagai 3 bar berlabel (C/W/B = Corak/Warna/Bentuk), 5 kotak = ★1–5
+function qMini(s,unseen){const q=Core.qOf(s);if(!q)return '';const N=['q_corak','q_warna','q_bentuk'].map(k=>t(k)),ti=N.join(' · ');
  if(!Core.qRevealed(s))return unseen?`<span class="qmini kbd" title="${ti}">🏅 ?</span>`:'';
- return `<span class="qmini" title="${ti}">🏅 ${q.map(x=>'★'+Core.qStars(x)).join(' · ')}</span>`}
+ const st=q.map(x=>Core.qStars(x));
+ return `<span class="qmini qbars" title="${esc(N.map((n,i)=>n+' ★'+st[i]).join(' · '))}">${st.map((v,i)=>`<span class="qb"><em>${esc(N[i][0])}</em><span class="pips">${[1,2,3,4,5].map(j=>`<i class="${j<=v?'on':''}"></i>`).join('')}</span></span>`).join('')}</span>`}
 const qLine=s=>{const m=qMini(s);return m?`<div class="kbd qline">${m}</div>`:''};
 // urutan & filter Koleksi memakai bintang yang terlihat saja (bukan angka asli); belum terlihat = paling akhir
 const qSum=s=>{const q=Core.qOf(s);return q&&Core.qRevealed(s)?q.reduce((a,x)=>a+Core.qStars(x),0):-1};
@@ -1885,18 +1892,22 @@ function logLine(l){const d=l.m?dateOf(l.w):l.d;const txt=l.m?t(l.m,l.p):l.t;ret
 
 // Panel misi pemula (di atas Catatan breeder): misi berikutnya + daftar semua misi.
 // v69: panel misi mingguan (di atas misi pemula). Progres dari server (S.wq); kalau minggu sudah berganti tapi belum ada aksi, tampil 0.
+// v69 (web): panel samping ringkas. Misi mingguan: rincian hadiah dibuka/ditutup (diingat di perangkat).
+// Misi pemula: dilipat jadi satu baris setelah 3 misi selesai, kecuali pemain membukanya.
+const UIP={get(k){try{return localStorage.getItem('ml_ui_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ml_ui_'+k,v)}catch(e){}}};
 function renderWeekly(){const el=$('wqp');if(!el)return;const w=Core.wqWeek(),q=S.wq&&S.wq.w===w?S.wq:{p:{},d:[]};
- const ms=Math.max(0,Core.wqEnds(w)-Date.now()),h=Math.floor(ms/36e5),done=Core.WQ.filter(m=>q.d.includes(m.k)).length;
- el.innerHTML=`<div class="quest wq"><div class="qh"><b>🗓️ ${t('wq_h')}</b><span class="kbd">${t('pm_left',{d:Math.floor(h/24),h:h%24})}</span></div>
+ const ms=Math.max(0,Core.wqEnds(w)-Date.now()),h=Math.floor(ms/36e5),done=Core.WQ.filter(m=>q.d.includes(m.k)).length,open=UIP.get('wq')==='1';
+ el.innerHTML=`<div class="quest wq${open?' open':''}"><button class="qh qtog" data-act="wq_tog" aria-expanded="${open}"><b>🗓️ ${t('wq_h')} <span class="kbd">${done}/${Core.WQ.length}</span></b><span class="kbd">${t('pm_left',{d:Math.floor(h/24),h:h%24})} <span class="car">${open?'▾':'▸'}</span></span></button>
  <ul class="wql">${Core.WQ.map(m=>{const n=Math.min(m.n,(q.p||{})[m.k]||0),ok=q.d.includes(m.k);
   return `<li class="${ok?'ok':''}" title="${esc(t('wqh_'+m.k))}"><div class="wqr"><span>${ok?'✓':'○'} ${esc(t('wqn_'+m.k,{n:m.n}))}</span><b>${fmt(n)}/${fmt(m.n)}</b></div>
-   <div class="qbar"><i style="width:${n/m.n*100}%"></i></div><div class="kbd">${t('wq_rw',{v:money(m.m),r:m.r})}</div></li>`}).join('')}</ul>
+   <div class="qbar"><i style="width:${n/m.n*100}%"></i></div><div class="kbd wqrw">${t('wq_rw',{v:money(m.m),r:m.r})}</div></li>`}).join('')}</ul>
  <div class="kbd wqb ${q.d.includes('all')?'ok':''}">${q.d.includes('all')?'✓ ':''}${t('wq_bonus',{r:Core.WQ_BONUS,n:done,t:Core.WQ.length})}</div></div>`}
 function renderQuest(){const el=$('questp');if(!el)return;const q=S.quest||{d:[]};
  if(q.hide){el.innerHTML='';return}
- const d=q.d||[],n=QUESTS.filter(x=>d.includes(x.k)).length,cur=QUESTS.find(x=>!d.includes(x.k));
+ const d=q.d||[],n=QUESTS.filter(x=>d.includes(x.k)).length,cur=QUESTS.find(x=>!d.includes(x.k)),pref=UIP.get('qp'),shut=pref==='0'||(pref!=='1'&&n>=3);
+ if(shut){el.innerHTML=`<div class="quest qshut"><button class="qh qtog" data-act="qp_tog" aria-expanded="false"><b>🎯 ${t('quest_h')}</b><span class="kbd">${n}/${QUESTS.length} <span class="car">▸</span></span></button><div class="qbar"><i style="width:${n/QUESTS.length*100}%"></i></div></div>`;return}
  const list=`<details><summary>${t('quest_all')}</summary><ul>${QUESTS.map(x=>`<li class="${d.includes(x.k)?'ok':''}"><span>${d.includes(x.k)?'✓':'○'} ${esc(t('qn_'+x.k))}</span><span>${money(x.r)}</span></li>`).join('')}</ul></details>`;
- el.innerHTML=`<div class="quest"><div class="qh"><b>🎯 ${t('quest_h')}</b><span class="kbd">${n}/${QUESTS.length}</span></div><div class="qbar"><i style="width:${n/QUESTS.length*100}%"></i></div>
+ el.innerHTML=`<div class="quest"><button class="qh qtog" data-act="qp_tog" aria-expanded="true"><b>🎯 ${t('quest_h')}</b><span class="kbd">${n}/${QUESTS.length} <span class="car">▾</span></span></button><div class="qbar"><i style="width:${n/QUESTS.length*100}%"></i></div>
  ${cur?`<div class="qcur" id="qcur"><b>${esc(t('qn_'+cur.k))}</b><div class="kbd">${esc(t('qh_'+cur.k))}</div><div class="row"><span class="tag a">${t('quest_reward',{v:money(cur.r)})}</span>${cur.tab?`<button class="ghost sm" data-act="quest_go" data-v="${cur.tab}">${t('quest_go')}</button>`:''}</div></div>`
   :`<div class="qcur" id="qcur"><b>${t('quest_done_h')}</b><div class="kbd">${t('quest_done_p')}</div><div class="row"><span></span><button class="ghost sm" data-act="quest_hide">${t('quest_hide')}</button></div></div>`}
  ${list}</div>`}
@@ -2639,7 +2650,7 @@ function openSnake(id){const s=byId(id);if(!s)return;const tr=traitsOf(s.g),r=re
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:s.gravid?`<p class="kbd">${t('gravid_nosale')}</p>`:pmBlocked(s)?`<p class="kbd">${t('pm_blocked')}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
 async function game(a){
  if(!Cloud.user||!S)return null;
@@ -2810,6 +2821,8 @@ function act(a,id,el){
   case 'adv_tab':TAB=el.dataset.v;closeModal();break;
   case 'advyes':closeModal();game({type:'advance'});return;
   case 'quest_go':TAB=el.dataset.v;break;
+  case 'wq_tog':UIP.set('wq',UIP.get('wq')==='1'?'0':'1');renderWeekly();return;
+  case 'qp_tog':UIP.set('qp',el.getAttribute('aria-expanded')==='true'?'0':'1');renderQuest();return;
   case 'gview':Global.view=el.dataset.v;if(Global.view==='chat'){Global.unread=0;Global.focus=false}else Rank.load();break;
   case 'rk_cat':Rank.cat=el.dataset.v;Rank.load();return;
   case 'rk_sp':Rank.sp=el.dataset.v;Rank.load();return;

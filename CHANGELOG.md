@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · panel samping & bar kualitas
+- `qMini`: bintang kualitas jadi 3 bar berlabel (huruf pertama Corak/Warna/Bentuk, 5 kotak); di kartu tersusun 3 baris, di daftar/tabel satu baris; teks lengkap di `title`.
+- Misi mingguan ringkas: rincian hadiah & bonus dibuka lewat judul (`wq_tog`, disimpan di `localStorage` `ml_ui_wq`).
+- Misi pemula dilipat jadi satu baris setelah 3 misi selesai kecuali pemain membukanya (`qp_tog`, `ml_ui_qp`).
+- Header tetap "Turn dimainkan" (tanggal game tidak dikembalikan; keputusan 19 Nov).
+
 ## v69 (web) (2026-12-01) · Inkubator
 - Ringkasan (kelompok bayi, clutch & telur, telur menetas bulan depan, betina bunting); penjelasan `inc_sub` dilipat di `<details>`.
 - Clutch sebagai kartu (`clutchCard`), urut `hatchIn`: ikon telur subur/slug (maks. 30 + "+N"), bar progres, label Menetas bulan depan.
