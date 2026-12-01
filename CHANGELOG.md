@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · suara spesies, suasana musik, suara lingkungan
+- `Snd.FX`: `sp_ball` / `sp_cs` / `sp_leo` / `sp_axo` / `sp_rs` (detail hewan, `Snd.spec`) dan `jackpot` (morph baru menetas, atau bayi ≥ 2× nilai induk termahal, `bigBaby`).
+- Musik dua suasana `MOODS` (`calm` 8 detik/bar; `up` 4 detik/bar + hi-hat) dipilih dari tab; `sparkle` setelah morph baru; `duck` mengecilkan jalur musik & lingkungan (`db`) saat efek penting.
+- Suara lingkungan (`ambStart`: hujan berulang + LFO, dengung 100/200 Hz, jangkrik acak), pilihan `clk` (suara klik), `vib` (getar, hanya perangkat sentuh).
+- `#view.fxview` saat pindah tab; `SKEL()` menggantikan teks "Memuat…" (12 tempat).
+
 ## v69 (web) (2026-12-01) · animasi terjual, podium, hati, denyut tab
 - `FX.grab`/`FX.sold`: gambar hewan (kartu, baris daftar, atau detail) terbang ke Saldo + koin (Web Animations); pesanan memakai cap `fx_shipped`.
 - Podium juara 1–3 di `ctList` (hasil akhir), naik bergantian & medali jatuh, fanfare.
