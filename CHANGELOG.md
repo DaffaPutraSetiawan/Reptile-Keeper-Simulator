@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · Google
+- Favicon untuk Google: `favicon.ico` (16/32/48) di root + `assets/favicon-96.png` & `assets/favicon-192.png` (kelipatan 48 px), dari ikon apple-touch tanpa latar.
+- Data terstruktur `WebSite` (JSON-LD) supaya Google menampilkan nama situs "Morph Lab".
+- Kalimat pembuka halaman depan (`gate_sub`, dipakai Google sebagai cuplikan) tidak lagi diakhiri ajakan masuk/daftar.
+
 ## v69 (web) (2026-12-01) · Masuk / Daftar
 - `showAuth`: modal dua sisi (`.mauth`): panel gambar (galeri `LP_GAL` berganti tiap 3,2 detik, logo mata SVG `AUTH_EYE` berkedip & pupil mengikuti kursor, 3 poin) + form; HP layar penuh dengan strip gambar.
 - Tab Masuk | Daftar dengan penanda bergeser; ganti tab lewat `authMode` tanpa menggambar ulang (isian tetap, kolom username `inert` saat Masuk).
