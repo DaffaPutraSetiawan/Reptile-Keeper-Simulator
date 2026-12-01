@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · musik nyala
+- `Snd.cfg.mus` bawaan `true`: musik mulai saat interaksi pertama. Pemain yang sudah pernah mengubah pengaturan suara tetap memakai pilihannya.
+
 ## v69 (web) (2026-12-01) · animasi tambahan
 - `FX.recap`: ringkasan Lanjut bulan (kejadian `head` + misi, masuk bergantian, hilang sendiri); `FX.banner`: morph baru (dari aksi selain Lanjut bulan) & naik level; `FX.confetti` saat misi selesai / naik level; `FX.bars` bar misi terisi dari nilai sebelumnya.
 - Telur retak di brood baru (`.fxcrack`, `.hegg`), kartu Morph Dex baru berputar (`.fxflip`, `data-dex`).

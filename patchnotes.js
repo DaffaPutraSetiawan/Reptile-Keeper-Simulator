@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.8,d:'2026-12-01',label:'v69 (web)',
+  id:['Musik sekarang <b>nyala secara bawaan</b> dan mulai setelah klik pertamamu. Bisa dimatikan di Pengaturan → Suara atau dengan tombol bisu di header.'],
+  en:['Music is now <b>on by default</b> and starts after your first click. Turn it off in Settings → Sound or with the mute button in the header.']},
  {v:69.7,d:'2026-12-01',label:'v69 (web)',
   id:['<b>Ringkasan bulan</b>: setelah "Lanjut bulan", kejadian bulan itu (bertelur, menetas, terjual, morph baru, misi) muncul satu per satu di kotak kecil.','<b>Telur retak</b> saat bayi baru menetas, <b>banner morph baru</b> dengan gambarnya, <b>konfeti</b> saat misi selesai, dan banner saat <b>naik level reputasi</b>. Kartu baru di Morph Dex terbuka dengan efek dibalik.','<b>Pengaturan → Animasi</b>: pilih Penuh, Sedikit (tanpa jendela & konfeti), atau Mati.'],
   en:['<b>Monthly recap</b>: after "Next month", that month’s events (eggs laid, hatchlings, sales, new morphs, missions) appear one by one in a small box.','<b>Cracking eggs</b> when babies hatch, a <b>new morph banner</b> with its picture, <b>confetti</b> when you finish a mission, and a banner when your <b>reputation levels up</b>. New Morph Dex cards flip open.','<b>Settings → Animation</b>: choose Full, Reduced (no pop-ups or confetti), or Off.']},

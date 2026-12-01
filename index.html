@@ -2836,9 +2836,9 @@ const FREE_ACTS=new Set(['anim','snd_tog','snd_mute','bnav_more','col_filt','wq_
 /* ========= SUARA & MUSIK (v69 web) =========
    Semua suara dibuat langsung di browser (Web Audio), tanpa file: efek suara pendek untuk momen penting dan musik ambient
    santai yang terus berubah (akor pelan + nada petik acak di tangga nada pentatonik + gema). Browser baru mengizinkan suara
-   setelah pemain mengklik/menekan tombol, jadi AudioContext dibuat saat interaksi pertama. Musik mati secara bawaan;
-   efek suara nyala pelan. Pengaturan disimpan di perangkat (localStorage ml_snd). Suara berhenti saat tab disembunyikan. */
-const Snd={cfg:Object.assign({sfx:true,sv:.6,mus:false,mv:.5,mute:false},(()=>{try{return JSON.parse(localStorage.getItem('ml_snd')||'{}')}catch(e){return{}}})()),
+   setelah pemain mengklik/menekan tombol, jadi AudioContext dibuat saat interaksi pertama (musik mulai saat itu). Musik & efek suara
+   nyala secara bawaan (keputusan pemilik game). Pengaturan disimpan di perangkat (localStorage ml_snd). Suara berhenti saat tab disembunyikan. */
+const Snd={cfg:Object.assign({sfx:true,sv:.6,mus:true,mv:.5,mute:false},(()=>{try{return JSON.parse(localStorage.getItem('ml_snd')||'{}')}catch(e){return{}}})()),
  ctx:null,last:{},
  save(){try{localStorage.setItem('ml_snd',JSON.stringify(this.cfg))}catch(e){}},
  unlock(){if(this.ctx){if(this.ctx.state==='suspended'&&!document.hidden)this.ctx.resume();return}
