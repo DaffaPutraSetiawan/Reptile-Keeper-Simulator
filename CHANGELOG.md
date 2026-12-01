@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · animasi terjual, podium, hati, denyut tab
+- `FX.grab`/`FX.sold`: gambar hewan (kartu, baris daftar, atau detail) terbang ke Saldo + koin (Web Animations); pesanan memakai cap `fx_shipped`.
+- Podium juara 1–3 di `ctList` (hasil akhir), naik bergantian & medali jatuh, fanfare.
+- `FX.heart` setelah `pair` / `stud_book`; angka tab Inkubator `.fxbump` saat bertambah (tahan render ulang), kartu clutch baru `.fxpop`.
+
 ## v69 (web) (2026-12-01) · musik nyala
 - `Snd.cfg.mus` bawaan `true`: musik mulai saat interaksi pertama. Pemain yang sudah pernah mengubah pengaturan suara tetap memakai pilihannya.
 

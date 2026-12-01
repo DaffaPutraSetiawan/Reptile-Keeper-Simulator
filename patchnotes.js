@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.9,d:'2026-12-01',label:'v69 (web)',
+  id:['Hewan yang <b>terjual</b> terbang ke Saldo diikuti koin emas; hewan yang dikirim ke <b>pesanan</b> diberi cap "Dikirim ✓" dulu.','<b>Podium juara 1–3</b> di hasil akhir kontes, dengan medali yang jatuh ke tempatnya.','<b>Hati berdenyut</b> saat memasangkan jantan & betina, dan angka tab <b>Inkubator</b> berdenyut setiap bertambah.'],
+  en:['<b>Sold</b> animals fly to your balance with gold coins; animals sent to an <b>order</b> get a "Shipped ✓" stamp first.','A <b>1st–3rd place podium</b> on final contest results, with medals dropping into place.','A <b>pulsing heart</b> when you pair a male & female, and the <b>Incubator</b> tab number pulses whenever it goes up.']},
  {v:69.8,d:'2026-12-01',label:'v69 (web)',
   id:['Musik sekarang <b>nyala secara bawaan</b> dan mulai setelah klik pertamamu. Bisa dimatikan di Pengaturan → Suara atau dengan tombol bisu di header.'],
   en:['Music is now <b>on by default</b> and starts after your first click. Turn it off in Settings → Sound or with the mute button in the header.']},
