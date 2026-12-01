@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · latar terrarium, gambar retina, grafik, cincin Dex, musik depan
+- `terrBg(sp, seed, W, H)` (cache `TBG`, JPEG): kulit kayu (ball, cs), pasir & batu (leo), air, kerikil & pantulan (axo), kolam & batu (rs); dipakai di detail hewan (`FX.idle` memindahkan latar ke pembungkus) dan kartu bagikan.
+- `TH_Q`: di layar ≥ 1,5 dpr, gambar detail 2× dan kartu 1,25×.
+- `stChart`: garis tergambar (`pathLength`), area kekayaan, ringkasan `.stsum`, warna event per jenis + legenda.
+- Morph Dex: cincin progres spesies & total (`.dexring`).
+- Musik suasana `intro` di halaman depan & login, tombol bisu di header gerbang (juga di HP).
+
 ## v69 (web) (2026-12-01) · gambar hewan: umur, pose, gerak; suara sosial
 - `thumb(..., juv, anim)`: `juvOf` (bayi < 30% umur dewasa, remaja < 70%) menggambar hewan lebih kecil, lebih cerah & jenuh, kepala/mata lebih besar (ular, corn, gecko, axolotl).
 - Pose dari seed (`poseOf`): ular & corn gelombang / lengkung C / melingkar (`snakePath`), gecko lurus / melengkung / ekor melingkar, axolotl lurus / melengkung / miring.
