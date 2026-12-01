@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.96,d:'2026-12-02',label:'v69 (web)',
+  id:['<b>Telur sesuai spesies</b> di Inkubator: ular lonjong & menempel, gecko kecil berpasangan, kura-kura bulat, axolotl bening seperti jeli (dan meleburkan diri saat menetas).','<b>Musik lebih bervariasi</b>: setiap ±3 menit nada dasar & pola petiknya berganti, supaya tidak monoton saat bermain lama.','<b>Jingle pendek</b> saat masuk ke game dari halaman login.'],
+  en:['<b>Species-specific eggs</b> in the Incubator: oval, sticky snake eggs, small gecko eggs in pairs, round turtle eggs, and clear jelly-like axolotl eggs (which dissolve when they hatch).','<b>More varied music</b>: every ±3 minutes the key & picking pattern change, so long sessions don’t get repetitive.','A <b>short jingle</b> when you enter the game from the login page.']},
  {v:69.95,d:'2026-12-01',label:'v69 (web)',
   id:['Gambar di <b>Morph Dex</b>, halaman depan, dan halaman login kembali memakai satu pose yang sama, supaya semua morph mudah dibandingkan.'],
   en:['Images in the <b>Morph Dex</b>, on the landing page and on the login page use one standard pose again, so all morphs are easy to compare.']},

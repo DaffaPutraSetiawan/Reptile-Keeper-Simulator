@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-02) · telur per spesies, variasi musik, jingle
+- Ikon telur `.eggs.sp-*` di kartu clutch & efek retak `.hegg.sp-*` per spesies (axolotl: jeli melebur, `@keyframes jelly`).
+- `Snd.VAR`: tiap 180 detik transposisi (0 / +2 / −3 / +5 semiton) & pola petik (acak / arpeggio / jarang).
+- `Snd.jingle()` saat render pertama setelah `renderGate` (jalur efek suara, hanya kalau musik nyala), dengan `duck`.
+
 ## v69 (web) (2026-12-01) · Morph Dex tanpa variasi pose
 - `thumb(..., p0)`: pose bawaan (0) untuk kartu Morph Dex, galeri halaman depan (`LP_GAL`) & login (`authGal`); hewan di koleksi tetap berpose sesuai seed.
 

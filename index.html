@@ -310,6 +310,16 @@ table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background
 .ctweek{padding:8px 12px;margin-bottom:8px}.ctweek summary{cursor:pointer;font-weight:600}.tblwrap{overflow-x:auto;contain:inline-size}
 .mbox.wide{width:min(980px,96vw);max-width:980px}.ctaform{padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
 @media (max-width:640px){.cthead{flex-direction:column;align-items:flex-start}.ctgrid{grid-template-columns:1fr}}
+/* v69 web: telur sesuai spesies */
+.eggs.sp-ball .egg,.eggs.sp-cs .egg{width:12px;height:16px;border-radius:50%/46% 46% 54% 54%;background:#f2ead6;margin-right:-3px;box-shadow:inset -2px -2px 0 rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.18)}   /* ular: lonjong, saling menempel */
+.eggs.sp-ball .egg.slug,.eggs.sp-cs .egg.slug{background:#c9b98a;opacity:.55;border:0;box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}
+.eggs.sp-leo .egg{width:10px;height:13px}.eggs.sp-leo .egg:nth-child(2n){margin-right:6px}   /* gecko: kecil, berpasangan */
+.eggs.sp-rs .egg{width:12px;height:12px;border-radius:50%;background:#f6f1e4}   /* kura-kura: bulat */
+.eggs.sp-axo{gap:1px}.eggs.sp-axo .egg{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#3b3a2a 0 26%,rgba(205,235,225,.38) 30% 100%);box-shadow:0 0 0 1px rgba(205,240,230,.45)}   /* axolotl: bening seperti jeli */
+.eggs.sp-axo .egg.slug{background:radial-gradient(circle,#8f8a70 0 26%,rgba(205,235,225,.15) 30% 100%);border:0;box-shadow:0 0 0 1px rgba(205,240,230,.25)}
+.hegg.sp-rs i{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#f6f1e4}.hegg.sp-leo i{width:24px;height:31px;margin:-15px 0 0 -12px}
+.hegg.sp-axo i{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,rgba(60,58,42,.9) 0 24%,rgba(205,235,225,.4) 28% 100%);clip-path:none!important;animation-name:jelly!important}
+.hegg.sp-axo i:last-child{display:none}@keyframes jelly{60%{transform:scale(1.25);opacity:.7}100%{transform:scale(1.6);opacity:0}}
 /* v69 web: grafik statistik, cincin Dex */
 .stchart .stl{stroke-dasharray:1;stroke-dashoffset:0;animation:stdraw 1.3s cubic-bezier(.3,.7,.3,1) both}.stchart .stl.m{animation-delay:.15s}@keyframes stdraw{0%{stroke-dashoffset:1}}
 .stchart .sta{animation:stfade 1s ease-out .5s both}@keyframes stfade{0%{opacity:0}}
@@ -2099,6 +2109,7 @@ function renderQuest(){const el=$('questp');if(!el)return;const q=S.quest||{d:[]
  ${list}</div>`}
 function render(){
  if(!Cloud.user||!S){renderGate();return}
+ if(Snd.gated!==false){const was=Snd.gated===true;Snd.gated=false;if(was)setTimeout(()=>Snd.jingle(),250)}   // v69 (web): jingle saat masuk dari halaman login
  document.body.classList.remove('gated');
  $('hdr').innerHTML=` <div class="stat st-turn"><span>${t('hdr_date')}</span><b>${S.turn}</b></div>
  ${(()=>{const pv=previewNext();return `<button class="stat statbtn ${S.money<0?'neg':''}" data-act="preview" title="${t('pv_open')}"><span>${t('hdr_bal')}</span><b>${money(S.money)}</b><small class="${pv.after<0?'bad':''}">→ ${money(pv.after)}</small></button>`})()}
@@ -2163,7 +2174,7 @@ function vLanding(){
  <section class="panel lp-end"><h2>${t('lp_end_h')}</h2><p>${t('lp_end')}</p>${cta}</section></div>`}
 function renderSndBtn(){const el=$('sndb');if(!el)return;const off=Snd.cfg.mute||(!Snd.cfg.sfx&&!Snd.cfg.mus&&!Snd.cfg.amb);
  el.innerHTML=`<button class="ghost sndbtn" data-act="snd_mute" aria-pressed="${!!Snd.cfg.mute}" title="${t(Snd.cfg.mute?'snd_unmute':'snd_mute_t')}" aria-label="${t(Snd.cfg.mute?'snd_unmute':'snd_mute_t')}">${ic(off?'mute':'vol').replace('class="ic"','class="ic solo"')}</button>`}
-function renderGate(){FX.reset();Snd.setMood('intro');
+function renderGate(){FX.reset();Snd.setMood('intro');Snd.gated=true;
  document.body.classList.add('gated');
  $('hdr').innerHTML=`<div class="langsw" role="group" aria-label="${t('lang_label')}">${['id','en'].map(l=>`<button data-act="lang" data-v="${l}" class="${LANG===l?'on':''}" aria-pressed="${LANG===l}" lang="${l}" title="${l==='id'?'Bahasa Indonesia':'English'}">${l.toUpperCase()}</button>`).join('')}</div><span id="sndb"></span><span id="acct"></span>`;
  renderAcct();renderSndBtn();$('tabs').innerHTML='';$('bnav').innerHTML='';$('fab').removeAttribute('data-act');$('fab').innerHTML='';$('view').innerHTML=vGate();
@@ -2380,7 +2391,7 @@ function broodGroups(b){const G=new Map();b.items.forEach((it,i)=>{const s=brood
 function broodKeep(b){const sel=BSEL[b.bid]||{},keep=[];broodGroups(b).forEach(g=>g.idx.slice(0,sel[g.k]||0).forEach(i=>keep.push(i)));return keep}
 function broodPanel(b){const P=SPECIES[b.sp],sel=BSEL[b.bid]||(BSEL[b.bid]={}),gs=broodGroups(b),keep=new Set(broodKeep(b)),picked=keep.size;
  const sale=b.items.reduce((a,_,i)=>a+(keep.has(i)?0:Math.round(broodValue(b,i)*.6)),0);
- return `<div class="panel brood" data-bid="${b.bid}"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${SP_ICON[b.sp]} ${esc(b.damLabel)} × ${esc(b.sireLabel)}</b><span class="kbd">${t('brood_n',{n:b.items.length,k:P.brood})}</span></div>${pjBadges(b.pj)?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 0"><span class="kbd">${t('pj_kids')}:</span>${pjBadges(b.pj)}</div>`:''}
+ return `<div class="panel brood" data-bid="${b.bid}" data-sp="${b.sp}"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${SP_ICON[b.sp]} ${esc(b.damLabel)} × ${esc(b.sireLabel)}</b><span class="kbd">${t('brood_n',{n:b.items.length,k:P.brood})}</span></div>${pjBadges(b.pj)?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 0"><span class="kbd">${t('pj_kids')}:</span>${pjBadges(b.pj)}</div>`:''}
  <table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('brood_th_n')}</th><th class="num">${t('brood_th_v')}</th><th class="num">${t('brood_th_keep')}</th></tr>
  ${gs.map((g,gi)=>{const c=sel[g.k]||0;return `<tr><td style="width:110px"><img class="mini" src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt=""></td><td>${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.idx.length>1?` <b class="bcount">×${g.idx.length}</b>`:''}${gi===0&&gs.length>1?` <span class="tag a">${t('brood_best')}</span>`:''}${g.lt?lbBars(g.s):''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}</td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
  <td class="num" style="white-space:nowrap"><button class="ghost" data-act="bs_dec" data-id="${b.bid}" data-k="${esc(g.k)}" ${c?'':'disabled'} aria-label="−">−</button> <b>${c}</b> <button class="ghost" data-act="bs_inc" data-id="${b.bid}" data-k="${esc(g.k)}" ${picked>=P.brood||c>=g.idx.length?'disabled':''} aria-label="+">+</button></td></tr>`}).join('')}</table>
@@ -2406,7 +2417,7 @@ const EGG_MAX=30;
 function clutchCard(c){const sp=spOf(c),tot=Core.incTotal(c),done=tot-c.hatchIn,sp1=l=>{const i=l.indexOf(' ');return i<0?[l,'']:[l.slice(0,i),l.slice(i+1)]};
  const [dc,dn]=sp1(c.damLabel),[sc,sn]=sp1(c.sireLabel),pj=pjBadges(Core.pjUnion(c.pj,(byId(c.damId)||{}).pj,c.sireId!=null?(byId(c.sireId)||{}).pj:null));
  const n=c.eggs.length+c.slugs,shown=Math.min(n,EGG_MAX),ef=Math.min(c.eggs.length,shown);
- const egg=`<span class="eggs" aria-hidden="true">${'<i class="egg"></i>'.repeat(ef)}${'<i class="egg slug"></i>'.repeat(shown-ef)}${n>shown?`<em>+${n-shown}</em>`:''}</span>`;
+ const egg=`<span class="eggs sp-${sp}" aria-hidden="true">${'<i class="egg"></i>'.repeat(ef)}${'<i class="egg slug"></i>'.repeat(shown-ef)}${n>shown?`<em>+${n-shown}</em>`:''}</span>`;
  return `<div class="panel ccard${c.hatchIn<=1?' soon':''}" data-cid="${c.cid}"><div class="cch"><b>${SP_ICON[sp]} ${esc(dc)} × ${esc(sc)}</b>${c.hatchIn<=1?`<span class="tag g">🐣 ${t('inc_soon')}</span>`:`<span class="tag">${t('inc_left',{n:c.hatchIn})}</span>`}</div>
  <div class="kbd cnames">♀ ${esc(dn)} × ♂ ${esc(sn)}</div>${pj?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${pj}</div>`:''}
  <div class="cegg">${egg}<span class="kbd">${t('inc_eggs',{f:c.eggs.length,s:c.slugs})}</span></div>
@@ -2882,7 +2893,7 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
    if(!FX.full()){b.classList.add('fxhatch');continue}
    // telur retak: telur bergoyang, terbelah dua, lalu bayinya keluar (bergantian per baris)
    b.classList.add('fxcrack');b.querySelectorAll('tbody tr').forEach((tr,i)=>{const td=tr.querySelector('td');if(!td||!td.querySelector('.mini'))return;tr.style.setProperty('--d',(i*.14)+'s');
-    const e=document.createElement('span');e.className='hegg';e.innerHTML='<i></i><i></i>';td.appendChild(e);setTimeout(()=>e.remove(),2200+i*140)})}
+    const e=document.createElement('span');e.className='hegg sp-'+(b.dataset.sp||'ball');e.innerHTML='<i></i><i></i>';td.appendChild(e);setTimeout(()=>e.remove(),2200+i*140)})}
   if(FX.seenC){const cs=root.matches('.ccard[data-cid]')?[root]:root.querySelectorAll('.ccard[data-cid]');for(const c of cs){const k=c.dataset.cid;if(!FX.seenC.has(k)){FX.seenC.add(k);c.classList.add('fxpop')}}}
   if(FX.seenD){const ds=root.matches('.card[data-dex]')?[root]:root.querySelectorAll('.card[data-dex]');for(const c of ds){const k=c.dataset.dex;if(!FX.seenD.has(k)){FX.seenD.add(k);c.classList.add('fxflip')}}}},
  // saldo berubah karena aksi: angka berjalan ke nilai baru + label +$ / −$ melayang
@@ -3072,17 +3083,28 @@ const Snd={cfg:Object.assign({sfx:true,sv:.6,mus:true,mv:.5,amb:false,av:.4,clk:
    PENTA:[523.25,587.33,659.25,783.99,880,1046.5]}},
   // v69 (web): halaman depan & login: lebih lambat & lapang
  mood:'calm',setMood(m){this.mood=this.MOODS[m]?m:'calm'},
+ // v69 (web): variasi dalam sesi panjang. Tiap ±3 menit nada dasar bergeser (0, +2, −3, +5 semiton) dan pola petik berganti
+ // (acak, arpeggio naik, jarang). Gantinya selalu di awal bar, jadi terdengar seperti bagian lagu berikutnya.
+ VAR:[{st:0,pat:'rnd',pm:1},{st:2,pat:'arp',pm:.9},{st:-3,pat:'rnd',pm:.65},{st:5,pat:'arp',pm:1.1}],mVar:0,mVT:0,
+ // jingle pendek saat masuk game (setelah login): 5 nada khas + akor, musik utama dikecilkan sebentar
+ jingle(){if(!this.ctx||this.ctx.state!=='running'||this.cfg.mute||!this.cfg.mus)return;const n=this.ctx.currentTime+.15,dst=this.sg;
+  [[587.33,0],[739.99,.16],[880,.32],[659.25,.52],[1174.66,.74]].forEach(([f,d],i)=>this.tone(f,n+d,i===4?1.8:.45,{v:.13,type:'triangle',wet:.5,dst}));
+  [293.66,369.99,440,554.37].forEach(f=>this.tone(f,n+.74,2.2,{v:.045,a:.25,wet:.7,dst}));this.duck(2.8)},
  // kilau sebentar di musik setelah morph baru ditemukan
  sparkle(){if(!this.ctx||!this.cfg.mus||this.cfg.mute)return;const n=this.ctx.currentTime+.6,P=this.MOODS[this.mood].PENTA;for(let i=0;i<16;i++)this.tone(P[i%P.length]*2,n+i*.32+Math.random()*.05,1.2,{v:.06,dst:this.mg,wet:.9})},
  musTick(h){const c=this.ctx;if(!c)return;if(!this.cfg.mus){if(c.currentTime>this.mNext+2)this.musStop();return}if(c.state!=='running'&&!h)return;   // h = jangka penjadwalan (dipakai rekaman uji)
-  while(this.mNext<c.currentTime+(h||1.2)){const M=this.MOODS[this.mood],BAR=M.bar,t0=this.mNext,ch=M.CH[this.mBar%M.CH.length];
+  if(!this.mVT)this.mVT=c.currentTime;if(c.currentTime-this.mVT>180){this.mVT=c.currentTime;this.mVar=(this.mVar+1)%this.VAR.length}
+  while(this.mNext<c.currentTime+(h||1.2)){const M=this.MOODS[this.mood],V=this.VAR[this.mVar],tq=Math.pow(2,V.st/12),BAR=M.bar,t0=this.mNext,ch=M.CH[this.mBar%M.CH.length].map(f=>f*tq);
    // akor pelan: dua osilator sedikit berbeda nada per nada, lewat filter lowpass
    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=M.cut;lp.connect(this.mg);const w=c.createGain();w.gain.value=.6;lp.connect(w);w.connect(this.rev);
    ch.slice(1).forEach(f=>[-4,4].forEach(dt=>{const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;o.detune.value=dt;
     g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.05,t0+2.2);g.gain.setValueAtTime(.05,t0+BAR-1.5);g.gain.linearRampToValueAtTime(0,t0+BAR+1.5);o.connect(g);g.connect(lp);o.start(t0);o.stop(t0+BAR+1.6)}));
    this.tone(ch[0]/2,t0,BAR+.5,{v:.12,a:1.5,dst:this.mg});
    // nada petik acak
-   const NS=Math.round(BAR/M.step);for(let b=0;b<NS;b++)if(Math.random()<M.p){const f=M.PENTA[Math.floor(Math.random()*M.PENTA.length)];this.tone(f,t0+b*M.step+Math.random()*.03,M.hat?1:1.6,{v:.07+Math.random()*.04,dst:this.mg,wet:M.hat?.5:.8})}
+   const NS=Math.round(BAR/M.step),PN=M.PENTA.map(f=>f*tq),ar=ch.slice(1).map(f=>f*2);
+   for(let b=0;b<NS;b++){const tt=t0+b*M.step+Math.random()*.03,o={v:.07+Math.random()*.04,dst:this.mg,wet:M.hat?.5:.8};
+    if(V.pat==='arp'){if(b%2===0||Math.random()<M.p*.5)this.tone(ar[(b>>1)%ar.length]*(b%8>5?2:1),tt,M.hat?.9:1.4,o)}
+    else if(Math.random()<M.p*V.pm)this.tone(PN[Math.floor(Math.random()*PN.length)],tt,M.hat?1:1.6,o)}
    // suasana "up": ketukan hi-hat pelan
    if(M.hat)for(let b=0;b<BAR*2;b++){const tt=t0+b*.5+.25,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=this.hatBuf();f.type='highpass';f.frequency.value=7000;
     g.gain.setValueAtTime(b%2?.05:.03,tt);g.gain.exponentialRampToValueAtTime(.0001,tt+.05);src.connect(f);f.connect(g);g.connect(this.mg);src.start(tt);src.stop(tt+.06)}
