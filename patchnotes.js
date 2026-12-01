@@ -3,8 +3,8 @@
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
  {v:69.95,d:'2026-12-01',label:'v69 (web)',
-  id:['Gambar di <b>Morph Dex</b> kembali memakai satu pose yang sama, supaya semua morph mudah dibandingkan.'],
-  en:['Images in the <b>Morph Dex</b> use one standard pose again, so all morphs are easy to compare.']},
+  id:['Gambar di <b>Morph Dex</b>, halaman depan, dan halaman login kembali memakai satu pose yang sama, supaya semua morph mudah dibandingkan.'],
+  en:['Images in the <b>Morph Dex</b>, on the landing page and on the login page use one standard pose again, so all morphs are easy to compare.']},
  {v:69.94,d:'2026-12-01',label:'v69 (web)',
   id:['<b>Latar terrarium</b> di detail hewan & kartu bagikan: kulit kayu untuk ular, pasir & batu untuk gecko, air & kerikil untuk axolotl, kolam & batu untuk kura-kura.','Gambar hewan lebih <b>tajam di layar HP</b> (retina).','<b>Grafik Statistik saya</b> tergambar pelan, ada ringkasan naik/turun kekayaan, dan event bulanan diberi warna.','<b>Cincin progres</b> di Morph Dex untuk tiap spesies dan semua spesies.','Halaman depan & login punya <b>musik</b> sendiri (mulai setelah klik pertama) dan tombol bisu.'],
   en:['<b>Terrarium backgrounds</b> in the animal details & share card: bark for snakes, sand & stones for geckos, water & gravel for axolotls, a pond & rocks for turtles.','<b>Sharper animal images</b> on high-resolution phone screens.','<b>My statistics</b> charts draw in smoothly, show how much your net worth changed, and color the monthly events.','<b>Progress rings</b> in the Morph Dex for each species and for all species.','The landing & login pages have their own <b>music</b> (starts after your first click) and a mute button.']},

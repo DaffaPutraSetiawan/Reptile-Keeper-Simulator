@@ -1542,7 +1542,7 @@ function colorAt(t,u,A,st,n1,n2,n3,bands,seed){
  if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
  let f=1.06-.34*au*au;if(u>-.55&&u<-.15)f+=.07;
  return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
-// v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru. Morph Dex selalu pose 0 (p0).
+// v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru. Morph Dex, halaman depan & login selalu pose 0 (p0).
 const poseOf=(seed,n)=>Math.floor(rngSeed(seed+77)()*n),poseSide=seed=>rngSeed(seed+78)()<.5?-1:1;
 // ular: 0 gelombang S · 1 lengkung C · 2 melingkar (kepala di luar, ekor di tengah)
 function snakePath(seed,W,H,mx,amp,base,p0){const P=p0?0:poseOf(seed,3),sd=poseSide(seed);
@@ -2152,7 +2152,7 @@ const LP_GAL=[['ball',{pastel:[1,0],banana:[1,0],clown:[1,1]},11],['leo',{trempe
 function vLanding(){
  const cta=`<div class="actions"><button class="pri" data-act="signup">${t('gate_signup')}</button><button data-act="login">${t('gate_login')}</button></div>`;
  const gal=LP_GAL.map(([sp,set,seed])=>{const g=emptyGeno(sp);Object.assign(g,set);const s={sp,g,sex:'F',age:30,seed};if(sp==='ball')delete s.sp;const n=dispName(s);
-  return `<figure><img src="${thumb(traitsOf(g),seed,false,sp)}" width="320" height="148" alt="${esc(n)}" loading="lazy"><figcaption>${esc(n)}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('');
+  return `<figure><img src="${thumb(traitsOf(g),seed,false,sp,null,0,false,true)}" width="320" height="148" alt="${esc(n)}" loading="lazy"><figcaption>${esc(n)}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('');
  const nGene=SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0);
  return `<div class="lp">
  <section class="panel lp-hero"><img class="gate-logo" src="${logoSrc(true)}" width="968" height="704" alt="Morph Lab — Exotic Breeder Sim"><h1>${t('lp_h1')}</h1><p class="sub">${t('gate_sub')}</p>${cta}<p class="kbd" style="margin:10px 0 0">${t('lp_note')}</p>
@@ -3535,7 +3535,7 @@ const AUTH_EYE=`<svg class="aeye" viewBox="0 0 120 120" aria-hidden="true"><path
  <circle cx="42" cy="54" r="2.6" fill="#a8432f"/><circle cx="79" cy="66" r="2.2" fill="#a8432f"/><circle cx="74" cy="49" r="1.8" fill="#a8432f"/>
  <g class="pup"><ellipse cx="60" cy="60" rx="5.5" ry="21" fill="#1b140b"/></g></g></svg>`;
 function authGal(){return LP_GAL.map(([sp,set,seed],i)=>{const g=emptyGeno(sp);Object.assign(g,set);const o={sp,g,sex:'F',age:30,seed};if(sp==='ball')delete o.sp;
- return `<figure class="${i?'':'on'}"><img src="${thumb(traitsOf(g),seed,false,sp)}" width="320" height="148" alt=""><figcaption>${esc(dispName(o))}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('')}
+ return `<figure class="${i?'':'on'}"><img src="${thumb(traitsOf(g),seed,false,sp,null,0,false,true)}" width="320" height="148" alt=""><figcaption>${esc(dispName(o))}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('')}
 function showAuth(mode,msg){mode=mode==='signup'?'signup':'login';
  const old=document.querySelector('#modal .auth');if(old){authMode(mode);return}
  const nGene=SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0);
