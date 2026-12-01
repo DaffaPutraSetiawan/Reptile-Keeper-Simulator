@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-01) · animasi tambahan
+- `FX.recap`: ringkasan Lanjut bulan (kejadian `head` + misi, masuk bergantian, hilang sendiri); `FX.banner`: morph baru (dari aksi selain Lanjut bulan) & naik level; `FX.confetti` saat misi selesai / naik level; `FX.bars` bar misi terisi dari nilai sebelumnya.
+- Telur retak di brood baru (`.fxcrack`, `.hegg`), kartu Morph Dex baru berputar (`.fxflip`, `data-dex`).
+- Tingkat animasi `FX.lvl()` (Penuh / Sedikit / Mati, `localStorage` `ml_anim`, bawaan mengikuti `prefers-reduced-motion`) lewat kelas `html.anim-lite` / `html.anim-off`; efek besar tidak tampil selama tutorial; membuka jendela menutup ringkasan & banner.
+
 ## v69 (web) (2026-12-01) · suara & musik
 - Modul `Snd` (Web Audio, tanpa file): efek suara sintetis (`tick`, `pair`, `laid`, `hatch`, `coin`, `buy`, `quest`, `level`, `morph`, `err`, `adv`) dan musik ambient generatif (4 akor 8 detik + nada petik pentatonik acak + gema konvolusi).
 - `Snd.after` memilih satu suara utama per aksi (Lanjut bulan: whoosh + kejadian terpenting); error memutar `err`.
