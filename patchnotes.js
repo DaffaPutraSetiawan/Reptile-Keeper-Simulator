@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.99,d:'2026-12-03',label:'v69 (web)',
+  id:['Tombol <b>↺ Kembalikan ke bawaan</b> di Pengaturan → Suara: efek suara 60%, suara klik, musik 50%, suara lingkungan 40%, dan getar kembali nyala (bisu juga dimatikan).','<b>Suara lingkungan terrarium</b> kini nyala secara bawaan. Kalau kamu pernah mengubah pengaturan suara, pilihanmu tetap dipakai.'],
+  en:['A <b>↺ Restore defaults</b> button in Settings → Sound: sound effects 60%, click sounds, music 50%, ambience 40% and vibration turn back on (and mute is turned off).','<b>Terrarium ambience</b> is now on by default. If you’ve changed your sound settings before, your choices are kept.']},
  {v:69.98,d:'2026-12-03',label:'v69 (web)',
   id:['Gambar hewan di <b>Pasar</b>, <b>Kontes</b>, dan <b>Pesanan</b> kini selalu memakai pose bawaan (seperti Morph Dex), supaya mudah dibandingkan. Koleksi dan detail hewan tetap berpose sesuai hewannya.'],
   en:['Animal pictures in the <b>Market</b>, <b>Contests</b> and <b>Orders</b> now always use the default pose (like the Morph Dex), so they’re easier to compare. Your Collection and animal details keep each animal’s own pose.']},

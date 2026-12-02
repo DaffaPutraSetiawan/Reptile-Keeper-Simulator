@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-03) · kembalikan suara ke bawaan, suara lingkungan nyala
+- `SND_DEF` (satu sumber nilai bawaan), `Snd.isDef()`, `Snd.reset()` lewat `Snd.set` (musik/lingkungan mulai-berhenti ikut); tombol `snd_reset` di Pengaturan → Suara (nonaktif kalau sudah bawaan), juga di halaman gerbang (`FREE_ACTS`, `GATE_ACTS`).
+- Bawaan `amb` = nyala. Pemain yang sudah punya `ml_snd` tersimpan tidak berubah.
+
 ## v69 (web) (2026-12-03) · pose bawaan di Pasar, Kontes & Pesanan
 - `sThumbP(s)` = `thumb(..., p0)`: Toko NPC, Pasar Pemain (kartu & riwayat), Pejantan (kartu, riwayat, tabel peluang anak), Kontes (`ctImg`, pilih hewan, daftar pendaftar, podium, hasil), Pesanan (kartu biasa & pembeli besar). Koleksi & detail hewan tetap memakai pose dari seed.
 
