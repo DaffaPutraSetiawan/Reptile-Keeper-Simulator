@@ -332,6 +332,9 @@ table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background
 @keyframes ringfill{0%{stroke-dashoffset:var(--c)}}
 body.gated #sndb{display:inline-flex}
 /* v69 web: hewan bergerak di detail */
+.bigw{position:relative;display:block}.b3w{display:none;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:640/296;background:#16110c}.b3w.on{display:block}.b3c{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.b3c:active{cursor:grabbing}
+.b3h{position:absolute;left:10px;bottom:8px;font-size:12px;color:#efe6d6;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:99px;pointer-events:none;transition:opacity .6s}.b3h.off{opacity:0}
+.b3tog{position:absolute;top:8px;right:8px;z-index:4;display:flex;background:rgba(0,0,0,.5);border-radius:99px;padding:2px}.b3tog button{border:0;background:none;color:#efe6d6;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;min-height:0;box-shadow:none}.b3tog button.on{background:var(--acc);color:#1d1408}
 .idlew{position:relative;display:block;border-radius:12px;background:radial-gradient(120% 90% at 50% 40%,var(--img1) 0,var(--img2) 75%)}.idleb{position:relative;display:block;animation:breath 4.2s ease-in-out infinite;transform-origin:50% 70%}.idlew img.big{position:relative;z-index:1;display:block;background:none}
 .idlec{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.idlec.fr{z-index:2}.idlec.bk{z-index:0}
 @keyframes breath{0%,100%{transform:none}50%{transform:scale(1.008,1.018)}}
@@ -1401,7 +1404,7 @@ Object.assign(I18N.en,{
 });
 // v67: kontes & nilai kualitas
 Object.assign(I18N.id,{
- tab_more:'Lainnya',st_span:p=>`dari ${p.a} sampai ${p.b}`,dex_ring:p=>`${p.f} dari ${p.n} morph ditemukan`,dex_all:'Semua spesies',snd_clk:'Suara klik',snd_amb:'Suara lingkungan',snd_vib:'Getar (HP)',fx_shipped:'Dikirim ✓',set_anim:'Animasi',anim_full:'Penuh',anim_lite:'Sedikit',anim_off:'Mati',anim_full_d:'Semua efek: ringkasan bulan, telur retak, konfeti',anim_lite_d:'Efek kecil saja, tanpa jendela & konfeti',anim_off_d:'Tanpa animasi',rc_month:'Bulan berlalu',rc_more:p=>`+${p.n} kejadian lain (lihat Catatan breeder)`,bn_morph:'Morph baru ditemukan!',bn_level:p=>`Reputasi level ${p.l}!`,set_sound:'Suara',snd_sfx:'Efek suara',snd_mus:'Musik',snd_on:'Nyala',snd_off:'Mati',snd_note:'Semua suara & musik dibuat langsung oleh game. Pilihan ini disimpan di perangkat ini.',snd_mute_t:'Bisukan suara',snd_unmute:'Nyalakan suara',au_hi_login:'Selamat datang kembali',au_hi_signup:'Mulai jadi breeder',au_sub_s:'Progres disimpan di server, bisa lanjut dari perangkat mana pun.',au_un_hint:'Nama publikmu di game. Tidak bisa diganti.',ck_ulen:'3–20 karakter',ck_uchr:'Hanya huruf, angka, dan _',ck_pw:'Minimal 6 karakter',au_cap:'Verifikasi keamanan',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
+ tab_more:'Lainnya',b3_hint:'Seret untuk memutar · klik ganda untuk kembali',b3_tog:'Tampilan 2D atau 3D',st_span:p=>`dari ${p.a} sampai ${p.b}`,dex_ring:p=>`${p.f} dari ${p.n} morph ditemukan`,dex_all:'Semua spesies',snd_clk:'Suara klik',snd_amb:'Suara lingkungan',snd_vib:'Getar (HP)',fx_shipped:'Dikirim ✓',set_anim:'Animasi',anim_full:'Penuh',anim_lite:'Sedikit',anim_off:'Mati',anim_full_d:'Semua efek: ringkasan bulan, telur retak, konfeti',anim_lite_d:'Efek kecil saja, tanpa jendela & konfeti',anim_off_d:'Tanpa animasi',rc_month:'Bulan berlalu',rc_more:p=>`+${p.n} kejadian lain (lihat Catatan breeder)`,bn_morph:'Morph baru ditemukan!',bn_level:p=>`Reputasi level ${p.l}!`,set_sound:'Suara',snd_sfx:'Efek suara',snd_mus:'Musik',snd_on:'Nyala',snd_off:'Mati',snd_note:'Semua suara & musik dibuat langsung oleh game. Pilihan ini disimpan di perangkat ini.',snd_mute_t:'Bisukan suara',snd_unmute:'Nyalakan suara',au_hi_login:'Selamat datang kembali',au_hi_signup:'Mulai jadi breeder',au_sub_s:'Progres disimpan di server, bisa lanjut dari perangkat mana pun.',au_un_hint:'Nama publikmu di game. Tidak bisa diganti.',ck_ulen:'3–20 karakter',ck_uchr:'Hanya huruf, angka, dan _',ck_pw:'Minimal 6 karakter',au_cap:'Verifikasi keamanan',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',
  ct_kind_morph:'Kontes Morph',ct_kind_lb:'Kontes Line-bred',
  ct_sub:p=>`Minggu ${p.w} · berakhir <b>${p.e}</b> (${p.l}). Ada ${p.n} kontes minggu ini. Kamu boleh ikut semuanya, masing-masing dengan 1 hewan. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti).`,
  ct_rule_morph:p=>`Syarat: ${p.sp} yang tampil ${p.n} (gen lain boleh)${p.a}. Dinilai dari Corak, Warna, Bentuk, silsilah, hasil breeding sendiri, dan umur.`,
@@ -1440,7 +1443,7 @@ Object.assign(I18N.id,{
  t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.',t_cta_added:'Tema ditambahkan.'
 });
 Object.assign(I18N.en,{
- tab_more:'More',st_span:p=>`from ${p.a} to ${p.b}`,dex_ring:p=>`${p.f} of ${p.n} morphs found`,dex_all:'All species',snd_clk:'Click sounds',snd_amb:'Ambience',snd_vib:'Vibration (phone)',fx_shipped:'Shipped ✓',set_anim:'Animation',anim_full:'Full',anim_lite:'Reduced',anim_off:'Off',anim_full_d:'Every effect: monthly recap, cracking eggs, confetti',anim_lite_d:'Small effects only, no pop-ups or confetti',anim_off_d:'No animation',rc_month:'A month passed',rc_more:p=>`+${p.n} more (see the breeder log)`,bn_morph:'New morph discovered!',bn_level:p=>`Reputation level ${p.l}!`,set_sound:'Sound',snd_sfx:'Sound effects',snd_mus:'Music',snd_on:'On',snd_off:'Off',snd_note:'All sounds & music are generated by the game. These settings are saved on this device.',snd_mute_t:'Mute sound',snd_unmute:'Unmute sound',au_hi_login:'Welcome back',au_hi_signup:'Become a breeder',au_sub_s:'Your progress is saved on the server, so you can continue on any device.',au_un_hint:'Your public name in the game. It can’t be changed.',ck_ulen:'3–20 characters',ck_uchr:'Only letters, numbers and _',ck_pw:'At least 6 characters',au_cap:'Security check',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
+ tab_more:'More',b3_hint:'Drag to rotate · double-click to reset',b3_tog:'2D or 3D view',st_span:p=>`from ${p.a} to ${p.b}`,dex_ring:p=>`${p.f} of ${p.n} morphs found`,dex_all:'All species',snd_clk:'Click sounds',snd_amb:'Ambience',snd_vib:'Vibration (phone)',fx_shipped:'Shipped ✓',set_anim:'Animation',anim_full:'Full',anim_lite:'Reduced',anim_off:'Off',anim_full_d:'Every effect: monthly recap, cracking eggs, confetti',anim_lite_d:'Small effects only, no pop-ups or confetti',anim_off_d:'No animation',rc_month:'A month passed',rc_more:p=>`+${p.n} more (see the breeder log)`,bn_morph:'New morph discovered!',bn_level:p=>`Reputation level ${p.l}!`,set_sound:'Sound',snd_sfx:'Sound effects',snd_mus:'Music',snd_on:'On',snd_off:'Off',snd_note:'All sounds & music are generated by the game. These settings are saved on this device.',snd_mute_t:'Mute sound',snd_unmute:'Unmute sound',au_hi_login:'Welcome back',au_hi_signup:'Become a breeder',au_sub_s:'Your progress is saved on the server, so you can continue on any device.',au_un_hint:'Your public name in the game. It can’t be changed.',ck_ulen:'3–20 characters',ck_uchr:'Only letters, numbers and _',ck_pw:'At least 6 characters',au_cap:'Security check',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',
  ct_kind_morph:'Morph Contest',ct_kind_lb:'Line-bred Contest',
  ct_sub:p=>`Week ${p.w} · ends <b>${p.e}</b> (${p.l}). There are ${p.n} contests this week. You can enter all of them, with 1 animal each. An entered animal can still be bred, but can’t be sold or traded until the contest ends (unless you withdraw or swap the entry).`,
  ct_rule_morph:p=>`Entry: a ${p.sp} that shows ${p.n} (other genes allowed)${p.a}. Judged on Pattern, Color, Build, pedigree, self-bred, and age.`,
@@ -1526,32 +1529,6 @@ function appearance(tr,lb){
  if(L.has('Dark Line')){g=lerp(g,[58,34,18],.72);p=lerp(p,[8,6,4],.6)}
  if(L.has('Fader'))st.fade=1;
  return{g,p,eye,belly,st}}
-function colorAt(t,u,A,st,n1,n2,n3,bands,seed){
- const au=Math.abs(u),g=A.g,p=A.p;
- const v=Math.sin((t*bands+.45*n1(t*7)+.55*au*au+(u<0?.08:0))*6.2832);
- const T=-.05-st.reduce*1.6;let pat=false,faint=0;
- if(st.clown)pat=au<.16+.06*n2(t*12)||(au>.5&&au<.8&&v>.9);
- else if(st.spider&&st.pin)pat=au<.035||(Math.abs(v)<.03&&au>.45&&au<.7);   // Spinner: hampir polos, garis punggung tipis
- else if(st.spider)pat=au<.07||(Math.abs(v)<.09+.04*n3(t*10)&&au>.16);
- else if(st.pin){pat=au<.055;if(!pat&&au>.55&&au<.62&&v>.2){pat=true;faint=.5}}
- else if(au<.22){const v2=Math.sin((t*bands+.5+.3*n2(t*9))*6.2832);pat=!(v2>.45-st.reduce*1.4)}
- else{pat=!(v>T);if(!pat&&st.reduce<.3&&au>.55&&au<.86&&v>.8&&v<.97)pat=true}
- let c;
- // Fader: pola memudar (kontras turun, makin pudar ke arah ekor)
- if(pat&&st.fade)faint=Math.max(faint,.35+.35*t);
- // Mojave: bercak gelap berlubang terang (pola "keyhole")
- if(pat&&st.keyhole&&au>=.22&&v<T-.82){c=lerp(g,[244,232,206],.25);pat=null}
- if(pat)c=lerp(p,g,Math.max(st.solid,faint));
- else if(pat===null){}
- else{c=g.slice();if(st.outline&&!st.clown&&!st.spider&&!st.pin&&Math.abs(v-T)<.14&&au>=.22)c=lerp(c,st.outline,.65);
-  if(st.speckle&&hash3(Math.floor(t*150),Math.floor((u+1)*5),seed)<.07)c=lerp(c,st.speckle,.8)}
- if(au>.8)c=lerp(c,A.belly,(au-.8)/.2*(st.flame?.55:.25));
- if(st.clean&&au>.62&&au<=.8)c=lerp(c,A.g,.55);   // Yellow Belly: sisi bawah lebih bersih
- if(st.blush&&t<.24)c=lerp(c,[244,226,190],.32*(1-t/.24));   // Lesser: kepala & leher lebih terang
- if(st.dorsal&&au<.14)c=lerp(c,st.dorsal,.75*(1-au/.14));
- if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
- let f=1.06-.34*au*au;if(u>-.55&&u<-.15)f+=.07;
- return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
 // v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru. Morph Dex, halaman depan & login selalu pose 0 (p0).
 const poseOf=(seed,n)=>Math.floor(rngSeed(seed+77)()*n),poseSide=seed=>rngSeed(seed+78)()<.5?-1:1;
 // ular: 0 gelombang S · 1 lengkung C · 2 melingkar (kepala di luar, ekor di tengah)
@@ -1559,6 +1536,47 @@ function snakePath(seed,W,H,mx,amp,base,p0){const P=p0?0:poseOf(seed,3),sd=poseS
  if(P===1)return t=>[mx+t*(W-2*mx),H*.5+sd*amp*1.25*(Math.sin(t*Math.PI)-.55)];
  if(P===2)return t=>{const r=H*.37*(1-.66*t),th=Math.PI+sd*t*6.2832*1.1;return[W*.5+r*1.6*Math.cos(th),H*.52+r*.84*Math.sin(th)]};
  return base}
+// ===== Ball python (v69 web, gambar v2): pola "alien head", tepi pola halus, badan bulat (bayangan + kilau), sisik, kepala lebih detail =====
+// flat = untuk tekstur 3D: tanpa bayangan/kilau (cahaya dari WebGL), sisik keliling lebih rapat
+function colorAt(t,u,A,st,n1,n2,n3,bands,seed,flat){
+ const au=Math.abs(u),g=A.g,p=A.p;
+ const v=Math.sin((t*bands+.45*n1(t*7)+.55*au*au+(u<0?.08:0))*6.2832);
+ const T=-.05-st.reduce*1.6;let pat=false,faint=0,eyeDot=false,rim=null,edgeD=0,c0=null;
+ if(st.clown)pat=au<.16+.06*n2(t*12)||(au>.5&&au<.8&&v>.9);
+ else if(st.spider&&st.pin)pat=au<.035||(Math.abs(v)<.03&&au>.45&&au<.7);
+ else if(st.spider)pat=au<.07||(Math.abs(v)<.09+.04*n3(t*10)&&au>.16);
+ else if(st.pin){pat=au<.055;if(!pat&&au>.55&&au<.62&&v>.2){pat=true;faint=.5}}
+ else{// v69: pola "alien head" — bercak terang samping (kubah lebar ke punggung, dagu sempit ke perut, titik gelap di tengah) + bercak kecil di punggung
+  const sn=t*bands+.45*n1(t*7),rd=1+st.reduce*2.2,sR=u<0?0:1;
+  const so=sn+sR*.47+.14*n2(t*5+sR*9),k=Math.round(so),d=so-k,hk=hash3(k,sR+1,seed);
+  let ac=(au-.57-.05*(hk-.5))/.34;if(hk>.8&&ac<0)ac/=1.7;   // sebagian bercak menyambung ke punggung jadi "pita"
+  const al=d/((.37+.07*hk)*(1-.34*ac)),r1=Math.hypot(al,ac);
+  const s2=sn+.24+.1*n3(t*6),k2=Math.round(s2),d2=s2-k2,on2=hash3(k2,7,seed)>.28,r2=on2?Math.hypot(d2/.17,au/.24):9;
+  pat=!(r1<rd||r2<rd);
+  if(!pat){const e=Math.min(rd-r1,rd-r2);rim=e<.2&&au>=.12;if(r1<rd&&st.reduce<.3&&hk>.22&&Math.hypot(al*.9,(ac-.08)*1.2)<.27)eyeDot=true}
+  else{const o=Math.min(r1-rd,r2-rd);if(o<.24)edgeD=1-o/.24;
+   if(st.keyhole&&au>.3&&r1>rd+.5&&r2>rd+.6){c0=lerp(g,[244,232,206],.25);pat=null}}}
+ let c;
+ if(pat&&st.fade)faint=Math.max(faint,.35+.35*t);
+ if(pat&&st.keyhole&&au>=.22&&rim===null&&v<T-.82){c=lerp(g,[244,232,206],.25);pat=null}
+ if(c0)c=c0;
+ if(pat){c=lerp(p,g,Math.max(st.solid,faint));if(edgeD&&st.solid<.5){const q=1-.3*edgeD*(1-faint);c=[c[0]*q,c[1]*q,c[2]*q]}}   // tepi bercak gelap lebih hitam
+ else if(pat===null){}
+ else{c=g.slice();if(st.outline&&!st.clown&&!st.spider&&!st.pin&&(rim!==null?rim:Math.abs(v-T)<.14&&au>=.22))c=lerp(c,st.outline,.65);
+  if(eyeDot)c=lerp(p,g,Math.max(st.solid,.12));
+  if(st.speckle&&hash3(Math.floor(t*150),Math.floor((u+1)*5),seed)<.07)c=lerp(c,st.speckle,.8)}
+ if(au>.8)c=lerp(c,A.belly,(au-.8)/.2*(st.flame?.55:.25));
+ if(st.clean&&au>.62&&au<=.8)c=lerp(c,A.g,.55);
+ if(st.blush&&t<.24)c=lerp(c,[244,226,190],.32*(1-t/.24));
+ if(st.dorsal&&au<.14)c=lerp(c,st.dorsal,.75*(1-au/.14));
+ if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
+ // sisik: baris berselang-seling, celah tipis lebih gelap, sedikit beda terang tiap sisik
+ const sr=t*118,row=Math.floor(sr),fr=sr-row,su=(u+1)*(flat?11:7)+(row&1)*.5,col=Math.floor(su),fc=su-col;
+ const lum=(c[0]+c[1]+c[2])/765,sk=1-.5*Math.max(0,lum-.6)/.4;let f=(fr<.14||fc<.1?1-.06*sk:1)*(1+(hash3(row,col,seed)-.5)*.045*sk);
+ // badan bulat: sisi lebih gelap, garis kilau di punggung, tepi gelap (memisahkan badan yang bertumpuk)
+ if(!flat){f*=1.12-.5*au*au;if(au>.92)f*=.72}
+ c=[c[0]*f,c[1]*f,c[2]*f];if(!flat){const hq=(u+.36)/.13,hl=Math.exp(-hq*hq)*.2;if(hl>.01)c=lerp(c,[255,250,236],hl)}
+ return[clamp(c[0],0,255),clamp(c[1],0,255),clamp(c[2],0,255)]}
 function drawSnake(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=appearance(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9);
@@ -1567,24 +1585,47 @@ function drawSnake(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const rad=t=>t<.22?R0*(.6+.4*t/.22):t<.66?R0:R0*Math.max(.1,1-(t-.66)/.34*.92);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.035,rad(t)*1.05,0,6.283);x.fill()}
- const N=Math.round(W*1.4),L=18;
+ // resolusi melintang mengikuti lebar badan (kotak ±1,6 px), jadi tepi pola tidak bergerigi
+ const N=Math.round(W*1.4),Lmax=clamp(Math.round(2*R0/1.6),18,48);
  for(let i=N;i>=0;i--){const t=.03+i/N*.97,[px,py]=pos(t),[ax,ay]=pos(t+.002),[bx,by]=pos(t-.002);
-  let dx=ax-bx,dy=ay-by;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const nx=-dy,ny=dx,r=rad(t),sz=Math.max(1.6,2*r/L+1.2);
+  let dx=ax-bx,dy=ay-by;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;const nx=-dy,ny=dx,r=rad(t),L=Math.max(10,Math.round(Lmax*r/R0)),sz=Math.max(1.4,2*r/L+1);
   for(let j=0;j<L;j++){const u=-1+(j+.5)*2/L,c=colorAt(t,u,A,st,n1,n2,n3,bands,seed);
    x.fillStyle=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;x.fillRect(px+nx*u*r-sz/2,py+ny*u*r-sz/2,sz,sz)}}
  const[hx,hy]=pos(.03),[ax,ay]=pos(.05);let dx=hx-ax,dy=hy-ay;const dl=Math.hypot(dx,dy)||1;dx/=dl;dy/=dl;
  const sh=(c,f)=>`rgb(${c.map(v=>clamp(v*f,0,255)|0).join(',')})`;
  x.save();x.translate(hx+dx*R0*.7,hy+dy*R0*.7);x.rotate(Math.atan2(dy,dx));
- const hl=R0*1.12*(1+.22*jv),hw=R0*.8*(1+.22*jv);   // bayi: kepala sedikit lebih besar
+ const hl=R0*1.12*(1+.22*jv),hw=R0*.8*(1+.22*jv);
  cv._fx={k:'tongue',x:hx+dx*(R0*.7+hl*.98),y:hy+dy*(R0*.7+hl*.98),a:Math.atan2(dy,dx),len:R0*1.4,w:Math.max(1.6,R0*.11)};
- // kepala berbentuk tetes: belakang lebar, moncong mengecil
- x.fillStyle=sh(A.g,.96);x.beginPath();x.moveTo(-hl*.9,0);
- x.bezierCurveTo(-hl*.9,-hw*1.05,hl*.55,-hw*.95,hl,0);x.bezierCurveTo(hl*.55,hw*.95,-hl*.9,hw*1.05,-hl*.9,0);x.fill();
- // head stamp gelap di atas kepala
- x.fillStyle=sh(lerp(A.p,A.g,st.solid),.95);x.beginPath();x.moveTo(-hl*.85,0);
- x.bezierCurveTo(-hl*.85,-hw*.5,hl*.35,-hw*.38,hl*.7,0);x.bezierCurveTo(hl*.35,hw*.38,-hl*.85,hw*.5,-hl*.85,0);x.fill();
- x.fillStyle=sh(A.eye,1);for(const s of[-1,1]){x.beginPath();x.arc(hl*.3,s*hw*.66,R0*.14,0,6.283);x.fill()}
- x.fillStyle='rgba(255,255,255,.55)';for(const s of[-1,1]){x.beginPath();x.arc(hl*.34,s*hw*.62,R0*.045,0,6.283);x.fill()}
+ // v69: kepala ball python tampak atas — rahang lebar di belakang, moncong tumpul; head stamp gelap runcing, garis terang di atas mata, garis gelap lewat mata, bibir terang
+ const head=()=>{x.beginPath();x.moveTo(-hl*.92,0);
+  for(const sd of[-1,1]){if(sd>0){x.lineTo(-hl*.92,0)}x.bezierCurveTo(-hl*.95,sd*hw*.72,-hl*.7,sd*hw*1.03,-hl*.32,sd*hw*1.0);x.bezierCurveTo(hl*.12,sd*hw*.97,hl*.55,sd*hw*.72,hl*.8,sd*hw*.44);x.bezierCurveTo(hl*.96,sd*hw*.3,hl*1.01,sd*hw*.12,hl,0);if(sd<0)x.moveTo(-hl*.92,0)}x.closePath()};
+ const D=lerp(A.p,A.g,st.solid),Lt=lerp(A.g,[255,250,235],.12),Lb=lerp(A.g,A.belly,.45);
+ x.save();head();x.clip();
+ x.fillStyle=sh(Lb,1);x.fillRect(-hl*1.1,-hw*1.2,hl*2.2,hw*2.4);
+ // garis terang di atas mata (dari moncong ke belakang kepala)
+ x.fillStyle=sh(Lt,1.02);x.beginPath();x.moveTo(hl*.95,0);x.quadraticCurveTo(hl*.4,-hw*.9,-hl*1,-hw*.86);x.lineTo(-hl*1,hw*.86);x.quadraticCurveTo(hl*.4,hw*.9,hl*.95,0);x.fill();
+ // garis gelap lewat mata ke sudut rahang
+ x.strokeStyle=sh(D,.92);x.lineCap='round';x.lineWidth=hw*.2;for(const sd of[-1,1]){x.beginPath();x.moveTo(hl*.5,sd*hw*.64);x.quadraticCurveTo(-hl*.1,sd*hw*.86,-hl*.75,sd*hw*.98);x.stroke()}
+ // head stamp gelap: runcing ke moncong, lebar di belakang
+ x.fillStyle=sh(D,.95);x.beginPath();x.moveTo(hl*.86,0);x.bezierCurveTo(hl*.55,-hw*.26,hl*.05,-hw*.52,-hl*1,-hw*.62);x.lineTo(-hl*1,hw*.62);x.bezierCurveTo(hl*.05,hw*.52,hl*.55,hw*.26,hl*.86,0);x.fill();
+ // dua bintik terang kecil di head stamp (khas ball python)
+ x.fillStyle=sh(Lt,.95);for(const sd of[-1,1]){x.beginPath();x.ellipse(-hl*.42,sd*hw*.2,hl*.07,hw*.06,0,0,6.283);x.fill()}
+ // bayangan bulat kepala + kilau di tengah
+ const hs=x.createRadialGradient(-hl*.05,0,hw*.2,-hl*.05,0,hw*1.15);hs.addColorStop(0,'rgba(0,0,0,0)');hs.addColorStop(.65,'rgba(0,0,0,.04)');hs.addColorStop(1,'rgba(0,0,0,.26)');x.fillStyle=hs;x.fillRect(-hl*1.1,-hw*1.2,hl*2.2,hw*2.4);
+ const hg=x.createLinearGradient(0,-hw*.5,0,hw*.5);hg.addColorStop(0,'rgba(255,248,230,0)');hg.addColorStop(.35,'rgba(255,248,230,.16)');hg.addColorStop(.5,'rgba(255,248,230,0)');x.fillStyle=hg;x.fillRect(-hl*.9,-hw*.5,hl*1.75,hw);
+ // sisik kepala halus
+ x.fillStyle='rgba(0,0,0,.07)';const hr=rngSeed(seed+40);for(let k=0;k<26;k++){const qx=-hl*.8+hr()*hl*1.6,qy=(hr()-.5)*hw*1.4;x.beginPath();x.arc(qx,qy,R0*.03,0,6.283);x.fill()}
+ x.restore();
+ // garis tepi tipis supaya kepala terpisah dari badan
+ x.strokeStyle='rgba(20,12,6,.35)';x.lineWidth=Math.max(1,R0*.035);head();x.stroke();
+ // lubang hidung & lubang panas di bibir depan
+ x.fillStyle='rgba(16,10,6,.7)';for(const sd of[-1,1]){x.beginPath();x.ellipse(hl*.88,sd*hw*.17,R0*.045,R0*.028,sd*.5,0,6.283);x.fill();
+  for(let k=0;k<3;k++){x.beginPath();x.ellipse(hl*(.78-k*.13),sd*hw*(.5+k*.12),R0*.03,R0*.018,sd*(.9-k*.2),0,6.283);x.fill()}}
+ // mata di tepi kepala (sedikit menonjol): cincin gelap, iris, pupil vertikal, kilau
+ for(const sd of[-1,1]){const ex=hl*.36,ey=sd*hw*.74,er=R0*.15*(1+.18*jv);x.fillStyle=sh(D,.7);x.beginPath();x.arc(ex,ey,er*1.22,0,6.283);x.fill();
+  const ig=x.createRadialGradient(ex-er*.3,ey-sd*er*.3,er*.1,ex,ey,er);ig.addColorStop(0,sh(A.eye,1.6));ig.addColorStop(1,sh(A.eye,.8));x.fillStyle=ig;x.beginPath();x.arc(ex,ey,er,0,6.283);x.fill();
+  x.fillStyle='rgba(6,4,2,.9)';x.beginPath();x.ellipse(ex,ey,er*.62,er*.2,0,0,6.283);x.fill();
+  x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(ex+er*.28,ey-sd*er*.32,er*.26,0,6.283);x.fill()}
  x.restore()}
 // ===== Leopard gecko (tampak atas, kepala di kiri) =====
 function leoLook(tr,lb){const s=new Set(tr);
@@ -2920,7 +2961,7 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
  grab(a){const ids=a.type==='quicksell'?[a.id]:a.type==='fulfill'?(a.sids||[a.sid]):a.type==='bulk'&&a.op==='quicksell'?a.ids:null;if(!ids)return null;const out=[];
   const mi=document.querySelector('#modal:not(.hidden) .mbox img.big');
   for(const id of ids.slice(0,8)){let im=null;const el=[...document.querySelectorAll(`#view [data-open="${id}"]`)].find(e=>e.getClientRects().length);if(el)im=el.querySelector('img');if(!im&&mi&&ids.length===1)im=mi;
-   if(im){const r=im.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)out.push({r,src:im.src})}}
+   if(im){const r=(im.style.display==='none'&&im.nextElementSibling?im.nextElementSibling:im).getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight)out.push({r,src:im.src})}}
   return out.length?out:null},
  sold(items,ship){const st=document.querySelector('#hdr .statbtn');if(!st||!items)return;const T=st.getBoundingClientRect(),tx=T.left+T.width/2,ty=T.top+T.height/2,wait=ship?520:0;let nc=0;
   items.forEach((it,i)=>{const g=document.createElement('div');g.className='fxghost';g.style.cssText=`left:${it.r.left}px;top:${it.r.top}px;width:${it.r.width}px;height:${it.r.height}px`;
@@ -2968,6 +3009,138 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(FX.bt);FX.bt=setTimeout(()=>el.classList.remove('show'),3200)}};
 FX.cls();
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)FX.scan(n)}).observe(document.documentElement,{childList:true,subtree:true});
+// ===== v69 (web): ball python 3D di detail hewan — WebGL langsung tanpa library. Satu konteks dipakai ulang; pola = colorAt2 (sama dengan kartu).
+// Pose ikut seed seperti gambar 2D (S / C / melingkar). Animasi (napas, lidah, kepala menoleh, kamera bergoyang) hanya di level animasi penuh.
+const B3={gl:null,cv:null,key:'',M:null,run:false,cam:null,
+ on(){try{return localStorage.getItem('ml_3d')!=='0'}catch(e){return true}},
+ set(v){try{localStorage.setItem('ml_3d',v?'1':'0')}catch(e){}},
+ can(){if(this.gl)return true;if(this.gl===false)return false;try{const c=document.createElement('canvas'),g=c.getContext('webgl',{antialias:true});if(!g){this.gl=false;return false}this.cv=c;this.gl=g;this.init();return true}catch(e){this.gl=false;return false}},
+ init(){const gl=this.gl,cv=this.cv;cv.className='b3c';
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=false;this.M=null;this.key='';const w=cv.closest('.bigw');if(w){const im=w.querySelector('img.big');if(im)im.style.display='';cv.parentNode&&cv.parentNode.remove()}});
+  const VS=`attribute vec3 aP,aN;attribute vec2 aUV;attribute float aM;uniform mat4 uMVP,uMod;uniform float uBr;varying vec3 vN,vP;varying vec2 vUV;varying float vM;
+void main(){vec3 p=aP+aN*uBr*sin(3.14159*aUV.x);vec4 w=uMod*vec4(p,1.);vN=mat3(uMod)*aN;vP=w.xyz;vUV=aUV;vM=aM;gl_Position=uMVP*w;}`;
+  const FS=`precision mediump float;uniform sampler2D uT;uniform vec3 uL,uE,uB;uniform float uS,uSh,uRim;varying vec3 vN,vP;varying vec2 vUV;varying float vM;
+void main(){vec3 n=normalize(vN);vec3 c=mix(texture2D(uT,vUV).rgb,uB,clamp(vM,0.,1.));if(vM<0.)c*=1.+vM;c=pow(c,vec3(2.2));
+vec3 l=normalize(uL),v=normalize(uE-vP),h=normalize(l+v);float d=max(dot(n,l),0.);
+float s=pow(max(dot(n,h),0.),uSh)*uS*(.25+.75*d);float fr=pow(1.-max(dot(n,v),0.),3.)*uRim;
+vec3 amb=mix(vec3(.16,.12,.08),vec3(.62,.62,.68),n.y*.5+.5);
+gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1./2.2)),1.);}`;
+  const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
+  const L=this.L={};for(const k of['aP','aN','aUV','aM'])L[k]=gl.getAttribLocation(p,k);for(const k of['uMVP','uMod','uBr','uT','uL','uE','uB','uS','uSh','uRim'])L[k]=gl.getUniformLocation(p,k);
+  // kontrol: seret = putar, cubit / Ctrl+scroll (pinch trackpad) = zoom, klik ganda = kembali ke awal, ketuk = suara khas spesies
+  const pts=new Map();let p0=0,d0=0,mv=0;
+  cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);mv=0;if(pts.size===2){const[a,b]=[...pts.values()];p0=Math.hypot(a[0]-b[0],a[1]-b[1]);d0=this.cam.d}});
+  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const q=pts.get(e.pointerId),C=this.cam,dx=e.clientX-q[0],dy=e.clientY-q[1];mv+=Math.abs(dx)+Math.abs(dy);
+   if(pts.size===1&&mv>4){if(!C.user){C.user=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}}C.y-=dx*.008;C.p=clamp(C.p+dy*.006,.12,1.5)}pts.set(e.pointerId,[e.clientX,e.clientY]);
+   if(pts.size===2&&p0){const[a,b]=[...pts.values()];C.user=true;C.d=clamp(d0*p0/Math.hypot(a[0]-b[0],a[1]-b[1]),C.d0*.3,C.d0*1.6)}this.dirty=true});
+  const up=e=>{if(pts.has(e.pointerId)&&pts.size===1&&mv<5&&e.type==='pointerup'){Snd.last.spx=0;Snd.spec('ball')}pts.delete(e.pointerId);p0=0};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const C=this.cam;C.user=true;C.d=clamp(C.d*Math.exp(e.deltaY*.01),C.d0*.3,C.d0*1.6);this.dirty=true},{passive:false});
+  cv.addEventListener('dblclick',()=>{Object.assign(this.cam,{y:0,p:1.05,d:this.cam.d0,user:false});this.dirty=true})},
+ // --- util ---
+ V:{sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
+  cr:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nr:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}},
+ mesh(P,N,UV,M,I,dyn){const gl=this.gl,L=this.L,m={n:I.length,b:[]},put=(d,l,sz)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);m.b.push([b,l,sz])};
+  put(P,L.aP,3);put(N,L.aN,3);put(UV,L.aUV,2);put(M,L.aM,1);m.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return m},
+ grid(ni,nj,f,auto){const V=this.V,P=[],N=[],UV=[],MM=[],I=[];for(let i=0;i<=ni;i++)for(let j=0;j<=nj;j++){const r=f(i/ni,j/nj);P.push(...r.p);N.push(...(r.n||[0,1,0]));UV.push(...r.uv);MM.push(r.m||0)}
+  for(let i=0;i<ni;i++)for(let j=0;j<nj;j++){const a=i*(nj+1)+j,b=a+nj+1;I.push(a,b,a+1,b,b+1,a+1)}
+  if(auto){N.fill(0);for(let k=0;k<I.length;k+=3){const a=I[k]*3,b=I[k+1]*3,c=I[k+2]*3,pa=P.slice(a,a+3),fn=V.cr(V.sub(P.slice(b,b+3),pa),V.sub(P.slice(c,c+3),pa));for(const q of[a,b,c])for(let d=0;d<3;d++)N[q+d]+=fn[d]}
+   let cx=0,cy=0,cz=0;const nv=P.length/3;for(let k=0;k<P.length;k+=3){const n=V.nr(N.slice(k,k+3));N[k]=n[0];N[k+1]=n[1];N[k+2]=n[2];cx+=P[k];cy+=P[k+1];cz+=P[k+2]}cx/=nv;cy/=nv;cz/=nv;
+   let sg=0;for(let k=0;k<P.length;k+=3)sg+=(P[k]-cx)*N[k]+(P[k+1]-cy)*N[k+1]+(P[k+2]-cz)*N[k+2];if(sg<0)for(let k=0;k<N.length;k++)N[k]=-N[k]}
+  return this.mesh(P,N,UV,MM,I)},
+ tex(c,rep){const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,rep?gl.REPEAT:gl.CLAMP_TO_EDGE);
+  const ex=gl.getExtension('EXT_texture_filter_anisotropic');if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,8);return t},
+ path(f){const n=900,P=[],cum=[0];for(let i=0;i<=n;i++)P.push(f(i/n));for(let i=1;i<=n;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));const Ln=cum[n];
+  const g=t=>{const s=clamp(t,0,1)*Ln;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<s)lo=m;else hi=m}const k=(s-cum[lo])/((cum[hi]-cum[lo])||1);return lerp(P[lo],P[hi],k)};g.L=Ln;return g},
+ rotM(pv,yw,pt,ax){const rod=(k,a)=>{const c=Math.cos(a),s=Math.sin(a),v=1-c,[x,y,z]=k;return[[c+x*x*v,x*y*v-z*s,x*z*v+y*s],[y*x*v+z*s,c+y*y*v,y*z*v-x*s],[z*x*v-y*s,z*y*v+x*s,c+z*z*v]]};
+  const A=rod([0,1,0],yw),B=rod(ax,pt),R=A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])),Rp=[0,1,2].map(i=>R[i][0]*pv[0]+R[i][1]*pv[1]+R[i][2]*pv[2]);
+  return[R[0][0],R[1][0],R[2][0],0,R[0][1],R[1][1],R[2][1],0,R[0][2],R[1][2],R[2][2],0,pv[0]-Rp[0],pv[1]-Rp[1],pv[2]-Rp[2],1]},
+ I4:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
+ free(){const gl=this.gl,M=this.M;if(!M)return;for(const k of['body','head','eyeL','eyeR','ground','tn'])if(M[k]){for(const b of M[k].b)gl.deleteBuffer(b[0]);gl.deleteBuffer(M[k].ib)}for(const k of['tb','th','te','tg','tt'])if(M[k])gl.deleteTexture(M[k]);this.M=null},
+ // --- bangun model untuk satu hewan ---
+ build(s){const gl=this.gl,V=this.V,tr=traitsOf(s.g),lb0=Core.lbVisibleLabels(s),lb=lb0&&lb0.length?lb0:null,jv=juvOf(s),seed=s.seed;
+  this.free();const M=this.M={};
+  const A=appearance(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9);
+  const R0=.12,RY=.86,W=2.16,amp=.22,mx=W*.12,ph=rr()*6.283,fq=1.2+rr()*.35,bands=8.5+rr()*2,P=poseOf(seed,3),sd=poseSide(seed),sc=1-.3*jv;
+  const rad2=t=>t<.22?R0*(.6+.4*t/.22):t<.66?R0:R0*Math.max(.1,1-(t-.66)/.34*.92),rad=t=>rad2(t)*(t<.16?.7+.3*t/.16:1)*sc;
+  const fS=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph)*(.5+.5*q)*sc],fC=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,sd*amp*1.25*(Math.sin(q*Math.PI)-.55)*sc],CS=this.path(fS);
+  let C=CS;if(P===1)C=this.path(fC);
+  if(P===2){const rI=.15*sc,sp=.262*sc,ph0=seed*.7,spr=th=>{const r=rI+sp*th/6.283;return[r*Math.cos(sd*th+ph0),0,r*Math.sin(sd*th+ph0)]};
+   let th=0,len=0,pv=spr(0);while(len<.84*CS.L){th+=.01;const p=spr(th);len+=Math.hypot(p[0]-pv[0],p[2]-pv[2]);pv=p}const TH=th,Q0=spr(TH),T0=V.nr(V.sub(spr(TH+.01),Q0)),B1=V.add(Q0,V.mul(T0,.3*sc)),B2=V.add(V.mul(Q0,.3),V.mul(T0,.1*sc)),qn=.17;
+   C=this.path(q=>{if(q<qn){const s=1-q/qn,a=(1-s)*(1-s),b=2*s*(1-s),c=s*s,k=clamp(s/.8,0,1);/* leher naik perlahan supaya perut tidak terlihat menekuk */return[Q0[0]*a+B1[0]*b+B2[0]*c,R0*sc*2*RY*.95*k*k*(3-2*k),Q0[2]*a+B1[2]*b+B2[2]*c]}return spr(TH*(1-(q-qn)/(1-qn)))})}
+  // warna bayi: sedikit lebih terang & jenuh (sama dengan kartu)
+  const bs=1+.07*jv,sat=1+.16*jv,juvC=c=>{if(!jv)return c;const m=(c[0]+c[1]+c[2])/3;return c.map(v=>clamp((m+(v-m)*sat)*bs,0,255))};
+  // tekstur badan: t sepanjang badan, θ keliling (0 = punggung). u=±1 di pola = sisi; perut dicampur warna perut
+  const TW=1024,THh=256,c1=document.createElement('canvas');c1.width=TW;c1.height=THh;const x1=c1.getContext('2d'),im=x1.createImageData(TW,THh),bel=A.belly;
+  for(let i=0;i<TW;i++){const t=.03+(i+.5)/TW*.97;for(let j=0;j<THh;j++){const th=(j+.5)/THh*2*Math.PI-Math.PI,at=Math.abs(th),u=clamp(th/(.56*Math.PI),-1,1);
+   let c=colorAt(t,u,A,st,n1,n2,n3,bands,seed,true);const bf=clamp((at-.62*Math.PI)/(.2*Math.PI),0,1);if(bf>0)c=lerp(c,bel,bf*.9);c=juvC(c);
+   const o=(j*TW+i)*4;im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=255}}
+  x1.putImageData(im,0,0);M.tb=this.tex(c1,true);
+  M.body=this.grid(420,48,(a,b)=>{const t=.03+a*.97,r=rad(t),c=C(t),d=V.nr(V.sub(C(Math.min(1,t+.002)),C(Math.max(0,t-.002)))),sv=V.nr(V.cr(d,[0,1,0])),th=b*2*Math.PI-Math.PI;
+   return{p:V.add(V.add(c,V.mul(sv,r*Math.sin(th))),[0,r*RY*Math.cos(th)+r*RY,0]),n:V.nr(V.add(V.mul(sv,Math.sin(th)*RY),[0,Math.cos(th),0])),uv:[a,b]}});
+  // kepala: rahang lebar di belakang, moncong menyempit & membulat; tekstur tampak atas sama dengan kepala 2D v2
+  const c0=C(.03),dir=V.nr((d=>[d[0],0,d[2]])(V.sub(c0,C(.05)))),side=V.nr(V.cr(dir,[0,1,0])),hl=R0*1.16*sc,hw=R0*.8*sc,hh=hw*.74,org=V.add(c0,V.mul(dir,R0*.7*sc)),A0=-.92*hl,A1=hl;
+  const wq=s=>{let w=s<.32?.74+.26*Math.sin(s/.32*Math.PI/2):Math.pow(Math.max(0,Math.cos((s-.32)/.68*Math.PI/2*.93)),.8);if(s>.82){const q=(s-.82)/.18;w*=Math.sqrt(Math.max(0,1-q*q))}return hw*w},
+   hq=s=>{let h=s<.42?.92+.08*s/.42:.5+.5*Math.pow(Math.max(0,Math.cos((s-.42)/.58*Math.PI/2)),.7);if(s>.86){const q=(s-.86)/.14;h*=Math.sqrt(Math.max(0,1-q*q))}return hh*h},
+   hp=(s,lat,y)=>V.add(V.add(V.add(org,V.mul(dir,A0+s*(A1-A0))),V.mul(side,lat)),[0,y,0]);
+  M.head=this.grid(60,40,(s,b)=>{const q=b*2*Math.PI,cs=Math.cos(q),sn=Math.sin(q),w=wq(s),h=hq(s),y=cs>0?h*Math.pow(cs,.75):h*.62*-Math.pow(-cs,.9);
+   return{p:hp(s,w*sn,y+hh*.62),uv:[s,(w*sn/(1.05*hw)+1)/2],m:s>.28&&s<.97&&cs>-.3&&cs<-.17?-.45:Math.max(clamp(-cs*1.6-.15,0,1),clamp((s-.9)/.07,0,1)*clamp(1-cs*1.3,0,1)*.85)}},true);
+  const c2=document.createElement('canvas');c2.width=512;c2.height=256;const x=c2.getContext('2d'),css=(c,f=1)=>`rgb(${juvC(c).map(v=>clamp(v*f,0,255)|0).join(',')})`;
+  x.setTransform(512/(A1-A0),0,0,256/(2.1*hw),-A0*512/(A1-A0),128);
+  const D=lerp(A.p,A.g,st.solid),Lt=lerp(A.g,[255,250,235],.12),Lb=lerp(A.g,A.belly,.45);
+  x.fillStyle=css(Lb);x.fillRect(A0,-hw*1.1,A1-A0,hw*2.2);
+  x.fillStyle=css(Lt,1.02);x.beginPath();x.moveTo(hl*.95,0);x.quadraticCurveTo(hl*.4,-hw*.9,-hl,-hw*.86);x.lineTo(-hl,hw*.86);x.quadraticCurveTo(hl*.4,hw*.9,hl*.95,0);x.fill();
+  x.strokeStyle=css(D,.92);x.lineCap='round';x.lineWidth=hw*.2;for(const e of[-1,1]){x.beginPath();x.moveTo(hl*.5,e*hw*.64);x.quadraticCurveTo(-hl*.1,e*hw*.86,-hl*.75,e*hw*.98);x.stroke()}
+  x.fillStyle=css(D,.95);x.beginPath();x.moveTo(hl*.78,0);x.bezierCurveTo(hl*.55,-hw*.26,hl*.05,-hw*.52,-hl,-hw*.62);x.lineTo(-hl,hw*.62);x.bezierCurveTo(hl*.05,hw*.52,hl*.55,hw*.26,hl*.78,0);x.fill();
+  x.fillStyle=css(Lt,.95);for(const e of[-1,1]){x.beginPath();x.ellipse(-hl*.42,e*hw*.2,hl*.07,hw*.06,0,0,6.283);x.fill()}
+  x.fillStyle='rgba(0,0,0,.08)';const hr=rngSeed(seed+40);for(let k=0;k<40;k++){x.beginPath();x.arc(A0*.85+hr()*(A1-A0*.85)*.9,(hr()-.5)*hw*1.6,R0*sc*.028,0,6.283);x.fill()}
+  x.fillStyle='rgba(16,10,6,.75)';for(const e of[-1,1]){x.beginPath();x.ellipse(hl*.72,e*hw*.2,R0*sc*.032,R0*sc*.022,e*.5,0,6.283);x.fill();
+   for(let k=0;k<3;k++){x.beginPath();x.ellipse(hl*(.78-k*.13),e*hw*(.52+k*.12),R0*sc*.03,R0*sc*.018,e*(.9-k*.2),0,6.283);x.fill()}}
+  M.th=this.tex(c2,false);M.hb=juvC(Lb).map(v=>v/255);
+  // mata (bayi sedikit lebih besar)
+  const es=(.36*hl-A0)/(A1-A0),er=R0*sc*.115*(1+.18*jv),mk=e=>{const cen=hp(es,e*wq(es)*.84,hq(es)*.5+hh*.62);return this.grid(16,24,(a,b)=>{const th=a*Math.PI,q=b*2*Math.PI,n=[Math.sin(th)*Math.cos(q),Math.cos(th),Math.sin(th)*Math.sin(q)];return{p:V.add(cen,V.mul(n,er)),n,uv:[.5,.5]}})};
+  M.eyeL=mk(-1);M.eyeR=mk(1);const ce=document.createElement('canvas');ce.width=ce.height=4;const xe=ce.getContext('2d');xe.fillStyle=css(A.eye,1.1);xe.fillRect(0,0,4,4);M.te=this.tex(ce,false);
+  // lidah: mesh kecil yang posisinya diisi tiap frame
+  const cl=document.createElement('canvas');cl.width=cl.height=4;const xl=cl.getContext('2d');xl.fillStyle='rgb(150,36,58)';xl.fillRect(0,0,4,4);M.tt=this.tex(cl,false);
+  {const nS=8,I=[],nv=3*(nS+1)*2;for(let p=0;p<3;p++)for(let k=0;k<nS;k++){const a=p*(nS+1)*2+k*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}M.tn=this.mesh(Array(nv*3).fill(0),Array(nv).fill([0,1,0]).flat(),Array(nv*2).fill(0),Array(nv).fill(0),I,true);M.tn.nS=nS}
+  // tanah: latar terrarium yang sama dengan gambar 2D, diulang bolak-balik, bayangan lembut badan, memudar ke gelap di tepi
+  const GX=6.4,GZ=4,GW=1024,GH=640,c3=document.createElement('canvas');c3.width=GW;c3.height=GH;const g=c3.getContext('2d'),pu=GW/GX;g.fillStyle='#16110c';g.fillRect(0,0,GW,GH);
+  const sh=()=>{const gp=p=>[(p[0]/GX+.5)*GW,(p[2]/GZ+.5)*GH];for(const[off,rk,al]of[[.55,1.5,.018],[.45,1.25,.03],[.35,1.05,.045],[.1,.85,.07]]){g.fillStyle=`rgba(0,0,0,${al})`;
+    for(let i=0;i<=260;i++){const t=.02+i/260*.98,r=rad(t),[px,py]=gp(C(t)),hgt=C(t)[1];g.beginPath();g.arc(px+(off*r+hgt*.45)*pu,py+(off*r+hgt*.35)*pu*.8,r*rk*pu,0,6.283);g.fill()}
+    const[px,py]=gp(org),hgt=org[1];g.beginPath();g.ellipse(px+(off*hw+hgt*.45)*pu,py+(off*hw+hgt*.35)*pu*.8,hl*rk*pu,hw*rk*pu,Math.atan2(dir[2],dir[0]),0,6.283);g.fill()}
+   const vg=g.createRadialGradient(GW/2,GH/2,GH*.25,GW/2,GH/2,GH*.78);vg.addColorStop(0,'rgba(22,17,12,0)');vg.addColorStop(1,'rgba(22,17,12,1)');g.fillStyle=vg;g.fillRect(0,0,GW,GH);
+   const c4=document.createElement('canvas');c4.width=1024;c4.height=512;c4.getContext('2d').drawImage(c3,0,0,1024,512);if(M.tg)gl.deleteTexture(M.tg);M.tg=this.tex(c4,false);this.dirty=true};
+  sh();const bgI=new Image();bgI.onload=()=>{if(this.M!==M)return;const tw=W*pu,tH=pu;for(let ix=-2;ix<=2;ix++)for(let iz=-3;iz<=3;iz++){g.save();g.translate(GW/2+ix*tw,GH/2+iz*tH);g.scale(ix&1?-1:1,iz&1?-1:1);g.drawImage(bgI,-tw/2,-tH/2,tw,tH);g.restore()}sh()};
+  bgI.src=terrBg('ball',seed,640,296);
+  M.ground=this.grid(1,1,(a,b)=>({p:[(a-.5)*GX,0,(b-.5)*GZ],n:[0,1,0],uv:[a,b]}));
+  let bx0=9,bx1=-9,bz0=9,bz1=-9;for(let i=0;i<=60;i++){const q=C(i/60);bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bz0=Math.min(bz0,q[2]);bz1=Math.max(bz1,q[2])}
+  Object.assign(M,{org,dir,side,hl,hh,A1,R0:R0*sc,pv:C(.075),C,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]})},
+ tongue(ext,T){const M=this.M,V=this.V,nS=M.tn.nS,R0=M.R0,Lt=R0*.95*ext,base=V.add(V.add(M.org,V.mul(M.dir,M.A1-R0*.08)),[0,M.hh*.5,0]),P=[];
+  for(const pr of[0,-1,1])for(let k=0;k<=nS;k++){const a=pr?(.6+.4*k/nS):(.62*k/nS),hw=pr?R0*.026:R0*.042,off=pr?pr*(a-.6)/.4*R0*.1:0,c=V.add(V.add(base,V.mul(M.dir,a*Lt)),V.mul(M.side,off)),y=Math.sin(T*42+a*4)*R0*.07*a*ext-a*Lt*.12;
+   for(const e of[-1,1])P.push(...V.add(V.add(c,V.mul(M.side,e*hw*(1-.5*a))),[0,y,0]))}
+  const gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,M.tn.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Array(P))},
+ draw(now){const gl=this.gl,L=this.L,M=this.M,C=this.cam,cv=this.cv,V=this.V,T=now/1000,live=FX.full();
+  const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  let hm=this.I4,br=0,ext=0;if(live){br=M.R0*.03*(.5+.5*Math.sin(T*6.283/3.8));hm=this.rotM(M.pv,.13*Math.sin(T*.45)+.05*Math.sin(T*1.13),.05*Math.sin(T*.7),M.side);const c=T%4.6;ext=c<.14?c/.14:c<.9?1:c<1.04?1-(c-.9)/.14:0}
+  const yaw=C.y+(live&&!C.user?.42*Math.sin(T*.22):0);
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.086,.067,.047,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+  const tg=M.tgt,e=[tg[0]+C.d*Math.cos(C.p)*Math.sin(yaw),tg[1]+C.d*Math.sin(C.p),tg[2]+C.d*Math.cos(C.p)*Math.cos(yaw)],a=w/h,f=1/Math.tan(.31),n=.05,fa=30,r=1/(n-fa);
+  const z=V.nr(V.sub(e,tg)),xx=V.nr(V.cr([0,1,0],z)),yy=V.cr(z,xx),vw=[xx[0],yy[0],z[0],0,xx[1],yy[1],z[1],0,xx[2],yy[2],z[2],0,-V.dot(xx,e),-V.dot(yy,e),-V.dot(z,e),1],pj=[f/a,0,0,0,0,f,0,0,0,0,(n+fa)*r,-1,0,0,2*n*fa*r,0];
+  const mvp=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=pj[k*4+j]*vw[i*4+k];mvp[i*4+j]=s}
+  gl.uniformMatrix4fv(L.uMVP,false,mvp);gl.uniform3fv(L.uL,[-.45,1,-.35]);gl.uniform3fv(L.uE,e);
+  const dr=(m,t,s,shn,rim,b,md,bb)=>{gl.uniformMatrix4fv(L.uMod,false,md||this.I4);gl.uniform1f(L.uBr,bb||0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1f(L.uS,s);gl.uniform1f(L.uSh,shn);gl.uniform1f(L.uRim,rim);gl.uniform3fv(L.uB,b||[0,0,0]);
+   for(const[bf,l,sz]of m.b){if(l<0)continue;gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)};
+  dr(M.ground,M.tg,0,1,0);dr(M.body,M.tb,.32,34,.35,0,0,br);dr(M.head,M.th,.3,30,.3,M.hb,hm);dr(M.eyeL,M.te,1.2,90,0,0,hm);dr(M.eyeR,M.te,1.2,90,0,0,hm);
+  if(ext>.02){this.tongue(ext,T);dr(M.tn,M.tt,.6,40,0,0,hm)}this.dirty=false},
+ loop(){if(this.run)return;this.run=true;const f=now=>{if(!this.gl||!this.cv.isConnected||!this.M){this.run=false;return}requestAnimationFrame(f);if(FX.full()||this.dirty)this.draw(now)};requestAnimationFrame(f)},
+ // pasang di detail hewan: gambar 2D tetap tampil sampai model 3D siap, lalu disembunyikan
+ mount(im,s){if(!this.can())return false;const k=s.id+'|'+s.g+'|'+s.seed+'|'+juvOf(s)+'|'+(Core.lbVisibleLabels(s)||[]).join(',');
+  const wrap=document.createElement('span');wrap.className='b3w';wrap.appendChild(this.cv);const hint=document.createElement('span');hint.className='b3h';hint.textContent=t('b3_hint');wrap.appendChild(hint);
+  im.after(wrap);requestAnimationFrame(()=>setTimeout(()=>{if(!wrap.isConnected)return;
+   if(this.key!==k||!this.M){try{this.build(s)}catch(e){console.error(e);wrap.remove();return}this.key=k;this.cam={y:0,p:1.05,d:this.M.d0,d0:this.M.d0,user:false}}
+   im.style.display='none';wrap.classList.add('on');this.dirty=true;this.loop();setTimeout(()=>hint.classList.add('off'),3200)},30));return true}};
 function modal(h,lock){for(const id of ['recap','fxban']){const o=document.getElementById(id);if(o)o.classList.remove('show')}MODAL_LOCK=!!lock;const m=$('modal');m.innerHTML=`<div class="mbox">${h}</div>`;m.classList.remove('hidden')}
 function closeModal(force){if(MODAL_LOCK&&!force)return;MODAL_LOCK=false;$('modal').classList.add('hidden');$('modal').innerHTML=''}
 // Pohon silsilah 3 generasi: hewan ini, induk, kakek-nenek. Kotak induk yang masih kamu miliki bisa diklik.
@@ -2980,9 +3153,12 @@ function pedTree(s){const pp=pedParents(s),ps=pp.s||{},pd=pp.d||{};
  ${pedBox(pp.s,'p1s')}${pedBox(pp.d,'p1d')}${pedBox(ps.s,'p2a')}${pedBox(ps.d,'p2b')}${pedBox(pd.s,'p2c')}${pedBox(pd.d,'p2d')}</div>
  <p class="kbd" style="margin-top:-6px">${t('ped_note')}</p>
  ${inbOf(s)>0?`<div class="inbwarn" id="inbself">🧬 <b>${t('inb_self_h',{f:pct(inbOf(s))})}</b><div>${t(s.sex==='F'?'inb_self_f':'inb_self_m',{g:pct(inbOf(s)/2),o:pct(inbOf(s))})}</div></div>`:`<p class="kbd" id="inbself">🧬 ${t('inb_none')}</p>`}`}
-function openSnake(id){const s=byId(id);if(!s)return;setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
- im.style.background=`url(${terrBg(spOfG(s.g),s.seed,Math.round(640*TH_Q.b),Math.round(296*TH_Q.b))}) center/cover`;FX.idle(im,s)},0);const tr=traitsOf(s.g),r=readyMsg(s);if(!$('modal').querySelector(`img.big[data-sid="${id}"]`))Snd.spec(spOfG(s.g));   // v69 (web): suara khas spesies (tidak diulang saat detail yang sama digambar ulang)
- modal(`<img class="big" src="${sThumb(s,true)}" data-sp="${spOfG(s.g)}" data-sid="${s.id}"><h2 style="margin-top:12px">${sexIcon(s.sex)} ${esc(dispName(s))}</h2><div class="het">${esc(hetText(s))}</div>
+function openSnake(id){const s=byId(id);if(!s)return;const b3=spOfG(s.g)==='ball'&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
+ im.style.background=`url(${terrBg(spOfG(s.g),s.seed,Math.round(640*TH_Q.b),Math.round(296*TH_Q.b))}) center/cover`;
+ // v69 (web): ball python tampil 3D (bisa diputar); tombol 2D/3D, pilihan diingat
+ const tg=im.parentNode.querySelector('.b3tog');if(tg)tg.addEventListener('click',e=>{const b=e.target.closest('button[data-b3]');if(!b)return;B3.set(b.dataset.b3==='1');openSnake(id)});
+ if(!(b3&&B3.on()&&B3.mount(im,s)))FX.idle(im,s)},0);const tr=traitsOf(s.g),r=readyMsg(s);if(!$('modal').querySelector(`img.big[data-sid="${id}"]`))Snd.spec(spOfG(s.g));   // v69 (web): suara khas spesies (tidak diulang saat detail yang sama digambar ulang)
+ modal(`${b3?'<div class="bigw">':''}<img class="big" src="${sThumb(s,true)}" data-sp="${spOfG(s.g)}" data-sid="${s.id}">${b3?`<span class="b3tog" role="group" aria-label="${t('b3_tog')}"><button data-b3="0" class="${B3.on()?'':'on'}">2D</button><button data-b3="1" class="${B3.on()?'on':''}">3D</button></span></div>`:''}<h2 style="margin-top:12px">${sexIcon(s.sex)} ${esc(dispName(s))}</h2><div class="het">${esc(hetText(s))}</div>
  <dl><dt>${t('d_species')}</dt><dd>${SP_ICON[spOf(s)]} ${t('sp_'+spOf(s))}</dd><dt>${t('d_code')}</dt><dd>${code(s)}</dd><dt>${t('d_agew')}</dt><dd>${ageTxt(s.age)} · ${fmt(s.w)} g</dd><dt>${t('d_life')}</dt><dd>${t('d_life_v',{max:ageTxt(maxAge(s)),left:ageTxt(lifeLeft(s))})}</dd><dt>${t('og_got')}</dt><dd>${srcTxt(s)}</dd><dt>${t('og_origin')}</dt><dd>${(o=>whoTxt(o.u)+` <span class="kbd">(${t(OG_HOW[o.how]||'og_unknown')})</span>`)(originOf(s,null))}</dd>${(s.keepers||[]).length?`<dt>${t('og_chain')}</dt><dd>${s.keepers.map(u=>profLink(u)).join(' → ')} → ${t('og_you')}</dd>`:''}<dt>${t('d_status')}</dt><dd>${r?'⏳ '+esc(t(r)):t('ready_ok')}</dd><dt>${t('d_value')}</dt><dd><b>${money(value(s))}</b></dd></dl>${lbSection(s)}${qSection(s)}${pjDetail(s)}${pedTree(s)}
  <div class="row"><input id="nick" maxlength="24" placeholder="${t('nick_ph')}" value="${esc(s.nick)}"><button data-act="nick" data-id="${s.id}">${t('save')}</button></div>
  <div class="actions"><button class="pri" data-act="list" data-id="${s.id}" ${s.gravid||(!s.listed&&Core.ctLocked(s))?'disabled':''}>${s.listed?t('unlist'):t('list',{v:money(value(s))})}</button><button data-act="quicksell" data-id="${s.id}" ${s.gravid||Core.ctLocked(s)?'disabled':''}>${t('quick',{v:money(value(s)*.6)})}</button><button data-act="tobreed" data-id="${s.id}">${t('plan')}</button><button class="ghost" data-act="close">${t('close')}</button></div>

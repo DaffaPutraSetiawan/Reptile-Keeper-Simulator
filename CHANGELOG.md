@@ -6,6 +6,14 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-02) · ball python 3D di detail, gambar ball python v2
+- `B3`: WebGL 1 langsung tanpa library, satu konteks dipakai ulang. Badan = tabung sepanjang jalur panjang-busur (pose dari `poseOf`: S / C / melingkar), tekstur keliling dari `colorAt(..., flat)`; kepala parametrik dengan tekstur tampak atas, mata, lidah dinamis; lantai = `terrBg` diulang bolak-balik + bayangan lembut.
+- Animasi (napas di vertex shader, lidah, kepala menoleh lewat `uMod`, kamera bergoyang) hanya saat `FX.full()`; level Ringan/Mati tetap 3D tapi diam.
+- Kontrol: seret = putar, cubit / Ctrl+wheel = zoom, klik ganda = reset, ketuk = `Snd.spec`. Di HP `touch-action: pan-y` (geser atas-bawah tetap menggulir).
+- Tombol `.b3tog` (2D | 3D) di `.bigw`, pilihan di `localStorage` `ml_3d` (bawaan 3D). Tanpa WebGL atau saat konteks hilang: gambar 2D, tanpa tombol. Model di-cache per hewan (`B3.key`).
+- `FX.grab` memakai kotak 3D bila gambar 2D disembunyikan.
+- Gambar 2D ball python diganti versi 2 (`drawSnake` / `colorAt` lama dihapus): pola "alien head" (bercak samping berkubah dengan titik gelap, bercak punggung, tepi area gelap lebih hitam), resolusi melintang mengikuti lebar badan, bayangan bulat + kilau, sisik, kepala baru (head stamp, garis terang di atas mata, garis gelap lewat mata, mata di tepi kepala).
+
 ## v69 (web) (2026-12-02) · telur per spesies, variasi musik, jingle
 - Ikon telur `.eggs.sp-*` di kartu clutch & efek retak `.hegg.sp-*` per spesies (axolotl: jeli melebur, `@keyframes jelly`).
 - `Snd.VAR`: tiap 180 detik transposisi (0 / +2 / −3 / +5 semiton) & pola petik (acak / arpeggio / jarang).
