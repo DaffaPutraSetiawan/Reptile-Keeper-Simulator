@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.98,d:'2026-12-03',label:'v69 (web)',
+  id:['Gambar hewan di <b>Pasar</b>, <b>Kontes</b>, dan <b>Pesanan</b> kini selalu memakai pose bawaan (seperti Morph Dex), supaya mudah dibandingkan. Koleksi dan detail hewan tetap berpose sesuai hewannya.'],
+  en:['Animal pictures in the <b>Market</b>, <b>Contests</b> and <b>Orders</b> now always use the default pose (like the Morph Dex), so they’re easier to compare. Your Collection and animal details keep each animal’s own pose.']},
  {v:69.97,d:'2026-12-02',label:'v69 (web)',
   id:['<b>Ball python 3D</b> di detail hewan: seret untuk memutar ularnya (klik ganda untuk kembali), zoom dengan cubit trackpad atau Ctrl+scroll. Dengan Animasi Penuh, ular bernapas, menjulurkan lidah, dan menoleh. Tombol <b>2D | 3D</b> di pojok gambar untuk memilih tampilan; pilihanmu diingat.','<b>Gambar ball python lebih rapi</b> di kartu, Morph Dex, dan kartu bagikan: badan terlihat bulat, tepi pola halus, ada sisik, kepala digambar ulang, dan bercak samping berbentuk “alien head” dengan titik gelap. Corak setiap ular tetap unik, tapi berbeda dari gambar sebelumnya.'],
   en:['<b>3D ball pythons</b> in animal details: drag to rotate the snake (double-click to reset), zoom with a trackpad pinch or Ctrl+scroll. With Full animations, it breathes, flicks its tongue and turns its head. A <b>2D | 3D</b> switch in the picture’s corner picks the view, and your choice is remembered.','<b>Cleaner ball python pictures</b> on cards, the Morph Dex and share cards: rounder bodies, smooth pattern edges, scales, a redrawn head, and “alien head” side blotches with dark centers. Every snake still has its own pattern, but it looks different from before.']},

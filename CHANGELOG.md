@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-03) · pose bawaan di Pasar, Kontes & Pesanan
+- `sThumbP(s)` = `thumb(..., p0)`: Toko NPC, Pasar Pemain (kartu & riwayat), Pejantan (kartu, riwayat, tabel peluang anak), Kontes (`ctImg`, pilih hewan, daftar pendaftar, podium, hasil), Pesanan (kartu biasa & pembeli besar). Koleksi & detail hewan tetap memakai pose dari seed.
+
 ## v69 (web) (2026-12-02) · ball python 3D di detail, gambar ball python v2
 - `B3`: WebGL 1 langsung tanpa library, satu konteks dipakai ulang. Badan = tabung sepanjang jalur panjang-busur (pose dari `poseOf`: S / C / melingkar), tekstur keliling dari `colorAt(..., flat)`; kepala parametrik dengan tekstur tampak atas, mata, lidah dinamis; lantai = `terrBg` diulang bolak-balik + bayangan lembut.
 - Animasi (napas di vertex shader, lidah, kepala menoleh lewat `uMod`, kamera bergoyang) hanya saat `FX.full()`; level Ringan/Mati tetap 3D tapi diam.

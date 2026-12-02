@@ -1907,6 +1907,7 @@ const TH=new Map();
 // v69 (web): umur → tahap gambar (bayi < 30% umur dewasa, remaja < 70%)
 const juvOf=s=>{const P=SPECIES[spOfG(s.g)];if(!P||typeof s.age!=='number')return 0;const m=(P.fAge+P.mAge)/2;return s.age<m*.3?1:s.age<m*.7?.5:0};
 const sThumb=(s,big,anim)=>thumb(traitsOf(s.g),s.seed,!!big,spOfG(s.g),Core.lbVisibleLabels(s),juvOf(s),anim);   // gambar hewan milik siapa pun
+const sThumbP=s=>thumb(traitsOf(s.g),s.seed,false,spOfG(s.g),Core.lbVisibleLabels(s),juvOf(s),false,true);   // v69 (web): pose bawaan, untuk Pasar & Kontes
 // v65: gambar corn snake. Tampak atas, kepala di kiri.
 // Gambar berlapis: warna (gen pigmen merah: Anery/Charcoal/Caramel/Lavender) → melanin (Amel/Hypo/Lava/Ultra/Ultramel)
 // → pola (normal sadel / Motley / Stripe / Tessera / Diffused) → line-bred (Okeetee, Reverse Okeetee, Sunglow, Miami, Candy Cane).
@@ -2474,7 +2475,7 @@ function vPasarNpc(sub){
  if(!marketOk())return h+`</div>${SKEL()}`;
  h+='</div>'+SPECIES_LIST.map(sp=>`<h3>${SP_ICON[sp]} ${t('sp_'+sp)}</h3><div class="grid">`+S.market.filter(L=>spOf(L)===sp).map(L=>{const tr=listingTraits(L),sx=MKSEX[L.lid]||'F',base=marketBase(L),pb=marketPrice(L,'baby'),pa=marketPrice(L,'adult');
   const rec=tr.length&&isRec(tr[0]);
-  return `<div class="card mk"><img class="snk" src="${thumb(tr,L.lid,false,spOf(L))}"><div class="nm">${esc(nameOf(tr,null,spOf(L)))}</div>
+  return `<div class="card mk"><img class="snk" src="${thumb(tr,L.lid,false,spOf(L),null,0,false,true)}"><div class="nm">${esc(nameOf(tr,null,spOf(L)))}</div>
   <div class="meta">${t(tr.length?(rec?'mk_kind_rec':'mk_kind_one'):'mk_kind_normal')} · ${t('mk_base',{v:money(base)})}</div>
   <div class="sexsw" role="group">${['F','M'].map(x=>`<button class="${sx===x?'on':''}" data-act="mk_sex" data-id="${L.lid}" data-v="${x}" aria-pressed="${sx===x}">${x==='F'?'♀ '+t('mk_f'):'♂ '+t('mk_m')}</button>`).join('')}</div>
   <div class="buyopt"><div><b>🐣 ${t('mk_baby')}</b><span class="kbd">${mkRange(spOf(L),'baby')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="baby" ${S.money<pb?'disabled':''}>${money(pb)}</button></div>
@@ -2509,7 +2510,7 @@ function pmList(){const f=PM.f,q=PM.q.toLowerCase().trim(),mn=+f.min||0,mx=f.max
  return (PM.list||[]).filter(L=>(f.sp==='all'||L.sp===f.sp)&&(f.sex==='all'||L.sex===f.sex)&&L.price>=mn&&L.price<=mx&&(!f.adult||!isBaby(L.snake))&&(!f.gene||colGene(L.snake,f.gene,f.gm))
   &&(!q||[L.name,dispName(L.snake),L.code,L.seller_name,hetText(L.snake),L.snake.nick||'',lbVisibleLabels(L.snake).join(' ')].some(x=>String(x).toLowerCase().includes(q))))}
 function pmCard(L){const s=L.snake,tr=traitsOf(s.g),sp=spOfG(s.g),ph=PM.price(L.sp,L.name,L.sex,lbKey(s)),ht=hetText(s);
- return `<div class="card pm${L.mine?' mine':''}"><img class="snk" src="${sThumb(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon(L.sex)} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'pm'+L.id)}
+ return `<div class="card pm${L.mine?' mine':''}"><img class="snk" src="${sThumbP(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon(L.sex)} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'pm'+L.id)}
   <div class="meta"><span class="tbid">${esc(L.code)}</span> · ${ageTxt(s.age)} · ${fmt(s.w)} g${s.nick?' · '+esc(s.nick):''}</div>
   <div class="meta">${t('pm_seller')}: ${L.mine?t('og_you'):profLink(L.seller_name)} · ⭐ Lv ${repLevel(L.rep||0)}</div>
   <div class="meta">⏳ ${pmLeft(L.expires_at)} · ${t('pm_val',{v:money(value(s))})}</div>${ph?`<div class="meta">${pmHist(ph)}</div>`:''}
@@ -2530,7 +2531,7 @@ function vPasar(){const sub=`<div class="toolbar">${['npc','pm','stud','mine'].m
   const sm=studMineHtml();
   if(!M.active.length&&!M.history.length)return h+(sm||`<div class="empty">${t('pm_mine_none')}</div>`);
   h+=`<h3>${t('pm_active',{n:M.active.length})}</h3>`+(M.active.length?`<div class="grid">${M.active.map(pmCard).join('')}</div>`:'');
-  if(M.history.length)h+=`<h3>${t('pm_history')}</h3><div class="panel pmhist">${M.history.map(L=>{const s=L.snake;return `<div class="mini-row"><img class="mini" src="${sThumb(s)}" alt=""><div><div><span class="tbid">${esc(L.code)}</span> ${sexIcon(L.sex)} ${esc(dispName(L.snake))} · <b>${money(L.price)}</b></div><div class="meta">${L.status==='sold'?t('pms_sold',{u:profLink(L.buyer_name)}):t('pms_'+L.status)} · ${esc(new Date(L.resolved_at).toLocaleDateString(LANG==='id'?'id-ID':'en-US'))}</div></div></div>`}).join('')}</div>`;
+  if(M.history.length)h+=`<h3>${t('pm_history')}</h3><div class="panel pmhist">${M.history.map(L=>{const s=L.snake;return `<div class="mini-row"><img class="mini" src="${sThumbP(s)}" alt=""><div><div><span class="tbid">${esc(L.code)}</span> ${sexIcon(L.sex)} ${esc(dispName(L.snake))} · <b>${money(L.price)}</b></div><div class="meta">${L.status==='sold'?t('pms_sold',{u:profLink(L.buyer_name)}):t('pms_'+L.status)} · ${esc(new Date(L.resolved_at).toLocaleDateString(LANG==='id'?'id-ID':'en-US'))}</div></div></div>`}).join('')}</div>`;
   h+=sm;
   return h}
  const f=PM.f,gsp=f.sp==='all'?SPECIES_LIST:[f.sp],opt=(v,cur,l)=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`;
@@ -2577,7 +2578,7 @@ var STD={list:null,mine:null,loading:false,err:'',sp:'all',sort:'new',q:'',
 // betina penyewa yang bisa dipasangkan dengan pejantan spesies sp
 const studFemales=sp=>S.snakes.filter(f=>f.sex==='F'&&spOf(f)===sp&&!femaleReady(f)&&!f.pairedWith);
 function studCard(L){const s=L.snake,ht=hetText(s),left=L.max_uses-L.uses;
- return `<div class="card pm${L.mine?' mine':''}"><img class="snk" src="${sThumb(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon('M')} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'st'+L.id)}
+ return `<div class="card pm${L.mine?' mine':''}"><img class="snk" src="${sThumbP(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon('M')} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'st'+L.id)}
   <div class="meta"><span class="tbid">${esc(L.code)}</span> · ${ageTxt(s.age)} · ${fmt(s.w)} g</div>
   <div class="meta">${t('stud_owner')}: ${L.mine?t('og_you'):profLink(L.owner_name)} · ⭐ Lv ${repLevel(L.rep||0)}</div>
   <div class="meta">${t('stud_left',{n:left,m:L.max_uses})} · ${t('stud_val',{v:money(value(s))})}</div>
@@ -2595,14 +2596,14 @@ function studMineHtml(){const M=STD.mine;if(!M||(!M.active.length&&!M.history.le
  const bk=L=>L.bookings&&L.bookings.length?L.bookings.map(b=>`${b.deleted_user?`<i>${t('tr_gone')}</i>`:profLink(b.u)} (${esc(b.f)}, ${money(b.p)})`).join(', '):t('stud_no_renters');
  let h='';
  if(M.active.length)h+=`<h3>${t('stud_mine_h',{n:M.active.length})}</h3><div class="grid">${M.active.filter(L=>L.snake).map(L=>studCard(L).replace(/<\/div>$/,`<div class="meta">${t('stud_renters')}: ${bk(L)}</div></div>`)).join('')}</div>`;
- if(M.history.length)h+=`<h3>${t('stud_hist_h')}</h3><div class="panel pmhist">${M.history.map(L=>`<div class="mini-row">${L.snake?`<img class="mini" src="${sThumb(L.snake)}" alt="">`:'<span class="mini"></span>'}<div><div><span class="tbid">${esc(L.code)}</span> ♂ ${esc(L.snake?dispName(L.snake):L.name)} · <b>${money(L.fee)}</b> ${t('stud_per')}</div><div class="meta">${L.status==='done'?t('studs_done',{n:L.uses}):t('studs_'+L.status)} · ${esc(new Date(L.resolved_at||L.created_at).toLocaleDateString(LANG==='id'?'id-ID':'en-US'))}</div><div class="meta">${t('stud_renters')}: ${bk(L)}</div></div></div>`).join('')}</div>`;
+ if(M.history.length)h+=`<h3>${t('stud_hist_h')}</h3><div class="panel pmhist">${M.history.map(L=>`<div class="mini-row">${L.snake?`<img class="mini" src="${sThumbP(L.snake)}" alt="">`:'<span class="mini"></span>'}<div><div><span class="tbid">${esc(L.code)}</span> ♂ ${esc(L.snake?dispName(L.snake):L.name)} · <b>${money(L.fee)}</b> ${t('stud_per')}</div><div class="meta">${L.status==='done'?t('studs_done',{n:L.uses}):t('studs_'+L.status)} · ${esc(new Date(L.resolved_at||L.created_at).toLocaleDateString(LANG==='id'?'id-ID':'en-US'))}</div><div class="meta">${t('stud_renters')}: ${bk(L)}</div></div></div>`).join('')}</div>`;
  return h}
 // Penyewa: pilih betina, lihat peluang anak & biaya, lalu sewa
 function studAsk(id,fid){const L=STD.find(id);if(!L||!L.snake)return;const m=L.snake,sp=L.sp,F=studFemales(sp);
  const head=`<h2>🧬 ${t('stud_book_h')}</h2><p class="sub">${t('stud_book_of',{n:esc(dispName(m)),c:esc(L.code),u:esc(L.owner_name),l:L.max_uses-L.uses,m:L.max_uses})}</p>${miniList([m])}`;
  if(!F.length){modal(head+`<div class="warn">${t('stud_nof',{sp:t('sp_'+sp)})}</div><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return}
  const f=F.find(x=>x.id===fid)||F[0],od=odds(m,f),rel=relation(m,f);
- const rows=od.slice(0,6).map(o=>{const n=nameOf(o.tr,null,sp);return `<tr><td style="width:90px"><img class="mini" src="${thumb(o.tr,strHash(n),false,sp)}"></td><td>${esc(n)}${S.dex[dexKey(o.tr,sp)]?'':` <span class="tag a">${t('tag_new')}</span>`}</td><td class="num">${(o.p*100).toFixed(o.p<.01?2:1)}%</td><td class="num">${money(Math.round(baseValue(o.tr,sp)/5)*5)}</td></tr>`}).join('');
+ const rows=od.slice(0,6).map(o=>{const n=nameOf(o.tr,null,sp);return `<tr><td style="width:90px"><img class="mini" src="${thumb(o.tr,strHash(n),false,sp,null,0,false,true)}"></td><td>${esc(n)}${S.dex[dexKey(o.tr,sp)]?'':` <span class="tag a">${t('tag_new')}</span>`}</td><td class="num">${(o.p*100).toFixed(o.p<.01?2:1)}%</td><td class="num">${money(Math.round(baseValue(o.tr,sp)/5)*5)}</td></tr>`}).join('');
  modal(head+`<label style="display:flex;flex-direction:column;gap:4px;margin-top:8px">${t('stud_pickf')}<select id="studf" data-lid="${id}">${F.map(x=>`<option value="${x.id}" ${x.id===f.id?'selected':''}>${code(x)} · ${esc(dispName(x))}${hetText(x)?' · '+esc(hetText(x)):''}</option>`).join('')}</select></label>
   <h3 style="margin-top:12px">${t('odds_h')}</h3><div class="panel" style="padding:4px 8px"><table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('th_chance')}</th><th class="num">${t('th_value')}</th></tr>${rows}</table>${od.length>6?`<p class="kbd">${t('odds_more',{n:od.length-6})}</p>`:''}</div>
   <p class="kbd">${t('stud_odds_note')}</p>
@@ -2651,7 +2652,7 @@ function ctIsoWk(iso){const d=new Date(new Date(iso).getTime()+7*36e5),u=new Dat
  const day=u.getUTCDay()||7;u.setUTCDate(u.getUTCDate()+4-day);const y0=new Date(Date.UTC(u.getUTCFullYear(),0,1));return Math.ceil(((u-y0)/864e5+1)/7)}
 const ctStars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function ctImg(c,w){const th=ctTheme(c),o=Core.ctLbOpt(th),tr=o?(o.req||(o.k==='dspot'?['axleu']:[])):th.tr;
- return `<img class="snk" style="width:${w||150}px;height:auto;flex:none" src="${thumb(tr,strHash(c.sp+':'+c.name),false,c.sp,o?[o.n]:null)}" alt="">`}
+ return `<img class="snk" style="width:${w||150}px;height:auto;flex:none" src="${thumb(tr,strHash(c.sp+':'+c.name),false,c.sp,o?[o.n]:null,0,false,true)}" alt="">`}
 function ctRule(c){const th=ctTheme(c),o=Core.ctLbOpt(th),sp=t('sp_'+c.sp).toLowerCase(),a=Core.qRevealAge(c.sp);
  if(!o)return t('ct_rule_morph',{sp,n:esc(c.name),a:a?t('ct_rule_age',{a:ageTxt(a)}):''});
  const r=(o.req||[]).map(g=>t('ct_rule_req',{g:TL[g]})).concat((o.ex||[]).map(g=>t('ct_rule_ex',{g:TL[g]}))).join('');
@@ -2691,7 +2692,7 @@ function ctEnterAsk(cid){const c=CT.find(cid);if(!c)return;const th=ctTheme(c),o
  L.sort((a,b)=>(!!a.why-!!b.why)||(a.sc&&b.sc?(b.sc.main-a.sc.main)||(b.sc.tot-a.sc.tot):0));
  const ok=L.filter(x=>!x.why),bad=L.filter(x=>x.why).slice(0,20),li=o?Core.lbKeysOf(c.sp).indexOf(o.k):-1;
  const row=({s,why,sc})=>{const q=Core.qOf(s),rv=Core.qRevealed(s),chosen=mine&&mine.seed===s.seed;
-  return `<tr${why?' class="off"':chosen?' class="me"':''}><td><img class="snk" style="width:80px;height:auto" src="${sThumb(s)}" alt=""></td><td><b>${code(s)} ${sexIcon(s.sex)} ${esc(dispName(s))}</b><div class="kbd">${ageTxt(s.age)}${s.src&&s.src.t==='bred'?'':' · '+t('ct_notbred')}</div>${!why&&lifeLeft(s)<=OLD_WARN?`<div class="kbd bad">⚠️ ${t('ct_old_warn',{a:ageTxt(lifeLeft(s))})}</div>`:''}</td>
+  return `<tr${why?' class="off"':chosen?' class="me"':''}><td><img class="snk" style="width:80px;height:auto" src="${sThumbP(s)}" alt=""></td><td><b>${code(s)} ${sexIcon(s.sex)} ${esc(dispName(s))}</b><div class="kbd">${ageTxt(s.age)}${s.src&&s.src.t==='bred'?'':' · '+t('ct_notbred')}</div>${!why&&lifeLeft(s)<=OLD_WARN?`<div class="kbd bad">⚠️ ${t('ct_old_warn',{a:ageTxt(lifeLeft(s))})}</div>`:''}</td>
   ${o?`<td class="c">${why==='ct_young'||!Core.lbOf(s)?'?':esc(lbTierTxt(s,li))}</td>`:''}${[0,1,2].map(i=>`<td class="c">${q&&rv?ctStars(Core.qStars(q[i])):'?'}</td>`).join('')}
   <td class="c">${pct(inbOf(s))}</td><td class="c">${s.src&&s.src.t==='bred'?'✅':'—'}</td><td class="c">${ctAgeTxt(s)}</td><td class="num"><b>${sc?ctNum(sc.tot):'—'}</b></td>
   <td>${why?`<span class="kbd">${t('ctw_'+why,{a:ageTxt(Core.qRevealAge(c.sp)),n:esc(c.name)})}</span>`:chosen?`<span class="tag g">${t('ct_chosen')}</span>`:`<button class="sm" data-act="ct_pick" data-id="${c.id}" data-s="${s.id}">${t('ct_pick')}</button>`}</td></tr>`};
@@ -2705,7 +2706,7 @@ async function ctPick(cid,sid){closeModal(true);const r=await game({type:'contes
 async function ctList(cid){const c0=CT.find(cid);modal(`<h2>👥 ${esc(c0?ctTitle(c0):'')}</h2>${SKEL()}`);
  const{data,error}=await Cloud.sb.rpc('get_contest_entries',{p_contest:cid});
  if(error){modal(`<div class="warn">${errText(error)}</div><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return}
- const c=data.contest,E=data.entries||[],o=Core.ctLbOpt(ctTheme(c)),img=s=>s?`<img class="snk" style="width:70px;height:auto;flex:none" src="${sThumb(s)}" alt="">`:'',cell=(x,txt)=>`<div style="display:flex;align-items:center;gap:8px">${img(x.snake)}<span>${txt}</span></div>`;
+ const c=data.contest,E=data.entries||[],o=Core.ctLbOpt(ctTheme(c)),img=s=>s?`<img class="snk" style="width:70px;height:auto;flex:none" src="${sThumbP(s)}" alt="">`:'',cell=(x,txt)=>`<div style="display:flex;align-items:center;gap:8px">${img(x.snake)}<span>${txt}</span></div>`;
  const closed=c.status==='closed',close=`<div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`;
  if(!closed){modal(`<h2>👥 ${t('ct_list_h',{n:esc(ctTitle(c))})}</h2><p class="kbd">${t('ct_n',{n:c.n})} · ${t('ct_announce_at',{e:ctEnd(c.ends_at)})}</p>
   <div class="tblwrap"><table class="cttab"><tr><th>${t('ct_th_player')}</th><th>${t('ct_th_animal')}</th><th>${t('ct_th_at')}</th></tr>
@@ -2713,7 +2714,7 @@ async function ctList(cid){const c0=CT.find(cid);modal(`<h2>👥 ${esc(c0?ctTitl
   <p class="kbd" style="margin-top:8px">${t('ct_list_note')}</p>${close}`);return}
  const P=Core.CT_PTS,li=o?Core.lbKeysOf(c.sp).indexOf(o.k):-1,md=r=>r<=3?['🥇','🥈','🥉'][r-1]:r;
  // v69 (web): podium juara 1–3 (naik bergantian 3 → 2 → 1, medali jatuh ke tempatnya)
- const pod=[2,1,3].map(k=>E.find(x=>x.rank===k)),podH=pod.some(Boolean)?`<div class="podium">${pod.map((x,i)=>x?`<div class="pod p${x.rank}" style="--o:${[1,2,0][i]}"><div class="pmedal">${md(x.rank)}</div>${x.snake?`<img src="${sThumb(x.snake)}" alt="">`:''}<div class="pwho">${ctWho(x)}</div><div class="kbd pname">${esc(x.name)}</div><div class="pblk">${x.rank}</div></div>`:'<div></div>').join('')}</div>`:'';
+ const pod=[2,1,3].map(k=>E.find(x=>x.rank===k)),podH=pod.some(Boolean)?`<div class="podium">${pod.map((x,i)=>x?`<div class="pod p${x.rank}" style="--o:${[1,2,0][i]}"><div class="pmedal">${md(x.rank)}</div>${x.snake?`<img src="${sThumbP(x.snake)}" alt="">`:''}<div class="pwho">${ctWho(x)}</div><div class="kbd pname">${esc(x.name)}</div><div class="pblk">${x.rank}</div></div>`:'<div></div>').join('')}</div>`:'';
  modal(`<h2>📊 ${t('ct_res_h',{n:esc(ctTitle(c)),w:c.wk})}</h2><p class="kbd">${t('ct_n_res',{n:c.n})}</p>${podH}
  <div class="tblwrap"><table class="cttab"><tr><th>#</th><th>${t('ct_th_player')}</th><th>${t('ct_th_animal')}</th>${o?`<th>${esc(o.n)}</th>`:''}${['c','w','b','p','o','a'].map(k=>`<th class="c">${t('ct_p_'+k)}<div class="kbd">${P[k]}</div></th>`).join('')}<th class="num">${t(o?'ct_th_tie':'ct_th_total')}</th></tr>
  ${E.map(x=>`<tr${x.me?' class="me"':''}><td>${md(x.rank)}</td><td>${ctWho(x)}</td><td>${cell(x,`${esc(x.code)} ${esc(x.name)}`)}</td>${o?`<td class="c">${x.snake&&li>=0?esc(lbTierTxt(x.snake,li)):'—'}</td>`:''}${['c','w','b','p','o','a'].map(k=>`<td class="c">${ctNum((x.pts||{})[k])}</td>`).join('')}<td class="num"><b>${ctNum(x.tot)}</b></td></tr>`).join('')}</table></div>
@@ -2728,7 +2729,7 @@ function ctResultsCheck(n){const d=CT.d;if(!d||!Cloud.user)return;const w=(d.pas
  if($('modal').innerHTML||MODAL_LOCK||Tut.step()){if((n||0)<30)setTimeout(()=>ctResultsCheck((n||0)+1),4000);return}
  try{localStorage.setItem(key,w.week_start)}catch(e){}
  const won=mine.filter(c=>c.mine.rank<=3).length,row=c=>{const m=c.mine,top=c.top&&c.top[0];
-  return `<div class="panel ctres${m.rank<=3?' win':''}"><img class="snk" style="width:90px;height:auto;flex:none" src="${m.snake?sThumb(m.snake):''}" alt="">
+  return `<div class="panel ctres${m.rank<=3?' win':''}"><img class="snk" style="width:90px;height:auto;flex:none" src="${m.snake?sThumbP(m.snake):''}" alt="">
    <div style="flex:1;min-width:0"><div class="kbd">${t('ct_kind_'+c.kind)}</div><b>${esc(ctTitle(c))}</b><div class="kbd">${esc(m.code)} ${esc(m.name)}</div>
    <div style="margin-top:4px"><b>${ctMineTxt(c)}</b></div>${m.rank>1&&top?`<div class="kbd">🥇 ${ctWho(top)} · ${esc(top.code)} ${esc(top.name)}</div>`:''}</div></div>`};
  modal(`<h2>🏆 ${t('ctr_h',{w:w.wk})}</h2><p class="sub">${t(won?'ctr_sub_win':'ctr_sub',{n:mine.length})}</p>${mine.map(row).join('')}
@@ -2808,7 +2809,7 @@ function ordOptions(list,o,sel){return list.slice().sort((a,b)=>value(a)-value(b
 function bigCard(o){const ms=o.items.map(x=>matches(x));
  const d0=ms[0].length?ms[0].slice().sort((a,b)=>value(a)-value(b))[0].id:null,c1=ms[1].slice().sort((a,b)=>value(a)-value(b)),d1=(c1.find(s=>s.id!==d0)||c1[0]||{}).id;
  const ok=ms[0].length&&ms[1].length&&(ms[0].length+ms[1].length>2||ms[0][0]!==ms[1][0]);
- const item=(x,i)=>{const n=nameOf(x.tr);return `<div class="bigitem"><img class="snk" src="${thumb(x.tr,strHash(n),false,spOf(x))}"><div><div class="nm">${x.sex?sexIcon(x.sex)+' ':''}${esc(n)}</div>
+ const item=(x,i)=>{const n=nameOf(x.tr);return `<div class="bigitem"><img class="snk" src="${thumb(x.tr,strHash(n),false,spOf(x),null,0,false,true)}"><div><div class="nm">${x.sex?sexIcon(x.sex)+' ':''}${esc(n)}</div>
   ${ms[i].length?`<select id="ord-${o.oid}-${i}">${ordOptions(ms[i],null,i?d1:d0)}</select>`:`<div class="kbd">${t('ord_nomatch')}</div>`}</div></div>`};
  return `<div class="card bigorder"><div class="meta">${esc(buyerName(o))} · ${t('ord_left',{n:o.left})}</div>${o.items.map(item).join('')}
   <div class="val">${t('ord_reward',{v:money(o.reward)})} · <span class="tag a">⭐ +${REP_BIG}</span></div><div class="kbd">${t('ord_min_big')}</div>
@@ -2816,7 +2817,7 @@ function bigCard(o){const ms=o.items.map(x=>matches(x));
 function vPesanan(){
  let h=`<h2>${t('ord_h')}</h2><p class="sub">${t('ord_sub')}</p>${repPanel()}`;
  if(!S.orders.length)return h+`<div class="empty">${t('ord_empty')}</div>`;
- return h+`<div class="grid">${S.orders.map(o=>{if(isBig(o))return bigCard(o);const ms=matches(o);const n=nameOf(o.tr);return `<div class="card"><img class="snk" src="${thumb(o.tr,strHash(n),false,spOf(o))}"><div class="nm">${o.sex?sexIcon(o.sex)+' ':''}${esc(n)}</div><div class="meta">${esc(buyerName(o))} · ${t('ord_left',{n:o.left})}</div><div class="val">${t('ord_reward',{v:money(o.reward)})} · <span class="tag">⭐ +${REP_ORDER}</span></div><div class="kbd">${t('ord_min')}</div>${ms.length?`<select id="ord-${o.oid}" style="margin-top:8px">${ordOptions(ms,o)}</select><button class="pri" style="margin-top:8px;width:100%" data-act="fulfill" data-id="${o.oid}">${t('ord_ship')}</button>`:`<div class="kbd" style="margin-top:8px">${t('ord_nomatch')}</div>`}</div>`}).join('')}</div>`}
+ return h+`<div class="grid">${S.orders.map(o=>{if(isBig(o))return bigCard(o);const ms=matches(o);const n=nameOf(o.tr);return `<div class="card"><img class="snk" src="${thumb(o.tr,strHash(n),false,spOf(o),null,0,false,true)}"><div class="nm">${o.sex?sexIcon(o.sex)+' ':''}${esc(n)}</div><div class="meta">${esc(buyerName(o))} · ${t('ord_left',{n:o.left})}</div><div class="val">${t('ord_reward',{v:money(o.reward)})} · <span class="tag">⭐ +${REP_ORDER}</span></div><div class="kbd">${t('ord_min')}</div>${ms.length?`<select id="ord-${o.oid}" style="margin-top:8px">${ordOptions(ms,o)}</select><button class="pri" style="margin-top:8px;width:100%" data-act="fulfill" data-id="${o.oid}">${t('ord_ship')}</button>`:`<div class="kbd" style="margin-top:8px">${t('ord_nomatch')}</div>`}</div>`}).join('')}</div>`}
 const DEX_T=Core.DEX_TARGETS;
 const dispName=s=>Core.displayName(s);   // nama tampilan: label line-bred + nama gen (Morph Dex, pesanan & riwayat harga tetap nama gen)   // target Morph Dex per spesies (dari core.js, sama dengan hitungan server)
 
