@@ -1943,7 +1943,7 @@ function cornLook(tr,lb){const s=new Set(tr),L=new Set(lb||[]);
  if(L.has('Candy Cane'))g=lerp(g,[252,250,246],.75);
  return{g,sd,bd,kk,eye,st,belly:lerp([250,246,238],g,.15)}}
 
-function cornColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);let c=A.g.slice();
+function cornColor(t,u,A,n1,n2,seed,flat){const st=A.st,au=Math.abs(u);let c=A.g.slice();
  const bands=13+(seed%3);
  const ph=t*bands+.18*n1(t*9);
  const fx=ph-Math.floor(ph),dx=Math.abs(fx-.5)*2;   // 0 di tengah sadel, 1 di antara sadel
@@ -1971,7 +1971,7 @@ function cornColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);let c=A.g.slic
  if(au>.86){const clear=st.dif||st.pat==='motley'||st.pat==='stripe';const k=!clear&&Math.floor(t*60)%2===0&&(Math.floor((au-.86)*40)%2===0);
   c=k?lerp(A.kk,c,.3):lerp(c,A.belly,.55)}
  if(st.flat)c=lerp(c,[150,150,156],.15);
- const f=1.1-.32*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
+ const f=flat?1:1.1-.32*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}   // flat = tekstur 3D (cahaya dari WebGL)
 
 function drawCorn(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
@@ -3010,7 +3010,7 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(FX.bt);FX.bt=setTimeout(()=>el.classList.remove('show'),3200)}};
 FX.cls();
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)FX.scan(n)}).observe(document.documentElement,{childList:true,subtree:true});
-// ===== v69 (web): ball python 3D di detail hewan — WebGL langsung tanpa library. Satu konteks dipakai ulang; pola = colorAt2 (sama dengan kartu).
+// ===== v69 (web): ular 3D (ball python & corn snake) di detail hewan — WebGL langsung tanpa library. Satu konteks dipakai ulang; pola = colorAt2 (sama dengan kartu).
 // Pose ikut seed seperti gambar 2D (S / C / melingkar). Animasi (napas, lidah, kepala menoleh, kamera bergoyang) hanya di level animasi penuh.
 const B3={gl:null,cv:null,key:'',M:null,run:false,cam:null,
  on(){try{return localStorage.getItem('ml_3d')!=='0'}catch(e){return true}},
@@ -3035,7 +3035,7 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const q=pts.get(e.pointerId),C=this.cam,dx=e.clientX-q[0],dy=e.clientY-q[1];mv+=Math.abs(dx)+Math.abs(dy);
    if(pts.size===1&&mv>4){if(!C.user){C.user=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}}C.y-=dx*.008;C.p=clamp(C.p+dy*.006,.12,1.5)}pts.set(e.pointerId,[e.clientX,e.clientY]);
    if(pts.size===2&&p0){const[a,b]=[...pts.values()];C.user=true;C.d=clamp(d0*p0/Math.hypot(a[0]-b[0],a[1]-b[1]),C.d0*.3,C.d0*1.6)}this.dirty=true});
-  const up=e=>{if(pts.has(e.pointerId)&&pts.size===1&&mv<5&&e.type==='pointerup'){Snd.last.spx=0;Snd.spec('ball')}pts.delete(e.pointerId);p0=0};
+  const up=e=>{if(pts.has(e.pointerId)&&pts.size===1&&mv<5&&e.type==='pointerup'){Snd.last.spx=0;Snd.spec(this.M?this.M.sp:'ball')}pts.delete(e.pointerId);p0=0};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const C=this.cam;C.user=true;C.d=clamp(C.d*Math.exp(e.deltaY*.01),C.d0*.3,C.d0*1.6);this.dirty=true},{passive:false});
   cv.addEventListener('dblclick',()=>{Object.assign(this.cam,{y:0,p:1.05,d:this.cam.d0,user:false});this.dirty=true})},
@@ -3061,48 +3061,72 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
  I4:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
  free(){const gl=this.gl,M=this.M;if(!M)return;for(const k of['body','head','eyeL','eyeR','ground','tn'])if(M[k]){for(const b of M[k].b)gl.deleteBuffer(b[0]);gl.deleteBuffer(M[k].ib)}for(const k of['tb','th','te','tg','tt'])if(M[k])gl.deleteTexture(M[k]);this.M=null},
  // --- bangun model untuk satu hewan ---
- build(s){const gl=this.gl,V=this.V,tr=traitsOf(s.g),lb0=Core.lbVisibleLabels(s),lb=lb0&&lb0.length?lb0:null,jv=juvOf(s),seed=s.seed;
+ // v69 (web): spesies 3D = ball python & corn snake. Bagian yang sama: jalur & pose, tabung badan, kepala parametrik, mata, lidah, lantai.
+ // Yang beda per spesies (SP3): ukuran & lebar badan, jalur S, warna tekstur (rumus pola yang sama dengan kartu), bentuk & lukisan kepala, gaya mata.
+ build(s){const gl=this.gl,V=this.V,tr=traitsOf(s.g),lb0=Core.lbVisibleLabels(s),lb=lb0&&lb0.length?lb0:null,jv=juvOf(s),seed=s.seed,sp=spOfG(s.g)==='cs'?'cs':'ball';
   this.free();const M=this.M={};
-  const A=appearance(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9);
-  const R0=.12,RY=.86,W=2.16,amp=.22,mx=W*.12,ph=rr()*6.283,fq=1.2+rr()*.35,bands=8.5+rr()*2,P=poseOf(seed,3),sd=poseSide(seed),sc=1-.3*jv;
-  const rad2=t=>t<.22?R0*(.6+.4*t/.22):t<.66?R0:R0*Math.max(.1,1-(t-.66)/.34*.92),rad=t=>rad2(t)*(t<.16?.7+.3*t/.16:1)*sc;
-  const fS=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph)*(.5+.5*q)*sc],fC=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,sd*amp*1.25*(Math.sin(q*Math.PI)-.55)*sc],CS=this.path(fS);
-  let C=CS;if(P===1)C=this.path(fC);
-  if(P===2){const rI=.15*sc,sp=.262*sc,ph0=seed*.7,spr=th=>{const r=rI+sp*th/6.283;return[r*Math.cos(sd*th+ph0),0,r*Math.sin(sd*th+ph0)]};
-   let th=0,len=0,pv=spr(0);while(len<.84*CS.L){th+=.01;const p=spr(th);len+=Math.hypot(p[0]-pv[0],p[2]-pv[2]);pv=p}const TH=th,Q0=spr(TH),T0=V.nr(V.sub(spr(TH+.01),Q0)),B1=V.add(Q0,V.mul(T0,.3*sc)),B2=V.add(V.mul(Q0,.3),V.mul(T0,.1*sc)),qn=.17;
-   C=this.path(q=>{if(q<qn){const s=1-q/qn,a=(1-s)*(1-s),b=2*s*(1-s),c=s*s,k=clamp(s/.8,0,1);/* leher naik perlahan supaya perut tidak terlihat menekuk */return[Q0[0]*a+B1[0]*b+B2[0]*c,R0*sc*2*RY*.95*k*k*(3-2*k),Q0[2]*a+B1[2]*b+B2[2]*c]}return spr(TH*(1-(q-qn)/(1-qn)))})}
+  const n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9),W=2.16,P=poseOf(seed,3),sd=poseSide(seed),sc=1-.3*jv;
   // warna bayi: sedikit lebih terang & jenuh (sama dengan kartu)
   const bs=1+.07*jv,sat=1+.16*jv,juvC=c=>{if(!jv)return c;const m=(c[0]+c[1]+c[2])/3;return c.map(v=>clamp((m+(v-m)*sat)*bs,0,255))};
-  // tekstur badan: t sepanjang badan, θ keliling (0 = punggung). u=±1 di pola = sisi; perut dicampur warna perut
-  const TW=1024,THh=256,c1=document.createElement('canvas');c1.width=TW;c1.height=THh;const x1=c1.getContext('2d'),im=x1.createImageData(TW,THh),bel=A.belly;
-  for(let i=0;i<TW;i++){const t=.03+(i+.5)/TW*.97;for(let j=0;j<THh;j++){const th=(j+.5)/THh*2*Math.PI-Math.PI,at=Math.abs(th),u=clamp(th/(.56*Math.PI),-1,1);
-   let c=colorAt(t,u,A,st,n1,n2,n3,bands,seed,true);const bf=clamp((at-.62*Math.PI)/(.2*Math.PI),0,1);if(bf>0)c=lerp(c,bel,bf*.9);c=juvC(c);
-   const o=(j*TW+i)*4;im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=255}}
+  let A,R0,RY,amp,mx,ph,fq,ampS,radU,col,K;
+  if(sp==='ball'){A=appearance(tr,lb);const st=A.st;R0=.12;RY=.86;amp=.22;mx=W*.12;ph=rr()*6.283;fq=1.2+rr()*.35;const bands=8.5+rr()*2;ampS=q=>.5+.5*q;
+   radU=t=>t<.22?.6+.4*t/.22:t<.66?1:Math.max(.1,1-(t-.66)/.34*.92);
+   col=(t,th)=>{const at=Math.abs(th);let c=colorAt(t,clamp(th/(.56*Math.PI),-1,1),A,st,n1,n2,n3,bands,seed,true);const bf=clamp((at-.62*Math.PI)/(.2*Math.PI),0,1);return bf>0?lerp(c,A.belly,bf*.9):c};
+   K={hl:1.16,hw:.8,hh:.74,jaw:.74,jawS:.32,tip:.8,sn:.8,dome:.92,under:lerp(A.g,A.belly,.45),eye:'dark'}}
+  else{A=cornLook(tr,lb);const st=A.st,clear=st.dif||st.pat==='motley'||st.pat==='stripe';R0=.085;RY=.9;amp=.24;mx=W*.1;ph=rr()*6.283;fq=1.35+rr()*.3;ampS=q=>.55+.45*q;
+   radU=t=>t<.18?.62+.38*t/.18:t<.7?1:Math.max(.08,1-(t-.7)/.3*.94);
+   // punggung & sisi = cornColor (u=±1 di tepi samping); perut = kotak-kotak hitam di atas krem (tidak ada pada Diffused/Motley/Stripe); sisik halus
+   col=(t,th)=>{const at=Math.abs(th);let c;
+    if(at<.6*Math.PI)c=cornColor(t,th/(.6*Math.PI),A,n1,n2,seed,true);
+    else{const row=Math.floor(t*58),cl=Math.floor((th+Math.PI)/(.14*Math.PI));c=A.belly.slice();if(st.flat)c=lerp(c,[150,150,156],.15);
+     if(!clear&&(row+cl)%2===0&&hash3(row,cl,seed)>.22)c=lerp(A.kk,c,.25);c=lerp(c,cornColor(t,th<0?-1:1,A,n1,n2,seed,true),clamp(1-(at-.6*Math.PI)/(.06*Math.PI),0,1))}
+    const sr=t*150,su=(th+Math.PI)*9+(Math.floor(sr)&1)*.5,f=(sr%1<.12||su%1<.1?.95:1)*(1+(hash3(Math.floor(sr),Math.floor(su),seed)-.5)*.04);return[c[0]*f,c[1]*f,c[2]*f]};
+   K={hl:1.45,hw:.92,hh:.72,jaw:.84,jawS:.38,tip:.84,sn:.55,dome:.95,under:A.belly,eye:'iris'}}
+  const rad=t=>R0*radU(t)*(t<.16?.7+.3*t/.16:1)*sc;
+  const fS=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph)*ampS(q)*sc],fC=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,sd*amp*1.25*(Math.sin(q*Math.PI)-.55)*sc],CS=this.path(fS);
+  let C=CS;if(P===1)C=this.path(fC);
+  if(P===2){const k0=R0/.12,rI=Math.max(.15,R0*1.25)*sc,spc=R0*2.18*sc,ph0=seed*.7,spr=th=>{const r=rI+spc*th/6.283;return[r*Math.cos(sd*th+ph0),0,r*Math.sin(sd*th+ph0)]};
+   let th=0,len=0,pv=spr(0);while(len<.84*CS.L){th+=.01;const p=spr(th);len+=Math.hypot(p[0]-pv[0],p[2]-pv[2]);pv=p}const TH=th,Q0=spr(TH),T0=V.nr(V.sub(spr(TH+.01),Q0)),B1=V.add(Q0,V.mul(T0,.3*k0*sc)),B2=V.add(V.mul(Q0,.3),V.mul(T0,.1*k0*sc)),qn=.17;
+   C=this.path(q=>{if(q<qn){const s=1-q/qn,a=(1-s)*(1-s),b=2*s*(1-s),c=s*s,k=clamp(s/.8,0,1);/* leher naik perlahan supaya perut tidak terlihat menekuk */return[Q0[0]*a+B1[0]*b+B2[0]*c,R0*sc*2*RY*.95*k*k*(3-2*k),Q0[2]*a+B1[2]*b+B2[2]*c]}return spr(TH*(1-(q-qn)/(1-qn)))})}
+  // tekstur badan: t sepanjang badan, θ keliling (0 = punggung)
+  const TW=1024,THh=256,c1=document.createElement('canvas');c1.width=TW;c1.height=THh;const x1=c1.getContext('2d'),im=x1.createImageData(TW,THh);
+  // warna diambil di sudut-sudut texel lalu dirata-rata 4 sudut (anti-alias murah: tepi pola tidak bergerigi saat diperbesar)
+  const CG=new Float32Array((TW+1)*(THh+1)*3);for(let i=0;i<=TW;i++){const t=.03+i/TW*.97;for(let j=0;j<=THh;j++){const c=col(t,j/THh*2*Math.PI-Math.PI),o=(j*(TW+1)+i)*3;CG[o]=c[0];CG[o+1]=c[1];CG[o+2]=c[2]}}
+  for(let i=0;i<TW;i++)for(let j=0;j<THh;j++){const a=(j*(TW+1)+i)*3,b=a+3,c2=a+(TW+1)*3,d=c2+3,c=juvC([0,1,2].map(k=>(CG[a+k]+CG[b+k]+CG[c2+k]+CG[d+k])/4)),o=(j*TW+i)*4;im.data[o]=clamp(c[0],0,255);im.data[o+1]=clamp(c[1],0,255);im.data[o+2]=clamp(c[2],0,255);im.data[o+3]=255}
   x1.putImageData(im,0,0);M.tb=this.tex(c1,true);
   M.body=this.grid(420,48,(a,b)=>{const t=.03+a*.97,r=rad(t),c=C(t),d=V.nr(V.sub(C(Math.min(1,t+.002)),C(Math.max(0,t-.002)))),sv=V.nr(V.cr(d,[0,1,0])),th=b*2*Math.PI-Math.PI;
    return{p:V.add(V.add(c,V.mul(sv,r*Math.sin(th))),[0,r*RY*Math.cos(th)+r*RY,0]),n:V.nr(V.add(V.mul(sv,Math.sin(th)*RY),[0,Math.cos(th),0])),uv:[a,b]}});
-  // kepala: rahang lebar di belakang, moncong menyempit & membulat; tekstur tampak atas sama dengan kepala 2D v2
-  const c0=C(.03),dir=V.nr((d=>[d[0],0,d[2]])(V.sub(c0,C(.05)))),side=V.nr(V.cr(dir,[0,1,0])),hl=R0*1.16*sc,hw=R0*.8*sc,hh=hw*.74,org=V.add(c0,V.mul(dir,R0*.7*sc)),A0=-.92*hl,A1=hl;
-  const wq=s=>{let w=s<.32?.74+.26*Math.sin(s/.32*Math.PI/2):Math.pow(Math.max(0,Math.cos((s-.32)/.68*Math.PI/2*.93)),.8);if(s>.82){const q=(s-.82)/.18;w*=Math.sqrt(Math.max(0,1-q*q))}return hw*w},
-   hq=s=>{let h=s<.42?.92+.08*s/.42:.5+.5*Math.pow(Math.max(0,Math.cos((s-.42)/.58*Math.PI/2)),.7);if(s>.86){const q=(s-.86)/.14;h*=Math.sqrt(Math.max(0,1-q*q))}return hh*h},
+  // kepala: lebar di belakang (rahang), moncong menyempit & membulat; tekstur tampak atas sama dengan kepala 2D
+  const c0=C(.03),dir=V.nr((d=>[d[0],0,d[2]])(V.sub(c0,C(.05)))),side=V.nr(V.cr(dir,[0,1,0])),hl=R0*K.hl*sc,hw=R0*K.hw*sc,hh=hw*K.hh,org=V.add(c0,V.mul(dir,R0*.7*sc)),A0=-.92*hl,A1=hl;
+  const wq=s=>{let w=s<K.jawS?K.jaw+(1-K.jaw)*Math.sin(s/K.jawS*Math.PI/2):Math.pow(Math.max(0,Math.cos((s-K.jawS)/(1-K.jawS)*Math.PI/2*.93)),K.sn);if(s>K.tip+.02){const q=(s-K.tip-.02)/(.98-K.tip);w*=Math.sqrt(Math.max(0,1-q*q))}return hw*w},
+   hq=s=>{let h=s<.42?K.dome+(1-K.dome)*s/.42:.5+.5*Math.pow(Math.max(0,Math.cos((s-.42)/.58*Math.PI/2)),.7);if(s>.86){const q=(s-.86)/.14;h*=Math.sqrt(Math.max(0,1-q*q))}return hh*h},
    hp=(s,lat,y)=>V.add(V.add(V.add(org,V.mul(dir,A0+s*(A1-A0))),V.mul(side,lat)),[0,y,0]);
   M.head=this.grid(60,40,(s,b)=>{const q=b*2*Math.PI,cs=Math.cos(q),sn=Math.sin(q),w=wq(s),h=hq(s),y=cs>0?h*Math.pow(cs,.75):h*.62*-Math.pow(-cs,.9);
    return{p:hp(s,w*sn,y+hh*.62),uv:[s,(w*sn/(1.05*hw)+1)/2],m:s>.28&&s<.97&&cs>-.3&&cs<-.17?-.45:Math.max(clamp(-cs*1.6-.15,0,1),clamp((s-.9)/.07,0,1)*clamp(1-cs*1.3,0,1)*.85)}},true);
-  const c2=document.createElement('canvas');c2.width=512;c2.height=256;const x=c2.getContext('2d'),css=(c,f=1)=>`rgb(${juvC(c).map(v=>clamp(v*f,0,255)|0).join(',')})`;
+  const c2=document.createElement('canvas');c2.width=512;c2.height=256;const x=c2.getContext('2d'),css=(c,f=1)=>`rgb(${juvC(c).map(v=>clamp(v*f,0,255)|0).join(',')})`,R=R0*sc;
   x.setTransform(512/(A1-A0),0,0,256/(2.1*hw),-A0*512/(A1-A0),128);
-  const D=lerp(A.p,A.g,st.solid),Lt=lerp(A.g,[255,250,235],.12),Lb=lerp(A.g,A.belly,.45);
-  x.fillStyle=css(Lb);x.fillRect(A0,-hw*1.1,A1-A0,hw*2.2);
-  x.fillStyle=css(Lt,1.02);x.beginPath();x.moveTo(hl*.95,0);x.quadraticCurveTo(hl*.4,-hw*.9,-hl,-hw*.86);x.lineTo(-hl,hw*.86);x.quadraticCurveTo(hl*.4,hw*.9,hl*.95,0);x.fill();
-  x.strokeStyle=css(D,.92);x.lineCap='round';x.lineWidth=hw*.2;for(const e of[-1,1]){x.beginPath();x.moveTo(hl*.5,e*hw*.64);x.quadraticCurveTo(-hl*.1,e*hw*.86,-hl*.75,e*hw*.98);x.stroke()}
-  x.fillStyle=css(D,.95);x.beginPath();x.moveTo(hl*.78,0);x.bezierCurveTo(hl*.55,-hw*.26,hl*.05,-hw*.52,-hl,-hw*.62);x.lineTo(-hl,hw*.62);x.bezierCurveTo(hl*.05,hw*.52,hl*.55,hw*.26,hl*.78,0);x.fill();
-  x.fillStyle=css(Lt,.95);for(const e of[-1,1]){x.beginPath();x.ellipse(-hl*.42,e*hw*.2,hl*.07,hw*.06,0,0,6.283);x.fill()}
-  x.fillStyle='rgba(0,0,0,.08)';const hr=rngSeed(seed+40);for(let k=0;k<40;k++){x.beginPath();x.arc(A0*.85+hr()*(A1-A0*.85)*.9,(hr()-.5)*hw*1.6,R0*sc*.028,0,6.283);x.fill()}
-  x.fillStyle='rgba(16,10,6,.75)';for(const e of[-1,1]){x.beginPath();x.ellipse(hl*.72,e*hw*.2,R0*sc*.032,R0*sc*.022,e*.5,0,6.283);x.fill();
-   for(let k=0;k<3;k++){x.beginPath();x.ellipse(hl*(.78-k*.13),e*hw*(.52+k*.12),R0*sc*.03,R0*sc*.018,e*(.9-k*.2),0,6.283);x.fill()}}
-  M.th=this.tex(c2,false);M.hb=juvC(Lb).map(v=>v/255);
-  // mata (bayi sedikit lebih besar)
-  const es=(.36*hl-A0)/(A1-A0),er=R0*sc*.115*(1+.18*jv),mk=e=>{const cen=hp(es,e*wq(es)*.84,hq(es)*.5+hh*.62);return this.grid(16,24,(a,b)=>{const th=a*Math.PI,q=b*2*Math.PI,n=[Math.sin(th)*Math.cos(q),Math.cos(th),Math.sin(th)*Math.sin(q)];return{p:V.add(cen,V.mul(n,er)),n,uv:[.5,.5]}})};
-  M.eyeL=mk(-1);M.eyeR=mk(1);const ce=document.createElement('canvas');ce.width=ce.height=4;const xe=ce.getContext('2d');xe.fillStyle=css(A.eye,1.1);xe.fillRect(0,0,4,4);M.te=this.tex(ce,false);
+  if(sp==='ball'){const st=A.st,D=lerp(A.p,A.g,st.solid),Lt=lerp(A.g,[255,250,235],.12);
+   x.fillStyle=css(K.under);x.fillRect(A0,-hw*1.1,A1-A0,hw*2.2);
+   x.fillStyle=css(Lt,1.02);x.beginPath();x.moveTo(hl*.95,0);x.quadraticCurveTo(hl*.4,-hw*.9,-hl,-hw*.86);x.lineTo(-hl,hw*.86);x.quadraticCurveTo(hl*.4,hw*.9,hl*.95,0);x.fill();
+   x.strokeStyle=css(D,.92);x.lineCap='round';x.lineWidth=hw*.2;for(const e of[-1,1]){x.beginPath();x.moveTo(hl*.5,e*hw*.64);x.quadraticCurveTo(-hl*.1,e*hw*.86,-hl*.75,e*hw*.98);x.stroke()}
+   x.fillStyle=css(D,.95);x.beginPath();x.moveTo(hl*.78,0);x.bezierCurveTo(hl*.55,-hw*.26,hl*.05,-hw*.52,-hl,-hw*.62);x.lineTo(-hl,hw*.62);x.bezierCurveTo(hl*.05,hw*.52,hl*.55,hw*.26,hl*.78,0);x.fill();
+   x.fillStyle=css(Lt,.95);for(const e of[-1,1]){x.beginPath();x.ellipse(-hl*.42,e*hw*.2,hl*.07,hw*.06,0,0,6.283);x.fill()}}
+  else{const st=A.st,ha=st.dif||st.pat==='stripe'?.45:1;
+   // corn: warna dasar, mata tombak (V) berpinggiran gelap di atas kepala, pita melintang lewat mata sampai rahang, bibir terang
+   x.fillStyle=css(lerp(A.g,[255,255,255],.05));x.fillRect(A0,-hw*1.1,A1-A0,hw*2.2);
+      x.globalAlpha=ha;x.fillStyle=css(A.bd);x.beginPath();x.moveTo(-hl,-hw*.78);x.lineTo(hl*.16,0);x.lineTo(-hl,hw*.78);x.lineTo(-hl*.55,0);x.closePath();x.fill();
+   x.fillStyle=css(A.sd);x.beginPath();x.moveTo(-hl,-hw*.56);x.lineTo(-hl*.04,0);x.lineTo(-hl,hw*.56);x.lineTo(-hl*.6,0);x.closePath();x.fill();
+   x.fillStyle=css(A.bd);x.fillRect(hl*.22,-hw*1.1,hl*.12,hw*2.2);x.globalAlpha=1}
+  x.fillStyle='rgba(0,0,0,.08)';const hr=rngSeed(seed+40);for(let k=0;k<40;k++){x.beginPath();x.arc(A0*.85+hr()*(A1-A0*.85)*.9,(hr()-.5)*hw*1.6,R*.028,0,6.283);x.fill()}
+  x.fillStyle='rgba(16,10,6,.75)';for(const e of[-1,1]){x.beginPath();x.ellipse(hl*.72,e*hw*.2,R*.032,R*.022,e*.5,0,6.283);x.fill();
+   if(sp==='ball')for(let k=0;k<3;k++){x.beginPath();x.ellipse(hl*(.78-k*.13),e*hw*(.52+k*.12),R*.03,R*.018,e*(.9-k*.2),0,6.283);x.fill()}}
+  M.th=this.tex(c2,false);M.hb=juvC(K.under).map(v=>v/255);
+  // mata (bayi sedikit lebih besar). Ball python: gelap polos. Corn: iris berwarna dengan pupil bulat, menghadap ke luar.
+  const es=(.36*hl-A0)/(A1-A0),er=R*(sp==='ball'?.115:.17)*(1+.18*jv),mk=e=>{const cen=hp(es,e*wq(es)*.84,hq(es)*.5+hh*.62),pl=V.nr(V.add(V.add(V.mul(side,e*.9),[0,.42,0]),V.mul(dir,.18))),q1=V.nr(V.cr(pl,[0,1,0])),q2=V.cr(q1,pl);
+   return this.grid(16,24,(a,b)=>{const th=a*Math.PI,q=b*2*Math.PI,n=V.add(V.add(V.mul(pl,Math.cos(th)),V.mul(q1,Math.sin(th)*Math.cos(q))),V.mul(q2,Math.sin(th)*Math.sin(q)));return{p:V.add(cen,V.mul(n,er)),n,uv:[a,.5]}})};
+  M.eyeL=mk(-1);M.eyeR=mk(1);const ce=document.createElement('canvas');ce.width=64;ce.height=4;const xe=ce.getContext('2d');
+  if(K.eye==='iris'){const eg=xe.createLinearGradient(0,0,64,0);eg.addColorStop(0,'#080505');eg.addColorStop(.15,'#080505');eg.addColorStop(.17,css(A.eye,1.15));eg.addColorStop(.38,css(A.eye,.8));eg.addColorStop(.45,'#1a1010');eg.addColorStop(1,'#1a1010');xe.fillStyle=eg}else xe.fillStyle=css(A.eye,1.1);
+  xe.fillRect(0,0,64,4);M.te=this.tex(ce,false);
   // lidah: mesh kecil yang posisinya diisi tiap frame
   const cl=document.createElement('canvas');cl.width=cl.height=4;const xl=cl.getContext('2d');xl.fillStyle='rgb(150,36,58)';xl.fillRect(0,0,4,4);M.tt=this.tex(cl,false);
   {const nS=8,I=[],nv=3*(nS+1)*2;for(let p=0;p<3;p++)for(let k=0;k<nS;k++){const a=p*(nS+1)*2+k*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}M.tn=this.mesh(Array(nv*3).fill(0),Array(nv).fill([0,1,0]).flat(),Array(nv*2).fill(0),Array(nv).fill(0),I,true);M.tn.nS=nS}
@@ -3114,10 +3138,10 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
    const vg=g.createRadialGradient(GW/2,GH/2,GH*.25,GW/2,GH/2,GH*.78);vg.addColorStop(0,'rgba(22,17,12,0)');vg.addColorStop(1,'rgba(22,17,12,1)');g.fillStyle=vg;g.fillRect(0,0,GW,GH);
    const c4=document.createElement('canvas');c4.width=1024;c4.height=512;c4.getContext('2d').drawImage(c3,0,0,1024,512);if(M.tg)gl.deleteTexture(M.tg);M.tg=this.tex(c4,false);this.dirty=true};
   sh();const bgI=new Image();bgI.onload=()=>{if(this.M!==M)return;const tw=W*pu,tH=pu;for(let ix=-2;ix<=2;ix++)for(let iz=-3;iz<=3;iz++){g.save();g.translate(GW/2+ix*tw,GH/2+iz*tH);g.scale(ix&1?-1:1,iz&1?-1:1);g.drawImage(bgI,-tw/2,-tH/2,tw,tH);g.restore()}sh()};
-  bgI.src=terrBg('ball',seed,640,296);
+  bgI.src=terrBg(sp,seed,640,296);
   M.ground=this.grid(1,1,(a,b)=>({p:[(a-.5)*GX,0,(b-.5)*GZ],n:[0,1,0],uv:[a,b]}));
   let bx0=9,bx1=-9,bz0=9,bz1=-9;for(let i=0;i<=60;i++){const q=C(i/60);bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bz0=Math.min(bz0,q[2]);bz1=Math.max(bz1,q[2])}
-  Object.assign(M,{org,dir,side,hl,hh,A1,R0:R0*sc,pv:C(.075),C,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]})},
+  Object.assign(M,{sp,org,dir,side,hl,hh,A1,R0:R,pv:C(.075),C,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]})},
  tongue(ext,T){const M=this.M,V=this.V,nS=M.tn.nS,R0=M.R0,Lt=R0*.95*ext,base=V.add(V.add(M.org,V.mul(M.dir,M.A1-R0*.08)),[0,M.hh*.5,0]),P=[];
   for(const pr of[0,-1,1])for(let k=0;k<=nS;k++){const a=pr?(.6+.4*k/nS):(.62*k/nS),hw=pr?R0*.026:R0*.042,off=pr?pr*(a-.6)/.4*R0*.1:0,c=V.add(V.add(base,V.mul(M.dir,a*Lt)),V.mul(M.side,off)),y=Math.sin(T*42+a*4)*R0*.07*a*ext-a*Lt*.12;
    for(const e of[-1,1])P.push(...V.add(V.add(c,V.mul(M.side,e*hw*(1-.5*a))),[0,y,0]))}
@@ -3154,9 +3178,9 @@ function pedTree(s){const pp=pedParents(s),ps=pp.s||{},pd=pp.d||{};
  ${pedBox(pp.s,'p1s')}${pedBox(pp.d,'p1d')}${pedBox(ps.s,'p2a')}${pedBox(ps.d,'p2b')}${pedBox(pd.s,'p2c')}${pedBox(pd.d,'p2d')}</div>
  <p class="kbd" style="margin-top:-6px">${t('ped_note')}</p>
  ${inbOf(s)>0?`<div class="inbwarn" id="inbself">🧬 <b>${t('inb_self_h',{f:pct(inbOf(s))})}</b><div>${t(s.sex==='F'?'inb_self_f':'inb_self_m',{g:pct(inbOf(s)/2),o:pct(inbOf(s))})}</div></div>`:`<p class="kbd" id="inbself">🧬 ${t('inb_none')}</p>`}`}
-function openSnake(id){const s=byId(id);if(!s)return;const b3=spOfG(s.g)==='ball'&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
+function openSnake(id){const s=byId(id);if(!s)return;const b3=(spOfG(s.g)==='ball'||spOfG(s.g)==='cs')&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
  im.style.background=`url(${terrBg(spOfG(s.g),s.seed,Math.round(640*TH_Q.b),Math.round(296*TH_Q.b))}) center/cover`;
- // v69 (web): ball python tampil 3D (bisa diputar); tombol 2D/3D, pilihan diingat
+ // v69 (web): ball python & corn snake tampil 3D (bisa diputar); tombol 2D/3D, pilihan diingat
  const tg=im.parentNode.querySelector('.b3tog');if(tg)tg.addEventListener('click',e=>{const b=e.target.closest('button[data-b3]');if(!b)return;B3.set(b.dataset.b3==='1');openSnake(id)});
  if(!(b3&&B3.on()&&B3.mount(im,s)))FX.idle(im,s)},0);const tr=traitsOf(s.g),r=readyMsg(s);if(!$('modal').querySelector(`img.big[data-sid="${id}"]`))Snd.spec(spOfG(s.g));   // v69 (web): suara khas spesies (tidak diulang saat detail yang sama digambar ulang)
  modal(`${b3?'<div class="bigw">':''}<img class="big" src="${sThumb(s,true)}" data-sp="${spOfG(s.g)}" data-sid="${s.id}">${b3?`<span class="b3tog" role="group" aria-label="${t('b3_tog')}"><button data-b3="0" class="${B3.on()?'':'on'}">2D</button><button data-b3="1" class="${B3.on()?'on':''}">3D</button></span></div>`:''}<h2 style="margin-top:12px">${sexIcon(s.sex)} ${esc(dispName(s))}</h2><div class="het">${esc(hetText(s))}</div>

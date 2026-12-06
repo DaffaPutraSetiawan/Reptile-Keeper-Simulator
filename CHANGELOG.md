@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-06) · corn snake 3D
+- `B3.build` dipakai bersama ball python & corn snake: bagian per spesies = ukuran & lebar badan, jalur S, fungsi warna tekstur, bentuk kepala (`K`: hl/hw/hh/jaw/tip/sn/dome), lukisan kepala, gaya mata. Corn: `cornLook` + `cornColor(..., flat)` untuk punggung & sisi, perut kotak-kotak (`hash3`, polos pada Diffused/Motley/Stripe), sisik halus; kepala mata tombak + pita lewat mata; mata ber-iris dengan pupil bulat (tekstur pada bola mata yang kutubnya menghadap ke luar).
+- Tekstur badan diambil di sudut texel lalu dirata-rata 4 sudut (anti-alias murah) — tepi pola ball python 3D juga ikut lebih halus.
+- Pose melingkar: radius tengah minimal 0,15 supaya ekor tidak tertekuk tajam. Ketuk 3D memutar `Snd.spec` sesuai spesies. Patch note memakai v 69.991 (69.100 akan terbaca sama dengan 69.1).
+
 ## v69 (web) (2026-12-03) · kembalikan suara ke bawaan, suara lingkungan nyala
 - `SND_DEF` (satu sumber nilai bawaan), `Snd.isDef()`, `Snd.reset()` lewat `Snd.set` (musik/lingkungan mulai-berhenti ikut); tombol `snd_reset` di Pengaturan → Suara (nonaktif kalau sudah bawaan), juga di halaman gerbang (`FREE_ACTS`, `GATE_ACTS`).
 - Bawaan `amb` = nyala. Pemain yang sudah punya `ml_snd` tersimpan tidak berubah.

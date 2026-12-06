@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.991,d:'2026-12-06',label:'v69 (web)',
+  id:['<b>Corn snake 3D</b> di detail hewan, seperti ball python: seret untuk memutar, perut kotak-kotak hitam-putih, kepala dengan mata tombak dan pita lewat mata, serta mata berwarna dengan pupil bulat. Tombol <b>2D | 3D</b> juga ada di corn snake.','Tepi pola pada ular 3D kini lebih halus saat diperbesar.'],
+  en:['<b>3D corn snakes</b> in animal details, like ball pythons: drag to rotate, a black-and-white checkered belly, a head with a spearpoint and a band through the eyes, and coloured eyes with round pupils. The <b>2D | 3D</b> switch works for corn snakes too.','Pattern edges on 3D snakes are now smoother when you zoom in.']},
  {v:69.99,d:'2026-12-03',label:'v69 (web)',
   id:['Tombol <b>↺ Kembalikan ke bawaan</b> di Pengaturan → Suara: efek suara 60%, suara klik, musik 50%, suara lingkungan 40%, dan getar kembali nyala (bisu juga dimatikan).','<b>Suara lingkungan terrarium</b> kini nyala secara bawaan. Kalau kamu pernah mengubah pengaturan suara, pilihanmu tetap dipakai.'],
   en:['A <b>↺ Restore defaults</b> button in Settings → Sound: sound effects 60%, click sounds, music 50%, ambience 40% and vibration turn back on (and mute is turned off).','<b>Terrarium ambience</b> is now on by default. If you’ve changed your sound settings before, your choices are kept.']},
