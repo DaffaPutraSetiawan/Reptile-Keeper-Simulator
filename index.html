@@ -1572,7 +1572,7 @@ function colorAt(t,u,A,st,n1,n2,n3,bands,seed,flat){
  if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
  // sisik: baris berselang-seling, celah tipis lebih gelap, sedikit beda terang tiap sisik
  const sr=t*118,row=Math.floor(sr),fr=sr-row,su=(u+1)*(flat?11:7)+(row&1)*.5,col=Math.floor(su),fc=su-col;
- const lum=(c[0]+c[1]+c[2])/765,sk=1-.5*Math.max(0,lum-.6)/.4;let f=(fr<.14||fc<.1?1-.06*sk:1)*(1+(hash3(row,col,seed)-.5)*.045*sk);
+ const lum=(c[0]+c[1]+c[2])/765,sk=1-.5*Math.max(0,lum-.6)/.4;let f=flat?1:(fr<.14||fc<.1?1-.06*sk:1)*(1+(hash3(row,col,seed)-.5)*.045*sk);   // 3D: sisik dari shader
  // badan bulat: sisi lebih gelap, garis kilau di punggung, tepi gelap (memisahkan badan yang bertumpuk)
  if(!flat){f*=1.12-.5*au*au;if(au>.92)f*=.72}
  c=[c[0]*f,c[1]*f,c[2]*f];if(!flat){const hq=(u+.36)/.13,hl=Math.exp(-hq*hq)*.2;if(hl>.01)c=lerp(c,[255,250,236],hl)}
@@ -3020,15 +3020,24 @@ const B3={gl:null,cv:null,key:'',M:null,run:false,cam:null,
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=false;this.M=null;this.key='';const w=cv.closest('.bigw');if(w){const im=w.querySelector('img.big');if(im)im.style.display='';cv.parentNode&&cv.parentNode.remove()}});
   const VS=`attribute vec3 aP,aN;attribute vec2 aUV;attribute float aM;uniform mat4 uMVP,uMod;uniform float uBr;varying vec3 vN,vP;varying vec2 vUV;varying float vM;
 void main(){vec3 p=aP+aN*uBr*sin(3.14159*aUV.x);vec4 w=uMod*vec4(p,1.);vN=mat3(uMod)*aN;vP=w.xyz;vUV=aUV;vM=aM;gl_Position=uMVP*w;}`;
-  const FS=`precision mediump float;uniform sampler2D uT;uniform vec3 uL,uE,uB;uniform float uS,uSh,uRim;varying vec3 vN,vP;varying vec2 vUV;varying float vM;
-void main(){vec3 n=normalize(vN);vec3 c=mix(texture2D(uT,vUV).rgb,uB,clamp(vM,0.,1.));if(vM<0.)c*=1.+vM;c=pow(c,vec3(2.2));
+  // v69 (web): sisik menonjol di shader — tiap sisik berbentuk kubah (normal dibelokkan), celah antar sisik lebih gelap, warna tiap sisik sedikit beda;
+  // perut = lempeng lebar. Memudar saat sisik lebih kecil dari beberapa piksel (tidak berkedip). Butuh OES_standard_derivatives; tanpa itu sisik dilewati.
+  const DX=!!gl.getExtension('OES_standard_derivatives');this.DX=DX;
+  const FS=(DX?'#extension GL_OES_standard_derivatives : enable\n':'')+`precision mediump float;uniform sampler2D uT;uniform vec3 uL,uE,uB,uSc;uniform float uS,uSh,uRim;varying vec3 vN,vP;varying vec2 vUV;varying float vM;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec3 n=normalize(vN);vec3 c=mix(texture2D(uT,vUV).rgb,uB,clamp(vM,0.,1.));if(vM<0.)c*=1.+vM;
+`+(DX?`if(uSc.z>0.){float bl=step(.38,abs(vUV.y-.5));vec2 g=vec2(vUV.x*uSc.x*(1.-.5*bl),vUV.y*uSc.y);float row=floor(g.x),gy=g.y+mod(row,2.)*.5;vec2 f=vec2(fract(g.x),fract(gy))-.5;
+vec2 fw=fwidth(g);float fade=1.-smoothstep(.18,.45,max(fw.x,fw.y)),cx=cos(3.1416*f.x),cy=mix(cos(3.1416*f.y),1.,bl),h=cx*cy;vec2 dh=vec2(-3.1416*sin(3.1416*f.x)*cy,-3.1416*cx*sin(3.1416*f.y)*(1.-bl));
+vec3 d1=dFdx(vP),d2=dFdy(vP);vec2 u1=dFdx(vUV),u2=dFdy(vUV);vec3 q2=cross(d2,n),q1=cross(n,d1),T=normalize(q2*u1.x+q1*u2.x+1e-6),B=normalize(q2*u1.y+q1*u2.y+1e-6);
+n=normalize(n-uSc.z*fade*.25*(dh.x*T+dh.y*B));c*=mix(1.,mix(.84,1.,smoothstep(-.1,.7,h))*(1.+(hs(vec2(row,floor(gy)))-.5)*.08),fade);}
+`:'')+`c=pow(c,vec3(2.2));
 vec3 l=normalize(uL),v=normalize(uE-vP),h=normalize(l+v);float d=max(dot(n,l),0.);
 float s=pow(max(dot(n,h),0.),uSh)*uS*(.25+.75*d);float fr=pow(1.-max(dot(n,v),0.),3.)*uRim;
 vec3 amb=mix(vec3(.16,.12,.08),vec3(.62,.62,.68),n.y*.5+.5);
 gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1./2.2)),1.);}`;
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},p=gl.createProgram();
   gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
-  const L=this.L={};for(const k of['aP','aN','aUV','aM'])L[k]=gl.getAttribLocation(p,k);for(const k of['uMVP','uMod','uBr','uT','uL','uE','uB','uS','uSh','uRim'])L[k]=gl.getUniformLocation(p,k);
+  const L=this.L={};for(const k of['aP','aN','aUV','aM'])L[k]=gl.getAttribLocation(p,k);for(const k of['uMVP','uMod','uBr','uT','uL','uE','uB','uSc','uS','uSh','uRim'])L[k]=gl.getUniformLocation(p,k);
   // bayangan di tanah: pita & elips lembut (alfa per titik), digambar ulang tiap frame supaya ikut badan & kepala yang bergerak
   const p2=gl.createProgram();gl.attachShader(p2,sh(gl.VERTEX_SHADER,'attribute vec3 aP;attribute float aA;uniform mat4 uMVP;varying float vA;void main(){vA=aA;gl_Position=uMVP*vec4(aP,1.);}'));
   gl.attachShader(p2,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying float vA;void main(){gl_FragColor=vec4(0.,0.,0.,vA);}'));gl.linkProgram(p2);
@@ -3084,7 +3093,7 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
     if(at<.6*Math.PI)c=cornColor(t,th/(.6*Math.PI),A,n1,n2,seed,true);
     else{const row=Math.floor(t*58),cl=Math.floor((th+Math.PI)/(.14*Math.PI));c=A.belly.slice();if(st.flat)c=lerp(c,[150,150,156],.15);
      if(!clear&&(row+cl)%2===0&&hash3(row,cl,seed)>.22)c=lerp(A.kk,c,.25);c=lerp(c,cornColor(t,th<0?-1:1,A,n1,n2,seed,true),clamp(1-(at-.6*Math.PI)/(.06*Math.PI),0,1))}
-    const sr=t*150,su=(th+Math.PI)*9+(Math.floor(sr)&1)*.5,f=(sr%1<.12||su%1<.1?.95:1)*(1+(hash3(Math.floor(sr),Math.floor(su),seed)-.5)*.04);return[c[0]*f,c[1]*f,c[2]*f]};
+    return c};   // sisik digambar shader (tonjolan)
    K={hl:1.45,hw:.92,hh:.72,jaw:.84,jawS:.38,tip:.84,sn:.55,dome:.95,under:A.belly,eye:'iris'}}
   const rad=t=>R0*radU(t)*(t<.16?.7+.3*t/.16:1)*sc;
   const fS=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph)*ampS(q)*sc],fC=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,sd*amp*1.25*(Math.sin(q*Math.PI)-.55)*sc],CS=this.path(fS);
@@ -3145,7 +3154,7 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   bgI.src=terrBg(sp,seed,640,296);
   M.ground=this.grid(1,1,(a,b)=>({p:[(a-.5)*GX,0,(b-.5)*GZ],n:[0,1,0],uv:[a,b]}));
   let bx0=9,bx1=-9,bz0=9,bz1=-9;for(let i=0;i<=60;i++){const q=C(i/60);bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bz0=Math.min(bz0,q[2]);bz1=Math.max(bz1,q[2])}
-  Object.assign(M,{sp,org,dir,side,hl,hw,hh,A1,hc:V.add(V.add(org,V.mul(dir,(A0+A1)/2)),[0,hh*.62,0]),R0:R,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]});
+  Object.assign(M,{sp,scl:sp==='ball'?[120,40,.55]:[150,34,.55],org,dir,side,hl,hw,hh,A1,hc:V.add(V.add(org,V.mul(dir,(A0+A1)/2)),[0,hh*.62,0]),R0:R,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]});
   // mesh bayangan: 2 lapis pita sepanjang badan (lembut lebar + kontak tipis) dan elips kepala (2 cincin)
   {const NS=160,A=[],I=[];for(let l=0;l<2;l++){const a0=l?.55:.4;for(let i=0;i<=NS;i++){const fd=Math.min(1,i/5);for(const u of[0,.7,1,.7,0])A.push(a0*u*fd)}
     const b0=l*(NS+1)*5;for(let i=0;i<NS;i++)for(let j=0;j<4;j++){const a=b0+i*5+j,b=a+5;I.push(a,b,a+1,b,b+1,a+1)}}M.shR=this.shMesh(A,I);M.shR.NS=NS}
@@ -3188,13 +3197,13 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   const z=V.nr(V.sub(e,tg)),xx=V.nr(V.cr([0,1,0],z)),yy=V.cr(z,xx),vw=[xx[0],yy[0],z[0],0,xx[1],yy[1],z[1],0,xx[2],yy[2],z[2],0,-V.dot(xx,e),-V.dot(yy,e),-V.dot(z,e),1],pj=[f/a,0,0,0,0,f,0,0,0,0,(n+fa)*r,-1,0,0,2*n*fa*r,0];
   const mvp=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=pj[k*4+j]*vw[i*4+k];mvp[i*4+j]=s}
   gl.uniformMatrix4fv(L.uMVP,false,mvp);gl.uniform3fv(L.uL,[-.45,1,-.35]);gl.uniform3fv(L.uE,e);
-  const dr=(m,t,s,shn,rim,b,md,bb)=>{gl.uniformMatrix4fv(L.uMod,false,md||this.I4);gl.uniform1f(L.uBr,bb||0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1f(L.uS,s);gl.uniform1f(L.uSh,shn);gl.uniform1f(L.uRim,rim);gl.uniform3fv(L.uB,b||[0,0,0]);
+  const dr=(m,t,s,shn,rim,b,md,bb,sc)=>{gl.uniformMatrix4fv(L.uMod,false,md||this.I4);gl.uniform1f(L.uBr,bb||0);gl.uniform3fv(L.uSc,sc||[0,0,0]);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1f(L.uS,s);gl.uniform1f(L.uSh,shn);gl.uniform1f(L.uRim,rim);gl.uniform3fv(L.uB,b||[0,0,0]);
    for(const[bf,l,sz]of m.b){if(l<0)continue;gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)};
   dr(M.ground,M.tg,0,1,0);
   {const L2=this.L2;gl.useProgram(this.P2);gl.uniformMatrix4fv(L2.uMVP,false,mvp);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
    for(const m of[M.shR,M.shH]){for(const[bf,l,sz]of m.b){gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
    gl.depthMask(true);gl.disable(gl.BLEND);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);gl.useProgram(this.P1);gl.uniformMatrix4fv(L.uMVP,false,mvp);gl.uniform3fv(L.uL,[-.45,1,-.35]);gl.uniform3fv(L.uE,e)}
-  dr(M.body,M.tb,.32,34,.35,0,0,br);dr(M.head,M.th,.3,30,.3,M.hb,hm);dr(M.eyeL,M.te,1.2,90,0,0,hm);dr(M.eyeR,M.te,1.2,90,0,0,hm);
+  dr(M.body,M.tb,.32,34,.35,0,0,br,M.scl);dr(M.head,M.th,.3,30,.3,M.hb,hm);dr(M.eyeL,M.te,1.2,90,0,0,hm);dr(M.eyeR,M.te,1.2,90,0,0,hm);
   if(ext>.02){this.tongue(ext,T);dr(M.tn,M.tt,.6,40,0,0,hm)}this.dirty=false},
  loop(){if(this.run)return;this.run=true;const f=now=>{if(!this.gl||!this.cv.isConnected||!this.M){this.run=false;return}requestAnimationFrame(f);if(FX.full()||this.dirty)this.draw(now)};requestAnimationFrame(f)},
  // pasang di detail hewan: gambar 2D tetap tampil sampai model 3D siap, lalu disembunyikan

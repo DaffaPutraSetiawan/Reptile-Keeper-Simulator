@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.993,d:'2026-12-06',label:'v69 (web)',
+  id:['<b>Sisik menonjol</b> pada ular 3D: setiap sisik memantulkan cahaya sendiri, celah antar sisik lebih gelap, dan perut berupa lempeng lebar. Perbesar dengan cubit trackpad atau Ctrl+scroll untuk melihat dari dekat.'],
+  en:['<b>Raised scales</b> on 3D snakes: every scale catches the light on its own, the gaps between scales are darker, and the belly has wide plates. Zoom in with a trackpad pinch or Ctrl+scroll for a closer look.']},
  {v:69.992,d:'2026-12-06',label:'v69 (web)',
   id:['Ular 3D kini <b>merayap</b>: sesekali badannya meliuk dan kepala ikut berbelok (pose gelombang S, dengan Animasi Penuh). Ular yang melingkar atau melengkung tetap beristirahat.','<b>Bayangan</b> ular 3D di lantai kini ikut bergerak bersama badan dan kepala.'],
   en:['3D snakes now <b>slither</b>: every so often the body ripples and the head follows (S pose, with Full animations). Coiled or curved snakes keep resting.','The <b>shadows</b> of 3D snakes now move with the body and head.']},
