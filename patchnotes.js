@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.994,d:'2026-12-06',label:'v69 (web)',
+  id:['<b>Leopard gecko 3D</b> di detail hewan: 4 kaki dengan jari, mata besar berpupil celah, kulit berbintil, dan coraknya sama dengan kartu (termasuk Jungle, Stripe, Enigma, Eclipse, dll.). Dengan Animasi Penuh, gecko berkedip dan sesekali menjilat. Tombol <b>2D | 3D</b> juga ada di gecko.'],
+  en:['<b>3D leopard geckos</b> in animal details: four legs with toes, big eyes with slit pupils, bumpy skin, and the same pattern as the card (Jungle, Stripe, Enigma, Eclipse and more). With Full animations, geckos blink and lick now and then. The <b>2D | 3D</b> switch works for geckos too.']},
  {v:69.993,d:'2026-12-06',label:'v69 (web)',
   id:['<b>Sisik menonjol</b> pada ular 3D: setiap sisik memantulkan cahaya sendiri, celah antar sisik lebih gelap, dan perut berupa lempeng lebar. Perbesar dengan cubit trackpad atau Ctrl+scroll untuk melihat dari dekat.'],
   en:['<b>Raised scales</b> on 3D snakes: every scale catches the light on its own, the gaps between scales are darker, and the belly has wide plates. Zoom in with a trackpad pinch or Ctrl+scroll for a closer look.']},

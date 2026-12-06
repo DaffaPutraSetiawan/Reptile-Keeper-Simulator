@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-06) · leopard gecko 3D
+- `B3.build` kini 3 spesies. Gecko: jalur & pose sama dengan `drawGecko` (lurus / C / ekor melingkar), jari-jari `leoRad` (moncong lebar membulat), penampang pipih `ry(t)`, pusat penampang moncong ditahan (`M.yc`) supaya tidak turun ke tanah, badan sedikit terangkat oleh kaki; tekstur `leoColor(..., flat)` + perut; garis mulut, lubang hidung & telinga dilukis di tekstur; ujung moncong polos dan sisik memudar di sana (tekstur menguncup).
+- `buildLeo`: 4 kaki (tabung Catmull-Rom bahu → siku terangkat → pergelangan → telapak) + 5 jari, tekstur kaki berbintik; mata `eyeMesh(..., uv2d)` dengan iris berbintik, pupil celah (Eclipse hitam penuh, Marble kilau); lidah merah muda pendek tidak bercabang (`M.tk`).
+- Animasi gecko: berkedip (bola mata dipipihkan di sumbu tegak lewat matriks), menjilat, napas; tanpa merayap. Bayangan: elips telapak kaki (`M.ell`) menggantikan elips kepala.
+- Shader sisik: kekuatan negatif = bintil tanpa lempeng perut; sisik memudar di `vUV.x < .05`.
+
 ## v69 (web) (2026-12-06) · sisik ular 3D menonjol
 - Fragment shader (dengan `OES_standard_derivatives`): grid sisik selang-seling di ruang UV (`uSc` = baris sepanjang badan, kolom keliling, kekuatan; ball 120×40, corn 150×34), tinggi kubah cos·cos → normal dibelokkan lewat rangka kotangen (`dFdx/dFdy`), celah lebih gelap, warna per sisik ±4%; perut (|v−0,5| > 0,38) = lempeng lebar. Memudar dengan `fwidth` saat sisik < ±3 piksel. Tanpa ekstensi: sisik dilewati.
 - Garis sisik yang dilukis di tekstur 3D dihapus (`colorAt(..., flat)` dan warna corn 3D); gambar 2D tidak berubah.
