@@ -3029,6 +3029,10 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s},p=gl.createProgram();
   gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
   const L=this.L={};for(const k of['aP','aN','aUV','aM'])L[k]=gl.getAttribLocation(p,k);for(const k of['uMVP','uMod','uBr','uT','uL','uE','uB','uS','uSh','uRim'])L[k]=gl.getUniformLocation(p,k);
+  // bayangan di tanah: pita & elips lembut (alfa per titik), digambar ulang tiap frame supaya ikut badan & kepala yang bergerak
+  const p2=gl.createProgram();gl.attachShader(p2,sh(gl.VERTEX_SHADER,'attribute vec3 aP;attribute float aA;uniform mat4 uMVP;varying float vA;void main(){vA=aA;gl_Position=uMVP*vec4(aP,1.);}'));
+  gl.attachShader(p2,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying float vA;void main(){gl_FragColor=vec4(0.,0.,0.,vA);}'));gl.linkProgram(p2);
+  this.P1=p;this.P2=p2;this.L2={aP:gl.getAttribLocation(p2,'aP'),aA:gl.getAttribLocation(p2,'aA'),uMVP:gl.getUniformLocation(p2,'uMVP')};gl.useProgram(p);
   // kontrol: seret = putar, cubit / Ctrl+scroll (pinch trackpad) = zoom, klik ganda = kembali ke awal, ketuk = suara khas spesies
   const pts=new Map();let p0=0,d0=0,mv=0;
   cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);mv=0;if(pts.size===2){const[a,b]=[...pts.values()];p0=Math.hypot(a[0]-b[0],a[1]-b[1]);d0=this.cam.d}});
@@ -3059,7 +3063,7 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   const A=rod([0,1,0],yw),B=rod(ax,pt),R=A.map(r=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j])),Rp=[0,1,2].map(i=>R[i][0]*pv[0]+R[i][1]*pv[1]+R[i][2]*pv[2]);
   return[R[0][0],R[1][0],R[2][0],0,R[0][1],R[1][1],R[2][1],0,R[0][2],R[1][2],R[2][2],0,pv[0]-Rp[0],pv[1]-Rp[1],pv[2]-Rp[2],1]},
  I4:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
- free(){const gl=this.gl,M=this.M;if(!M)return;for(const k of['body','head','eyeL','eyeR','ground','tn'])if(M[k]){for(const b of M[k].b)gl.deleteBuffer(b[0]);gl.deleteBuffer(M[k].ib)}for(const k of['tb','th','te','tg','tt'])if(M[k])gl.deleteTexture(M[k]);this.M=null},
+ free(){const gl=this.gl,M=this.M;if(!M)return;for(const k of['body','head','eyeL','eyeR','ground','tn','shR','shH'])if(M[k]){for(const b of M[k].b)gl.deleteBuffer(b[0]);gl.deleteBuffer(M[k].ib)}for(const k of['tb','th','te','tg','tt'])if(M[k])gl.deleteTexture(M[k]);this.M=null},
  // --- bangun model untuk satu hewan ---
  // v69 (web): spesies 3D = ball python & corn snake. Bagian yang sama: jalur & pose, tabung badan, kepala parametrik, mata, lidah, lantai.
  // Yang beda per spesies (SP3): ukuran & lebar badan, jalur S, warna tekstur (rumus pola yang sama dengan kartu), bentuk & lukisan kepala, gaya mata.
@@ -3094,10 +3098,12 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   const CG=new Float32Array((TW+1)*(THh+1)*3);for(let i=0;i<=TW;i++){const t=.03+i/TW*.97;for(let j=0;j<=THh;j++){const c=col(t,j/THh*2*Math.PI-Math.PI),o=(j*(TW+1)+i)*3;CG[o]=c[0];CG[o+1]=c[1];CG[o+2]=c[2]}}
   for(let i=0;i<TW;i++)for(let j=0;j<THh;j++){const a=(j*(TW+1)+i)*3,b=a+3,c2=a+(TW+1)*3,d=c2+3,c=juvC([0,1,2].map(k=>(CG[a+k]+CG[b+k]+CG[c2+k]+CG[d+k])/4)),o=(j*TW+i)*4;im.data[o]=clamp(c[0],0,255);im.data[o+1]=clamp(c[1],0,255);im.data[o+2]=clamp(c[2],0,255);im.data[o+3]=255}
   x1.putImageData(im,0,0);M.tb=this.tex(c1,true);
-  M.body=this.grid(420,48,(a,b)=>{const t=.03+a*.97,r=rad(t),c=C(t),d=V.nr(V.sub(C(Math.min(1,t+.002)),C(Math.max(0,t-.002)))),sv=V.nr(V.cr(d,[0,1,0])),th=b*2*Math.PI-Math.PI;
-   return{p:V.add(V.add(c,V.mul(sv,r*Math.sin(th))),[0,r*RY*Math.cos(th)+r*RY,0]),n:V.nr(V.add(V.mul(sv,Math.sin(th)*RY),[0,Math.cos(th),0])),uv:[a,b]}});
+  M.C=C;M.rad=rad;M.RY=RY;this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0;j<=NJ;j++)UV.push(i/NI,j/NJ);for(let i=0;i<NI;i++)for(let j=0;j<NJ;j++){const a=i*(NJ+1)+j,b=a+NJ+1;I.push(a,b,a+1,b,b+1,a+1)}
+   M.body=this.mesh(M.bP,M.bN,UV,new Array((NI+1)*(NJ+1)).fill(0),I,true)}
+  // merayap (hanya pose S): gelombang badan bergeser ke arah ekor, seperti ular yang merayap di tempat
+  if(P===0)M.mkC=w=>this.path(q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph-w)*ampS(q)*sc]);M.ph=0;
   // kepala: lebar di belakang (rahang), moncong menyempit & membulat; tekstur tampak atas sama dengan kepala 2D
-  const c0=C(.03),dir=V.nr((d=>[d[0],0,d[2]])(V.sub(c0,C(.05)))),side=V.nr(V.cr(dir,[0,1,0])),hl=R0*K.hl*sc,hw=R0*K.hw*sc,hh=hw*K.hh,org=V.add(c0,V.mul(dir,R0*.7*sc)),A0=-.92*hl,A1=hl;
+  M.hoff=R0*.7*sc;const{org,dir,side}=this.headFrame(M),hl=R0*K.hl*sc,hw=R0*K.hw*sc,hh=hw*K.hh,A0=-.92*hl,A1=hl;
   const wq=s=>{let w=s<K.jawS?K.jaw+(1-K.jaw)*Math.sin(s/K.jawS*Math.PI/2):Math.pow(Math.max(0,Math.cos((s-K.jawS)/(1-K.jawS)*Math.PI/2*.93)),K.sn);if(s>K.tip+.02){const q=(s-K.tip-.02)/(.98-K.tip);w*=Math.sqrt(Math.max(0,1-q*q))}return hw*w},
    hq=s=>{let h=s<.42?K.dome+(1-K.dome)*s/.42:.5+.5*Math.pow(Math.max(0,Math.cos((s-.42)/.58*Math.PI/2)),.7);if(s>.86){const q=(s-.86)/.14;h*=Math.sqrt(Math.max(0,1-q*q))}return hh*h},
    hp=(s,lat,y)=>V.add(V.add(V.add(org,V.mul(dir,A0+s*(A1-A0))),V.mul(side,lat)),[0,y,0]);
@@ -3132,23 +3138,50 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   {const nS=8,I=[],nv=3*(nS+1)*2;for(let p=0;p<3;p++)for(let k=0;k<nS;k++){const a=p*(nS+1)*2+k*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}M.tn=this.mesh(Array(nv*3).fill(0),Array(nv).fill([0,1,0]).flat(),Array(nv*2).fill(0),Array(nv).fill(0),I,true);M.tn.nS=nS}
   // tanah: latar terrarium yang sama dengan gambar 2D, diulang bolak-balik, bayangan lembut badan, memudar ke gelap di tepi
   const GX=6.4,GZ=4,GW=1024,GH=640,c3=document.createElement('canvas');c3.width=GW;c3.height=GH;const g=c3.getContext('2d'),pu=GW/GX;g.fillStyle='#16110c';g.fillRect(0,0,GW,GH);
-  const sh=()=>{const gp=p=>[(p[0]/GX+.5)*GW,(p[2]/GZ+.5)*GH];for(const[off,rk,al]of[[.55,1.5,.018],[.45,1.25,.03],[.35,1.05,.045],[.1,.85,.07]]){g.fillStyle=`rgba(0,0,0,${al})`;
-    for(let i=0;i<=260;i++){const t=.02+i/260*.98,r=rad(t),[px,py]=gp(C(t)),hgt=C(t)[1];g.beginPath();g.arc(px+(off*r+hgt*.45)*pu,py+(off*r+hgt*.35)*pu*.8,r*rk*pu,0,6.283);g.fill()}
-    const[px,py]=gp(org),hgt=org[1];g.beginPath();g.ellipse(px+(off*hw+hgt*.45)*pu,py+(off*hw+hgt*.35)*pu*.8,hl*rk*pu,hw*rk*pu,Math.atan2(dir[2],dir[0]),0,6.283);g.fill()}
+  const sh=()=>{
    const vg=g.createRadialGradient(GW/2,GH/2,GH*.25,GW/2,GH/2,GH*.78);vg.addColorStop(0,'rgba(22,17,12,0)');vg.addColorStop(1,'rgba(22,17,12,1)');g.fillStyle=vg;g.fillRect(0,0,GW,GH);
    const c4=document.createElement('canvas');c4.width=1024;c4.height=512;c4.getContext('2d').drawImage(c3,0,0,1024,512);if(M.tg)gl.deleteTexture(M.tg);M.tg=this.tex(c4,false);this.dirty=true};
   sh();const bgI=new Image();bgI.onload=()=>{if(this.M!==M)return;const tw=W*pu,tH=pu;for(let ix=-2;ix<=2;ix++)for(let iz=-3;iz<=3;iz++){g.save();g.translate(GW/2+ix*tw,GH/2+iz*tH);g.scale(ix&1?-1:1,iz&1?-1:1);g.drawImage(bgI,-tw/2,-tH/2,tw,tH);g.restore()}sh()};
   bgI.src=terrBg(sp,seed,640,296);
   M.ground=this.grid(1,1,(a,b)=>({p:[(a-.5)*GX,0,(b-.5)*GZ],n:[0,1,0],uv:[a,b]}));
   let bx0=9,bx1=-9,bz0=9,bz1=-9;for(let i=0;i<=60;i++){const q=C(i/60);bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bz0=Math.min(bz0,q[2]);bz1=Math.max(bz1,q[2])}
-  Object.assign(M,{sp,org,dir,side,hl,hh,A1,R0:R,pv:C(.075),C,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]})},
+  Object.assign(M,{sp,org,dir,side,hl,hw,hh,A1,hc:V.add(V.add(org,V.mul(dir,(A0+A1)/2)),[0,hh*.62,0]),R0:R,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]});
+  // mesh bayangan: 2 lapis pita sepanjang badan (lembut lebar + kontak tipis) dan elips kepala (2 cincin)
+  {const NS=160,A=[],I=[];for(let l=0;l<2;l++){const a0=l?.55:.4;for(let i=0;i<=NS;i++){const fd=Math.min(1,i/5);for(const u of[0,.7,1,.7,0])A.push(a0*u*fd)}
+    const b0=l*(NS+1)*5;for(let i=0;i<NS;i++)for(let j=0;j<4;j++){const a=b0+i*5+j,b=a+5;I.push(a,b,a+1,b,b+1,a+1)}}M.shR=this.shMesh(A,I);M.shR.NS=NS}
+  {const n=24,A=[.5],I=[];for(let k=0;k<n;k++)A.push(.32);for(let k=0;k<n;k++)A.push(0);for(let k=0;k<n;k++){const k2=(k+1)%n;I.push(0,1+k,1+k2,1+k,1+n+k,1+k2,1+k2,1+n+k,1+n+k2)}M.shH=this.shMesh(A,I);M.shH.n=n}
+  this.shadowGeo(M,this.I4)},
+ // titik badan & normal ke M.bP/M.bN (dipakai saat dibangun dan tiap frame saat merayap)
+ bodyGeo(M){const C=M.C,NI=420,NJ=48,P=M.bP||(M.bP=new Float32Array((NI+1)*(NJ+1)*3)),N=M.bN||(M.bN=new Float32Array(P.length)),RY=M.RY;
+  if(!M.cs){M.cs=[];M.sn=[];for(let j=0;j<=NJ;j++){const th=j/NJ*2*Math.PI-Math.PI;M.cs.push(Math.cos(th));M.sn.push(Math.sin(th))}}
+  let o=0;for(let i=0;i<=NI;i++){const t=.03+i/NI*.97,r=M.rad(t),c=C(t),a=C(Math.min(1,t+.002)),b=C(Math.max(0,t-.002));let dx=a[0]-b[0],dz=a[2]-b[2];const dl=Math.hypot(dx,dz)||1,sx=-dz/dl,sz=dx/dl;
+   for(let j=0;j<=NJ;j++){const cs=M.cs[j],sn=M.sn[j];P[o]=c[0]+sx*r*sn;P[o+1]=c[1]+r*RY*cs+r*RY;P[o+2]=c[2]+sz*r*sn;const nx=sx*sn*RY,ny=cs,nz=sz*sn*RY,nl=Math.hypot(nx,ny,nz)||1;N[o]=nx/nl;N[o+1]=ny/nl;N[o+2]=nz/nl;o+=3}}},
+ // rangka kepala dari jalur badan saat ini: pangkal kepala, arah moncong, sisi, titik putar leher
+ headFrame(M){const V=this.V,C=M.C,c0=C(.03),dir=V.nr((d=>[d[0],0,d[2]])(V.sub(c0,C(.05))));return{org:V.add(c0,V.mul(dir,M.hoff)),dir,side:V.nr(V.cr(dir,[0,1,0])),pv:C(.075)}},
+ shMesh(A,I){const gl=this.gl,L=this.L2,m={n:I.length,b:[]},pb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,pb);gl.bufferData(gl.ARRAY_BUFFER,A.length*12,gl.DYNAMIC_DRAW);m.b.push([pb,L.aP,3]);m.P=new Float32Array(A.length*3);
+  const ab=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ab);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(A),gl.STATIC_DRAW);m.b.push([ab,L.aA,1]);m.ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);return m},
+ // bayangan jatuh ke kanan-depan (cahaya dari kiri-belakang-atas), bergeser sebanding tinggi titik di atas tanah
+ shadowGeo(M,hm){const gl=this.gl,C=M.C,R=M.shR,P=R.P,NS=R.NS,ox=.45,oz=.35;let o=0;
+  for(let l=0;l<2;l++)for(let i=0;i<=NS;i++){const t=.02+i/NS*.98,c=C(t),r=M.rad(t),a=C(Math.min(1,t+.004)),b=C(Math.max(0,t-.004));let dx=a[0]-b[0],dz=a[2]-b[2];const dl=Math.hypot(dx,dz)||1,sx=-dz/dl,sz=dx/dl;
+   const h=l?c[1]+r*.25:c[1]+r*M.RY,w=l?r*1.35:r*2.3,cx=c[0]+ox*h,cz=c[2]+oz*h;for(const u of[-1,-.5,0,.5,1]){P[o]=cx+sx*u*w;P[o+1]=.002+l*.001;P[o+2]=cz+sz*u*w;o+=3}}
+  gl.bindBuffer(gl.ARRAY_BUFFER,R.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,P);
+  const H=M.shH,Q=H.P,n=H.n,ap=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+  const hc=ap(hm,M.hc),tip=ap(hm,this.V.add(M.hc,M.dir)),dx=tip[0]-hc[0],dz=tip[2]-hc[2],dl=Math.hypot(dx,dz)||1,fx=dx/dl,fz=dz/dl,h=hc[1]+M.hh*.5,cx=hc[0]+ox*h,cz=hc[2]+oz*h;
+  Q[0]=cx;Q[1]=.004;Q[2]=cz;let q=3;for(const k of[.6,1])for(let i=0;i<n;i++){const an=i/n*6.283,u=Math.cos(an)*M.hl*1.1*k,v=Math.sin(an)*M.hw*1.2*k;Q[q]=cx+fx*u-fz*v;Q[q+1]=.004;Q[q+2]=cz+fz*u+fx*v;q+=3}
+  gl.bindBuffer(gl.ARRAY_BUFFER,H.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,Q)},
  tongue(ext,T){const M=this.M,V=this.V,nS=M.tn.nS,R0=M.R0,Lt=R0*.95*ext,base=V.add(V.add(M.org,V.mul(M.dir,M.A1-R0*.08)),[0,M.hh*.5,0]),P=[];
   for(const pr of[0,-1,1])for(let k=0;k<=nS;k++){const a=pr?(.6+.4*k/nS):(.62*k/nS),hw=pr?R0*.026:R0*.042,off=pr?pr*(a-.6)/.4*R0*.1:0,c=V.add(V.add(base,V.mul(M.dir,a*Lt)),V.mul(M.side,off)),y=Math.sin(T*42+a*4)*R0*.07*a*ext-a*Lt*.12;
    for(const e of[-1,1])P.push(...V.add(V.add(c,V.mul(M.side,e*hw*(1-.5*a))),[0,y,0]))}
   const gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,M.tn.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Array(P))},
  draw(now){const gl=this.gl,L=this.L,M=this.M,C=this.cam,cv=this.cv,V=this.V,T=now/1000,live=FX.full();
   const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
-  let hm=this.I4,br=0,ext=0;if(live){br=M.R0*.03*(.5+.5*Math.sin(T*6.283/3.8));hm=this.rotM(M.pv,.13*Math.sin(T*.45)+.05*Math.sin(T*1.13),.05*Math.sin(T*.7),M.side);const c=T%4.6;ext=c<.14?c/.14:c<.9?1:c<1.04?1-(c-.9)/.14:0}
+  const dt=M.lt?clamp(T-M.lt,0,.1):0;M.lt=T;
+  // merayap: tiap 12 detik ular merayap ±4 detik (kecepatan naik lalu turun halus), lalu diam lagi
+  if(live&&M.mkC){const c=T%12,e=c<4?Math.sin(c/4*Math.PI):0;if(e>.001){M.ph+=dt*e*2.6;M.C=M.mkC(M.ph);this.bodyGeo(M);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bP);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[1][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bN)}}
+  // kepala mengikuti badan (geser + putar dari posisi awal), lalu menoleh pelan di leher
+  const hf=this.headFrame(M),an=Math.atan2(M.dir[2]*hf.dir[0]-M.dir[0]*hf.dir[2],M.dir[0]*hf.dir[0]+M.dir[2]*hf.dir[2]),Hm=this.rotM(M.org,an,0,[1,0,0]);Hm[12]+=hf.org[0]-M.org[0];Hm[13]+=hf.org[1]-M.org[1];Hm[14]+=hf.org[2]-M.org[2];
+  let hm=Hm,br=0,ext=0;if(live){br=M.R0*.03*(.5+.5*Math.sin(T*6.283/3.8));const lk=this.rotM(hf.pv,.13*Math.sin(T*.45)+.05*Math.sin(T*1.13),.05*Math.sin(T*.7),hf.side);hm=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=lk[k*4+j]*Hm[i*4+k];hm[i*4+j]=s}
+   const c=T%4.6;ext=c<.14?c/.14:c<.9?1:c<1.04?1-(c-.9)/.14:0;this.shadowGeo(M,hm)}
   const yaw=C.y+(live&&!C.user?.42*Math.sin(T*.22):0);
   gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.086,.067,.047,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   const tg=M.tgt,e=[tg[0]+C.d*Math.cos(C.p)*Math.sin(yaw),tg[1]+C.d*Math.sin(C.p),tg[2]+C.d*Math.cos(C.p)*Math.cos(yaw)],a=w/h,f=1/Math.tan(.31),n=.05,fa=30,r=1/(n-fa);
@@ -3157,7 +3190,11 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   gl.uniformMatrix4fv(L.uMVP,false,mvp);gl.uniform3fv(L.uL,[-.45,1,-.35]);gl.uniform3fv(L.uE,e);
   const dr=(m,t,s,shn,rim,b,md,bb)=>{gl.uniformMatrix4fv(L.uMod,false,md||this.I4);gl.uniform1f(L.uBr,bb||0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1f(L.uS,s);gl.uniform1f(L.uSh,shn);gl.uniform1f(L.uRim,rim);gl.uniform3fv(L.uB,b||[0,0,0]);
    for(const[bf,l,sz]of m.b){if(l<0)continue;gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)};
-  dr(M.ground,M.tg,0,1,0);dr(M.body,M.tb,.32,34,.35,0,0,br);dr(M.head,M.th,.3,30,.3,M.hb,hm);dr(M.eyeL,M.te,1.2,90,0,0,hm);dr(M.eyeR,M.te,1.2,90,0,0,hm);
+  dr(M.ground,M.tg,0,1,0);
+  {const L2=this.L2;gl.useProgram(this.P2);gl.uniformMatrix4fv(L2.uMVP,false,mvp);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+   for(const m of[M.shR,M.shH]){for(const[bf,l,sz]of m.b){gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+   gl.depthMask(true);gl.disable(gl.BLEND);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);gl.useProgram(this.P1);gl.uniformMatrix4fv(L.uMVP,false,mvp);gl.uniform3fv(L.uL,[-.45,1,-.35]);gl.uniform3fv(L.uE,e)}
+  dr(M.body,M.tb,.32,34,.35,0,0,br);dr(M.head,M.th,.3,30,.3,M.hb,hm);dr(M.eyeL,M.te,1.2,90,0,0,hm);dr(M.eyeR,M.te,1.2,90,0,0,hm);
   if(ext>.02){this.tongue(ext,T);dr(M.tn,M.tt,.6,40,0,0,hm)}this.dirty=false},
  loop(){if(this.run)return;this.run=true;const f=now=>{if(!this.gl||!this.cv.isConnected||!this.M){this.run=false;return}requestAnimationFrame(f);if(FX.full()||this.dirty)this.draw(now)};requestAnimationFrame(f)},
  // pasang di detail hewan: gambar 2D tetap tampil sampai model 3D siap, lalu disembunyikan

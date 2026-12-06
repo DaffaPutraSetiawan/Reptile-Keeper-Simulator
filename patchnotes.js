@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.992,d:'2026-12-06',label:'v69 (web)',
+  id:['Ular 3D kini <b>merayap</b>: sesekali badannya meliuk dan kepala ikut berbelok (pose gelombang S, dengan Animasi Penuh). Ular yang melingkar atau melengkung tetap beristirahat.','<b>Bayangan</b> ular 3D di lantai kini ikut bergerak bersama badan dan kepala.'],
+  en:['3D snakes now <b>slither</b>: every so often the body ripples and the head follows (S pose, with Full animations). Coiled or curved snakes keep resting.','The <b>shadows</b> of 3D snakes now move with the body and head.']},
  {v:69.991,d:'2026-12-06',label:'v69 (web)',
   id:['<b>Corn snake 3D</b> di detail hewan, seperti ball python: seret untuk memutar, perut kotak-kotak hitam-putih, kepala dengan mata tombak dan pita lewat mata, serta mata berwarna dengan pupil bulat. Tombol <b>2D | 3D</b> juga ada di corn snake.','Tepi pola pada ular 3D kini lebih halus saat diperbesar.'],
   en:['<b>3D corn snakes</b> in animal details, like ball pythons: drag to rotate, a black-and-white checkered belly, a head with a spearpoint and a band through the eyes, and coloured eyes with round pupils. The <b>2D | 3D</b> switch works for corn snakes too.','Pattern edges on 3D snakes are now smoother when you zoom in.']},

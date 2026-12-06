@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-06) · ular 3D merayap, bayangan bergerak
+- Pose S: `M.mkC(w)` = jalur S dengan fase gelombang `w`; tiap 12 detik ±4 detik fase bertambah (amplop sinus) → gelombang berjalan ke arah ekor (merayap di tempat). Badan memakai buffer dinamis (`bodyGeo` mengisi `M.bP`/`M.bN`, `bufferSubData`) — dihitung ulang hanya saat merayap.
+- Kepala mengikuti badan: `headFrame(M)` dari jalur saat ini, matriks kepala = geser + putar dari rangka awal, lalu dikali tolehan di leher.
+- Bayangan dipindah dari tekstur lantai ke program shader kedua (`P2`, alfa per titik, blend, tanpa tulis depth): 2 lapis pita sepanjang badan + elips kepala 2 cincin, digeser sebanding tinggi titik; diperbarui tiap frame saat animasi penuh.
+
 ## v69 (web) (2026-12-06) · corn snake 3D
 - `B3.build` dipakai bersama ball python & corn snake: bagian per spesies = ukuran & lebar badan, jalur S, fungsi warna tekstur, bentuk kepala (`K`: hl/hw/hh/jaw/tip/sn/dome), lukisan kepala, gaya mata. Corn: `cornLook` + `cornColor(..., flat)` untuk punggung & sisi, perut kotak-kotak (`hash3`, polos pada Diffused/Motley/Stripe), sisik halus; kepala mata tombak + pita lewat mata; mata ber-iris dengan pupil bulat (tekstur pada bola mata yang kutubnya menghadap ke luar).
 - Tekstur badan diambil di sudut texel lalu dirata-rata 4 sudut (anti-alias murah) — tepi pola ball python 3D juga ikut lebih halus.
