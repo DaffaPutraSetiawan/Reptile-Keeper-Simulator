@@ -6,6 +6,15 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-06) · kura-kura brazil 3D, ular merayap di semua pose
+- Red-eared slider 3D (`buildRs`), dipasang di `openSnake` (`['ball','cs','leo','axo','rs']`). Pose berjemur: plastron terangkat (`LIFT` .085), kaki depan & belakang menopang dengan telapak pipih + cakar (5/4), ekor pendek ke bawah.
+- Tempurung atas (kubah + marginal, tepi depan lebih tinggi `FR` untuk bukaan leher) terpisah dari plastron datar (depan & belakang terpotong); jembatan kuning di kedua sisi (`BW` .55 rad); badan lunak kulit gelap (`M.rsBody`) mengisi bukaan depan/belakang. Normal mesh plastron/jembatan diarahkan manual (`mk` + `ref`).
+- Tekstur tempurung 3D `rsShell3` (sambungan sisik, cincin tumbuh halus, marginal gelap bergaris kuning, flame sama dengan 2D); `rsShell` dipisah dari `drawTurtle` (2D tidak berubah). Morph berwarna normal digelapkan (`dk`).
+- Leher S (`M.neck`): keluar rendah dari bukaan depan, naik, lalu mendatar; mulus dengan bayangan lipatan kulit di pangkal. Kepala superellipse, garis-garis kuning tipis, garis merah memanjang di belakang mata, iris berpalang gelap. Animasi: kepala menoleh, leher memanjang-memendek, kedip.
+- Kamera awal kura-kura miring dari samping depan (`M.cam0`), juga untuk klik ganda.
+- Ular: pose C & melingkar kini merayap seperti pose S — `blendPath` mencampur jalur lewat sudut arah (bukan posisi, jangkar di tengah) sehingga gulungan terbuka tanpa saling menembus; `M.crawlD` 6 dtk, `b` naik-turun halus, kembali tepat ke pose. Batas kamera ikut memuat bentuk S.
+- E2E: kura-kura tampil 3D (tempurung atas & bawah, kaki, kepala menoleh); ular melingkar membuka jadi S saat merayap lalu kembali.
+
 ## v69 (web) (2026-12-06) · leopard gecko 3D diperbaiki
 - Kepala gecko = mesh sendiri (badan mulai `ta` .17): segitiga dari atas, dahi naik, bawah rata, moncong agak runcing (`tipF` pangkat 2,6); UV keliling seperti badan dan tekstur dari rumus warna badan (`M.colF`) → bintik sampai moncong; bintil shader di kepala memudar di ujung moncong (`hsc` < −1).
 - Mata `es` .62, `er` .2·R0. Kelopak: dua kubah (atas/bawah) di luar bola mata, bukaan almond, tepi tebal krem pucat, bagian luar menurun ke kulit; kedip = kelopak menutup (mesh dinamis `lid.gen(k)`), bukan bola mata dipipihkan. Lubang telinga.

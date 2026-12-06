@@ -1829,6 +1829,50 @@ function rsLook(tr){const s=new Set(tr);
  if(st.flame&&s.has('releu'))st.flame*=.5;
  return{shell,line,seam,skin,stripe,ear,iris,pupil,plast,st}}
 
+// v69 (web): warna cangkang kura-kura di titik (X,Y) ∈ elips satuan (X ke arah kepala). Dipakai gambar 2D & tekstur 3D. Satuan panjang = tinggi gambar 2D (a=.5, b=.36).
+function rsShell(X,Y,A,nz,nz2,nf){const st=A.st,a=.5,b=.36,H=1,r=Math.hypot(X,Y);
+ const VC=[-.5,-.17,.17,.5],CC=[-.36,.02,.4],RING=.83,SW=.011;
+ const nearest=(v,arr)=>{let m=9;for(const c of arr)m=Math.min(m,Math.abs(v-c));return m};
+ const idx=(v,arr)=>{let i=0;while(i<arr.length&&v>arr[i])i++;return i};
+  const aY=Math.abs(Y);let c=A.shell.slice(),seamD,lineOn=false,flameF=0;
+  if(r>RING){ // sisik tepi (marginal)
+   const ang=Math.atan2(Y,X),seg=(ang/6.2832+1)*24,fs=seg-Math.floor(seg);
+   seamD=Math.min((r-RING)*Math.min(a,b),Math.abs(fs-.5)<.5?Math.min(fs,1-fs)*6.2832/24*r*Math.min(a,b)*1.2:9);
+   if(st.lines&&Math.abs(fs-.5)<.09*st.lines&&r<.97)lineOn=true;
+   if(st.flame&&nf(seg*1.7)>.62-.2*(st.flame-1))flameF=.75;
+  }else{
+   const vb=.27+.05*(1-Math.min(1,nearest(X,VC)/.17));     // batas vertebral sedikit bersudut (heksagon)
+   let ccx,ccy;
+   if(aY<vb){const i=idx(X,VC),lo=i?VC[i-1]:-RING,hi=i<VC.length?VC[i]:RING;ccx=(lo+hi)/2;ccy=0;
+    seamD=Math.min(Math.abs(aY-vb)*b,nearest(X,VC)*a,(RING-r)*Math.min(a,b))}
+   else{const Xs=X-.12*(aY-vb),i=idx(Xs,CC),lo=i?CC[i-1]:-RING,hi=i<CC.length?CC[i]:RING;ccx=(lo+hi)/2;ccy=Math.sign(Y)*.56;
+    seamD=Math.min(Math.abs(aY-vb)*b,nearest(Xs,CC)*a,(RING-r)*Math.min(a,b))}
+   if(st.lines){const dd=Math.hypot((X-ccx)*a,(Y-ccy)*b)/H,ring=dd*8.5+.55*nz(X*6+Y*9+ccx*13+ccy*5);const fr=ring-Math.floor(ring);
+    if(dd>.025&&fr<.13*st.lines)lineOn=true}
+   if(st.flame&&r>.3){const ang=Math.atan2(Y,X),fv=nf(ang*7+3)+.55*r-.15*nz2(r*9);if(fv>1.02-.28*(st.flame-1))flameF=Math.min(1,(fv-1.02+.28*(st.flame-1))*5)}
+  }
+  if(lineOn&&A.line)c=lerp(c,A.line,.85);
+  if(flameF)c=lerp(c,[242,146,40],flameF*.85);
+  if(seamD<SW)c=lerp(c,A.seam,.8*(1-seamD/SW*.6));
+ return c}
+// v69 (web): warna cangkang untuk tekstur 3D — tata letak sisik sama dengan 2D, tapi garis kuning berupa busur rapi per sisik, sambungan tegas, dan garis tumbuh
+function rsShell3(X,Y,A,nz,nz2,nf){const st=A.st,a=.5,b=.36,r=Math.hypot(X,Y),aY=Math.abs(Y),RING=.86,VC=[-.52,-.18,.16,.5],CC=[-.38,.02,.42];
+ const nearest=(v,arr)=>{let m=9;for(const c of arr)m=Math.min(m,Math.abs(v-c));return m},idx=(v,arr)=>{let i=0;while(i<arr.length&&v>arr[i])i++;return i};
+ let c=A.shell.slice(),sd;
+ if(r>RING){const ang=Math.atan2(Y,X),seg=(ang/6.2832+1)*24,fs=seg-Math.floor(seg);
+  sd=Math.min((r-RING)*b*1.3,Math.min(fs,1-fs)*6.2832/24*b*1.3*r);
+  c=c.map(v=>v*.85);if(A.line&&st.lines&&Math.abs(fs-.5)<.06*st.lines&&r>RING+.05)c=lerp(c,A.line,.75*clamp((r-RING-.05)/.04,0,1));        // sisik tepi gelap, garis kuning di bagian luar
+  if(st.flame&&nf(Math.floor(seg)*1.7)>.55-.2*(st.flame-1))c=lerp(c,[242,146,40],.75)}
+ else{const vb=.29+.04*(1-Math.min(1,nearest(X,VC)/.17));let ccx,ccy;
+  if(aY<vb){const i=idx(X,VC),lo=i?VC[i-1]:-RING,hi=i<VC.length?VC[i]:RING;ccx=(lo+hi)/2;ccy=0;sd=Math.min(Math.abs(aY-vb)*b,nearest(X,VC)*a,(RING-r)*b)}
+  else{const Xs=X-.12*(aY-vb),i=idx(Xs,CC),lo=i?CC[i-1]:-RING,hi=i<CC.length?CC[i]:RING;ccx=(lo+hi)/2-.08;ccy=Math.sign(Y)*.62;sd=Math.min(Math.abs(aY-vb)*b,nearest(Xs,CC)*a,(RING-r)*b)}
+  if(A.line&&st.lines){const dd=Math.hypot((X-ccx)*a,(Y-ccy)*b),ring=dd*15+.15*nz(X*5+Y*7+ccx*11+ccy*3),fr=ring-Math.floor(ring),w=.07*st.lines;
+   if(dd>.02&&fr<w&&nz2(X*6+Y*4+ccx*7+ccy*2)>.22)c=lerp(c,A.line,.38*(1-fr/w*.4))}   // corak garis samar seperti cangkang dewasa
+  if(st.flame&&r>.3){const ang=Math.atan2(Y,X),fv=nf(ang*7+3)+.55*r-.15*nz2(r*9);if(fv>1.02-.28*(st.flame-1))c=lerp(c,[242,146,40],Math.min(1,(fv-1.02+.28*(st.flame-1))*5)*.85)}}
+ if(sd>.01){const gf=1-.035*(.5+.5*Math.cos(sd*170*6.2832));c=c.map(v=>v*gf)}   // garis tumbuh sejajar sambungan (halus, tidak berkedip)
+ const pf=.95+.1*clamp(sd/.05,0,1);c=c.map(v=>v*pf);                               // tengah sisik sedikit lebih terang (sisik terlihat menggembung)
+ if(sd<.011)c=lerp(c,A.seam,.88*(1-sd/.011*.45));                                   // sambungan antar sisik
+ return c}
 function drawTurtle(cv,tr,seed,lb,o){o=o||{};
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=rsLook(tr),st=A.st,rr=rngSeed(seed+11),nz=noise(seed+3),nz2=noise(seed+4),nf=noise(seed+7);
@@ -1873,31 +1917,9 @@ function drawTurtle(cv,tr,seed,lb,o){o=o||{};
  if(o.anim)cv._fx={k:'head',draw:head,H};else head(x,0,0);
  // cangkang: dihitung per piksel (sisik, garis kuning, corak api, kubah)
  const x0=Math.floor(cx-a-2),y0=Math.floor(cy-b-2),w=Math.ceil(2*a+4),h=Math.ceil(2*b+4),img=x.getImageData(x0,y0,w,h),d=img.data;
- const VC=[-.5,-.17,.17,.5],CC=[-.36,.02,.4],RING=.83,SW=H*.011;
- const nearest=(v,arr)=>{let m=9;for(const c of arr)m=Math.min(m,Math.abs(v-c));return m};
- const idx=(v,arr)=>{let i=0;while(i<arr.length&&v>arr[i])i++;return i};
  for(let py=0;py<h;py++)for(let px=0;px<w;px++){
   const X=(x0+px+.5-cx)/a,Y=(y0+py+.5-cy)/b,r=Math.hypot(X,Y);if(r>1)continue;
-  const aY=Math.abs(Y);let c=A.shell.slice(),seamD,lineOn=false,flameF=0;
-  if(r>RING){ // sisik tepi (marginal)
-   const ang=Math.atan2(Y,X),seg=(ang/6.2832+1)*24,fs=seg-Math.floor(seg);
-   seamD=Math.min((r-RING)*Math.min(a,b),Math.abs(fs-.5)<.5?Math.min(fs,1-fs)*6.2832/24*r*Math.min(a,b)*1.2:9);
-   if(st.lines&&Math.abs(fs-.5)<.09*st.lines&&r<.97)lineOn=true;
-   if(st.flame&&nf(seg*1.7)>.62-.2*(st.flame-1))flameF=.75;
-  }else{
-   const vb=.27+.05*(1-Math.min(1,nearest(X,VC)/.17));     // batas vertebral sedikit bersudut (heksagon)
-   let ccx,ccy;
-   if(aY<vb){const i=idx(X,VC),lo=i?VC[i-1]:-RING,hi=i<VC.length?VC[i]:RING;ccx=(lo+hi)/2;ccy=0;
-    seamD=Math.min(Math.abs(aY-vb)*b,nearest(X,VC)*a,(RING-r)*Math.min(a,b))}
-   else{const Xs=X-.12*(aY-vb),i=idx(Xs,CC),lo=i?CC[i-1]:-RING,hi=i<CC.length?CC[i]:RING;ccx=(lo+hi)/2;ccy=Math.sign(Y)*.56;
-    seamD=Math.min(Math.abs(aY-vb)*b,nearest(Xs,CC)*a,(RING-r)*Math.min(a,b))}
-   if(st.lines){const dd=Math.hypot((X-ccx)*a,(Y-ccy)*b)/H,ring=dd*8.5+.55*nz(X*6+Y*9+ccx*13+ccy*5);const fr=ring-Math.floor(ring);
-    if(dd>.025&&fr<.13*st.lines)lineOn=true}
-   if(st.flame&&r>.3){const ang=Math.atan2(Y,X),fv=nf(ang*7+3)+.55*r-.15*nz2(r*9);if(fv>1.02-.28*(st.flame-1))flameF=Math.min(1,(fv-1.02+.28*(st.flame-1))*5)}
-  }
-  if(lineOn&&A.line)c=lerp(c,A.line,.85);
-  if(flameF)c=lerp(c,[242,146,40],flameF*.85);
-  if(seamD<SW)c=lerp(c,A.seam,.8*(1-seamD/SW*.6));
+  const c=rsShell(X,Y,A,nz,nz2,nf);
   let f=1.14-.36*r*r;const hl=Math.hypot(X+.2,Y+.3);if(hl<.45)f+=.07*(1-hl/.45);
   const al=r>.985?(1-r)/.015:1,o=(py*w+px)*4;
   for(let k=0;k<3;k++)d[o+k]=d[o+k]*(1-al)+clamp(c[k]*f,0,255)*al;d[o+3]=Math.max(d[o+3],al*255)}
@@ -3054,7 +3076,7 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   const up=e=>{if(pts.has(e.pointerId)&&pts.size===1&&mv<5&&e.type==='pointerup'){Snd.last.spx=0;Snd.spec(this.M?this.M.sp:'ball')}pts.delete(e.pointerId);p0=0};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const C=this.cam;C.user=true;C.d=clamp(C.d*Math.exp(e.deltaY*.01),C.d0*.3,C.d0*1.6);this.dirty=true},{passive:false});
-  cv.addEventListener('dblclick',()=>{Object.assign(this.cam,{y:0,p:1.05,d:this.cam.d0,user:false});this.dirty=true})},
+  cv.addEventListener('dblclick',()=>{const c0=this.M&&this.M.cam0||{y:0,p:1.05};Object.assign(this.cam,{y:c0.y,p:c0.p,d:this.cam.d0,user:false});this.dirty=true})},
  // --- util ---
  V:{sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
   cr:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nr:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}},
@@ -3069,6 +3091,13 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
  tex(c,rep){const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,rep?gl.REPEAT:gl.CLAMP_TO_EDGE);
   const ex=gl.getExtension('EXT_texture_filter_anisotropic');if(ex)gl.texParameterf(gl.TEXTURE_2D,ex.TEXTURE_MAX_ANISOTROPY_EXT,8);return t},
+ /* campuran dua jalur lewat sudut arah (bukan posisi): gulungan membuka/menutup tanpa badan saling menembus; titik tengah jadi jangkar */
+ blendPath(fa,fb,b){const N=300,A=[],B=[];for(let i=0;i<=N;i++){A.push(fa(i/N));B.push(fb(i/N))}
+  const hd=P=>{const h=[],l=[];let pr=null;for(let i=0;i<N;i++){const dx=P[i+1][0]-P[i][0],dz=P[i+1][2]-P[i][2];let a=Math.atan2(dz,dx);if(pr!==null){while(a-pr>Math.PI)a-=2*Math.PI;while(a-pr<-Math.PI)a+=2*Math.PI}h.push(a);l.push(Math.hypot(dx,dz));pr=a}return{h,l}};
+  const ha=hd(A),hb=hd(B),m=N>>1,off=2*Math.PI*Math.round((ha.h[m]-hb.h[m])/(2*Math.PI)),th=i=>ha.h[i]+(hb.h[i]+off-ha.h[i])*b,ln=i=>ha.l[i]+(hb.l[i]-ha.l[i])*b,O=new Array(N+1);
+  O[m]=[A[m][0]+(B[m][0]-A[m][0])*b,0,A[m][2]+(B[m][2]-A[m][2])*b];for(let i=m;i<N;i++){const t=th(i),l=ln(i);O[i+1]=[O[i][0]+l*Math.cos(t),0,O[i][2]+l*Math.sin(t)]}
+  for(let i=m-1;i>=0;i--){const t=th(i),l=ln(i);O[i]=[O[i+1][0]-l*Math.cos(t),0,O[i+1][2]-l*Math.sin(t)]}for(let i=0;i<=N;i++)O[i][1]=A[i][1]+(B[i][1]-A[i][1])*b;
+  return q=>{const f=q*N,i=Math.min(N-1,Math.floor(f)),t=f-i;return O[i].map((v,k)=>v+(O[i+1][k]-v)*t)}},
  path(f){const n=900,P=[],cum=[0];for(let i=0;i<=n;i++)P.push(f(i/n));for(let i=1;i<=n;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]));const Ln=cum[n];
   const g=t=>{const s=clamp(t,0,1)*Ln;let lo=0,hi=n;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<s)lo=m;else hi=m}const k=(s-cum[lo])/((cum[hi]-cum[lo])||1);return lerp(P[lo],P[hi],k)};g.L=Ln;return g},
  rotM(pv,yw,pt,ax){const rod=(k,a)=>{const c=Math.cos(a),s=Math.sin(a),v=1-c,[x,y,z]=k;return[[c+x*x*v,x*y*v-z*s,x*z*v+y*s],[y*x*v+z*s,c+y*y*v,y*z*v-x*s],[z*x*v-y*s,z*y*v+x*s,c+z*z*v]]};
@@ -3076,11 +3105,11 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   return[R[0][0],R[1][0],R[2][0],0,R[0][1],R[1][1],R[2][1],0,R[0][2],R[1][2],R[2][2],0,pv[0]-Rp[0],pv[1]-Rp[1],pv[2]-Rp[2],1]},
  I4:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],
  axoEye:{lat:.52,y:.21,o:.55,u:.26,ft:.2,fd:.16,tt:.78},   // posisi mata & tinggi muka axolotl
- free(){const gl=this.gl,M=this.M;if(!M)return;for(const m of['body','head','eyeL','eyeR','ground','tn','shR','shH','legs','fin','ahead','ltn'].map(k=>M[k]).concat(M.gill||[],M.lids||[],M.ears||[]))if(m&&m.b){for(const b of m.b)gl.deleteBuffer(b[0]);gl.deleteBuffer(m.ib)}for(const k of['tb','th','te','tg','tt','tl','tgl','tf','tah','tlid','tear'])if(M[k])gl.deleteTexture(M[k]);this.M=null},
+ free(){const gl=this.gl,M=this.M;if(!M)return;for(const m of['body','head','eyeL','eyeR','ground','tn','shR','shH','legs','fin','ahead','ltn','shell','plast','rsBody'].map(k=>M[k]).concat(M.gill||[],M.lids||[],M.ears||[]))if(m&&m.b){for(const b of m.b)gl.deleteBuffer(b[0]);gl.deleteBuffer(m.ib)}for(const k of['tb','th','te','tg','tt','tl','tgl','tf','tah','tlid','tear','tsh','tpl'])if(M[k])gl.deleteTexture(M[k]);this.M=null},
  // --- bangun model untuk satu hewan ---
  // v69 (web): spesies 3D = ball python, corn snake, leopard gecko. Bagian yang sama: jalur & pose, tabung badan bertekstur, lantai, bayangan.
  // Ular: kepala parametrik terpisah, mata, lidah bercabang, merayap. Gecko: kepala bagian dari tabung, 4 kaki + jari, mata besar berkedip, jilat.
- build(s){const gl=this.gl,V=this.V,tr=traitsOf(s.g),lb0=Core.lbVisibleLabels(s),lb=lb0&&lb0.length?lb0:null,jv=juvOf(s),seed=s.seed,sp0=spOfG(s.g),sp=['cs','leo','axo'].includes(sp0)?sp0:'ball',snake=sp==='ball'||sp==='cs';
+ build(s){const gl=this.gl,V=this.V,tr=traitsOf(s.g),lb0=Core.lbVisibleLabels(s),lb=lb0&&lb0.length?lb0:null,jv=juvOf(s),seed=s.seed,sp0=spOfG(s.g),sp=['cs','leo','axo','rs'].includes(sp0)?sp0:'ball',snake=sp==='ball'||sp==='cs';
   this.free();const M=this.M={};
   const n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9),W=2.16,P=poseOf(seed,3),sd=poseSide(seed),sc=1-.3*jv;
   // warna bayi: sedikit lebih terang & jenuh (sama dengan kartu)
@@ -3099,6 +3128,18 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
      if(!clear&&(row+cl)%2===0&&hash3(row,cl,seed)>.22)c=lerp(A.kk,c,.25);c=lerp(c,cornColor(t,th<0?-1:1,A,n1,n2,seed,true),clamp(1-(at-.6*Math.PI)/(.06*Math.PI),0,1))}
     return c};
    K={hl:1.45,hw:.92,hh:.72,jaw:.84,jawS:.38,tip:.84,sn:.55,dome:.95,under:A.belly,eye:'iris'}}
+  else if(sp==='rs'){// kura-kura: "badan" generik = leher (t=0 pangkal kepala → 1 di dalam cangkang); cangkang, kepala, kaki, ekor dibuat di buildRs
+   A=rsLook(tr);const st=A.st;R0=.074*sc;ta=0;M.rsT=P===0?0:sd*(P===1?.32:.18);   // kepala menoleh sesuai pose
+   // warna kulit & cangkang gelap seperti aslinya (morph terang tidak berubah)
+   const dk=c=>{const l=(c[0]+c[1]+c[2])/3;return l<120?c.map(v=>v*.7):c};A={...A,skin:dk(A.skin),shell:dk(A.shell)};
+   // berdiri: plastron terangkat dari tanah oleh kaki; leher terjulur ke depan lalu naik
+   const SA=.56*sc,SB=.42*sc,LIFT=.085*sc,RIM=LIFT+.07*sc,pv=[-SA*.86,0,0],Lin=.15*sc,L0=.21*sc,yb=LIFT+.045*sc,RISE=.09*sc;M.rsK={SA,SB,LIFT,RIM,pv,Lin,L0,sc,R0};
+   M.neck=(ang,ex)=>this.path(q=>{const F=[-Math.cos(ang),0,Math.sin(ang)],u=-Lin+(Lin+L0*ex)*(1-q),k=clamp(u/(L0*ex),0,1);return[pv[0]+F[0]*u,yb+RISE*k*k*(3-2*k),pv[2]+F[2]*u]});   /* leher S: keluar rendah dari bukaan depan, naik, lalu mendatar ke kepala */
+   C=M.neck(M.rsT,1);rad=t=>{const q=clamp(t/.75,0,1);return R0*(.92+.14*q*q*(3-2*q))};ry=()=>.96;   // leher tebal & mulus, makin tebal ke pangkal
+   // leher: kulit gelap dengan banyak garis kuning tipis memanjang, bawah leher kuning bergaris
+   col=(t,th)=>{const at=Math.abs(th);let c=A.skin.slice();if(A.stripe){const k=Math.abs(Math.sin(th*9+.4));if(k<.13)c=lerp(c,A.stripe,.9*(1-k/.13))}
+    if(at>.72*Math.PI){c=lerp(c,A.plast,.75);if(A.stripe&&Math.abs(Math.sin(th*11))<.25)c=lerp(c,A.skin,.7)}
+    if(t>.3){const w=.5+.5*Math.sin(t*75+.8*Math.sin(th*3)),f=clamp((t-.3)/.3,0,1);c=c.map(v=>v*(1-.16*w*f))}return c}}   // lipatan kulit longgar di pangkal leher
   else if(sp==='axo'){// axolotl: kepala lebar & pipih, leher menyempit, badan bulat, ekor pipih tegak (lebih tinggi dari lebar); kulit licin tanpa sisik
    A=axoLook(tr,lb);const st=A.st,nz=noise(seed+5),nz2=noise(seed+6);R0=.15*sc;ta=.16;mx=W*.08;ph=rr()*6.283;amp=.09;   // badan mulai di leher (kepala = bentuk sendiri, buildAxo)
    const lift=q=>R0*.08*(1-clamp((q-.55)/.15,0,1)),base=q=>[(mx+q*(W-2*mx)-W/2)*sc,lift(q),amp*Math.sin(q*4.6+ph)*(.15+1.1*Math.max(0,q-.45))*sc];
@@ -3133,11 +3174,12 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   if(snake){rad=t=>R0*radU(t)*(t<.16?.7+.3*t/.16:1)*sc;ry=()=>RY;
    const fS=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph)*ampS(q)*sc],fC=q=>[(mx+q*(W-2*mx)-W/2)*sc,0,sd*amp*1.25*(Math.sin(q*Math.PI)-.55)*sc],CS=this.path(fS);
    C=CS;if(P===1)C=this.path(fC);
-   if(P===2){const k0=R0/.12,rI=Math.max(.15,R0*1.25)*sc,spc=R0*2.18*sc,ph0=seed*.7,spr=th=>{const r=rI+spc*th/6.283;return[r*Math.cos(sd*th+ph0),0,r*Math.sin(sd*th+ph0)]};
+   let fP=fC;if(P===2){const k0=R0/.12,rI=Math.max(.15,R0*1.25)*sc,spc=R0*2.18*sc,ph0=seed*.7,spr=th=>{const r=rI+spc*th/6.283;return[r*Math.cos(sd*th+ph0),0,r*Math.sin(sd*th+ph0)]};
     let th=0,len=0,pv=spr(0);while(len<.84*CS.L){th+=.01;const p=spr(th);len+=Math.hypot(p[0]-pv[0],p[2]-pv[2]);pv=p}const TH=th,Q0=spr(TH),T0=V.nr(V.sub(spr(TH+.01),Q0)),B1=V.add(Q0,V.mul(T0,.3*k0*sc)),B2=V.add(V.mul(Q0,.3),V.mul(T0,.1*k0*sc)),qn=.17;
-    C=this.path(q=>{if(q<qn){const s=1-q/qn,a=(1-s)*(1-s),b=2*s*(1-s),c=s*s,k=clamp(s/.8,0,1);/* leher naik perlahan supaya perut tidak terlihat menekuk */return[Q0[0]*a+B1[0]*b+B2[0]*c,R0*sc*2*RY*.95*k*k*(3-2*k),Q0[2]*a+B1[2]*b+B2[2]*c]}return spr(TH*(1-(q-qn)/(1-qn)))})}
-   // merayap (hanya pose S): gelombang badan bergeser ke arah ekor, seperti ular yang merayap di tempat
-   if(P===0)M.mkC=w=>this.path(q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph-w)*ampS(q)*sc]);M.ph=0}
+    fP=q=>{if(q<qn){const s=1-q/qn,a=(1-s)*(1-s),b=2*s*(1-s),c=s*s,k=clamp(s/.8,0,1);/* leher naik perlahan supaya perut tidak terlihat menekuk */return[Q0[0]*a+B1[0]*b+B2[0]*c,R0*sc*2*RY*.95*k*k*(3-2*k),Q0[2]*a+B1[2]*b+B2[2]*c]}return spr(TH*(1-(q-qn)/(1-qn)))};C=this.path(fP)}
+   /* merayap: gelombang badan bergeser ke arah ekor seperti ular merayap di tempat. Pose C & melingkar: badan membuka jadi gelombang S (b = 0..1), merayap, lalu kembali ke posenya */
+   const fSw=w=>q=>[(mx+q*(W-2*mx)-W/2)*sc,0,amp*Math.sin(q*6.283*fq+ph-w)*ampS(q)*sc];
+   if(P===0)M.mkC=w=>this.path(fSw(w));else{const C0=C;M.mkC=(w,b)=>b>.001?this.path(this.blendPath(fP,fSw(w),b)):C0;M.crawlD=6}M.ph=0}
   // tekstur badan: t sepanjang badan (mulai ta), θ keliling (0 = punggung)
   const TW=1024,THh=256,c1=document.createElement('canvas');c1.width=TW;c1.height=THh;const x1=c1.getContext('2d'),im=x1.createImageData(TW,THh);
   // warna diambil di sudut-sudut texel lalu dirata-rata 4 sudut (anti-alias murah: tepi pola tidak bergerigi saat diperbesar)
@@ -3145,7 +3187,7 @@ gl_FragColor=vec4(pow(c*(amb*.6+d*vec3(1.,.95,.86)*1.05)+vec3(s)+c*fr*.6,vec3(1.
   for(let i=0;i<TW;i++)for(let j=0;j<THh;j++){const a=(j*(TW+1)+i)*3,b=a+3,c2=a+(TW+1)*3,d=c2+3,c=juvC([0,1,2].map(k=>(CG[a+k]+CG[b+k]+CG[c2+k]+CG[d+k])/4)),o=(j*TW+i)*4;im.data[o]=clamp(c[0],0,255);im.data[o+1]=clamp(c[1],0,255);im.data[o+2]=clamp(c[2],0,255);im.data[o+3]=255}
   x1.putImageData(im,0,0);
   M.tb=this.tex(c1,true);
-  M.C=C;M.rad=rad;M.ry=ry;M.ta=ta;M.RY=ry(.5);M.colF=col;if(sp==='leo')M.yc=t=>Math.max(rad(t),t<.05?R0*.68*(.75+.25*t/.05):0)*ry(t);if(sp==='axo')M.yc=t=>rad(t)*ry(t);   // gecko: moncong tidak turun ke tanah
+  M.C=C;M.rad=rad;M.ry=ry;M.ta=ta;M.RY=ry(.5);M.colF=col;if(sp==='leo')M.yc=t=>Math.max(rad(t),t<.05?R0*.68*(.75+.25*t/.05):0)*ry(t);if(sp==='axo')M.yc=t=>rad(t)*ry(t);if(sp==='rs')M.yc=()=>0;   // gecko: moncong tidak turun ke tanah
 this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0;j<=NJ;j++)UV.push(i/NI,j/NJ);for(let i=0;i<NI;i++)for(let j=0;j<NJ;j++){const a=i*(NJ+1)+j,b=a+NJ+1;I.push(a,b,a+1,b,b+1,a+1)}
    M.body=this.mesh(M.bP,M.bN,UV,new Array((NI+1)*(NJ+1)).fill(0),I,true)}
   const R=R0*(snake?sc:1);M.ell=[];
@@ -3185,18 +3227,20 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
   if(K.eye==='iris'){const eg=xe.createLinearGradient(0,0,64,0);eg.addColorStop(0,'#080505');eg.addColorStop(.15,'#080505');eg.addColorStop(.17,css(A.eye,1.15));eg.addColorStop(.38,css(A.eye,.8));eg.addColorStop(.45,'#1a1010');eg.addColorStop(1,'#1a1010');xe.fillStyle=eg}else xe.fillStyle=css(A.eye,1.1);
   xe.fillRect(0,0,64,4);M.te=this.tex(ce,false);
   Object.assign(M,{org,dir,side,hl,hw,hh,A1,hc:V.add(V.add(org,V.mul(dir,(A0+A1)/2)),[0,hh*.62,0])})}
-  else if(sp==='leo')this.buildLeo(M,A,R0,sd,css,juvC,seed,jv);else this.buildAxo(M,A,R0,css,juvC,seed,jv);
+  else if(sp==='leo')this.buildLeo(M,A,R0,sd,css,juvC,seed,jv);else if(sp==='rs')this.buildRs(M,A,css,juvC,seed,jv);else this.buildAxo(M,A,R0,css,juvC,seed,jv);
   // tanah: latar terrarium yang sama dengan gambar 2D, diulang bolak-balik, memudar ke gelap di tepi
   const GX=6.4,GZ=4,GW=1024,GH=640,c3=document.createElement('canvas');c3.width=GW;c3.height=GH;const g=c3.getContext('2d'),pu=GW/GX;g.fillStyle='#16110c';g.fillRect(0,0,GW,GH);
   const sh=()=>{
-   const vg=g.createRadialGradient(GW/2,GH/2,GH*.25,GW/2,GH/2,GH*.78);const vc=sp==='axo'?'8,20,23':'22,17,12';vg.addColorStop(0,`rgba(${vc},0)`);vg.addColorStop(1,`rgba(${vc},1)`);g.fillStyle=vg;g.fillRect(0,0,GW,GH);
+   const vg=g.createRadialGradient(GW/2,GH/2,GH*.25,GW/2,GH/2,GH*.78);const vc=sp==='axo'?'8,20,23':sp==='rs'?'10,16,9':'22,17,12';vg.addColorStop(0,`rgba(${vc},0)`);vg.addColorStop(1,`rgba(${vc},1)`);g.fillStyle=vg;g.fillRect(0,0,GW,GH);
    const c4=document.createElement('canvas');c4.width=1024;c4.height=512;c4.getContext('2d').drawImage(c3,0,0,1024,512);if(M.tg)gl.deleteTexture(M.tg);M.tg=this.tex(c4,false);this.dirty=true};
   sh();const bgI=new Image();bgI.onload=()=>{if(this.M!==M)return;const tw=W*pu,tH=pu;for(let ix=-2;ix<=2;ix++)for(let iz=-3;iz<=3;iz++){g.save();g.translate(GW/2+ix*tw,GH/2+iz*tH);g.scale(ix&1?-1:1,iz&1?-1:1);g.drawImage(bgI,-tw/2,-tH/2,tw,tH);g.restore()}sh()};
   bgI.src=terrBg(sp,seed,640,296);
   M.ground=this.grid(1,1,(a,b)=>({p:[(a-.5)*GX,0,(b-.5)*GZ],n:[0,1,0],uv:[a,b]}));
   let bx0=9,bx1=-9,bz0=9,bz1=-9;for(let i=0;i<=60;i++){const q=C(i/60);bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bz0=Math.min(bz0,q[2]);bz1=Math.max(bz1,q[2])}
+  if(M.crawlD)for(const w of[0,1.6,3.1,4.7]){const S=M.mkC(w,1);for(let i=0;i<=60;i++){const q=S(i/60);bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bz0=Math.min(bz0,q[2]);bz1=Math.max(bz1,q[2])}}   /* pose C & melingkar: kamera juga muat saat badan membuka jadi S */
+  if(sp==='rs'){bx0=-.82*sc;bx1=.62*sc;bz0=-.45*sc;bz1=.45*sc;M.cam0={y:-.55,p:.45}}   /* kura-kura: kamera awal miring dari samping depan (kaki, leher & tempurung bawah terlihat) */
   Object.assign(M,{sp,scl:sp==='ball'?[120,40,.55]:sp==='cs'?[150,34,.55]:sp==='leo'?[190,64,-.5]:[0,0,0],hsc:sp==='leo'?[46,84,-1.5]:0,   // < -1 = kepala: bintil memudar lebih awal di ujung moncong
-    bsp:sp==='axo'?[.55,60]:[.32,34],bgc:sp==='axo'?[.03,.08,.09]:[.086,.067,.047],R0:R,d0:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,P===2?.1:.06,(bz0+bz1)/2]});
+    bsp:sp==='axo'?[.55,60]:sp==='rs'?[.25,24]:[.32,34],bgc:sp==='axo'?[.03,.08,.09]:sp==='rs'?[.05,.07,.04]:[.086,.067,.047],R0:R,d0:sp==='rs'?1.75:P===2?1.75:1.95,tgt:[(bx0+bx1)/2,sp==='rs'?.17:P===2?.1:.06,(bz0+bz1)/2]});
   // mesh bayangan: 2 lapis pita sepanjang badan (lembut lebar + kontak tipis) dan elips (kepala ular / telapak kaki gecko, 2 cincin)
   {const NS=160,A=[],I=[];for(let l=0;l<2;l++){const a0=l?.55:.4;for(let i=0;i<=NS;i++){const fd=Math.min(1,i/5);for(const u of[0,.7,1,.7,0])A.push(a0*u*fd)}
     const b0=l*(NS+1)*5;for(let i=0;i<NS;i++)for(let j=0;j<4;j++){const a=b0+i*5+j,b=a+5;I.push(a,b,a+1,b,b+1,a+1)}}M.shR=this.shMesh(A,I);M.shR.NS=NS}
@@ -3207,14 +3251,89 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
   const m=this.grid(16,24,(a,b)=>{const th=a*Math.PI,q=b*2*Math.PI,ca=Math.sin(th)*Math.cos(q),sa=Math.sin(th)*Math.sin(q),n=V.add(V.add(V.mul(pl,Math.cos(th)),V.mul(q1,ca)),V.mul(q2,sa));return{p:V.add(cen,V.mul(n,er)),n,uv:uv2d?[ca*.5+.5,sa*.5+.5]:[a,.5]}});m.c=cen;m.q2=q2;return m},
  // ===== leopard gecko: 4 kaki (lengan atas keluar ke samping, siku terangkat, telapak di tanah) + 5 jari, mata besar berpupil celah, jilat =====
  // tabung halus melewati titik-titik (Catmull-Rom) ke dalam array P/N/UV/I; ujung akhir membulat. nj = jumlah sisi keliling
- tubeInto(G,pts,r0,r1,nj){const V=this.V,{P,N,UV,I}=G;nj=nj||10;
+ tubeInto(G,pts,r0,r1,nj,fl){const V=this.V,{P,N,UV,I}=G;nj=nj||10;fl=fl||1;   // fl < 1 = pipih (dayung)
   const cr=(a,b,c,d,t)=>a.map((_,k)=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t));
   const n=pts.length,pp=[pts[0],...pts,pts[n-1]],seg=q=>{const f=q*(n-1),i=Math.min(n-2,Math.floor(f));return cr(pp[i],pp[i+1],pp[i+2],pp[i+3],f-i)};
   const ni=Math.max(nj<8?4:8,(n-1)*(nj<8?4:8)),o0=P.length/3;
   for(let i=0;i<=ni;i++){const q=i/ni,c=seg(q),T=V.nr(V.sub(seg(Math.min(1,q+.01)),seg(Math.max(0,q-.01)))),b1=V.nr(V.cr(T,Math.abs(T[1])>.95?[1,0,0]:[0,1,0])),b2=V.cr(T,b1);
    let r=r0+(r1-r0)*q;if(q>.85)r*=Math.sqrt(Math.max(0,1-((q-.85)/.15)**2));
-   for(let j=0;j<=nj;j++){const a=j/nj*6.283,nn=V.add(V.mul(b1,Math.cos(a)),V.mul(b2,Math.sin(a)));P.push(...V.add(c,V.mul(nn,r)));N.push(...nn);UV.push(q,j/nj)}}
+   for(let j=0;j<=nj;j++){const a=j/nj*6.283,ca=Math.cos(a),sa=Math.sin(a);P.push(...V.add(c,V.add(V.mul(b1,ca*r),V.mul(b2,sa*r*fl))));N.push(...V.nr(V.add(V.mul(b1,ca),V.mul(b2,sa/fl))));UV.push(q,j/nj)}}
   for(let i=0;i<ni;i++)for(let j=0;j<nj;j++){const a=o0+i*(nj+1)+j,b=a+nj+1;I.push(a,b,a+1,b,b+1,a+1)}},
+ // ===== kura-kura (red-eared slider): cangkang oval pipih (tepi sisik tipis melebar), badan bawah kuning, kepala bermoncong runcing dengan garis paruh & bercak merah, kaki dayung pipih =====
+ buildRs(M,A,css,juvC,seed,jv){const V=this.V,st=A.st,{SA,SB,LIFT,RIM,pv,sc}=M.rsK,SH=.17*sc,up=[0,1,0],nz=noise(seed+3),nz2=noise(seed+4),nf=noise(seed+7),rr=rngSeed(seed+11),sm=q=>{q=clamp(q,0,1);return q*q*(3-2*q)};M.ell=[];
+  // tekstur cangkang (X ke arah kepala = −x dunia)
+  {const TW=512,c=document.createElement('canvas');c.width=c.height=TW;const x=c.getContext('2d'),im=x.createImageData(TW,TW);
+   for(let i=0;i<TW;i++)for(let j=0;j<TW;j++){let X=(i+.5)/TW*2-1,Y=(j+.5)/TW*2-1;const r=Math.hypot(X,Y);if(r>.995){X*=.995/r;Y*=.995/r}const cc=juvC(rsShell3(X,Y,A,nz,nz2,nf)),o=(j*TW+i)*4;im.data[o]=cc[0];im.data[o+1]=cc[1];im.data[o+2]=cc[2];im.data[o+3]=255}
+   x.putImageData(im,0,0);M.tsh=this.tex(c,false)}
+  // cangkang: kubah oval (tertinggi sedikit di depan tengah, lunas halus di punggung) → tepi sisik tipis melebar keluar → sisi bawah tepi
+  const FR=.04*sc,BR=.015*sc;   /* tepi depan cangkang lebih tinggi (bukaan leher), belakang sedikit */
+  const top=(X,Y)=>{const r=Math.hypot(X,Y);if(r>.86)return RIM+.03*sc*(1-(r-.86)/.14);const u=r/.86,pr=Math.pow(Math.max(0,1-Math.pow(u,2.2)),.85);return RIM+.03*sc+SH*pr*(1+.08*X)+.012*sc*Math.exp(-(Y/.14)*(Y/.14))*pr};   // sisik tepi melandai seperti sayap
+  M.shell=this.grid(72,80,(a,b)=>{const an=b*6.283,ca=Math.cos(an),sn=Math.sin(an);let r,y,tr2;
+   if(a<=.84){r=a/.84;y=top(r*ca,r*sn);tr2=r}else if(a<=.9){const k=(a-.84)/.06;r=1+.035*k;y=RIM-.014*sc*k*k;tr2=1}else{const k=(a-.9)/.1;r=1.035-.11*k;y=RIM-.016*sc;tr2=1}
+   const X=Math.min(tr2,.995)*ca,Y=Math.min(tr2,.995)*sn,ra=Math.min(1,r);y+=(FR*Math.max(0,ca)**2+BR*Math.max(0,-ca)**2)*ra*ra;return{p:[-r*ca*SA,y,r*sn*SB],uv:[(X+1)/2,(Y+1)/2]}},true);
+  // badan bawah: jembatan & plastron kuning (dasar rata di tanah, sisi naik ke bawah tepi cangkang)
+  /* plastron = lempeng datar terpisah di bawah (depan & belakang terpotong → bukaan leher/kaki depan & ekor/kaki belakang), dihubungkan ke cangkang atas oleh jembatan di kedua sisi */
+  const PT=.022*sc,pf=an=>{const c=Math.cos(an);return c>0?Math.min(.9,.72/c):Math.min(.9,.8/-c)},BW=.55,
+   mk=(ni,nj,f)=>{const P=[],UV=[],R=[],I=[];for(let i=0;i<=ni;i++)for(let j=0;j<=nj;j++){const o=f(i/ni,j/nj);P.push(...o.p);UV.push(...o.uv);R.push(o.ref)}
+    for(let i=0;i<ni;i++)for(let j=0;j<nj;j++){const a=i*(nj+1)+j,b=a+nj+1;I.push(a,b,a+1,b,b+1,a+1)}
+    const N=new Array(P.length).fill(0);for(let k=0;k<I.length;k+=3){const a=I[k]*3,b=I[k+1]*3,c=I[k+2]*3,pa=P.slice(a,a+3),fn=V.cr(V.sub(P.slice(b,b+3),pa),V.sub(P.slice(c,c+3),pa));for(const q of[a,b,c])for(let d=0;d<3;d++)N[q+d]+=fn[d]}
+    for(let k=0;k<P.length;k+=3){let n=V.nr(N.slice(k,k+3));if(V.dot(n,R[k/3])<0)n=V.mul(n,-1);N[k]=n[0];N[k+1]=n[1];N[k+2]=n[2]}return{P,N,UV,I}},
+   parts=[mk(30,72,(a,b)=>{const an=b*6.283,c=Math.cos(an),sn=Math.sin(an),f=pf(an);let r,y,ref;
+     if(a<.45){r=a/.45;y=LIFT+PT;ref=[0,1,0]}else if(a<.55){r=1;y=LIFT+PT*(1-(a-.45)/.1);ref=[-c,0,sn]}else{r=(1-a)/.45;y=LIFT;ref=[0,-1,0]}
+     return{p:[-c*r*f*SA,y,sn*r*f*SB],uv:[(-c*r*f+1)/2,(sn*r*f+1)/2],ref}})];
+  for(const e of[-1,1])parts.push(mk(10,24,(a,b)=>{const an=e*Math.PI/2+(b-.5)*2*BW,c=Math.cos(an),sn=Math.sin(an),f=pf(an),w=1-Math.pow(Math.abs(b-.5)*2,3),r=f+(.97-f)*a+.035*Math.sin(Math.PI*a)*w,y=LIFT+PT*.5+(RIM-.016*sc-LIFT-PT*.5)*a;
+    return{p:[-c*r*SA,y,sn*r*SB],uv:[(-c*.93+1)/2,(sn*.93+1)/2],ref:[-c,0,sn]}}));   /* jembatan */
+  {const P=[],N=[],UV=[],I=[];for(const q of parts){const o=P.length/3;P.push(...q.P);N.push(...q.N);UV.push(...q.UV);I.push(...q.I.map(i=>i+o))}M.plast=this.mesh(P,N,UV,new Array(P.length/3).fill(0),I)}
+  /* badan lunak di dalam: kulit gelap yang terlihat di bukaan depan & belakang (pangkal leher & kaki masuk ke sini) */
+  {const cy=LIFT+PT+(RIM-LIFT)*.45,ey=(RIM-LIFT)*.6+.02*sc;M.rsBody=this.grid(28,40,(a,b)=>{const th=a*Math.PI,ph=b*6.283;return{p:[-Math.cos(ph)*Math.sin(th)*SA*.9,cy+Math.cos(th)*ey,Math.sin(ph)*Math.sin(th)*SB*.84],uv:[b,a]}},true);
+   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle=css(A.skin.map(v=>v*.6));x.fillRect(0,0,64,64);x.fillStyle='rgba(0,0,0,.25)';const r=rngSeed(seed+41);for(let k=0;k<120;k++)x.fillRect(r()*64,r()*64,2,1);M.tbd=this.tex(c,false)}   /* kulit polos gelap (dalam bayangan) */
+  {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=css(A.plast);x.fillRect(0,0,128,128);x.strokeStyle=css(A.plast,.6);x.lineWidth=2;
+   for(const u of[.2,.36,.52,.68,.84]){x.beginPath();x.moveTo(u*128,0);x.lineTo(u*128,128);x.stroke()}x.beginPath();x.moveTo(0,64);x.lineTo(128,64);x.stroke();
+   if(A.line){x.fillStyle=css(A.seam,.6);const r=rngSeed(seed+33);x.globalAlpha=.75;for(let k=0;k<16;k++){const an=r()*6.283,rd=.55+r()*.4;x.beginPath();x.ellipse(64+Math.cos(an)*rd*60,64+Math.sin(an)*rd*60,4+r()*5,3+r()*3,an,0,6.283);x.fill()}x.globalAlpha=1}   // bercak hitam di jembatan & plastron
+   M.tpl=this.tex(c,false)}
+  // tekstur kulit (kaki & ekor): garis kuning memanjang
+  {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle=css(A.skin,.95);x.fillRect(0,0,64,64);
+   if(A.stripe){x.fillStyle=css(A.stripe);for(const y of[4,12,20,28,36,44,52,60])x.fillRect(0,y,64,1.6)}x.fillStyle='rgba(0,0,0,.12)';for(let i=0;i<64;i+=5)for(let j=0;j<64;j+=5)x.fillRect(i+(j%10?2:0),j,1,1);M.tl=this.tex(c,false)}   // garis tipis rapat + sisik halus
+  // kaki dayung: lengan pipih keluar dari bawah tepi, telapak lebar pipih menapak; depan 5 cakar panjang, belakang selaput lebar 4 cakar
+  const G={P:[],N:[],UV:[],I:[]},tube=(pts,r0,r1,nj,fl)=>this.tubeInto(G,pts,r0,r1,nj,fl),k=sc;
+  // kaki penopang: keluar dari bawah tepi cangkang, siku/lutut ke samping, turun ke tanah; telapak pipih menapak, cakar gelap
+  for(const front of[1,0])for(const e of[-1,1]){const j=(rr()-.5)*.15,fw=[front?-1:1,0,0],sd=[0,0,e];
+   let sh,el,wr;if(front){sh=[-.6*SA,LIFT+.05*k,e*SB*.6];el=V.add(V.add(sh,V.mul(sd,.11*k)),V.mul(fw,.04*k+j*.05));el[1]=LIFT+.035*k;wr=V.add(V.add(el,V.mul(sd,.025*k)),V.mul(fw,.04*k));wr[1]=.028*k;tube([sh,el,wr],.06*k,.045*k,12,.8)}
+   else{/* kaki belakang: paha keluar mendatar dari bukaan belakang (di bawah tepi cangkang), lutut di luar pojok belakang, betis turun ke tanah, telapak besar menghadap ke belakang */
+    sh=[.58*SA,LIFT+.015*k,e*SB*.55];el=[.76*SA+j*.03*k,LIFT+.012*k,e*SB*.9];wr=V.add(V.add(el,V.mul(fw,.03*k)),V.mul(sd,.012*k));wr[1]=.026*k;
+    tube([sh,[.68*SA,LIFT+.018*k,e*SB*.76],el,V.add(V.mul(el,.4),V.mul(wr,.6)),wr],.058*k,.042*k,12,.85)}
+   const D=V.nr(V.add(V.mul(fw,front?.8:.85),V.mul(sd,front?.55:.45))),S=V.nr(V.cr(D,up)),FL=(front?.055:.075)*k,ft=V.add(wr,V.mul(D,FL));ft[1]=.014*k;
+   tube([wr,V.add(V.mul(wr,.5),V.mul(ft,.5)),ft],(front?.048:.05)*k,(front?.04:.058)*k,12,.3);        // telapak pipih
+   const nc=front?5:4;for(let i=0;i<nc;i++){const o=(i/(nc-1)-.5)*(front?.95:1.1),dd=V.nr(V.add(V.mul(D,Math.cos(o)),V.mul(S,Math.sin(o)))),b0=V.add(V.add(wr,V.mul(D,FL*.6)),V.mul(dd,(front?.03:.04)*k));b0[1]=.014*k;
+    const tp=V.add(b0,V.mul(dd,(front?.045:.025)*k));tp[1]=.004*k;tube([b0,V.add(V.mul(b0,.5),V.add(V.mul(tp,.5),[0,.004*k,0])),tp],.008*k,.002*k,6)}   // cakar
+   M.ell.push({c:V.add(wr,V.mul(D,FL*.5)),f:D,a:FL*.8,b:FL*.6})}
+  // ekor pendek: dari bawah tepi belakang turun ke tanah
+  tube([[SA*.84,LIFT+.035*k,0],[SA*1.02,LIFT*.75,.01*k],[SA*1.1,LIFT*.35,.025*k]],.032*k,.006*k,10,.85);   /* ekor pendek gemuk, ujung menunjuk ke bawah */
+  M.legs=this.mesh(G.P,G.N,G.UV,new Array(G.P.length/3).fill(0),G.I);
+  // kepala: s = 0 belakang tengkorak (leher) → 1 ujung moncong; pelipis lebar, puncak kepala rata, moncong meruncing dengan rahang atas sedikit menonjol
+  const pB=M.C(0),ang=M.rsT,dH=V.nr([-Math.cos(ang),.24,Math.sin(ang)]),sH=V.nr(V.cr(dH,up)),uH=V.nr(V.cr(sH,dH)),HL=.2*sc,R=.082*sc,
+   tip=(s,a,p)=>s>a?Math.pow(Math.max(0,1-Math.pow((s-a)/(1-a),p)),1/p):1,
+   hw=s=>R*(.78+.16*sm(s/.28)-.58*sm((s-.32)/.62))*tip(s,.84,1.7),ht=s=>R*(.8+.08*sm(s/.3)-.5*sm((s-.36)/.6))*tip(s,.9,2),hd=s=>R*(.86-.3*sm((s-.4)/.6))*tip(s,.84,2),
+   hp=(s,lat,y)=>V.add(V.add(V.add(pB,V.mul(dH,s*HL)),V.mul(sH,lat)),V.mul(uH,y)),inH=(q,x,y)=>Math.pow(Math.abs(x)/Math.max(1e-6,hw(q)),2.4)+Math.pow(Math.abs(y)/Math.max(1e-6,y>0?ht(q):hd(q)),y>0?2.8:2.2)<1;
+  M.ahead=this.grid(60,48,(s,b)=>{const q=b*2*Math.PI-Math.PI,cs=Math.cos(q),sn=Math.sin(q),pw=(v,n)=>Math.sign(v)*Math.pow(Math.abs(v),2/n),x=hw(s)*pw(sn,2.4),y=cs>0?ht(s)*pw(cs,2.8):hd(s)*pw(cs,2.2);
+   const cm=-.3+.16*sm((.66-s)/.3),lm=1-Math.abs(cs-cm)/.03,m=s>.5&&s<.995&&lm>0?-.5*Math.min(1,lm*2):0;return{p:hp(s,x,y),uv:[s,b],m}},true);   // garis mulut (paruh)
+  // tekstur kepala: garis kuning di tengah atas, di atas mata, di sisi bawah mata & dagu; bercak merah lebar di belakang mata
+  {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=css(A.skin);x.fillRect(0,0,256,256);
+   if(A.stripe){x.strokeStyle=css(A.stripe);x.lineCap='round';
+    const line=(v0,v1,u0,u1,w)=>{x.lineWidth=w;x.beginPath();x.moveTo(u0*256,v0*256);x.quadraticCurveTo((u0+u1)/2*256,(v0+v1)/2*256+(v1-v0)*30,u1*256,v1*256);x.stroke()};
+    line(.5,.5,0,.98,2.5);for(const e of[-1,1]){line(.5+e*.1,.5+e*.05,0,.92,2);line(.5+e*.17,.5+e*.1,0,.8,2);line(.5+e*.34,.5+e*.27,0,.95,3);line(.5+e*.39,.5+e*.37,0,.9,2);line(.5+e*.44,.5+e*.43,0,.88,2);line(.5+e*.48,.5+e*.48,0,.85,2)}}
+   x.fillStyle=css(A.ear);for(const e of[-1,1]){x.beginPath();x.ellipse(.3*256,(.5+e*.22)*256,.26*256,.03*256,e*.08,0,6.283);x.fill()}   // garis merah memanjang di belakang mata
+   x.fillStyle='rgba(20,14,8,.55)';for(const e of[-1,1]){x.beginPath();x.ellipse(.985*256,(.5+e*.05)*256,2,1.6,0,0,6.283);x.fill()}   // lubang hidung
+   M.tah=this.tex(c,false);M.hb=juvC(A.plast).map(v=>v/255)}
+  // mata besar di atas-samping kepala: iris kekuningan dengan garis gelap mendatar melewati pupil, cincin garis kulit
+  const es=.62,er=R*.3*(1+.3*jv);
+  for(const e of[-1,1]){const y=ht(es)*.48;let xx=0;while(xx<R*3&&inH(es,xx,y))xx+=R*.005;const pos=hp(es,e*xx,y),pl=V.nr(V.add(V.add(V.mul(sH,e*.78),V.mul(uH,.42)),V.mul(dH,.3)));
+   M[e<0?'eyeL':'eyeR']=this.eyeMesh(V.add(pos,V.mul(pl,-er*.55)),pl,er,true)}
+  {const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,css(A.iris,1.3));g.addColorStop(1,css(A.iris,.8));x.fillStyle=g;x.fillRect(0,0,128,128);
+   x.fillStyle=css(A.pupil);x.fillRect(0,58,128,12);x.beginPath();x.arc(64,64,24,0,6.283);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(52,50,7,0,6.283);x.fill();
+   if(st.eyeRing&&A.stripe){x.strokeStyle=css(A.skin,.6);x.lineWidth=8;x.beginPath();x.arc(64,64,62,0,6.283);x.stroke()}M.te=this.tex(c,false);M.eyeUV=true;M.eyeS=1.2}
+  M.ell.unshift({c:[0,LIFT+.03*sc,0],f:[1,0,0],a:SA*1.02,b:SB*1.05});
+  Object.assign(M,{org:hp(.96,0,0),dir:dH,side:sH,A1:0,hh:0,hl:R,hw:R,hB:pB,ang0:ang})},
  // ===== axolotl: kepala lebar & pipih dengan "senyum", 3 tangkai insang berbulu tiap sisi (bergoyang), 4 kaki kecil + jari, sirip ekor tipis tembus pandang =====
  buildAxo(M,A,R0,css,juvC,seed,jv){const V=this.V,rad=M.rad,st=A.st,up=[0,1,0];
   const fr=t=>{const C=M.C,c=C(t),d=V.nr((v=>[v[0],0,v[2]])(V.sub(C(Math.min(1,t+.01)),C(Math.max(0,t-.01)))));return{c,d,s:V.nr(V.cr(d,up))}};
@@ -3375,13 +3494,20 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
  draw(now){const gl=this.gl,L=this.L,M=this.M,C=this.cam,cv=this.cv,V=this.V,T=now/1000,live=FX.full();
   const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
   const dt=M.lt?clamp(T-M.lt,0,.1):0;M.lt=T;
-  // merayap: tiap 12 detik ular merayap ±4 detik (kecepatan naik lalu turun halus), lalu diam lagi
-  if(live&&M.mkC){const c=T%12,e=c<4?Math.sin(c/4*Math.PI):0;if(e>.001){M.ph+=dt*e*2.6;M.C=M.mkC(M.ph);this.bodyGeo(M);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bP);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[1][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bN)}}
+  // merayap: tiap 12 detik ular merayap ±4 detik (pose C & melingkar ±6 detik: membuka jadi gelombang S lalu kembali), kecepatan naik lalu turun halus, lalu diam lagi
+  if(live&&M.mkC){const D=M.crawlD||4,c=T%12,e=c<D?Math.sin(c/D*Math.PI):0,up=()=>{this.bodyGeo(M);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bP);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[1][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bN)};
+   if(e>.001){M.ph+=dt*e*2.6;const k=clamp(e*1.8,0,1);M.C=M.mkC(M.ph,k*k*(3-2*k));M.crawling=1;up()}else if(M.crawling){M.crawling=0;M.C=M.mkC(M.ph,0);up()}}   /* pose C & melingkar: kembali tepat ke posenya setelah merayap */
   let hm=this.I4,br=0,ext=0,eL=this.I4,eR=this.I4;
   if(M.head){// ular: kepala mengikuti badan (geser + putar dari posisi awal), lalu menoleh pelan di leher
    const hf=this.headFrame(M),an=Math.atan2(M.dir[2]*hf.dir[0]-M.dir[0]*hf.dir[2],M.dir[0]*hf.dir[0]+M.dir[2]*hf.dir[2]),Hm=this.rotM(M.org,an,0,[1,0,0]);Hm[12]+=hf.org[0]-M.org[0];Hm[13]+=hf.org[1]-M.org[1];Hm[14]+=hf.org[2]-M.org[2];hm=eL=eR=Hm;
    if(live){const lk=this.rotM(hf.pv,.13*Math.sin(T*.45)+.05*Math.sin(T*1.13),.05*Math.sin(T*.7),hf.side);hm=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=lk[k*4+j]*Hm[i*4+k];hm[i*4+j]=s}eL=eR=hm;
     const c=T%4.6;ext=c<.14?c/.14:c<.9?1:c<1.04?1-(c-.9)/.14:0;this.shadowGeo(M,hm)}}
+  else if(M.neck&&live){// kura-kura: kepala menoleh pelan & sedikit maju-mundur; leher, kepala, mata ikut
+   const ang=M.ang0+.22*Math.sin(T*.37)+.06*Math.sin(T*1.1),ex=1+.12*Math.sin(T*.53),K=M.rsK;M.C=M.neck(ang,ex);this.bodyGeo(M);
+   gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bP);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[1][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bN);
+   const Hm=this.rotM(K.pv,ang-M.ang0,0,[1,0,0]),nb=M.C(0),hb=[0,1,2].map(i=>Hm[i]*M.hB[0]+Hm[4+i]*M.hB[1]+Hm[8+i]*M.hB[2]+Hm[12+i]);Hm[12]+=nb[0]-hb[0];Hm[13]+=nb[1]-hb[1];Hm[14]+=nb[2]-hb[2];
+   const b=T%6.1,k=b<.2?1-.9*Math.sin(b/.2*Math.PI):1;M.hmat=Hm;eL=eR=Hm;if(k<1){const sq=m=>{const q=m.q2,c=m.c,S=[0,1,2].map(i=>[0,1,2].map(j=>(i===j?1:0)+(k-1)*q[i]*q[j]));return[S[0][0],S[1][0],S[2][0],0,S[0][1],S[1][1],S[2][1],0,S[0][2],S[1][2],S[2][2],0,...[0,1,2].map(i=>c[i]-(S[i][0]*c[0]+S[i][1]*c[1]+S[i][2]*c[2])),1]},mul=(a,b)=>{const o=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o};eL=mul(Hm,sq(M.eyeL));eR=mul(Hm,sq(M.eyeR))}
+   this.shadowGeo(M,this.I4)}
   else if(live&&M.sway){// axolotl: ekor bergoyang pelan; sirip & bayangan ikut
    M.C=M.sway(T);this.bodyGeo(M);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bP);gl.bindBuffer(gl.ARRAY_BUFFER,M.body.b[1][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,M.bN);
    M.finGeo();gl.bindBuffer(gl.ARRAY_BUFFER,M.fin.b[0][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Array(M.finP));gl.bindBuffer(gl.ARRAY_BUFFER,M.fin.b[1][0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Array(M.finN));this.shadowGeo(M,this.I4)}
@@ -3406,7 +3532,8 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
    for(const m of[M.shR,M.shH]){for(const[bf,l,sz]of m.b){gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,sz,gl.FLOAT,false,0,0)}gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
    gl.depthMask(true);gl.disable(gl.BLEND);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);gl.useProgram(this.P1);gl.uniformMatrix4fv(L.uMVP,false,mvp);gl.uniform3fv(L.uL,[-.45,1,-.35]);gl.uniform3fv(L.uE,e)}
   dr(M.body,M.tb,M.bsp[0],M.bsp[1],.35,0,0,br,M.scl);if(M.head)dr(M.head,M.th,.3,30,.3,M.hb,hm);if(M.legs)dr(M.legs,M.tl,.25,24,.3);const es=M.eyeS||(M.eyeUV?.7:1.2);dr(M.eyeL,M.te,es,90,0,0,eL);dr(M.eyeR,M.te,es,90,0,0,eR);
-  if(M.ahead)dr(M.ahead,M.tah,M.bsp[0],M.bsp[1],.35,M.hb,0,0,M.hsc);
+  if(M.shell){dr(M.rsBody,M.tbd,.1,16,.2);dr(M.shell,M.tsh,.18,30,.2);dr(M.plast,M.tpl,.15,20,.1)}
+  if(M.ahead)dr(M.ahead,M.tah,M.bsp[0],M.bsp[1],.35,M.hb,M.hmat,0,M.hsc);
   if(M.lids)M.lids.forEach(l=>dr(l,M.tlid,.25,26,.2));if(M.ears)M.ears.forEach(m=>dr(m,M.tear,.1,10,0));
   if(M.gill)M.gill.forEach((g,i)=>dr(g,M.tgl,.25,20,.5,0,live?this.rotM(g.pv,.05*Math.sin(T*1.9+i),(i?1:-1)*.12*Math.sin(T*2.3+i*.7),g.ax):0));
   if(M.fin){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);dr(M.fin,M.tf,.4,40,.6,0,0,0,0,.62);gl.depthMask(true);gl.disable(gl.BLEND)}
@@ -3418,7 +3545,7 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
  mount(im,s){if(!this.can())return false;const k=s.id+'|'+s.g+'|'+s.seed+'|'+juvOf(s)+'|'+(Core.lbVisibleLabels(s)||[]).join(',');
   const wrap=document.createElement('span');wrap.className='b3w';wrap.appendChild(this.cv);const hint=document.createElement('span');hint.className='b3h';hint.textContent=t('b3_hint');wrap.appendChild(hint);
   im.after(wrap);requestAnimationFrame(()=>setTimeout(()=>{if(!wrap.isConnected)return;
-   if(this.key!==k||!this.M){try{this.build(s)}catch(e){console.error(e);wrap.remove();return}this.key=k;this.cam={y:0,p:1.05,d:this.M.d0,d0:this.M.d0,user:false}}
+   if(this.key!==k||!this.M){try{this.build(s)}catch(e){console.error(e);wrap.remove();return}this.key=k;const c0=this.M.cam0||{y:0,p:1.05};this.cam={y:c0.y,p:c0.p,d:this.M.d0,d0:this.M.d0,user:false}}
    im.style.display='none';wrap.classList.add('on');this.dirty=true;this.loop();setTimeout(()=>hint.classList.add('off'),3200)},30));return true}};
 function modal(h,lock){for(const id of ['recap','fxban']){const o=document.getElementById(id);if(o)o.classList.remove('show')}MODAL_LOCK=!!lock;const m=$('modal');m.innerHTML=`<div class="mbox">${h}</div>`;m.classList.remove('hidden')}
 function closeModal(force){if(MODAL_LOCK&&!force)return;MODAL_LOCK=false;$('modal').classList.add('hidden');$('modal').innerHTML=''}
@@ -3432,7 +3559,7 @@ function pedTree(s){const pp=pedParents(s),ps=pp.s||{},pd=pp.d||{};
  ${pedBox(pp.s,'p1s')}${pedBox(pp.d,'p1d')}${pedBox(ps.s,'p2a')}${pedBox(ps.d,'p2b')}${pedBox(pd.s,'p2c')}${pedBox(pd.d,'p2d')}</div>
  <p class="kbd" style="margin-top:-6px">${t('ped_note')}</p>
  ${inbOf(s)>0?`<div class="inbwarn" id="inbself">🧬 <b>${t('inb_self_h',{f:pct(inbOf(s))})}</b><div>${t(s.sex==='F'?'inb_self_f':'inb_self_m',{g:pct(inbOf(s)/2),o:pct(inbOf(s))})}</div></div>`:`<p class="kbd" id="inbself">🧬 ${t('inb_none')}</p>`}`}
-function openSnake(id){const s=byId(id);if(!s)return;const b3=['ball','cs','leo','axo'].includes(spOfG(s.g))&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
+function openSnake(id){const s=byId(id);if(!s)return;const b3=['ball','cs','leo','axo','rs'].includes(spOfG(s.g))&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
  im.style.background=`url(${terrBg(spOfG(s.g),s.seed,Math.round(640*TH_Q.b),Math.round(296*TH_Q.b))}) center/cover`;
  // v69 (web): ball python, corn snake, leopard gecko & axolotl tampil 3D (bisa diputar); tombol 2D/3D, pilihan diingat
  const tg=im.parentNode.querySelector('.b3tog');if(tg)tg.addEventListener('click',e=>{const b=e.target.closest('button[data-b3]');if(!b)return;B3.set(b.dataset.b3==='1');openSnake(id)});
