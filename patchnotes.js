@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.996,d:'2026-12-06',label:'v69 (web)',
+  id:['<b>Leopard gecko 3D lebih rapi</b>: kepala segitiga yang bercorak sampai moncong, mata lebih besar dengan <b>kelopak</b> seperti aslinya (atas & bawah menutup saat berkedip), lubang telinga, kaki lebih besar, tonjolan kecil di punggung, dan ekor gemuk yang pipih. Gecko kini <b>menjilat matanya</b> dengan lidah pipih merah muda, kiri dan kanan bergantian.','Mata axolotl 3D sedikit dinaikkan.'],
+  en:['<b>Better 3D leopard geckos</b>: a triangular head patterned all the way to the snout, bigger eyes with real-looking <b>eyelids</b> (upper and lower close when blinking), ear openings, bigger legs, small bumps on the back, and a fat but flat tail. Geckos now <b>lick their eyes</b> with a flat pink tongue, left and right in turn.','3D axolotl eyes sit a little higher.']},
  {v:69.995,d:'2026-12-06',label:'v69 (web)',
   id:['<b>Axolotl 3D</b> di detail hewan: kepala lebar dan pipih dengan senyum khasnya, mata kecil di muka depan, insang berbulu yang bergoyang, 4 kaki kecil berjari, dan sirip ekor tipis tembus pandang. Coraknya sama dengan kartu (bintik, kilau, Piebald, GFP, dll.). Dengan Animasi Penuh, insang dan ekor bergerak pelan. Tombol <b>2D | 3D</b> juga ada di axolotl.'],
   en:['<b>3D axolotls</b> in animal details: a wide, flat head with its signature smile, small eyes on the front of the face, feathery gills that sway, four little legs with toes, and a thin see-through tail fin. The pattern matches the card (spots, shimmer, Piebald, GFP and more). With Full animations, the gills and tail move gently. The <b>2D | 3D</b> switch works for axolotls too.']},

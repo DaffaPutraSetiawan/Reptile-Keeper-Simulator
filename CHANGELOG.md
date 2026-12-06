@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-06) · leopard gecko 3D diperbaiki
+- Kepala gecko = mesh sendiri (badan mulai `ta` .17): segitiga dari atas, dahi naik, bawah rata, moncong agak runcing (`tipF` pangkat 2,6); UV keliling seperti badan dan tekstur dari rumus warna badan (`M.colF`) → bintik sampai moncong; bintil shader di kepala memudar di ujung moncong (`hsc` < −1).
+- Mata `es` .62, `er` .2·R0. Kelopak: dua kubah (atas/bawah) di luar bola mata, bukaan almond, tepi tebal krem pucat, bagian luar menurun ke kulit; kedip = kelopak menutup (mesh dinamis `lid.gen(k)`), bukan bola mata dipipihkan. Lubang telinga.
+- Kaki lebih besar (k 1,65/1,85·R0), lengan & jari ramping; lutut belakang ke belakang, telapak ke depan-samping. Tonjolan (tubercle) shader lebih kecil & rapat. Ekor pipih (`ry` .56).
+- Jilat mata: lidah pipih lebar (`ribbon`, penampang elips gepeng, ujung membulat) mengikuti jalur Catmull-Rom (`crS`) dari mulut ke satu mata, sisi bergantian tiap ±7,5 detik; mata yang dijilat menutup. `M.pushOut` menjaga lidah di luar kepala dan merebahkannya mengikuti kulit.
+- Axolotl: `B3.axoEye` y .21 (mata sedikit lebih tinggi).
+
 ## v69 (web) (2026-12-06) · axolotl 3D
 - `buildAxo`: badan = tabung mulai di leher (`ta` .16), jalur & pose sama dengan `drawAxo`, warna dari `axoLook` (bintik bulat lembut & kilau iridofor di tekstur, Piebald/Dirty Leucistic, perut). Kepala = mesh sendiri (superellips: atas membulat, bawah rata; moncong U dari atas), tekstur tampak atas, garis senyum lewat atribut `aM`, lubang hidung; mata kecil di muka depan (titik permukaan dicari dengan berjalan dari dalam kepala; `B3.axoEye`).
 - Insang: 3 tangkai per sisi + filamen (helper `tubeInto`, juga dipakai kaki gecko), satu mesh per sisi, bergoyang lewat `uMod`. Kaki: depan 4 jari, belakang 5 jari dengan lutut ke belakang dan telapak menghadap ke depan.
