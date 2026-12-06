@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-06) · axolotl 3D
+- `buildAxo`: badan = tabung mulai di leher (`ta` .16), jalur & pose sama dengan `drawAxo`, warna dari `axoLook` (bintik bulat lembut & kilau iridofor di tekstur, Piebald/Dirty Leucistic, perut). Kepala = mesh sendiri (superellips: atas membulat, bawah rata; moncong U dari atas), tekstur tampak atas, garis senyum lewat atribut `aM`, lubang hidung; mata kecil di muka depan (titik permukaan dicari dengan berjalan dari dalam kepala; `B3.axoEye`).
+- Insang: 3 tangkai per sisi + filamen (helper `tubeInto`, juga dipakai kaki gecko), satu mesh per sisi, bergoyang lewat `uMod`. Kaki: depan 4 jari, belakang 5 jari dengan lutut ke belakang dan telapak menghadap ke depan.
+- Sirip punggung & bawah ekor: pita tegak dinamis, digambar tembus pandang (`uAl`, blend, normal dua sisi). Ekor meliuk pelan terus (`M.sway`) saat animasi penuh; badan, sirip & bayangan diperbarui.
+- Latar & warna kosong per spesies (`M.bgc`, vignette biru). `bodyGeo` mendukung `M.fb` (perut dipipihkan) untuk dipakai nanti.
+
 ## v69 (web) (2026-12-06) · leopard gecko 3D
 - `B3.build` kini 3 spesies. Gecko: jalur & pose sama dengan `drawGecko` (lurus / C / ekor melingkar), jari-jari `leoRad` (moncong lebar membulat), penampang pipih `ry(t)`, pusat penampang moncong ditahan (`M.yc`) supaya tidak turun ke tanah, badan sedikit terangkat oleh kaki; tekstur `leoColor(..., flat)` + perut; garis mulut, lubang hidung & telinga dilukis di tekstur; ujung moncong polos dan sisik memudar di sana (tekstur menguncup).
 - `buildLeo`: 4 kaki (tabung Catmull-Rom bahu → siku terangkat → pergelangan → telapak) + 5 jari, tekstur kaki berbintik; mata `eyeMesh(..., uv2d)` dengan iris berbintik, pupil celah (Eclipse hitam penuh, Marble kilau); lidah merah muda pendek tidak bercabang (`M.tk`).

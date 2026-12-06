@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.995,d:'2026-12-06',label:'v69 (web)',
+  id:['<b>Axolotl 3D</b> di detail hewan: kepala lebar dan pipih dengan senyum khasnya, mata kecil di muka depan, insang berbulu yang bergoyang, 4 kaki kecil berjari, dan sirip ekor tipis tembus pandang. Coraknya sama dengan kartu (bintik, kilau, Piebald, GFP, dll.). Dengan Animasi Penuh, insang dan ekor bergerak pelan. Tombol <b>2D | 3D</b> juga ada di axolotl.'],
+  en:['<b>3D axolotls</b> in animal details: a wide, flat head with its signature smile, small eyes on the front of the face, feathery gills that sway, four little legs with toes, and a thin see-through tail fin. The pattern matches the card (spots, shimmer, Piebald, GFP and more). With Full animations, the gills and tail move gently. The <b>2D | 3D</b> switch works for axolotls too.']},
  {v:69.994,d:'2026-12-06',label:'v69 (web)',
   id:['<b>Leopard gecko 3D</b> di detail hewan: 4 kaki dengan jari, mata besar berpupil celah, kulit berbintil, dan coraknya sama dengan kartu (termasuk Jungle, Stripe, Enigma, Eclipse, dll.). Dengan Animasi Penuh, gecko berkedip dan sesekali menjilat. Tombol <b>2D | 3D</b> juga ada di gecko.'],
   en:['<b>3D leopard geckos</b> in animal details: four legs with toes, big eyes with slit pupils, bumpy skin, and the same pattern as the card (Jungle, Stripe, Enigma, Eclipse and more). With Full animations, geckos blink and lick now and then. The <b>2D | 3D</b> switch works for geckos too.']},
