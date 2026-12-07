@@ -1532,9 +1532,17 @@ function appearance(tr,lb){
 // v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru. Morph Dex, halaman depan & login selalu pose 0 (p0).
 const poseOf=(seed,n)=>Math.floor(rngSeed(seed+77)()*n),poseSide=seed=>rngSeed(seed+78)()<.5?-1:1;
 // ular: 0 gelombang S · 1 lengkung C · 2 melingkar (kepala di luar, ekor di tengah)
-function snakePath(seed,W,H,mx,amp,base,p0){const P=p0?0:poseOf(seed,3),sd=poseSide(seed);
- if(P===1)return t=>[mx+t*(W-2*mx),H*.5+sd*amp*1.25*(Math.sin(t*Math.PI)-.55)];
- if(P===2)return t=>{const r=H*.37*(1-.66*t),th=Math.PI+sd*t*6.2832*1.1;return[W*.5+r*1.6*Math.cos(th),H*.52+r*.84*Math.sin(th)]};
+function snakePath(seed,W,H,mx,amp,base,p0,R0){const P=p0?0:poseOf(seed,3),sd=poseSide(seed);R0=R0||H*.1;
+ if(P===1){/* v69 (web): lengkung C = busur lingkaran sungguhan (sebelumnya hampir lurus) */const L=W-2*mx,TH=2.3,R=L/TH,cy=H*.5-sd*R*(1+Math.cos(TH/2))/2;return t=>{const a=-TH/2+t*TH;return[W*.5+R*Math.sin(a),cy+sd*R*Math.cos(a)]}}
+ if(P===2){/* v69 (web): gulungan bulat & rapat (spiral Archimedes, jarak lilitan = tebal badan; panjang sama dengan pose S),
+    ekor di tengah, leher menyeberang di atas gulungan sehingga kepala bersandar di atasnya */
+  let L=0;{let q=base(0);for(let i=1;i<=400;i++){const p=base(i/400);L+=Math.hypot(p[0]-q[0],p[1]-q[1]);q=p}}
+  const qn=.16,spc=R0*1.8,XS=1.22,k=spc/6.2832,rI=R0*.35,Lc=L*(1-qn)*.98,TH=(-rI+Math.sqrt(rI*rI+2*k*Lc))/k,ph0=seed%7*.9,cx=W*.5,cy=H*.5;
+  const sp=th=>{const r=rI+k*th,a=ph0+sd*th;return[cx+r*XS*Math.cos(a),cy+r*Math.sin(a)]};   /* sedikit melebar (XS) supaya mengisi gambar yang lebar */
+  const thOf=u=>{const l=u*Lc;return(-rI+Math.sqrt(rI*rI+2*k*l))/k};   /* panjang busur → sudut, supaya pola badan tidak meregang */
+  const Q0=sp(TH),Q1=sp(TH-.01),T0=[(Q0[0]-Q1[0])/Math.hypot(Q0[0]-Q1[0],Q0[1]-Q1[1]),(Q0[1]-Q1[1])/Math.hypot(Q0[0]-Q1[0],Q0[1]-Q1[1])],rO=rI+k*TH;
+  const N0=[cx-Q0[0],cy-Q0[1]],nl=Math.hypot(N0[0],N0[1])||1,C1=[Q0[0]+T0[0]*rO*.55,Q0[1]+T0[1]*rO*.55],E=[Q0[0]+T0[0]*rO*.85+N0[0]/nl*rO*.55,Q0[1]+T0[1]*rO*.85+N0[1]/nl*rO*.55];   /* kepala bersandar di atas gulungan, menghadap ke samping */
+  return t=>{if(t<qn){const v=1-t/qn,a=(1-v)*(1-v),b=2*v*(1-v),c=v*v;return[Q0[0]*a+C1[0]*b+E[0]*c,Q0[1]*a+C1[1]*b+E[1]*c]}return sp(thOf(1-(t-qn)/(1-qn)))}}
  return base}
 // ===== Ball python (v69 web, gambar v2): pola "alien head", tepi pola halus, badan bulat (bayangan + kilau), sisik, kepala lebih detail =====
 // flat = untuk tekstur 3D: tanpa bayangan/kilau (cahaya dari WebGL), sisik keliling lebih rapat
@@ -1581,7 +1589,7 @@ function drawSnake(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=appearance(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9);
  const R0=H*.12,amp=H*.22,mx=W*.12,ph=rr()*6.283,fq=1.2+rr()*.35,bands=8.5+rr()*2;
- const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.5+.5*t)],o.p0);
+ const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.5+.5*t)],o.p0,R0);
  const rad=t=>t<.22?R0*(.6+.4*t/.22):t<.66?R0:R0*Math.max(.1,1-(t-.66)/.34*.92);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.035,rad(t)*1.05,0,6.283);x.fill()}
@@ -1707,7 +1715,10 @@ function drawGecko(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const R0=H*.17*st.size,mx=W*.08,ph=rr()*6.283,amp=H*.07;
  const P=o.p0?0:poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*5.2+ph)*(.3+.9*Math.max(0,t-.55))];
  const pos=P===1?t=>[mx+t*(W-2*mx),H*.5+sd0*amp*2.4*(Math.sin(t*Math.PI*1.1)-.45)]
-  :P===2?t=>{if(t<=.6)return base(t);const p0=base(.6),Rc=H*.24,an=(t-.6)/.4*(W-2*mx)*.4/Rc;return[p0[0]+Rc*Math.sin(an),p0[1]+sd0*Rc*(1-Math.cos(an))]}:base;
+  :P===2?(()=>{/* v69 (web): ekor melingkar dengan belokan yang makin lama makin kuat (sebelumnya langsung berbelok tajam) */
+   const p0=base(.6),p1=base(.602),th0=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]),n=100,seg=(W-2*mx)*.4/n,TP=[p0];let a=p0[0],b=p0[1];
+   for(let i=1;i<=n;i++){const q=(i-.5)/n,an=th0+sd0*2.7*Math.pow(q,1.7);a+=Math.cos(an)*seg;b+=Math.sin(an)*seg;TP.push([a,b])}
+   return t=>{if(t<=.6)return base(t);const f=(t-.6)/.4*n,i=Math.min(n-1,Math.floor(f)),u=f-i;return[TP[i][0]+(TP[i+1][0]-TP[i][0])*u,TP[i][1]+(TP[i+1][1]-TP[i][1])*u]}})():base;
  const sh=(c,f)=>`rgb(${c.map(v=>clamp(v*f,0,255)|0).join(',')})`;
  // bayangan
  x.fillStyle='rgba(0,0,0,.2)';for(let i=0;i<=160;i++){const t=i/160,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.035,leoRad(t)*R0,0,6.283);x.fill()}
@@ -1999,7 +2010,7 @@ function drawCorn(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=cornLook(tr,lb),n1=noise(seed+1),n2=noise(seed+2),rr=rngSeed(seed+9);
  const R0=H*.085,amp=H*.24,mx=W*.1,ph=rr()*6.283,fq=1.35+rr()*.3;
- const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)],o.p0);
+ const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)],o.p0,R0);
  const rad=t=>t<.18?R0*(.62+.38*t/.18):t<.7?R0:R0*Math.max(.08,1-(t-.7)/.3*.94);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.032,rad(t)*1.05,0,6.283);x.fill()}

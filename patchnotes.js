@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.999,d:'2026-12-07',label:'v69 (web)',
+  id:['Gambar 2D ular lebih rapi: pose <b>melengkung</b> kini benar-benar berbentuk C, dan pose <b>melingkar</b> jadi gulungan bulat yang rapat dengan kepala bersandar di atasnya.','Ekor leopard gecko yang melingkar kini berbelok lebih halus.'],
+  en:['Nicer 2D snake pictures: the <b>curved</b> pose is now a real C shape, and the <b>coiled</b> pose is a round, tight coil with the head resting on top.','Curled leopard gecko tails now bend more smoothly.']},
  {v:69.998,d:'2026-12-07',label:'v69 (web)',
   id:['<b>Suara lingkungan per spesies</b>: saat detail hewan dibuka, suara latar pelan-pelan berganti ke habitatnya: hutan hujan dengan katak (ball python), hutan pinus dengan kicau burung (corn snake), gurun malam dengan jangkrik (leopard gecko), akuarium bergelembung (axolotl), dan air mengalir di tangki (kura-kura brazil). Saat ditutup, kembali ke suara biasa. Ikut pengaturan <b>Suara lingkungan</b>.'],
   en:['<b>Ambience for each species</b>: opening an animal’s details slowly fades the background sound into its habitat: rainforest with frogs (ball python), pine woods with distant birds (corn snake), desert night with crickets (leopard gecko), a bubbling aquarium (axolotl) and running water in the tank (red-eared slider). Closing it brings back the usual ambience. Follows the <b>Ambience</b> setting.']},

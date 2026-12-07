@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-07) · pose 2D ular & ekor gecko
+- `snakePath` (ball python & corn snake 2D): pose 1 = busur lingkaran sungguhan (2,3 rad; sebelumnya sinus yang hampir lurus). Pose 2 = spiral Archimedes bulat & rapat (jarak lilitan 1,8·R0, sedikit melebar ×1,22), panjang busur sama dengan pose S (±1,5 lilitan), ekor di tengah, leher (16% badan) melintang di atas gulungan sehingga kepala bersandar di atasnya. `R0` kini dikirim ke `snakePath`.
+- Gecko 2D pose 2: ekor melingkar dengan kelengkungan yang naik bertahap (sudut arah diintegrasikan, 2,7 rad) — sebelumnya langsung busur tajam. Pose lain tidak berubah. 3D tidak berubah.
+
 ## v69 (web) (2026-12-07) · suara lingkungan per spesies
 - `Snd.ambBed(kind,c,dst)`: suara lingkungan dibangun per "bed" (derau berfilter + bunyi pendek acak terjadwal, `B.tick`), bisa dipakai `OfflineAudioContext`. Jenis: `def` (bawaan, sama seperti sebelumnya), `ball` hutan hujan + katak, `cs` hutan pinus + burung, `leo` gurun malam + jangkrik, `axo` akuarium + gelembung, `rs` air mengalir + percikan. Kerasnya disamakan (RMS ±0,014–0,018).
 - `Snd.ambSet(kind)`: dipanggil `openSnake` (spesies) dan `modal()`/`closeModal()` (null); ditunda 250 ms supaya buka-ulang detail tidak memicu pergantian; pergantian crossfade ±1,5 dtk (`ambSwap`). Tetap lewat `this.ag` → ikut tombol & volume Suara lingkungan.
