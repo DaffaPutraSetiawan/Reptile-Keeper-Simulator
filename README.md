@@ -89,6 +89,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 - **Masukan (laporan bug & saran)**: pemain melaporkan bug (judul, deskripsi, kategori, 1–3 screenshot wajib) atau mengirim saran (gambar opsional). Semua pemain bisa membaca & berkomentar, dan mendukung saran dengan 👍 (sekali per saran, tidak bisa untuk saran sendiri); saran bisa diurutkan dari dukungan terbanyak. Saat menulis judul, muncul masukan yang mirip supaya tidak dobel. Admin mengubah status (saran: Baru, Ditinjau, Direncanakan, Sedang dikerjakan, Selesai di vXX, Ditolak, Duplikat), membalas, dan menghapus. Pengirim & pendukung mendapat notifikasi saat status berubah; saran yang Selesai tampil di catatan pembaruan sebagai "Saran dari …". Kata kasar di judul, deskripsi, dan komentar disensor. Batas: 3 laporan bug + 3 saran per 24 jam.
 - **Dua bahasa: Indonesia & Inggris**, bisa diganti kapan saja. Bahasa awal mengikuti bahasa browser, lalu pilihan pemain diingat.
 - **3 tema warna** (Terrarium, Hutan Hujan, Samudra Malam) di Pengaturan
+- **Suara & musik** yang dibuat langsung di browser (tanpa file): efek suara, musik ambient, dan suara lingkungan yang berganti ke habitat spesiesnya saat detail hewan dibuka (hutan hujan, hutan pinus, gurun malam, akuarium, tangki air). Semua bisa diatur di Pengaturan
 - **Catatan pembaruan** di Pengaturan → Tentang (semua versi, ID & EN), plus popup sekali saat ada versi baru. Riwayat teknis per versi ada di [`CHANGELOG.md`](CHANGELOG.md)
 
 ## Struktur

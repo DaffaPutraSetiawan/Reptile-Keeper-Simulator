@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-07) · suara lingkungan per spesies
+- `Snd.ambBed(kind,c,dst)`: suara lingkungan dibangun per "bed" (derau berfilter + bunyi pendek acak terjadwal, `B.tick`), bisa dipakai `OfflineAudioContext`. Jenis: `def` (bawaan, sama seperti sebelumnya), `ball` hutan hujan + katak, `cs` hutan pinus + burung, `leo` gurun malam + jangkrik, `axo` akuarium + gelembung, `rs` air mengalir + percikan. Kerasnya disamakan (RMS ±0,014–0,018).
+- `Snd.ambSet(kind)`: dipanggil `openSnake` (spesies) dan `modal()`/`closeModal()` (null); ditunda 250 ms supaya buka-ulang detail tidak memicu pergantian; pergantian crossfade ±1,5 dtk (`ambSwap`). Tetap lewat `this.ag` → ikut tombol & volume Suara lingkungan.
+- E2E: keenam jenis suara lingkungan berbunyi tanpa error.
+
 ## v69 (web) (2026-12-06) · kura-kura brazil 3D, ular merayap di semua pose
 - Red-eared slider 3D (`buildRs`), dipasang di `openSnake` (`['ball','cs','leo','axo','rs']`). Pose berjemur: plastron terangkat (`LIFT` .085), kaki depan & belakang menopang dengan telapak pipih + cakar (5/4), ekor pendek ke bawah.
 - Tempurung atas (kubah + marginal, tepi depan lebih tinggi `FR` untuk bukaan leher) terpisah dari plastron datar (depan & belakang terpotong); jembatan kuning di kedua sisi (`BW` .55 rad); badan lunak kulit gelap (`M.rsBody`) mengisi bukaan depan/belakang. Normal mesh plastron/jembatan diarahkan manual (`mk` + `ref`).

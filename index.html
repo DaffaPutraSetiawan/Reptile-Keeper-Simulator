@@ -3547,8 +3547,9 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
   im.after(wrap);requestAnimationFrame(()=>setTimeout(()=>{if(!wrap.isConnected)return;
    if(this.key!==k||!this.M){try{this.build(s)}catch(e){console.error(e);wrap.remove();return}this.key=k;const c0=this.M.cam0||{y:0,p:1.05};this.cam={y:c0.y,p:c0.p,d:this.M.d0,d0:this.M.d0,user:false}}
    im.style.display='none';wrap.classList.add('on');this.dirty=true;this.loop();setTimeout(()=>hint.classList.add('off'),3200)},30));return true}};
-function modal(h,lock){for(const id of ['recap','fxban']){const o=document.getElementById(id);if(o)o.classList.remove('show')}MODAL_LOCK=!!lock;const m=$('modal');m.innerHTML=`<div class="mbox">${h}</div>`;m.classList.remove('hidden')}
-function closeModal(force){if(MODAL_LOCK&&!force)return;MODAL_LOCK=false;$('modal').classList.add('hidden');$('modal').innerHTML=''}
+function modal(h,lock){if(typeof Snd!=='undefined')Snd.ambSet(null);   /* jendela lain: suara lingkungan bawaan; detail hewan menggantinya lagi di openSnake */
+for(const id of ['recap','fxban']){const o=document.getElementById(id);if(o)o.classList.remove('show')}MODAL_LOCK=!!lock;const m=$('modal');m.innerHTML=`<div class="mbox">${h}</div>`;m.classList.remove('hidden')}
+function closeModal(force){if(MODAL_LOCK&&!force)return;MODAL_LOCK=false;if(typeof Snd!=='undefined')Snd.ambSet(null);$('modal').classList.add('hidden');$('modal').innerHTML=''}
 // Pohon silsilah 3 generasi: hewan ini, induk, kakek-nenek. Kotak induk yang masih kamu miliki bisa diklik.
 function pedBox(nd,cls){if(!nd)return `<div class="pbox unk ${cls}">${t('ped_unk')}</div>`;
  const own=nd.k!=null&&S.snakes.find(x=>x.seed===nd.k);
@@ -3559,7 +3560,7 @@ function pedTree(s){const pp=pedParents(s),ps=pp.s||{},pd=pp.d||{};
  ${pedBox(pp.s,'p1s')}${pedBox(pp.d,'p1d')}${pedBox(ps.s,'p2a')}${pedBox(ps.d,'p2b')}${pedBox(pd.s,'p2c')}${pedBox(pd.d,'p2d')}</div>
  <p class="kbd" style="margin-top:-6px">${t('ped_note')}</p>
  ${inbOf(s)>0?`<div class="inbwarn" id="inbself">🧬 <b>${t('inb_self_h',{f:pct(inbOf(s))})}</b><div>${t(s.sex==='F'?'inb_self_f':'inb_self_m',{g:pct(inbOf(s)/2),o:pct(inbOf(s))})}</div></div>`:`<p class="kbd" id="inbself">🧬 ${t('inb_none')}</p>`}`}
-function openSnake(id){const s=byId(id);if(!s)return;const b3=['ball','cs','leo','axo','rs'].includes(spOfG(s.g))&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;
+function openSnake(id){const s=byId(id);if(!s)return;const b3=['ball','cs','leo','axo','rs'].includes(spOfG(s.g))&&B3.can();setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${id}"]`);if(!im)return;Snd.ambSet(spOfG(s.g));
  im.style.background=`url(${terrBg(spOfG(s.g),s.seed,Math.round(640*TH_Q.b),Math.round(296*TH_Q.b))}) center/cover`;
  // v69 (web): ball python, corn snake, leopard gecko & axolotl tampil 3D (bisa diputar); tombol 2D/3D, pilihan diingat
  const tg=im.parentNode.querySelector('.b3tog');if(tg)tg.addEventListener('click',e=>{const b=e.target.closest('button[data-b3]');if(!b)return;B3.set(b.dataset.b3==='1');openSnake(id)});
@@ -3650,15 +3651,56 @@ const Snd={DEF:SND_DEF,cfg:Object.assign({},SND_DEF,(()=>{try{return JSON.parse(
  musStop(){clearInterval(this.mt);this.mt=null},
  hatBuf(){if(this._hb)return this._hb;const c=this.ctx,b=c.createBuffer(1,c.sampleRate*.06,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return this._hb=b},
  // --- suara lingkungan terrarium: hujan halus, dengung lampu pemanas, jangkrik sesekali
- ambStart(){const c=this.ctx;if(!c||this.amb)return;const A=this.amb={};
-  const len=c.sampleRate*3,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;l=l*.96+w*.04;d[i]=w*.35+l*2.2}}
-  const r=A.rain=c.createBufferSource();r.buffer=b;r.loop=true;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
-  const rg=c.createGain();rg.gain.value=.22;const lfo=A.lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.07;lg.gain.value=.07;lfo.connect(lg);lg.connect(rg.gain);
-  r.connect(hp);hp.connect(lp);lp.connect(rg);rg.connect(this.ag);r.start();lfo.start();
-  A.hum=[100,200].map((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=i?.006:.012;o.connect(g);g.connect(this.ag);o.start();return o});
-  A.t=setInterval(()=>{if(!this.cfg.amb||c.state!=='running'||Math.random()>.45)return;const n=c.currentTime+Math.random()*.5,f=4300+Math.random()*500,k=3+Math.floor(Math.random()*3);
-   for(let i=0;i<k;i++)this.tone(f,n+i*.085,.05,{v:.03,type:'triangle',dst:this.ag})},1800)},
- ambStop(){const A=this.amb;if(!A)return;clearInterval(A.t);try{A.rain.stop();A.lfo.stop();A.hum.forEach(o=>o.stop())}catch(e){}this.amb=null},
+ /* v69 (web): suara lingkungan per spesies. Saat detail hewan terbuka, suaranya berganti (pelan, ±1,5 dtk) ke habitat spesiesnya,
+    lalu kembali ke suara bawaan saat ditutup. Semua dibuat di browser: derau berfilter + bunyi pendek acak yang dijadwalkan.
+    Satu "bed" = gain sendiri ke this.ag (jadi ikut volume & tombol Suara lingkungan). ambBed() juga dipakai OfflineAudioContext (uji/pratinjau). */
+ ambBed(kind,c,dst){const B={g:c.createGain(),src:[],nx:{},until:0},R=Math.random,rnd=(a,b)=>a+R()*(b-a);B.g.connect(dst);
+  const nb=(sec,br)=>{const len=c.sampleRate*sec,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let l=0;for(let i=0;i<len;i++){const w=R()*2-1;l=l*.96+w*.04;d[i]=br?l*3:w*.35+l*2.2}}return b};
+  const bed=(buf,lo,hi,v,lf,ld)=>{const r=c.createBufferSource();r.buffer=buf;r.loop=true;let n=r;
+   if(lo){const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=lo;n.connect(f);n=f}if(hi){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=hi;n.connect(f);n=f}
+   const g=c.createGain();g.gain.value=v;n.connect(g);g.connect(B.g);r.start();B.src.push(r);
+   if(lf){const o=c.createOscillator(),og=c.createGain();o.frequency.value=lf;og.gain.value=ld;o.connect(og);og.connect(g.gain);o.start();B.src.push(o)}return g};
+  const hum=(f,v)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(B.g);o.start();B.src.push(o)};
+  const tn=(f,t,d,v,o)=>{o=o||{};const os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.sl||d));
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.004));g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);
+   if(o.bp){const f2=c.createBiquadFilter();f2.type='bandpass';f2.frequency.value=o.bp;f2.Q.value=o.q||4;g.connect(f2);f2.connect(B.g)}else g.connect(B.g);os.start(t);os.stop(t+d+.05)};
+  const ev={};   /* jenis bunyi acak: [fungsi(t), jeda min, jeda maks] */
+  const crk=(f,n,gap,v)=>t=>{for(let i=0;i<n;i++)tn(f,t+i*gap,.03,v,{type:'triangle'})};
+  if(kind==='axo'){   /* akuarium tenang: dengung pompa, air diam, gelembung naik */
+   hum(60,.012);hum(120,.004);bed(nb(3,1),0,700,.16,.05,.04);
+   ev.bub=[t=>{const k=3+(R()*6|0);for(let i=0;i<k;i++){const f=rnd(500,1100);tn(f,t+i*rnd(.05,.12),rnd(.04,.07),.09,{to:f*2.6})}},1.2,3.2];
+   ev.big=[t=>tn(rnd(260,360),t,.12,.12,{to:900}),5,11]}
+  else if(kind==='rs'){   /* tangki kura-kura: air mengalir dari filter, percikan, lampu jemur */
+   hum(120,.004);bed(nb(3),500,2600,.2,.3,.06);bed(nb(3,1),0,500,.1,.08,.03);
+   ev.tr=[t=>tn(rnd(1200,3000),t,.018,.02),.03,.09];
+   ev.plop=[t=>{tn(rnd(170,230),t,.09,.15,{to:480});tn(rnd(700,1100),t+.06,.05,.05,{to:1800})},6,13]}
+  else if(kind==='leo'){   /* gurun malam: angin kering, dua jangkrik bergantian */
+   bed(nb(3,1),0,450,.14,.05,.07);
+   ev.c1=[crk(4200,3,.045,.03),.8,1.2];ev.c2=[crk(4900,4,.04,.018),1.1,1.7]}
+  else if(kind==='ball'){   /* hutan hujan: hujan lebat, tetesan, katak, serangga */
+   bed(nb(3),350,3200,.23,.07,.06);bed(nb(3,1),0,300,.08,0,0);
+   ev.drip=[t=>tn(rnd(600,1200),t,.05,.06,{to:300}),.4,1.4];
+   ev.frog=[t=>{const f=rnd(110,160),k=6+(R()*5|0);for(let i=0;i<k;i++)tn(f,t+i*.04,.035,.14,{type:'sawtooth',bp:650,q:3})},3,7];
+   ev.ins=[crk(4500,4,.085,.03),2,4]}
+  else if(kind==='cs'){   /* hutan pinus: angin di dedaunan, belalang, kicau burung di kejauhan */
+   bed(nb(3),1400,6000,.11,.09,.08);bed(nb(3,1),0,400,.14,.06,.06);
+   ev.kat=[crk(3600,3,.07,.045),1.6,2.6];
+   ev.bird=[t=>{const f=rnd(2600,3200);tn(f,t,.12,.06,{to:f*1.35});tn(f*1.1,t+.18,.14,.05,{to:f*.9})},5,11]}
+  else{   /* bawaan (sama seperti sebelumnya): hujan halus, dengung, serangga */
+   bed(nb(3),350,2600,.22,.07,.07);hum(100,.012);hum(200,.006);
+   ev.ins=[t=>{if(R()>.45)return;const f=4300+R()*500,k=3+(R()*3|0);for(let i=0;i<k;i++)tn(f,t+R()*.5+i*.085,.05,.03,{type:'triangle'})},1.8,1.8]}
+  B.tick=t1=>{for(const k in ev){const[fn,a,b]=ev[k];if(B.nx[k]==null)B.nx[k]=c.currentTime+rnd(.2,a);while(B.nx[k]<t1){if(B.nx[k]>=c.currentTime)fn(B.nx[k]);B.nx[k]+=rnd(a,b)}}};
+  B.stop=()=>{for(const n of B.src)try{n.stop()}catch(e){}try{B.g.disconnect()}catch(e){}};return B},
+ ambKind:null,
+ ambStart(){const c=this.ctx;if(!c||this.amb)return;const A=this.amb={beds:[]};this.ambSwap(this.ambKind,0);
+  A.t=setInterval(()=>{if(!this.cfg.amb||c.state!=='running')return;for(const b of A.beds)b.tick(c.currentTime+.8)},300)},
+ ambSwap(kind,fade){const A=this.amb,c=this.ctx;if(!A)return;const n=c.currentTime,old=A.beds.slice(),b=this.ambBed(kind||'def',c,this.ag);
+  b.g.gain.setValueAtTime(fade?0:1,n);if(fade)b.g.gain.setTargetAtTime(1,n,.5);A.beds.push(b);b.kind=kind||'def';
+  for(const o of old){o.g.gain.setTargetAtTime(0,n,.45);setTimeout(()=>{o.stop();A.beds=A.beds.filter(x=>x!==o)},3000)}},
+ /* dipanggil saat detail hewan dibuka (kind = spesies) / ditutup (null); ditunda sebentar supaya buka-ulang detail tidak memicu pergantian */
+ ambSet(kind){clearTimeout(this.ambT);this.ambT=setTimeout(()=>{if((kind||null)===this.ambKind)return;this.ambKind=kind||null;
+  if(this.amb){const cur=this.amb.beds[this.amb.beds.length-1];if(!cur||cur.kind!==(kind||'def'))this.ambSwap(kind,1)}},250)},
+ ambStop(){const A=this.amb;if(!A)return;clearInterval(A.t);for(const b of A.beds)b.stop();this.amb=null},
  // v69 (web): dua suasana. calm = Koleksi, Inkubator, dll.; up = Kontes, Pasar, Pesanan (lebih cepat & bersemangat). Ganti di awal bar berikutnya.
  MOODS:{calm:{bar:8,step:.5,p:.32,cut:950,hat:0,CH:[[146.83,220,277.18,329.63,440],[123.47,185,246.94,293.66,369.99],[98,196,246.94,293.66,369.99],[110,220,293.66,329.63,369.99]],   // Dmaj9 · Bm7 · Gmaj7 · A6sus
    PENTA:[587.33,659.25,739.99,880,987.77,1174.66,1318.51]},
