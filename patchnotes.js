@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.9991,d:'2026-12-10',label:'v69 (web)',
+  id:['<b>Bayi di Inkubator bisa dilihat besar dalam 3D</b>: ketuk gambar bayi saat memilih bayi yang disimpan, lalu putar untuk melihat morph-nya.','Hewan 3D kini sesekali bersuara pelan saat diam: desis ular, cicit leopard gecko, gelembung axolotl, riak air kura-kura (ikut pengaturan Efek suara).','Ular 3D: pose melengkung kini berbentuk C seperti gambar 2D, dan leher ular melingkar bersandar mulus di atas gulungan (tidak menekuk tajam).','Gambar 2D: kepala corn snake lebih jelas dengan mata, kepala axolotl membulat.'],
+  en:['<b>See hatchlings big in 3D in the Incubator</b>: tap a baby’s picture while choosing which to keep, then rotate it to check the morph.','3D animals now make soft sounds now and then while idle: snake hiss, leopard gecko chirp, axolotl bubbles, turtle water ripples (follows the Sound effects setting).','3D snakes: the curved pose is now a C shape like the 2D picture, and coiled snakes rest their neck smoothly on top of the coil (no sharp bend).','2D pictures: clearer corn snake head with eyes, rounder axolotl head.']},
  {v:69.999,d:'2026-12-07',label:'v69 (web)',
   id:['Gambar 2D ular lebih rapi: pose <b>melengkung</b> kini benar-benar berbentuk C, dan pose <b>melingkar</b> jadi gulungan bulat yang rapat dengan kepala bersandar di atasnya.','Ekor leopard gecko yang melingkar kini berbelok lebih halus.'],
   en:['Nicer 2D snake pictures: the <b>curved</b> pose is now a real C shape, and the <b>coiled</b> pose is a round, tight coil with the head resting on top.','Curled leopard gecko tails now bend more smoothly.']},

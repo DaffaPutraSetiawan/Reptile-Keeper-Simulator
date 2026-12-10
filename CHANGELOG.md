@@ -6,6 +6,14 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-10) · bayi 3D di Inkubator, suara hewan 3D, leher ular melingkar
+- Inkubator: gambar bayi di daftar pilih bayi bisa diklik (`brood_view`, `broodView`) → tampilan besar 2D/3D bayi sebenarnya (seed bayi), nama, het, sifat line-bred & kualitas, bunyi menetas + suara habitat. Kunci 3D memakai `b<bid>_<idx>`.
+- Suara hewan 3D saat diam (`B3.critter`): desis lirih tiap 2 julur lidah (ular), cicit gecko 18–40 dtk, gelembung axolotl 10–22 dtk, riak air kura-kura 9–18 dtk (`cr_hiss`, `cr_chirp`, `cr_bub`, `cr_lap`), lewat Efek suara.
+- Ular 3D pose 1 (`fC`) = busur C yang sama dengan 2D. Pose melingkar: leher (22% badan) melanjutkan spiral terluar sambil naik ke atas gulungan (sebelumnya Bezier yang menekuk balik ke tengah, jari-jari belok < tebal badan).
+- 2D: kepala corn snake lebih besar & membulat, mata berpupil + kilau, lubang hidung; kepala axolotl membulat (`AXO_W`) + garis senyum.
+- Dicoba lalu dibatalkan atas keputusan pemilik game: merayap "mengikuti jejak kepala" untuk pose C & melingkar (terlihat patah/tidak wajar); merayap tetap membuka jadi gelombang S lalu kembali.
+- E2E: suara hewan 3D, tampilan bayi 3D di Inkubator.
+
 ## v69 (web) (2026-12-07) · pose 2D ular & ekor gecko
 - `snakePath` (ball python & corn snake 2D): pose 1 = busur lingkaran sungguhan (2,3 rad; sebelumnya sinus yang hampir lurus). Pose 2 = spiral Archimedes bulat & rapat (jarak lilitan 1,8·R0, sedikit melebar ×1,22), panjang busur sama dengan pose S (±1,5 lilitan), ekor di tengah, leher (16% badan) melintang di atas gulungan sehingga kepala bersandar di atasnya. `R0` kini dikirim ke `snakePath`.
 - Gecko 2D pose 2: ekor melingkar dengan kelengkungan yang naik bertahap (sudut arah diintegrasikan, 2,7 rad) — sebelumnya langsung busur tajam. Pose lain tidak berubah. 3D tidak berubah.
