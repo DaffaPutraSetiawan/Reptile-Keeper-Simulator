@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-10) · Morph Dex 3D, musik malam & sorakan
+- Morph Dex: kartu yang ditemukan bisa diklik (`dex_view`, `dexView`) → gambar besar 2D/3D contoh hewan dewasa (pose bawaan `_p0`, label line-bred lewat `_lb`), tanggal ditemukan, nilai dasar. `genoOfTraits(tr,sp)` menyusun genotipe dari sifat terlihat (dicek untuk semua target Dex kelima spesies).
+- Musik: suasana `night` (calm diganti pada jam 21–05 perangkat; lebih lambat, rendah, jarang) dan `bright` (±8 dtk setelah `level`, `quest`, `jackpot`, atau jendela hasil kontes juara 1–3 → kini juga berbunyi `quest`). `Snd.curMood()` memilih suasana per bar.
+- E2E: Morph Dex genotipe contoh & tampilan 3D, pilihan suasana musik.
+
 ## v69 (web) (2026-12-10) · bayi 3D di Inkubator, suara hewan 3D, leher ular melingkar
 - Inkubator: gambar bayi di daftar pilih bayi bisa diklik (`brood_view`, `broodView`) → tampilan besar 2D/3D bayi sebenarnya (seed bayi), nama, het, sifat line-bred & kualitas, bunyi menetas + suara habitat. Kunci 3D memakai `b<bid>_<idx>`.
 - Suara hewan 3D saat diam (`B3.critter`): desis lirih tiap 2 julur lidah (ular), cicit gecko 18–40 dtk, gelembung axolotl 10–22 dtk, riak air kura-kura 9–18 dtk (`cr_hiss`, `cr_chirp`, `cr_bub`, `cr_lap`), lewat Efek suara.
