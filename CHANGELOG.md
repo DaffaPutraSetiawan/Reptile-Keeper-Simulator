@@ -6,6 +6,16 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (2026-12-17) · spesies baru bearded dragon
+- **Bearded dragon (`bd`, kode BD):** 7 gen — resesif Hypo, Translucent, Witblits, Zero, American Smoothie; co-dominan Leatherback (`bdleather`, 2 salinan = Silkback `bdsilk`); dominan Dunner. Kombinasi bernama Wero (Witblits + Zero) & Microscale (Leatherback + American Smoothie). Urutan nama `nameBd`: Dunner → Hypo → Translucent → sisik → pola.
+- **Line-bred (`BD_KEYS` red/yel/bpat/blue, terlihat di umur 6 bulan):** Red 60+ / Blood Red 85+, Citrus 60+, Sandfire (Merah & Kuning 60+), Tiger 70+ / Genetic Stripe di bawah 30 (sumbu dua arah, tingkat `lbg_`), Blue 60+ (hanya Translucent). Penutup `bdCover`: Zero semua; Witblits & Dunner menutup pola. Bonus: label $15, Blood Red $30, Sandfire $50.
+- **Biologi:** dewasa ♀ 18 / ♂ 12 bulan, ovulasi 70%, 3–4 clutch dari sekali kawin, 8–30 telur (berat betina), inkubasi 2 bulan, istirahat 4 bulan, simpan 2 bayi per clutch, umur 12 tahun, harga dasar $30.
+- **Jenis kelamin ZZ/ZW + balik kelamin:** suhu inkubator 27–34 °C; embrio ZZ berbalik jadi betina dengan peluang `bdRev` (32 °C 20%, 33 °C 60%, 34 °C 100%). Betina hasil balik ditandai `s.zz` (tersembunyi, ikut pindah lewat Pasar Pemain/trade); clutch-nya (`c.zz`) semua ZZ. Catatan `l_zzhint` kalau clutch betina ZZ (≥4 bayi) menetas jantan semua.
+- **Morph Dex +18** (total semua spesies 180), 9 tema kontes baru, Kontes Line-bred `CT_LB.bd`.
+- **Database (migrasi `v70_bearded_dragon`):** `bd` diterima di `_valid_snake`, `market_listings`, `stud_listings`, `contest_themes`, `contests`, `get_market`, `get_studs`, `get_leaderboard`, `admin_ct_theme_add`, label riwayat harga `_market_list`; het resesif bd disembunyikan di `_public_snake`.
+- **Tampilan:** gambar 2D `drawBeardie` (duri jenggot, duri sisi, kaki tebal; Leatherback/Silkback/Microscale/Translucent/Hypo/Zero/Wero/Dunner dan label warna/pola), latar pasir, suara gurun, panduan spesies, teks ID/EN, galeri halaman depan 6 spesies. Gambar 3D belum ada.
+- E2E: 13 tes bearded dragon (nama & label, suhu, pasar, breeding, brood 34 °C, Dex 18, panduan, detail, Pasar Pemain, betina ZZ) — 528 PASS.
+
 ## v69 (web) (2026-12-17) · Lanjut bulan jadi bar di HP
 - HP: `#fab` diganti dari tombol di tengah navigasi bawah menjadi bar selebar layar tepat di atas `#bnav` (`bottom: 58px + safe-area`); celah tengah navigasi bawah dihapus, `main` padding bawah 130px (keputusan pemilik game).
 - E2E: tes posisi tombol disesuaikan (bar selebar layar, menempel di atas navigasi bawah) — 515 PASS.

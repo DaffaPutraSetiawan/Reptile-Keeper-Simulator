@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:69,date:'2026-12-01'};
+const VERSION={v:70,date:'2026-12-17'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -81,24 +81,38 @@ const CS_LOCI=[
  {k:'csmotley',t:'ra',al:['csmotley','csstripe'],mx:'csmotley',a:'Motley/Stripe'},
  {k:'cstess',t:'dom',a:'Tessera'},
 ];
+// v70: Bearded dragon. Resesif Hypo, Translucent, Witblits, Zero, American Smoothie; co-dominan Leatherback (2 salinan = Silkback);
+// dominan Dunner. Genetic Stripe & warna (Red, Citrus, dll.) adalah sifat line-bred, bukan gen. Kunci diberi awalan bd.
+const BD_LOCI=[
+ {k:'bdhypo',t:'rec',a:'Hypo'},
+ {k:'bdtrans',t:'rec',a:'Translucent'},
+ {k:'bdwit',t:'rec',a:'Witblits'},
+ {k:'bdzero',t:'rec',a:'Zero'},
+ {k:'bdleather',t:'id',a:'Leatherback',sk:'bdsilk'},
+ {k:'bdsmooth',t:'rec',a:'American Smoothie'},
+ {k:'bddunner',t:'dom',a:'Dunner'},
+];
 const LOCI=BALL_LOCI;     // nama lama, tetap dipakai untuk ball python
 const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Lesser',bel:'BEL',enchi:'Enchi',superenchi:'Super Enchi',yb:'Yellow Belly',ivory:'Ivory',cinnamon:'Cinnamon',supercinnamon:'Super Cinnamon',banana:'Banana',superbanana:'Super Banana',spider:'Spider',pinstripe:'Pinstripe',albino:'Albino',piebald:'Piebald',clown:'Clown',axanthic:'Axanthic',
  tremper:'Tremper Albino',bell:'Bell Albino',rainwater:'Rainwater Albino',eclipse:'Eclipse',blizzard:'Blizzard',murphy:'Murphy Patternless',marble:'Marble Eye',macksnow:'Mack Snow',supersnow:'Super Snow',giant:'Giant',supergiant:'Super Giant',lemonfrost:'Lemon Frost',superlemonfrost:'Super Lemon Frost',enigma:'Enigma',wy:'White & Yellow',
  axleu:'Leucistic',axalb:'Albino',axmel:'Melanoid',axaxa:'Axanthic',axcop:'Copper',gfp:'GFP',rfp:'RFP',
  realb:'Albino',recar:'Caramel Pink',rehyp:'Hypo',rechar:'Charcoal',releu:'Leucistic',regf:'Golden Flame',resgf:'Super Golden Flame',
- csamel:'Amel',csultra:'Ultra',csultramel:'Ultramel',csanery:'Anery',cschar:'Charcoal',cscar:'Caramel',cshypo:'Hypo',cslava:'Lava',cslav:'Lavender',csdif:'Diffused',csmotley:'Motley',csstripe:'Stripe',cstess:'Tessera'};
+ csamel:'Amel',csultra:'Ultra',csultramel:'Ultramel',csanery:'Anery',cschar:'Charcoal',cscar:'Caramel',cshypo:'Hypo',cslava:'Lava',cslav:'Lavender',csdif:'Diffused',csmotley:'Motley',csstripe:'Stripe',cstess:'Tessera',
+ bdhypo:'Hypo',bdtrans:'Translucent',bdwit:'Witblits',bdzero:'Zero',bdleather:'Leatherback',bdsilk:'Silkback',bdsmooth:'American Smoothie',bddunner:'Dunner'};
 // v59: penyeimbangan mengikuti kelangkaan dunia nyata — ball python Banana 140→80, Clown 520→420, Axanthic 300→360, BEL 600→450;
 // axolotl Axanthic 12→18 (gen alami termahal), Copper 15→13. Tiket toko: Banana 4→7, Albino 5→6, axolotl Axanthic 5→3, Copper 4→5.
 const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:450,enchi:60,superenchi:260,yb:40,ivory:280,cinnamon:50,supercinnamon:260,banana:80,superbanana:500,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
  tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:85,marble:110,macksnow:45,supersnow:140,giant:55,supergiant:150,lemonfrost:110,superlemonfrost:190,enigma:50,wy:55,
  axleu:6,axalb:9,axmel:6,axaxa:18,axcop:13,gfp:10,rfp:15,
  realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,
- csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:40,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45};   // v65: corn snake (spesies murah)
+ csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:40,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45,   // v65: corn snake (spesies murah)
+ bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:35};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
  tremper:'tremper',bell:'bell',rainwater:'rainwater',eclipse:'eclipse',blizzard:'blizzard',murphy:'murphy',marble:'marble',macksnow:'macksnow',supersnow:'macksnow',giant:'giant',supergiant:'giant',lemonfrost:'lemonfrost',superlemonfrost:'lemonfrost',enigma:'enigma',wy:'wy',
  axleu:'axleu',axalb:'axalb',axmel:'axmel',axaxa:'axaxa',axcop:'axcop',gfp:'gfp',rfp:'rfp',
  realb:'realb',recar:'recar',rehyp:'rehyp',rechar:'rechar',releu:'releu',regf:'regf',resgf:'regf',
- csamel:'csamel',csultra:'csamel',csultramel:'csamel',csanery:'csanery',cschar:'cschar',cscar:'cscar',cshypo:'cshypo',cslava:'cslava',cslav:'cslav',csdif:'csdif',csmotley:'csmotley',csstripe:'csmotley',cstess:'cstess'};
+ csamel:'csamel',csultra:'csamel',csultramel:'csamel',csanery:'csanery',cschar:'cschar',cscar:'cscar',cshypo:'cshypo',cslava:'cslava',cslav:'cslav',csdif:'csdif',csmotley:'csmotley',csstripe:'csmotley',cstess:'cstess',
+ bdhypo:'bdhypo',bdtrans:'bdtrans',bdwit:'bdwit',bdzero:'bdzero',bdleather:'bdleather',bdsilk:'bdleather',bdsmooth:'bdsmooth',bddunner:'bddunner'};
 const ALLT=Object.keys(TL);
 
 /* ========= SPESIES ========= */
@@ -150,6 +164,16 @@ const SPECIES={
   mk:{baby:{a:[1,3],w:[9,20]},F:{a:[24,30],w:[400,520]},M:{a:[18,24],w:[380,500]}},
   pool:[['normal',8],['csamel',10],['csanery',9],['cshypo',8],['cscar',6],['cschar',6],['csdif',5],['csmotley',7],['csstripe',6],['cslav',4],['cslava',3],['cstess',3],['csultra',4]],
   orderBase:['csamel','csanery','cshypo','csmotley'],orderSkip:[]},
+ // v70: bearded dragon. Dewasa ±8–18 bulan (breeder menyarankan 18 untuk betina), 11–30 telur per clutch, 3–4 clutch dari sekali
+ // kawin (selang 3–4 minggu), inkubasi 55–75 hari, berat dewasa ±300–550 g, menetas ±4 g, umur ±8–15 tahun.
+ // Jenis kelamin: kromosom ZZ/ZW, tapi embrio ZZ berbalik jadi betina kalau diinkubasi di atas 32 °C (bdRev, lihat inkubator).
+ bd:{name:'bearded dragon',orderBonus:15,code:'BD',loci:BD_LOCI,maxAge:144,base:30,fAge:18,mAge:12,recover:4,ovul:.7,layIn:1,slug:.12,layLoss:.9,gravidLoss:1,clutches:[3,4],minLayW:300,slugStep:.04,
+  K:{F:430,M:480,H:455},r:{F:.45,M:.45,H:.45},hatchW:[3,5],wBonus:[5,300],foodBase:1,inc:2,
+  temp:{min:27,max:34,mid:29,step:.5},brood:2,
+  eggs:f=>clamp(Math.round(10+(f.w-320)/12+R()*6-3),8,30),
+  mk:{baby:{a:[1,3],w:[6,25]},F:{a:[18,24],w:[380,460]},M:{a:[12,18],w:[400,480]}},
+  pool:[['normal',8],['bdhypo',10],['bdleather',10],['bdtrans',7],['bddunner',6],['bdsmooth',4],['bdwit',3],['bdzero',3]],
+  orderBase:['bdhypo','bdleather','bdtrans','bddunner'],orderSkip:['bdsilk']},
 };
 const SPECIES_LIST=Object.keys(SPECIES);
 const TSP={};for(const sp of SPECIES_LIST)for(const l of SPECIES[sp].loci){TSP[l.k]=sp;if(l.sk)TSP[l.sk]=sp;if(l.al){for(const a of l.al)TSP[a]=sp;TSP[l.mx]=sp}}
@@ -157,10 +181,10 @@ TSP.mojave=TSP.lesser='ball';
 for(const sp of SPECIES_LIST)SPECIES[sp].traits=ALLT.filter(t=>TSP[t]===sp);
 // spesies sebuah objek (ular, clutch, listing pasar, pesanan); data lama tanpa sp = ball python
 const spOf=x=>(x&&x.sp&&SPECIES[x.sp])?x.sp:'ball';
-const spOfG=g=>!g?'ball':g.tremper!==undefined?'leo':g.axalb!==undefined?'axo':g.realb!==undefined?'rs':g.csamel!==undefined?'cs':'ball';
+const spOfG=g=>!g?'ball':g.tremper!==undefined?'leo':g.axalb!==undefined?'axo':g.realb!==undefined?'rs':g.csamel!==undefined?'cs':g.bdhypo!==undefined?'bd':'ball';
 const spOfTr=tr=>{for(const t of tr||[])if(TSP[t]&&TSP[t]!=='ball')return TSP[t];return 'ball'};
 const lociOf=g=>SPECIES[spOfG(g)].loci;
-const ALL_LOCI=[...BALL_LOCI,...LEO_LOCI,...AXO_LOCI,...RS_LOCI,...CS_LOCI];
+const ALL_LOCI=[...BALL_LOCI,...LEO_LOCI,...AXO_LOCI,...RS_LOCI,...CS_LOCI,...BD_LOCI];
 // gen resesif (termasuk alel lokus 'ra', mis. Amel, Ultra, Motley, Stripe; Ultramel tidak, karena butuh dua alel berbeda)
 const isRec=k=>ALL_LOCI.some(l=>(l.k===k&&l.t==='rec')||(l.t==='ra'&&l.al.includes(k)));
 // hanya lokus resesif biasa: anak visual membuktikan kedua induk het (lokus 'ra' punya aturan sendiri, raProve)
@@ -293,7 +317,15 @@ function nameCorn(tr){const s=new Set(tr),combo=[];
  for(const [k,n] of CS_COMBOS)if(k.every(x=>s.has(x))){k.forEach(x=>s.delete(x));combo.push(n)}
  const out=[];for(const k of CS_COLOR)if(s.has(k))out.push(TL[k]);out.push(...combo);for(const k of CS_PATTERN)if(s.has(k))out.push(TL[k]);
  return out.length?out.join(' '):'Normal'}
-function nameOf(tr,g,sp){sp=sp||(g?spOfG(g):spOfTr(tr));return sp==='leo'?nameLeo(tr):sp==='axo'?nameAxo(tr):sp==='rs'?nameRs(tr):sp==='cs'?nameCorn(tr):nameBall(tr,g)}
+// v70: nama bearded dragon. Urutan: Dunner → Hypo → Translucent → sisik (Silkback / Microscale / Leatherback / American Smoothie)
+// → pola (Wero / Witblits / Zero). Kombinasi bernama: Wero = Witblits + Zero, Microscale = Leatherback + American Smoothie.
+function nameBd(tr){const s=new Set(tr),out=[];
+ if(s.has('bddunner'))out.push('Dunner');if(s.has('bdhypo'))out.push('Hypo');if(s.has('bdtrans'))out.push('Translucent');
+ if(s.has('bdsilk'))out.push('Silkback');else if(s.has('bdleather')&&s.has('bdsmooth'))out.push('Microscale');else if(s.has('bdleather'))out.push('Leatherback');
+ if(s.has('bdsmooth')&&!s.has('bdleather'))out.push('American Smoothie');
+ if(s.has('bdwit')&&s.has('bdzero'))out.push('Wero');else{if(s.has('bdwit'))out.push('Witblits');if(s.has('bdzero'))out.push('Zero')}
+ return out.length?out.join(' '):'Normal'}
+function nameOf(tr,g,sp){sp=sp||(g?spOfG(g):spOfTr(tr));return sp==='leo'?nameLeo(tr):sp==='axo'?nameAxo(tr):sp==='rs'?nameRs(tr):sp==='cs'?nameCorn(tr):sp==='bd'?nameBd(tr):nameBall(tr,g)}
 const fullName=s=>nameOf(traitsOf(s.g),s.g,spOfG(s.g));
 const code=s=>SPECIES[spOfG(s.g)].code+'-'+String(s.id).padStart(4,'0');
 /* ---- Lokus 'ra' (v65): het dicatat per alel di s.hp[alel] ----
@@ -386,7 +418,7 @@ const LB_COLORS=['yellow','orange','lav','emer'];          // warna yang tertutu
 const LB_SD=6,LB_LABEL=60,LB_SUPER=85,LB_REVERSE=95,LB_BOLD=19,LB_REVEAL=6;
 const LB_INIT={spots:[44,55]},LB_INIT_DEF=[0,15];
 // batas tingkat perkiraan per sifat (jumlah batas yang dilewati = nomor tingkat)
-const LB_TIERS={def:[20,40,60,85],spots:[20,40,60,85],bord:[20,40,60,85],pattern:[20,40,60,85,95],tone:[15,30,70,85],btone:[15,30,70,85]};
+const LB_TIERS={def:[20,40,60,85],spots:[20,40,60,85],bord:[20,40,60,85],pattern:[20,40,60,85,95],tone:[15,30,70,85],btone:[15,30,70,85],bpat:[15,30,70,85]};
 const LB_PRICE={mid:40,midMax:20,label:50,sup:110,reverse:160,sunglow:110,stripe:50,step:.1,maxSteps:5};
 const LB_NAME={yellow:'High Yellow',orange:'Tangerine',lav:'Lavender',emer:'Emerine',dark:'Black Night'};
 /* ---- Axolotl (v56): 3 nilai, langsung terlihat sejak menetas (tanpa masa "belum jelas") ----
@@ -431,9 +463,32 @@ function csLabels(s){const v=lbOf(s);if(!v||csCover(s))return[];const am=traitsO
 function csBonus(s){const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const L=csLabels(s);if(!L.length)return 0;const P=CS_PRICE;
  const sum=L.reduce((a,x)=>a+(x==='Extreme Reverse Okeetee'||(x==='Okeetee'&&v[0]>=LB_SUPER)?P.sup:P.label),0);
  return sum*(1+P.step*Math.min(P.maxSteps,L.length-1))}
-const LB_KEYS_SP={leo:LB_KEYS,axo:AX_KEYS,ball:BALL_KEYS,cs:CS_KEYS};
-// umur (bulan) saat sifat line-bred terlihat jelas: gecko 6, ball python & corn snake 12, axolotl langsung
-const LB_REVEAL_SP={leo:6,ball:12,axo:0,cs:12};
+/* ---- Bearded dragon (v70): 4 nilai, belum jelas sampai umur 6 bulan (warna menguat lewat ganti kulit saat remaja) ----
+   red = Merah (awal 0–15): Red 60+, Blood Red 85+ · yel = Kuning (awal 0–15): Citrus 60+.
+   Merah 60+ dan Kuning 60+ bersama = Sandfire (menggantikan label Red/Blood Red & Citrus).
+   bpat = Pola (1 sumbu, awal 44–55): Tiger 70+ (garis melintang), Genetic Stripe di bawah 30 (dua garis memanjang).
+   blue = Biru (awal 0–15): Blue 60+, hanya terlihat pada Translucent.
+   Penutup: Zero (termasuk Wero) menutup semua; Witblits & Dunner menutup Pola; Biru tertutup kalau bukan Translucent.
+   Bonus harga: label $15, Blood Red $30, Sandfire $50, dikali 1 + 10% per label tambahan (maks. +20%). */
+const BD_KEYS=['red','yel','bpat','blue'];
+const BD_INIT={red:[0,15],yel:[0,15],bpat:[44,55],blue:[0,15]};
+const BD_PRICE={label:15,sup:30,sandfire:50,step:.1,maxSteps:2};
+function bdCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);if(tr.includes('bdzero'))return'bdzero';
+ if(k==='bpat'){if(tr.includes('bdwit'))return'bdwit';if(tr.includes('bddunner'))return'bddunner'}
+ if(k==='blue'&&!tr.includes('bdtrans'))return'notrans';
+ return''}
+function bdLabels(s){const v=lbOf(s);if(!v)return[];const o=[],cv=k=>!!bdCover(s,k),[rd,yl,pt,bl]=v;
+ const R6=!cv('red')&&rd>=LB_LABEL,Y6=!cv('yel')&&yl>=LB_LABEL;
+ if(R6&&Y6)o.push('Sandfire');else{if(R6)o.push(rd>=LB_SUPER?'Blood Red':'Red');if(Y6)o.push('Citrus')}
+ if(!cv('bpat')){if(pt>=AX_DARK)o.push('Tiger');else if(pt<AX_LIGHT)o.push('Genetic Stripe')}
+ if(!cv('blue')&&bl>=LB_LABEL)o.push('Blue');
+ return o}
+function bdBonus(s){const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const L=bdLabels(s);if(!L.length)return 0;const P=BD_PRICE;
+ const sum=L.reduce((a,x)=>a+(x==='Sandfire'?P.sandfire:x==='Blood Red'?P.sup:P.label),0);
+ return sum*(1+P.step*Math.min(P.maxSteps,L.length-1))}
+const LB_KEYS_SP={leo:LB_KEYS,axo:AX_KEYS,ball:BALL_KEYS,cs:CS_KEYS,bd:BD_KEYS};
+// umur (bulan) saat sifat line-bred terlihat jelas: gecko & bearded dragon 6, ball python & corn snake 12, axolotl langsung
+const LB_REVEAL_SP={leo:6,ball:12,axo:0,cs:12,bd:6};
 const lbRevealAge=sp=>LB_REVEAL_SP[sp]!=null?LB_REVEAL_SP[sp]:6;
 const lbKeysOf=sp=>LB_KEYS_SP[sp]||null;
 const hasLb=sp=>!!LB_KEYS_SP[sp];
@@ -441,7 +496,7 @@ const hasLb=sp=>!!LB_KEYS_SP[sp];
 const lbSpOf=s=>s&&s.g?spOfG(s.g):s&&s.sp&&LB_KEYS_SP[s.sp]?s.sp:'leo';
 const LBI=k=>LB_KEYS.indexOf(k);
 function gauss(){let u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-const lbInit=sp=>sp==='axo'?AX_KEYS.map(k=>rint(AX_INIT[k])):sp==='ball'?BALL_KEYS.map(k=>rint(BALL_INIT[k])):sp==='cs'?CS_KEYS.map(k=>rint(CS_INIT[k])):LB_KEYS.map(k=>rint(LB_INIT[k]||LB_INIT_DEF));
+const lbInit=sp=>sp==='axo'?AX_KEYS.map(k=>rint(AX_INIT[k])):sp==='ball'?BALL_KEYS.map(k=>rint(BALL_INIT[k])):sp==='cs'?CS_KEYS.map(k=>rint(CS_INIT[k])):sp==='bd'?BD_KEYS.map(k=>rint(BD_INIT[k])):LB_KEYS.map(k=>rint(LB_INIT[k]||LB_INIT_DEF));
 // save v41 punya 11 nilai dengan susunan lama: panjangnya beda, jadi dianggap belum punya nilai dan diberi nilai awal baru
 const lbOf=s=>{if(!s||!Array.isArray(s.lb))return null;const K=lbKeysOf(lbSpOf(s));return K&&s.lb.length===K.length?s.lb:null};
 // nilai anak dari dua induk (induk tanpa nilai, mis. snapshot jantan dari save lama, memakai nilai awal acak)
@@ -456,7 +511,7 @@ function lbShownTier(s,i){const v=lbOf(s);if(!v)return -1;const k=lbKeysOf(lbSpO
  return clamp(t+lbGuessOff(s,i),0,(LB_TIERS[k]||LB_TIERS.def).length)}
 // Tingkat harga satu sifat: 0 = belum berlabel, 1 = label, 2 = tingkat tertinggi, 3 = Reverse Stripe
 function lbGrade(k,x){
- if(k==='tone'||k==='btone')return x<AX_LIGHT||x>=AX_DARK?1:0;
+ if(k==='tone'||k==='btone'||k==='bpat')return x<AX_LIGHT||x>=AX_DARK?1:0;
  if(k==='spots'||k==='bord')return x<=LB_BOLD?1:x>=LB_SUPER?2:x>=LB_LABEL?1:0;
  if(k==='pattern'&&x>=LB_REVERSE)return 3;
  return x>=LB_SUPER?2:x>=LB_LABEL?1:0}
@@ -486,7 +541,7 @@ function ballLabels(s){const v=lbOf(s);if(!v)return[];const o=[],cv=k=>!!ballCov
 function ballBonus(s){const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const P=BALL_PRICE;let sum=0,n=0;   // bayi: belum dihitung
  BALL_KEYS.forEach((k,i)=>{if(ballCover(s,k))return;const g=lbGrade(k,v[i]);if(g){sum+=g>=2?P.sup:P.label;n++}});
  return sum*(1+P.step*Math.min(P.maxSteps,Math.max(0,n-1)))}
-function lbCover(s,k){const lsp=lbSpOf(s);if(lsp==='axo')return axCover(s,k);if(lsp==='ball')return ballCover(s,k);if(lsp==='cs')return csCover(s,k);const m=lbMaskGene(s,k);if(m)return m;const v=lbOf(s);return v&&lbDark(v)&&LB_COLORS.includes(k)?'dark':''}
+function lbCover(s,k){const lsp=lbSpOf(s);if(lsp==='axo')return axCover(s,k);if(lsp==='ball')return ballCover(s,k);if(lsp==='cs')return csCover(s,k);if(lsp==='bd')return bdCover(s,k);const m=lbMaskGene(s,k);if(m)return m;const v=lbOf(s);return v&&lbDark(v)&&LB_COLORS.includes(k)?'dark':''}
 // penutup yang terlihat oleh pemain: gen penutup selalu terlihat; Black Night baru terlihat setelah umur LB_REVEAL
 function lbShownCover(s,k){const c=lbCover(s,k);return c==='dark'&&!lbRevealed(s)?'':c}
 // Sunglow = SHTCT (Super Hypo + Tangerine yang terlihat) pada gecko albino; nama mengikuti strain albinonya
@@ -508,14 +563,14 @@ function axLabels(s){const v=lbOf(s);if(!v)return[];const o=[],cv=k=>!!axCover(s
 function axBonus(s){const v=lbOf(s);if(!v)return 0;const P=AX_PRICE;let sum=0,n=0;
  AX_KEYS.forEach((k,i)=>{if(axCover(s,k))return;const g=lbGrade(k,v[i]);if(g){sum+=g>=2?P.sup:P.label;n++}});
  return sum*(1+P.step*Math.min(P.maxSteps,Math.max(0,n-1)))+(axLabels(s).some(L=>L==='Sunburst'||L==='Moonburst')?P.combo:0)}
-function lbLabels(s){const lsp=lbSpOf(s);if(lsp==='axo')return axLabels(s);if(lsp==='ball')return ballLabels(s);if(lsp==='cs')return csLabels(s);const v=lbOf(s);if(!v)return[];const H=k=>v[LBI(k)],o=[],cv=k=>!!lbCover(s,k);
+function lbLabels(s){const lsp=lbSpOf(s);if(lsp==='axo')return axLabels(s);if(lsp==='ball')return ballLabels(s);if(lsp==='cs')return csLabels(s);if(lsp==='bd')return bdLabels(s);const v=lbOf(s);if(!v)return[];const H=k=>v[LBI(k)],o=[],cv=k=>!!lbCover(s,k);
  const show=k=>!cv(k)&&H(k)>=LB_LABEL;
  const sh=!cv('spots')&&H('spots')>=LB_SUPER,shtct=sh&&show('orange'),sg=lbSunglow(s),st=lbStripe(s);
  for(const k of ['yellow','orange','lav','emer','dark'])if(show(k)&&!(k==='orange'&&(shtct||st==='red')))o.push(LB_NAME[k]);
  if(!cv('spots')){if(sg)o.push(sg);else if(shtct)o.push('SHTCT');else if(sh)o.push('Super Hypo');else if(H('spots')>=LB_LABEL)o.push('Hypo');else if(H('spots')<=LB_BOLD&&st!=='bold')o.push('Bold')}
  const p=H('pattern');if(!cv('pattern')){if(p>=LB_REVERSE)o.push('Reverse Stripe');else if(p>=LB_SUPER)o.push(st==='red'?'Red Stripe':st==='bold'?'Bold Stripe':'Stripe');else if(p>=LB_LABEL)o.push('Jungle')}
  return o}
-function lbBonus(s){const lsp=lbSpOf(s);if(lsp==='axo')return axBonus(s);if(lsp==='ball')return ballBonus(s);if(lsp==='cs')return csBonus(s);const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const P=LB_PRICE;let sum=0,n=0;   // bayi: belum dihitung
+function lbBonus(s){const lsp=lbSpOf(s);if(lsp==='axo')return axBonus(s);if(lsp==='ball')return ballBonus(s);if(lsp==='cs')return csBonus(s);if(lsp==='bd')return bdBonus(s);const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const P=LB_PRICE;let sum=0,n=0;   // bayi: belum dihitung
  LB_KEYS.forEach((k,i)=>{if(lbCover(s,k))return;const x=v[i],g=lbGrade(k,x);
   if(g){sum+=g===3?P.reverse:g===2?P.sup:P.label;n++}
   else if(k!=='spots'&&x>=P.mid)sum+=P.midMax*(x-P.mid)/(LB_LABEL-P.mid)});
@@ -545,7 +600,7 @@ function addLb(){let n=0;for(const s of S.snakes)if(hasLb(spOf(s))&&!lbOf(s)){s.
    Pemain hanya melihat bintang ★1–5 (batas 20/40/60/85), dan baru setelah umur Q_REVEAL_SP (gecko 6 bulan, ball python,
    corn snake & kura-kura 12 bulan, axolotl langsung). Tidak memengaruhi harga & gambar; dipakai di Kontes Morph. */
 const Q_KEYS=['corak','warna','bentuk'],Q_SD=6,Q_INIT=[0,15],Q_TIERS=[20,40,60,85];
-const Q_REVEAL_SP={leo:6,ball:12,axo:0,cs:12,rs:12};
+const Q_REVEAL_SP={leo:6,ball:12,axo:0,cs:12,rs:12,bd:6};
 const qRevealAge=sp=>Q_REVEAL_SP[sp]!=null?Q_REVEAL_SP[sp]:12;
 const qInit=()=>Q_KEYS.map(()=>rint(Q_INIT));
 const qOf=s=>s&&Array.isArray(s.q)&&s.q.length===Q_KEYS.length&&s.q.every(x=>Number.isInteger(x)&&x>=0&&x<=100)?s.q:null;
@@ -577,7 +632,8 @@ const CT_LB={
  ball:[{n:'Fader',k:'fade',d:1},{n:'High Intensity',k:'inten',d:1},{n:'Light Line',k:'btone',d:-1},{n:'Dark Line',k:'btone',d:1}],
  axo:[{n:'High Iridophore',k:'iri',d:1},{n:'Dirty Leucistic',k:'dspot',d:1},{n:'Light Wild',k:'tone',d:-1},{n:'Dark Wild',k:'tone',d:1}],
  cs:[{n:'Okeetee',k:'bord',d:1,ex:['csamel']},{n:'Reverse Okeetee',k:'bord',d:1,req:['csamel']},{n:'Sunglow',k:'bord',d:-1,req:['csamel']},
-  {n:'Miami',k:'gnd',d:1,ex:['csamel']},{n:'Candy Cane',k:'gnd',d:1,req:['csamel']}]};
+  {n:'Miami',k:'gnd',d:1,ex:['csamel']},{n:'Candy Cane',k:'gnd',d:1,req:['csamel']}],
+ bd:[{n:'Red',k:'red',d:1},{n:'Citrus',k:'yel',d:1},{n:'Tiger',k:'bpat',d:1},{n:'Genetic Stripe',k:'bpat',d:-1},{n:'Blue',k:'blue',d:1,req:['bdtrans']}]};
 const ctLbOpt=th=>th&&th.kind==='lb'?(CT_LB[th.sp]||[]).find(o=>o.n===th.lb)||null:null;
 // nama tema tanpa nama spesies, mis. "Ultramel", "Tangerine"
 const ctName=th=>th.kind==='lb'?th.lb:nameOf(th.tr||[],null,th.sp);
@@ -761,12 +817,15 @@ const DEX_TARGETS={
  // v65: corn snake: Normal + 12 gen + Ultramel + 24 kombinasi bernama (+ 6 label line-bred di DEX_LBS) = 44
  cs:[[],['csamel'],['csultra'],['csultramel'],['csanery'],['cschar'],['cscar'],['cshypo'],['cslava'],['cslav'],['csdif'],['csmotley'],['csstripe'],['cstess']]};
 for(const [k] of CS_COMBOS)DEX_TARGETS.cs.push(k.slice());
+// v70: bearded dragon: Normal + 7 gen + Silkback + Wero + Microscale (+ 7 label line-bred di DEX_LBS) = 18
+DEX_TARGETS.bd=[[],['bdhypo'],['bdtrans'],['bdwit'],['bdzero'],['bdleather'],['bdsilk'],['bdsmooth'],['bddunner'],['bdwit','bdzero'],['bdleather','bdsmooth']];
 // v54: 17 label sifat line-bred leopard gecko ikut jadi target Morph Dex (tercatat saat labelnya terlihat pada gecko milikmu)
 const DEX_LB=['High Yellow','Tangerine','Lavender','Emerine','Black Night','Hypo','Super Hypo','Bold','Jungle','Stripe','Reverse Stripe','SHTCT','Sunglow','Bell Sunglow','Rainwater Sunglow','Red Stripe','Bold Stripe'];
 // v56: 7 label line-bred axolotl ikut jadi target (tercatat saat menetas, karena sifat axolotl langsung terlihat)
 const DEX_LBS={leo:DEX_LB,axo:['High Iridophore','Sunburst','Moonburst','Dirty Leucistic','Piebald','Light Wild','Dark Wild'],
  ball:['Fader','High Intensity','Light Line','Dark Line'],   // v57: 4 label line-bred ball python
- cs:['Okeetee','Miami','Reverse Okeetee','Extreme Reverse Okeetee','Sunglow','Candy Cane']};   // v65: 6 label corn snake
+ cs:['Okeetee','Miami','Reverse Okeetee','Extreme Reverse Okeetee','Sunglow','Candy Cane'],   // v65: 6 label corn snake
+ bd:['Red','Blood Red','Citrus','Sandfire','Tiger','Genetic Stripe','Blue']};   // v70: 7 label bearded dragon
 const dexLbKey=(L,sp)=>(sp||'leo')+':lb:'+L;
 function dexAddLb(L,sp){sp=sp||'leo';if(!(DEX_LBS[sp]||[]).includes(L))return false;const k=dexLbKey(L,sp);if(S.dex[k])return false;S.dex[k]={lb:L,wt:S.turn,sp};return true}
 const DEX_KEYS=new Set();for(const sp of SPECIES_LIST)for(const tr of DEX_TARGETS[sp])DEX_KEYS.add(dexKey(tr,sp));
@@ -965,9 +1024,14 @@ function newGame(){
 const INC_MONTHS=2,TEMP_MIN=29,TEMP_MAX=33,TEMP_MID=31,TEMP_STEP=.5;   // nilai ball python (nama lama)
 //  Axolotl: jenis kelamin ditentukan kromosom, bukan suhu, jadi selalu 50:50 dan suhunya tidak bisa diatur.
 const tempRange=sp=>SPECIES[sp||'ball'].temp;
+//  Bearded dragon (v70): kromosom ZZ = jantan, ZW = betina (50:50). Embrio ZZ yang diinkubasi di atas 32 °C berbalik jadi betina
+//  (peluang naik bertahap: 32 °C 20%, 33 °C 60%, 34 °C semua). Betina hasil balik kelamin (s.zz = 1) tetap subur & tidak terlihat
+//  bedanya; telurnya semua ZZ, jadi di suhu normal anaknya jantan semua.
+const bdRev=x=>clamp((x-31.5)/2.5,0,1);
 function femaleChance(temp,sp){sp=sp||'ball';if(!tempRange(sp))return .5;const x=temp==null?tempRange(sp).mid:temp;
  if(sp==='leo')return x>33?clamp(0.2+(x-33)*0.6,0.2,0.8):clamp(0.5+(30-x)*0.1,0.2,0.8);
  if(sp==='rs')return clamp(0.5+(x-29)*0.1,0.2,0.8);   // v60: kura-kura brazil: 26 °C kebanyakan jantan, 29 °C 50:50, 32 °C kebanyakan betina
+ if(sp==='bd')return .5+.5*bdRev(x);   // v70: separuh telur ZW (betina) + embrio ZZ yang berbalik jadi betina
  return clamp(0.5+(TEMP_MID-x)*0.15,0.2,0.8)}
 const incTotal=c=>c.incTotal||INC_MONTHS;
 const incElapsed=c=>incTotal(c)-c.hatchIn;
@@ -1010,6 +1074,7 @@ function broodSnake(b,it){const P=SPECIES[b.sp],o={sp:b.sp,sex:it.sex,age:0,w:it
  if(b.sp==='ball')delete o.sp;   // ball python tanpa sp (format lama)
  if(hasLb(b.sp)){if(!lbOf({lb:it.lb,g:it.g}))it.lb=lbInit(b.sp);o.lb=it.lb.slice()}   // brood lama tanpa nilai: diberi sekali (tetap sama setelahnya)
  if(!qOf(it))it.q=qInit();o.q=it.q.slice();   // v67
+ if(it.zz&&it.sex==='F')o.zz=1;   // v70: betina hasil balik kelamin (bearded dragon)
  {const pj=pjUnion(b.pj);if(pj)o.pj=pj}   // v64: project dari kedua induk
  if(b.ped)o.ped=b.ped;if(b.ca)Object.assign(o,b.ca);settleHp(o.hp,it.g,b.sp);return newSnake(o)}
 const broodValue=(b,i)=>value(broodSnake(b,b.items[i]));
@@ -1036,12 +1101,14 @@ function advance(){
   const deadP=HATCH_DEAD+INB_DEAD*(c.inb||0);
   const pj=pjUnion(c.pj,(byId(c.damId)||{}).pj,c.sireId!=null?(byId(c.sireId)||{}).pj:null);if(brood&&pj)brood.pj=pj;   // v64
   for(let ei=0;ei<c.eggs.length;ei++){const g=c.eggs[ei];if(R()<deadP){dead++;continue}
-   const sex=R()<femaleChance(c.temp,sp)?'F':'M';
+   let sex,zz=0;
+   if(sp==='bd'){const x=c.temp==null?SPECIES.bd.temp.mid:c.temp;if(!c.zz&&R()<.5)sex='F';else if(R()<bdRev(x)){sex='F';zz=1}else sex='M'}   // v70
+   else sex=R()<femaleChance(c.temp,sp)?'F':'M';
    const lbv=hasLb(sp)?((c.lb&&lbOf({lb:c.lb[ei],g}))?c.lb[ei]:lbInit(sp)):null;
    const qv=c.q&&qOf({q:c.q[ei]})?c.q[ei]:qInit();   // v67
    // sifat line-bred axolotl langsung terlihat: labelnya tercatat di Morph Dex saat menetas
    if(lbv)for(const L of lbVisibleLabels({g,lb:lbv,age:0}))if(dexAddLb(L,sp))newNames.push('✨ '+L);
-   if(brood){const it={g,sex,w:rint(P.hatchW),seed:Math.floor(R()*1e9)};if(lbv)it.lb=lbv;it.q=qv;brood.items.push(it)}
+   if(brood){const it={g,sex,w:rint(P.hatchW),seed:Math.floor(R()*1e9)};if(lbv)it.lb=lbv;it.q=qv;if(zz)it.zz=1;brood.items.push(it)}
    else{const o={sex,w:rint(P.hatchW),g,hp:{...c.hp},sire:c.sireLabel,dam:c.damLabel,gen:c.gen,src:{t:'bred',turn:S.turn}};if(sp!=='ball')o.sp=sp;if(c.ped)o.ped=c.ped;if(c.ca)Object.assign(o,c.ca);if(lbv)o.lb=lbv;o.q=qv;if(pj)o.pj=pj.slice();
     const s=addSnake(newSnake(o));settleHp(s.hp,g,sp)}
    const tr=traitsOf(g);tr.forEach(t=>{if(isRec1(t))vis.add(t)});hg.push(g);
@@ -1054,6 +1121,7 @@ function advance(){
   newNames.forEach(n=>{log('l_newmorph',{n},'star');head.push(['h_new',{n}])});
   for(const k of vis)for(const pid of [c.sireId,c.damId]){const p=byId(pid);if(p&&!traitsOf(p.g).includes(k)&&(p.hp[k]||0)<1){p.hp[k]=1;log('l_proven',{c:code(p),g:TL[k]},'star')}}
   for(const [p,k] of raProve(c,hg))log('l_proven',{c:code(p),g:TL[k]},'star');   // v65: lokus alel ganda (corn snake)
+  if(c.zz&&born>=4&&nf===0)log('l_zzhint',{dam:c.damLabel.split(' ')[0],born},'star');   // v70: petunjuk betina ZZ (bearded dragon)
   S.clutches=S.clutches.filter(x=>x!==c);
  }
  // 2. bertelur. Leopard gecko: sekali kawin menghasilkan beberapa clutch berturut-turut (1 clutch per bulan),
@@ -1063,7 +1131,7 @@ function advance(){
   const m=f.gravid.sire,F=f.gravid.inb||0;const n=P.eggs(f),slugP=Math.min(.95,P.slug+P.slugStep*(no-1)+INB_SLUG*F);
   const eggs=[],lbs=hasLb(sp)?[]:null,qs=[];let slugs=0;for(let i=0;i<n;i++){if(R()>=slugP){eggs.push(breedGeno(m,f));if(lbs)lbs.push(lbChild(m,f));qs.push(qChild(m,f))}else slugs++}
   const c={cid:Math.floor(R()*1e9),damId:f.id,sireId:m.id,damLabel:code(f)+' '+displayName(f),sireLabel:m.label,eggs,slugs,hatchIn:P.inc,incTotal:P.inc,temp:P.temp?P.temp.mid:null,hp:childHp(m,f),gen:Math.max(f.gen,m.gen)+1,ped:{s:m.pn||labelNode(m.label,'M'),d:pedNode(f)},inb:F,ca:m.ar?childAnc(m.ar,ancRec(f),F):null};
-  if(sp!=='ball')c.sp=sp;if(lbs)c.lb=lbs;c.q=qs;{const pj=pjUnion(f.pj,m.pj);if(pj)c.pj=pj}S.clutches.push(c);
+  if(sp!=='ball')c.sp=sp;if(lbs)c.lb=lbs;c.q=qs;if(f.zz)c.zz=1;{const pj=pjUnion(f.pj,m.pj);if(pj)c.pj=pj}S.clutches.push(c);   // v70: c.zz = induk betina ZZ (bearded dragon)
   S.stats.clutches++;{const p=ps();p.cl++;p.laid+=n;p.slug+=slugs}
   log('l_laid',tot>1?{c:code(f),n,good:eggs.length,slug:slugs,m:P.inc,no,tot}:{c:code(f),n,good:eggs.length,slug:slugs,m:P.inc},'good');head.push(['h_laid',{c:code(f),n:eggs.length}]);
   f.lastLaid=S.turn;f.w=Math.round(f.w*P.layLoss);
@@ -1259,7 +1327,7 @@ root.MorphCore={
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,MARKET_POOL,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
- LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_REP_JOIN,CT_LB,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
+ LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_REP_JOIN,CT_LB,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
  QUESTS,checkQuests,WQ,WQ_BONUS,wqWeek,wqEnds,wqSync,checkWeekly,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
  newGame,advance,applyAction,syncDex,isState,ACTION_TYPES:Object.keys(ACTIONS)

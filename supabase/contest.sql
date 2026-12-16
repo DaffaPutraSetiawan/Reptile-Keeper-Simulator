@@ -24,7 +24,7 @@
 create table if not exists public.contest_themes (
   id         bigint generated always as identity primary key,
   kind       text not null check (kind in ('morph', 'lb')),
-  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs')),
+  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd')),
   spec       jsonb not null,                  -- morph: {"tr": [gen]} · lb: {"lb": nama sifat (CT_LB di core.js)}
   name       text not null check (char_length(name) between 1 and 60),   -- tanpa nama spesies, mis. "Ultramel"
   active     boolean not null default true,
@@ -39,7 +39,7 @@ create table if not exists public.contests (
   ends_at    timestamptz not null,
   theme_id   bigint references public.contest_themes (id) on delete set null,
   kind       text not null check (kind in ('morph', 'lb')),
-  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs')),
+  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd')),
   spec       jsonb not null,
   name       text not null,
   status     text not null default 'open' check (status in ('open', 'closed')),
@@ -122,7 +122,17 @@ insert into public.contest_themes (kind, sp, spec, name) values
   ('lb','cs','{"lb":"Okeetee"}','Okeetee'),
   ('lb','cs','{"lb":"Reverse Okeetee"}','Reverse Okeetee'),
   ('lb','cs','{"lb":"Miami"}','Miami'),
-  ('lb','cs','{"lb":"Sunglow"}','Sunglow')
+  ('lb','cs','{"lb":"Sunglow"}','Sunglow'),
+  -- v70: bearded dragon
+  ('morph','bd','{"tr":["bdhypo"]}','Hypo'),
+  ('morph','bd','{"tr":["bdtrans"]}','Translucent'),
+  ('morph','bd','{"tr":["bdleather"]}','Leatherback'),
+  ('morph','bd','{"tr":["bdzero"]}','Zero'),
+  ('morph','bd','{"tr":["bdwit","bdzero"]}','Wero'),
+  ('lb','bd','{"lb":"Red"}','Red'),
+  ('lb','bd','{"lb":"Citrus"}','Citrus'),
+  ('lb','bd','{"lb":"Tiger"}','Tiger'),
+  ('lb','bd','{"lb":"Genetic Stripe"}','Genetic Stripe')
 on conflict (kind, sp, name) do nothing;
 
 -- ---------------------------------------------------------------------
@@ -401,7 +411,7 @@ returns bigint language plpgsql security definer set search_path = '' as $$
 declare v_id bigint; v_name text := btrim(coalesce(p_name, ''));
 begin
   perform public._ct_admin();
-  if p_kind not in ('morph', 'lb') or p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs') or (p_kind = 'lb' and p_sp = 'rs') then raise exception 'bad_action'; end if;
+  if p_kind not in ('morph', 'lb') or p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd') or (p_kind = 'lb' and p_sp = 'rs') then raise exception 'bad_action'; end if;
   if char_length(v_name) not between 1 and 60 or jsonb_typeof(p_spec) <> 'object' then raise exception 'bad_action'; end if;
   if p_kind = 'morph' then
     if jsonb_typeof(p_spec -> 'tr') <> 'array' or jsonb_array_length(p_spec -> 'tr') not between 1 and 8
