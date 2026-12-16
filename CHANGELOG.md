@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-17) · UI HP lebih lega
+- HP (≤640px): `#fab` (Lanjut bulan) dipindah ke tengah navigasi bawah (2 tab kiri, 3 kanan; `#bnav button:nth-child(2)` diberi celah 92px), menonjol sedikit di atas bar; `main` padding bawah 150→110px. Sebelumnya mengambang di kanan bawah dan menutupi kartu/harga.
+- HP: grid Koleksi (`.colgrid`) 2 kolom dengan kartu lebih ringkas. Laptop tidak berubah.
+- Kawinkan, Pasar (Toko NPC), Pesanan, Kontes: teks pembuka satu kalimat (`br_short`, `mk_short`, `ord_short`, `ct_sub` dipotong); penjelasan lengkap dilipat lewat `howTo()` di bawah "Cara kerja" (Kontes: "Aturan pendaftaran", `ct_rule`).
+- E2E: tombol Lanjut bulan di tengah navigasi bawah HP, Koleksi 2 kolom, penjelasan Pesanan dilipat; tes syarat umur Kawinkan membaca teks lipatan (513 PASS).
+
 ## v69 (web) (2026-12-17) · axolotl Leucistic bersih, mulut 3D lebih kecil
 - `axoLook`: Leucistic biasa (bukan Axanthic/Copper/Melanoid/albino) tanpa bintik gelap (`sp=null`, `spots=0`); bintik tetap untuk label Dirty Leucistic & Piebald.
 - `buildAxo`: garis mulut hanya di muka depan moncong selebar jarak antar mata (`|x| < R0·AE.lat`, memudar lembut), sebelumnya memanjang dari moncong sampai dekat insang.

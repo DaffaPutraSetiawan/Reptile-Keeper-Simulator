@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.9995,d:'2026-12-17',label:'v69 (web)',
+  id:['Tampilan HP lebih lega: tombol <b>Lanjut bulan</b> kini di tengah navigasi bawah, jadi tidak lagi menutupi kartu dan harga.','Koleksi di HP tampil <b>2 kolom</b>, jadi lebih banyak hewan terlihat sekaligus.','Kawinkan, Pasar, Pesanan, dan Kontes dibuka dengan satu kalimat singkat; penjelasan lengkap dilipat di bawah <b>Cara kerja</b>.'],
+  en:['Roomier phone layout: the <b>Next month</b> button now sits in the middle of the bottom bar, so it no longer covers cards and prices.','Your collection shows in <b>2 columns</b> on phones, so you see more animals at once.','Breeding, Market, Orders and Contests open with one short line; the full explanation is folded under <b>How it works</b>.']},
  {v:69.9994,d:'2026-12-17',label:'v69 (web)',
   id:['Axolotl <b>Leucistic</b> kini putih-merah muda bersih tanpa bintik gelap (2D & 3D); bintik hanya pada Dirty Leucistic dan Piebald.','Mulut axolotl 3D dibuat lebih kecil: senyum pendek di depan moncong, selebar jarak antar mata.'],
   en:['<b>Leucistic</b> axolotls are now clean pink-white with no dark spots (2D & 3D); spots only on Dirty Leucistic and Piebald.','The 3D axolotl mouth is smaller: a short smile at the front of the snout, as wide as the gap between the eyes.']},
