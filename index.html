@@ -1756,12 +1756,12 @@ function axoLook(tr,lb){const s=new Set(tr);
   else if(s.has('axmel')){g=[116,70,46];sp=[80,46,30];belly=[160,120,96];gill=[150,70,62]}
   else if(s.has('axaxa')){g=[164,144,136];sp=[116,98,96];belly=[206,192,186];fleck=[222,216,224];gill=[196,126,132]}}
  if(s.has('axleu')){g=[248,224,226];sp=null;st.spots=0;st.fleck=s.has('axmel')||s.has('axaxa')?0:.3;fleck=[255,240,220];gill=[232,80,112];eye=[22,20,24];ring=s.has('axmel')||s.has('axaxa')?null:[200,180,150];belly=[252,236,236]}
- // pembeda Leucistic: biasa = sedikit bintik gelap + kilau · Melanoid = doff tanpa kilau, insang keunguan · Axanthic = abu-abu dengan bintik abu halus
+ // pembeda Leucistic: biasa = bersih + kilau · Melanoid = doff tanpa kilau, insang keunguan · Axanthic = abu-abu dengan bintik abu halus
  if(s.has('axleu')&&!s.has('axalb')){
   if(s.has('axmel')){g=[240,234,236];st.fleck=0;gill=[164,56,96];belly=[246,242,242]}
   else if(s.has('axaxa')){g=[226,226,232];sp=[140,140,152];st.spots=.55;st.fleck=0;gill=[234,150,170];belly=[238,238,242]}
   else if(s.has('axcop')){sp=[176,104,64];st.spots=.5}   // Copper Leucistic: bintik tembaga
-  else{sp=[96,78,86];st.spots=.22}}
+  else{sp=null;st.spots=0}}   // v69 (web): Leucistic biasa bersih tanpa bintik gelap (bintik hanya untuk label Dirty Leucistic / Piebald)
  if(s.has('axalb')){st.spots=0;sp=null;ring=null;
   if(s.has('axleu')){g=[252,244,240];gill=[238,112,132];eye=[236,186,186];st.fleck=0}
   else if(s.has('axaxa')){g=[242,240,226];gill=[236,150,150];eye=[236,196,190];st.fleck=.4;fleck=[255,250,230]}
@@ -3403,7 +3403,7 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
    AE=B3.axoEye,hw=s=>R0*(.8+.3*sm(s/.38))*tipF(s,.5),ht=s=>R0*(.5+.06*sm(s/.4)-AE.ft*sm((s-.45)/.55))*tipF(s,AE.tt),hd=s=>R0*(.5-AE.fd*sm((s-.5)/.5))*tipF(s,.7),
    hp=(s,lat,y)=>V.add(V.add(V.add(pB,V.mul(dH,s*HL)),V.mul(sH,lat)),[0,yC-pB[1]+y,0]);
   M.ahead=this.grid(70,44,(s,b)=>{const q=b*2*Math.PI,cs=Math.cos(q),sn=Math.sin(q),pw=(v,n)=>Math.sign(v)*Math.pow(Math.abs(v),2/n),x=hw(s)*pw(sn,cs>0?2.3:3.2),y=cs>0?ht(s)*pw(cs,2.3):hd(s)*pw(cs,3.4);
-   const cm=-.2+.13*sm((.62-s)/.3),m=s>.26&&s<.995&&Math.abs(cs-cm)<.06?-.5:clamp(-cs*1.5-.45,0,1)*.9;return{p:hp(s,x,y),uv:[s,x/(R0*2.3)+.5],m}},true);
+   const cm=-.2,mk=s<.995?clamp(1-Math.abs(cs-cm)/.17,0,1)*clamp((R0*AE.lat-Math.abs(x))/(R0*.12),0,1):0,m=mk>.03?-.6*mk:clamp(-cs*1.5-.45,0,1)*.9;   /* garis mulut lembut di muka depan moncong, selebar jarak antar mata */return{p:hp(s,x,y),uv:[s,x/(R0*2.3)+.5],m}},true);
   {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),r=rngSeed(seed+80);x.fillStyle=css(A.g);x.fillRect(0,0,256,256);
    if(st.pie){x.fillStyle=css(A.sp,.95);for(let k=0;k<3;k++){x.beginPath();x.ellipse(40+r()*150,70+r()*116,25+r()*30,18+r()*22,r()*3,0,6.283);x.fill()}}
    if(A.sp&&st.spots){x.fillStyle=css(lerp(A.g,A.sp,.72));for(let k=0,n=Math.round(24*st.spots*(st.dorsal?1.8:1));k<n;k++){x.beginPath();x.arc(10+r()*200,48+r()*160,5+r()*8,0,6.283);x.fill()}}

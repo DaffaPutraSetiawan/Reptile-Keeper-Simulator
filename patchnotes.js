@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.9994,d:'2026-12-17',label:'v69 (web)',
+  id:['Axolotl <b>Leucistic</b> kini putih-merah muda bersih tanpa bintik gelap (2D & 3D); bintik hanya pada Dirty Leucistic dan Piebald.','Mulut axolotl 3D dibuat lebih kecil: senyum pendek di depan moncong, selebar jarak antar mata.'],
+  en:['<b>Leucistic</b> axolotls are now clean pink-white with no dark spots (2D & 3D); spots only on Dirty Leucistic and Piebald.','The 3D axolotl mouth is smaller: a short smile at the front of the snout, as wide as the gap between the eyes.']},
  {v:69.9993,d:'2026-12-17',label:'v69 (web)',
   id:['Semua hewan kini tampil dengan <b>pose bawaan</b> saja, di gambar 2D maupun 3D (pose melengkung, melingkar, menoleh, dan rebahan tidak dipakai lagi). Ular tetap merayap di 3D.'],
   en:['All animals now show only their <b>default pose</b>, in 2D and 3D (the curved, coiled, turning and resting poses are no longer used). Snakes still slither in 3D.']},

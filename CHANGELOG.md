@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-17) · axolotl Leucistic bersih, mulut 3D lebih kecil
+- `axoLook`: Leucistic biasa (bukan Axanthic/Copper/Melanoid/albino) tanpa bintik gelap (`sp=null`, `spots=0`); bintik tetap untuk label Dirty Leucistic & Piebald.
+- `buildAxo`: garis mulut hanya di muka depan moncong selebar jarak antar mata (`|x| < R0·AE.lat`, memudar lembut), sebelumnya memanjang dari moncong sampai dekat insang.
+
 ## v69 (web) (2026-12-17) · hanya pose bawaan
 - `poseOf(seed,n)` kini selalu 0 (keputusan pemilik game: pose lain dianggap jelek) → semua spesies, 2D & 3D, memakai pose bawaan. Kode pose lain dibiarkan; rumus lama ada di komentar untuk mengaktifkannya lagi. `poseSide` (arah hadap) tetap bervariasi. Merayap 3D ular (pose S) tetap.
 - Catatan Morph Dex tidak lagi menyebut pose.
