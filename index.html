@@ -484,13 +484,12 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  #bnav button.on{color:var(--acc)}#bnav button.on::before{content:'';position:absolute;top:0;left:28%;right:28%;height:2px;border-radius:2px;background:var(--acc)}
  #bnav .bcnt{position:absolute;top:4px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:15px;min-width:15px;padding:0 4px;border-radius:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
  #bnav .bcnt.hot{background:var(--bad);color:#fff;border-color:transparent}
- /* v69 (web): tombol Lanjut bulan di tengah navigasi bawah (2 tab kiri, 3 kanan) supaya tidak menutupi isi */
- #bnav button:nth-child(2){margin-right:92px}
- #fab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:fixed;left:calc(6px + (100vw - 100px)*.4);bottom:calc(8px + env(safe-area-inset-bottom));width:88px;height:62px;z-index:8;padding:0;border-radius:18px;box-shadow:0 -2px 0 4px var(--hdr),0 6px 18px rgba(0,0,0,.45)}
- #fab b{font-size:12.5px;line-height:1.1;text-align:center}#fab small{font-size:10.5px;font-weight:600;opacity:.8}#fab small.bad{color:var(--bad);opacity:1}
+ /* v69 (web): tombol Lanjut bulan jadi bar selebar layar tepat di atas navigasi bawah, supaya tidak menutupi isi */
+ #fab{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:10px;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:7;padding:11px 16px;border:none;border-top:1px solid rgba(0,0,0,.2);border-radius:0;box-shadow:none}
+ #fab b{font-size:14px}#fab small{font-size:10.5px;font-weight:600;opacity:.8}#fab small.bad{color:var(--bad);opacity:1}
  body.gated #bnav,body.gated #fab{display:none}
  body:not(.gated) #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
- main{padding-bottom:110px}
+ main{padding-bottom:130px}
  body:not(.tab-misi) aside{display:none}body.tab-misi aside .panel{max-height:none}
  .colgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.colgrid .qbars{gap:2px 5px}.colgrid .qbars .pips{gap:1px}.colgrid .qbars .pips i{width:5px;height:5px}.colgrid .tags{min-height:18px}.colgrid .card{padding:7px;border-radius:12px}.colgrid .snk{border-radius:8px}.colgrid .nm{font-size:13.5px;margin-top:5px}.colgrid .het{font-size:11px}.colgrid .meta{font-size:10.5px;margin-bottom:3px}.colgrid .tag{font-size:10.5px;padding:1px 6px}.colgrid .val{font-size:14px;margin:4px 0 2px}
  .colfbtn{display:inline-flex}.colbar #colq{flex:1 1 auto;min-width:0}.colbar:not(.open) .colx{display:none}

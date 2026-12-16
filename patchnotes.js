@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.9997,d:'2026-12-17',label:'v69 (web)',
+  id:['Di HP, tombol <b>Lanjut bulan</b> kini berupa bar selebar layar tepat di atas navigasi bawah, lebih mudah ditekan dan tidak menutupi isi.'],
+  en:['On phones, the <b>Next month</b> button is now a full-width bar right above the bottom bar, easier to tap and never covering content.']},
  {v:69.9996,d:'2026-12-17',label:'v69 (web)',
   id:['Di HP, Misi mingguan, Misi pemula, dan Catatan breeder kini ada di menu <b>Lainnya → Misi & catatan</b>, jadi tab lain lebih bersih.','Kartu hewan lebih rapi: nilai kualitas (C, W, B) dalam satu baris dan harga sejajar di semua kartu.'],
   en:['On phones, Weekly missions, Starter missions and the Breeder log now live under <b>More → Missions & log</b>, so other tabs stay clean.','Tidier animal cards: quality scores (C, W, B) sit on one line and prices line up across cards.']},
