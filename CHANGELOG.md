@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-17) · hanya pose bawaan
+- `poseOf(seed,n)` kini selalu 0 (keputusan pemilik game: pose lain dianggap jelek) → semua spesies, 2D & 3D, memakai pose bawaan. Kode pose lain dibiarkan; rumus lama ada di komentar untuk mengaktifkannya lagi. `poseSide` (arah hadap) tetap bervariasi. Merayap 3D ular (pose S) tetap.
+- Catatan Morph Dex tidak lagi menyebut pose.
+- E2E: tes ular melingkar diganti tes "semua hewan pose bawaan" dan "ular tetap merayap" (510 PASS).
+
 ## v69 (web) (2026-12-10) · Morph Dex 3D, musik malam & sorakan
 - Morph Dex: kartu yang ditemukan bisa diklik (`dex_view`, `dexView`) → gambar besar 2D/3D contoh hewan dewasa (pose bawaan `_p0`, label line-bred lewat `_lb`), tanggal ditemukan, nilai dasar. `genoOfTraits(tr,sp)` menyusun genotipe dari sifat terlihat (dicek untuk semua target Dex kelima spesies).
 - Musik: suasana `night` (calm diganti pada jam 21–05 perangkat; lebih lambat, rendah, jarang) dan `bright` (±8 dtk setelah `level`, `quest`, `jackpot`, atau jendela hasil kontes juara 1–3 → kini juga berbunyi `quest`). `Snd.curMood()` memilih suasana per bar.

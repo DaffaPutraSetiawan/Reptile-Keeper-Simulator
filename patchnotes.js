@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:69.9993,d:'2026-12-17',label:'v69 (web)',
+  id:['Semua hewan kini tampil dengan <b>pose bawaan</b> saja, di gambar 2D maupun 3D (pose melengkung, melingkar, menoleh, dan rebahan tidak dipakai lagi). Ular tetap merayap di 3D.'],
+  en:['All animals now show only their <b>default pose</b>, in 2D and 3D (the curved, coiled, turning and resting poses are no longer used). Snakes still slither in 3D.']},
  {v:69.9992,d:'2026-12-10',label:'v69 (web)',
   id:['<b>Morph Dex jadi galeri</b>: ketuk kartu morph yang sudah ditemukan untuk melihat contoh hewannya dalam ukuran besar, 2D atau 3D yang bisa diputar.','Musik ikut suasana: <b>lebih tenang di malam hari</b> (21.00–05.00), dan berubah cerah sebentar setelah naik level, misi selesai, jackpot, atau saat jadi juara kontes.'],
   en:['<b>Morph Dex is now a gallery</b>: tap a discovered morph card to see an example animal big, in 2D or rotatable 3D.','Music follows the mood: <b>calmer at night</b> (9 pm–5 am), and briefly brighter after a level-up, a finished quest, a jackpot, or a contest win.']},
