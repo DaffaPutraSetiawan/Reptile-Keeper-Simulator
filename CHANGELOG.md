@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v69 (web) (2026-12-17) · tab Misi & catatan di HP, kartu rata
+- HP (≤640px): `aside` (misi mingguan, misi pemula, catatan breeder) disembunyikan kecuali di tab baru `misi` ("Misi & catatan", label navigasi bawah "Misi"), yang ada paling atas di lembar Lainnya. Di layar lebar tab ini tidak ada; kalau layar dilebarkan saat di tab `misi`, kembali ke Koleksi.
+- Kartu hewan (`.grid>.card.click`): kolom flex, baris meta/tag/harga didorong ke bawah supaya harga sejajar; kualitas C/W/B (`.qline .qbars`) satu baris, pips lebih kecil di grid 2 kolom HP.
+- E2E: panel misi tersembunyi di tab lain & tampil di tab Misi (HP), layar lebar tanpa tab Misi (515 PASS).
+
 ## v69 (web) (2026-12-17) · UI HP lebih lega
 - HP (≤640px): `#fab` (Lanjut bulan) dipindah ke tengah navigasi bawah (2 tab kiri, 3 kanan; `#bnav button:nth-child(2)` diberi celah 92px), menonjol sedikit di atas bar; `main` padding bawah 150→110px. Sebelumnya mengambang di kanan bawah dan menutupi kartu/harga.
 - HP: grid Koleksi (`.colgrid`) 2 kolom dengan kartu lebih ringkas. Laptop tidak berubah.
