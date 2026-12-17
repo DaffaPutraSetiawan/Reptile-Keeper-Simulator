@@ -506,6 +506,7 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
 <script src="gecko-foto.js"></script>
 <script src="bd-foto.js"></script>
 <script src="ball-foto.js"></script>
+<script src="corn-foto.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -1999,9 +2000,10 @@ function cornColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);let c=A.g.slic
   }else if(st.pat==='stripe'){
    const d=Math.abs(au-.34-.015*n2(t*14));if(d<.1)c=A.sd.slice();else if(d<.1+bw*.25)c=A.bd.slice();
   }else if(st.pat==='tess'){
-   if(au<.11)c=A.sd.slice();else if(au<.11+bw*.28)c=A.bd.slice();
-   else if(au<.84){const q=t*75,ci=Math.floor(q),cj=Math.floor((au-.15)*4.5);const ex=q-ci,ey=(au-.15)*4.5-cj;
-    if(hash3(ci,cj,seed)<.38){if(ex>.22&&ex<.78&&ey>.2&&ey<.8)c=lerp(A.sd,A.g,.25);else c=A.bd.slice()}}}
+   // pita gelap lebar di punggung, garis terang tipis beroutline di tengahnya, mozaik di sisi badan
+   if(au<.09)c=A.g.slice();else if(au<.09+bw*.3)c=A.bd.slice();else if(au<.42)c=A.sd.slice();else if(au<.42+bw*.3)c=A.bd.slice();
+   else if(au<.9){const q=t*75,ci=Math.floor(q),cj=Math.floor((au-.47)*6.5),ex=q-ci,ey=(au-.47)*6.5-cj;
+    if(hash3(ci,cj,seed)<.5){if(ex>.15&&ex<.85&&ey>.12&&ey<.88)c=lerp(A.sd,A.g,.15);else c=A.bd.slice()}}}
  }
  if(st.neck&&t<.2)c=lerp(c,st.neck,.35*(1-t/.2));
  // perut: kotak-kotak hitam-putih terlihat di tepi (tidak ada pada Diffused/Motley/Stripe)
@@ -2148,7 +2150,7 @@ function drawBeardie(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
   x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(cx-er*.3,cy-er*.3,er*.22,0,6.283);x.fill()}
  // lubang hidung
  const[nx0,ny0]=pos(.015);x.fillStyle='rgba(20,14,10,.6)';for(const sd of[-1,1]){x.beginPath();x.arc(nx0+R0*.05,ny0+sd*R0*.07,R0*.025,0,6.283);x.fill()}}
-// v70 (web): gambar 2D dari foto: leopard gecko (gecko-foto.js), bearded dragon (bd-foto.js) & ball python (ball-foto.js). Lapisan foto tiap spesies baru dimuat saat
+// v70 (web): gambar 2D dari foto: leopard gecko (gecko-foto.js), bearded dragon (bd-foto.js), ball python (ball-foto.js) & corn snake (corn-foto.js). Lapisan foto tiap spesies baru dimuat saat
 // spesies itu pertama kali digambar. Selama dimuat, kartu memakai gambar kosong yang lalu diganti; kalau gagal atau lebih dari 5 detik,
 // dipakai gambar kode lama (kode) dan diganti lagi kalau lapisannya menyusul.
 const fotoSp=(load,foto,kode)=>({st:'',n:0,by:new Map(),keys:[],
@@ -2158,11 +2160,11 @@ const fotoSp=(load,foto,kode)=>({st:'',n:0,by:new Map(),keys:[],
  init(){if(this.st)return;this.st='wait';const w=setTimeout(()=>this.swap('kode'),5000),end=st=>{clearTimeout(w);this.swap(st)};
   try{load().then(()=>end('foto'),()=>end('kode'))}catch(e){clearTimeout(w);this.st='kode'}},
  draw(cv,...a){if(this.st==='foto')try{return foto(cv,...a)}catch(e){console.warn('gambar foto',e)}kode(cv,...a)}});
-const FOTO={leo:fotoSp(()=>gfLoad(GF_SRC,GF_META),(...a)=>drawGeckoFoto(...a),drawGecko),bd:fotoSp(()=>bfLoad(BF_SRC,BF_META),(...a)=>drawBeardieFoto(...a),drawBeardie),ball:fotoSp(()=>pfLoad(PF_SRC,PF_META),(...a)=>drawSnakeFoto(...a),drawSnake)};
+const FOTO={leo:fotoSp(()=>gfLoad(GF_SRC,GF_META),(...a)=>drawGeckoFoto(...a),drawGecko),bd:fotoSp(()=>bfLoad(BF_SRC,BF_META),(...a)=>drawBeardieFoto(...a),drawBeardie),ball:fotoSp(()=>pfLoad(PF_SRC,PF_META),(...a)=>drawSnakeFoto(...a),drawSnake),cs:fotoSp(()=>cfLoad(CF_SRC,CF_META),(...a)=>drawCornFoto(...a),drawCorn)};
 function thumb(tr,seed,big,sp,lb,juv,anim){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'');if(TH.has(k))return TH.get(k);
  const FT=FOTO[sp];if(FT)FT.init();const gw=FT&&FT.st!=='foto'&&[tr,seed,big,sp,lb,juv,anim];if(gw&&FT.st==='wait'){const u=FT.hold(gw,'',k);TH.set(k,u);return u}
  const q=big?TH_Q.b:TH_Q.s,c=document.createElement('canvas');c.width=Math.round((big?640:320)*q);c.height=Math.round((big?296:148)*q);const W=c.width,H=c.height,d=juv?document.createElement('canvas'):c;if(juv){d.width=W;d.height=H}
- (FT?FT.draw.bind(FT):sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:drawSnake)(d,tr,seed,lb,{juv,anim});
+ (FT?FT.draw.bind(FT):sp==='axo'?drawAxo:drawTurtle)(d,tr,seed,lb,{juv,anim});
  const sc=1-.3*juv,ox=(W-W*sc)/2,oy=(H-H*sc)/2+H*.04*juv;
  if(juv){const x=c.getContext('2d');x.drawImage(d,ox,oy,W*sc,H*sc);const im=x.getImageData(0,0,W,H),p=im.data,bs=1+.07*juv,sat=1+.16*juv;
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const m=(p[i]+p[i+1]+p[i+2])/3;for(let q=0;q<3;q++)p[i+q]=clamp((m+(p[i+q]-m)*sat)*bs,0,255)}x.putImageData(im,0,0)}
@@ -3009,6 +3011,7 @@ function vDex(){
  const sp=DEXSP,TG=DEX_T[sp],LBT=Core.DEX_LBS[sp]||[];
  // gen contoh untuk gambar kartu label (label yang hanya muncul bersama gen tertentu)
  const LB_DEX_TR={Sunglow:['tremper'],'Bell Sunglow':['bell'],'Rainwater Sunglow':['rainwater'],Sunburst:['axalb'],Moonburst:['axcop'],'Dirty Leucistic':['axleu'],Piebald:['axleu'],'High Intensity':['pastel'],Blue:['bdtrans']};
+ if(sp==='cs')for(const L of['Reverse Okeetee','Extreme Reverse Okeetee','Sunglow','Candy Cane'])LB_DEX_TR[L]=['csamel'];   // label khusus Amel: batas putih
  const found=TG.filter(x=>S.dex[dexKey(x,sp)]).length+LBT.filter(L=>S.dex[Core.dexLbKey(L,sp)]).length;
  const cell=(tr,e)=>{const n=nameOf(tr,null,sp);return `<div class="card"${e?` data-dex="${esc(dexKey(tr,sp))}" data-act="dex_view" data-tr="${esc(tr.join(','))}" role="button" tabindex="0" title="${t('dexv_tip')}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(tr,strHash(n),false,sp,null,0,false)}"></div><div class="nm">${e?esc(n):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}</div>${e?`<div class="val">${money(Math.round(baseValue(tr,sp)/5)*5)}</div>`:''}</div>`};
  // label line-bred: gambar gecko biasa + tanda ✨ (gambar belum menampilkan warna line-bred)

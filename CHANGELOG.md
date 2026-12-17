@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v71 (web) (2026-12-18) · gambar corn snake dari foto
+- **Gambar corn snake dari foto berlapis** (`corn-foto.js`, `drawCornFoto`, tanda tangan sama dengan `drawCorn`): pose dari foto, sisik & bayangan digambar ulang, peta badan empat halaman karena lilitannya bertumpuk. Lapisan di `assets/corn/` (±285 KB), dibuat `scripts/corn-lapisan.py`. Warna tetap dari `cornLook`; cadangan tetap `drawCorn`.
+- Pola kepala menyambung dengan pola badan: bercak seperti sadel pada corn bersadel; Motley, Stripe & Tessera berlanjut sampai ke atas kepala dengan garis tipis di belakang mata.
+- **Pola Tessera dibetulkan** (gambar foto & cadangan): pita gelap lebar, garis punggung terang beroutline di tengahnya (kadang terputus), mozaik hanya di sisi badan. Sebelumnya garis punggungnya gelap.
+- Perbaikan Morph Dex: kartu Reverse Okeetee, Extreme Reverse Okeetee, Sunglow & Candy Cane digambar dengan Amel (batas putih); sebelumnya tanpa Amel (batas hitam).
+- Di mesin uji 9 ms per kartu (gambar lama 9 ms), ±110 ms untuk gambar besar (lama 36 ms).
+
 ## v71 (2026-12-18) · lima gen baru & gambar ball python dari foto
 - **Lima gen baru ball python:** Fire (`fire` → `superfire`), Orange Dream (`orangedream` → `superorangedream`), Leopard (`leopard`, dominan, tanpa bentuk super), Ghost (`ghost`, resesif), dan Black Pastel (alel 2 di lokus `cinnamon`).
 - **Jenis lokus baru `co`**: co-dominan dengan dua alel mutan (`al`) dan tiga bentuk super (`sup`). Cinnamon/Black Pastel = `eightball` (8-Ball), Black Pastel ×2 = `superblackpastel`. Save lama tetap berlaku karena hanya berisi 0/1; dites 60.000 genotipe acak, nama, sifat & harganya sama dengan v70.

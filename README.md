@@ -104,6 +104,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `gecko-foto.js` | Gambar 2D leopard gecko dari foto berlapis (lapisan di `assets/gecko/`, dibuat `scripts/gecko-lapisan.py`) |
 | `bd-foto.js` | Gambar 2D bearded dragon dari foto berlapis (lapisan di `assets/bearded/`, dibuat `scripts/bd-lapisan.py`) |
 | `ball-foto.js` | Gambar 2D ball python dari foto berlapis (lapisan di `assets/ball/`, dibuat `scripts/ball-lapisan.py`) |
+| `corn-foto.js` | Gambar 2D corn snake dari foto berlapis (lapisan di `assets/corn/`, dibuat `scripts/corn-lapisan.py`) |
 | `patchnotes.js` | Catatan pembaruan untuk pemain (ID & EN), tampil di game |
 | `CHANGELOG.md` | Riwayat perubahan per versi |
 | `supabase/functions/game/` | Edge Function `game` (`index.ts`, `handler.js`, salinan `core.js`) |
