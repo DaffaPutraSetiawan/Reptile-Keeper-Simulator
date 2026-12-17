@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:72.0003,d:'2026-12-18',label:'v72 (web)',
+  id:['<b>Kura-kura brazil kini tampil jauh lebih realistis</b>: tampak samping berdasarkan foto, dengan keping tempurung, kulit bergaris, dan telinga merah yang jelas. Semua 11 morph ikut berubah, dan corak tiap kura-kura tetap berbeda. Gen, harga, dan kura-kuramu tidak berubah.','Dengan ini, semua spesies di Morph Lab sudah memakai gambar dari foto.'],
+  en:['<b>Red-eared sliders now look far more realistic</b>: a side view based on a photo, with detailed shell scutes, striped skin and clear red ears. All 11 morphs are included, and every turtle still has its own markings. Your turtles’ genes, prices and traits are unchanged.','With this, every species in Morph Lab now uses photo-based pictures.']},
  {v:72.0002,d:'2026-12-18',label:'v72 (web)',
   id:['<b>Axolotl kini tampil jauh lebih realistis</b>: tampak samping berdasarkan foto, dengan insang berbulu, sirip ekor yang sedikit tembus pandang, dan jari yang lengkap. Semua 17 morph & sifat line-bred ikut berubah, dan bintik tiap axolotl tetap berbeda. Gen, harga, dan sifat axolotl-mu tidak berubah.','<b>Black Night leopard gecko kini hitam pekat</b>, dengan mata gelap keabu-abuan.','Jempol kaki belakang leopard gecko dan kuku kaki bearded dragon sudah diperbaiki.'],
   en:['<b>Axolotls now look far more realistic</b>: a side view based on a photo, with feathery gills, a slightly see-through tail fin and a full set of toes. All 17 morphs & line-bred traits are included, and every axolotl still has its own spots. Your axolotls’ genes, prices and traits are unchanged.','<b>Black Night leopard geckos are now jet black</b>, with dark charcoal eyes.','Fixed the leopard gecko’s hind thumb and the bearded dragon’s missing claws.']},

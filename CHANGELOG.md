@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v72 (web) (2026-12-18) · gambar kura-kura dari foto
+- **Gambar kura-kura brazil dari foto berlapis** (`rs-foto.js`, `drawTurtleFoto`, tanda tangan sama dengan `drawTurtle`): tampak samping, kepala ke kanan. Garis tepi & susunan keping dari foto; kulit & bayangan digambar ulang. Lapisan di `assets/turtle/` (±205 KB), dibuat `scripts/rs-lapisan.py`. Warna tetap dari `rsLook`; corak tiap keping digambar kode dari seed. Cadangan tetap `drawTurtle`.
+- Animasi kepala keluar-masuk di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badan tetap bernapas).
+- Semua spesies kini memakai gambar dari foto.
+- Di mesin uji ±19 ms per kartu (gambar lama 4 ms), ±112 ms untuk gambar besar (lama 41 ms).
+
 ## v72 (web) (2026-12-18) · mata Black Night melanistik
 - Iris Black Night abu arang gelap dengan rona perunggu tipis di tepi pupil, kelopak ikut hitam (`st.eyeBn` di `leoLook`, digambar di `gfEye`). Pupil tetap terlihat, jadi beda dari Eclipse yang hitam polos. Eclipse, Marble Eye, dan albino tetap mengikuti gennya.
 
