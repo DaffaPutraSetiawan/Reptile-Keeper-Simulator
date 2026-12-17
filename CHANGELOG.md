@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v72 (web) (2026-12-18) · judul planner lebih singkat
+- Judul "Pasangan terbaik (1 generasi)" → "Pasangan terbaik" (EN "Best pairs"). Keterangan 1 generasi tetap ada di teks penjelasan planner.
+
 ## v72 (web) (2026-12-18) · gambar tab Kawinkan tajam
 - Gambar kedua induk di tab Kawinkan memakai ukuran besar (640 px, 1280 px di layar retina) seperti detail hewan. Sebelumnya ukuran kartu (320 px) yang ditarik sampai ±650 px, jadi buram.
 
