@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:70.0005,d:'2026-12-17',label:'v70 (web)',
+  id:['<b>Bearded dragon kini tampil jauh lebih realistis</b>, sama seperti leopard gecko: sisik, duri, dan mata dari foto, diwarnai menurut gen. Semua morph & sifat line-bred ikut berubah, dan tiap hewan tetap punya pola sendiri.'],
+  en:['<b>Bearded dragons now look far more realistic</b>, just like leopard geckos: scales, spikes and eyes come from a photo, colored by genes. All morphs & line-bred traits are included, and every animal still has its own pattern.']},
  {v:70.0004,d:'2026-12-17',label:'v70 (web)',
   id:['<b>Tampilan 3D dihapus untuk semua hewan.</b> Detail hewan, bayi di Inkubator, dan kartu Morph Dex kini langsung menampilkan gambar yang sama dengan di kartu. Hewan tetap bergerak kecil (berkedip, menjulurkan lidah, insang bergoyang) dengan Animasi Penuh.'],
   en:['<b>The 3D view has been removed for all animals.</b> Animal details, Incubator babies and Morph Dex cards now show the same picture as on the cards. Animals still make small movements (blinking, tongue flicks, swaying gills) with Full animations.']},

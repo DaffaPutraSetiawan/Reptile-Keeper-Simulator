@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · gambar bearded dragon dari foto
+- **Gambar 2D bearded dragon dari foto berlapis** (`bd-foto.js`, `drawBeardieFoto`, tanda tangan sama dengan `drawBeardie`). Lapisan di `assets/bearded/` (±340 KB), dibuat `scripts/bd-lapisan.py`. Selain lapisan yang sama dengan gecko, ada siluet tanpa duri + kulit halus (Leatherback, American Smoothie, Silkback, Microscale), letak duri, posisi sepanjang kaki (belang kaki), dan cakar (bening di Hypo).
+- Warna tetap dari `bdLook`, disesuaikan di `bfLook`; pola (bercak, Tiger, Genetic Stripe, Dunner, Wero, cincin ekor) digambar kode dari seed hewan.
+- `GFT` diganti `FOTO` (satu pemuat per spesies, `fotoSp`): lapisan foto baru diunduh saat spesies itu pertama kali digambar. Cadangan tetap gambar kode lama.
+
 ## v70 (web) (2026-12-17) · bersih-bersih kode tak terpakai
 - **Pose cadangan dihapus:** `poseOf` (selalu 0 sejak v69), `poseSide`, `snakePath` beserta pose lengkung C & melingkar di gambar ular, corn snake, gecko (gambar cadangan) & axolotl; parameter `p0` di `thumb()` & pemanggilnya.
 - **Mode warna `flat`** (dulu untuk tekstur 3D) dihapus dari `colorAt`, `leoColor` & `cornColor`.
