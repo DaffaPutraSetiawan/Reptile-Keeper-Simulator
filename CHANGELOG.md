@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · jenggot bearded dragon 3D lebih lebat
+- `bdSpikes`: jenggot dari 2 baris jadi 5 baris (sisi rahang → bawah dagu) + 1 baris tengah tenggorokan, berselang-seling, + 3 baris pendek di bawah leher (`sB`, t .155–.2). Baris paling luar tetap panjang, baris bawah makin pendek (×.6 → ×.26). Ujung duri yang mengarah ke bawah dipotong supaya tidak menembus tanah.
+
 ## v70 (web) (2026-12-17) · bearded dragon 3D
 - **Model 3D bearded dragon** (`B3`, mode `M.bd` di `buildLeo`): badan dari `bdRad`/`bdColor` (tekstur sama dengan kartu), berdiri lebih tinggi; kepala segitiga sendiri (lebar di rahang, menyempit ke moncong), mata kecil berpupil bulat (Translucent hitam pekat), kelopak berkedip, lubang telinga.
 - Kaki lebih tebal & siku lebih rendah, jari pendek dengan cakar (`A.claw`, Hypo terang). Duri berbentuk kerucut (`bdSpikes`, mesh `M.xtra`): jenggot 2 baris di bawah rahang, gugus duri belakang kepala, pinggiran duri sisi badan 2 baris (Dunner tidak rapi), 2 baris duri kecil di punggung; Leatherback/American Smoothie lebih kecil, Microscale tanpa duri sisi, Silkback mulus & jenggot pendek. Sisik shader mengikuti `st.scale`.

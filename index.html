@@ -3648,9 +3648,15 @@ this.bodyGeo(M);{const NI=420,NJ=48,UV=[],I=[];for(let i=0;i<=NI;i++)for(let j=0
   // titik di permukaan badan pada t & sudut a
   const sB=(t,a)=>{const c=C(t),d=V.nr((v=>[v[0],0,v[2]])(V.sub(C(Math.min(1,t+.004)),C(Math.max(0,t-.004))))),sd=V.nr(V.cr(d,up)),r=M.rad(t),ry=M.ry(t),sn=Math.sin(a),cs=Math.cos(a);
    return{p:[c[0]+sd[0]*r*sn,c[1]+r*ry*cs+M.yc(t),c[2]+sd[2]*r*sn],n:V.nr(V.add(V.mul(sd,sn*ry),[0,cs,0])),d,sd}};
-  // jenggot: 2 baris di sisi bawah kepala, mengarah keluar & sedikit ke belakang
-  for(let s=.07;s<.78;s+=.07)for(const e of[-1,1])for(const[a,f]of[[1.85,1],[2.35,.75]]){const t=tH*(1-s),q=sH2(s+(f<1?.03:0),e*a),len=R0*(.14+.3*Math.sin(clamp((t-.035)/.1,0,1)*Math.PI*.85))*st.beard*f;
-   cone(q.p,V.nr(V.add(V.add(q.n,V.mul(dH,-.35)),[0,-.1,0])),len*.85,R0*.085*Math.min(1,.5+st.beard))}
+  // jenggot (v70 web: diperbanyak): 5 baris dari sisi rahang sampai bawah dagu + 1 baris di tengah tenggorokan, berselang-seling,
+  // mengarah keluar, ke belakang & ke bawah; makin ke bawah makin pendek. Ujung duri tidak menembus tanah (panjang dipotong).
+  const gnd=R0*.03,bcone=(p,n,len,r0)=>{if(n[1]<-1e-3)len=Math.min(len,(p[1]-gnd)/-n[1]);cone(p,n,len,r0)};
+  for(let s=.06;s<.8;s+=.055)for(const e of[-1,1])for(const[a,f,o]of[[1.85,1,0],[2.15,.6,.0275],[2.45,.46,0],[2.75,.36,.0275],[3.0,.3,0],[Math.PI,.26,.0275]]){
+   if(a===Math.PI&&e<0)continue;const t=tH*(1-s),q=sH2(s+o,e*a),len=R0*(.14+.3*Math.sin(clamp((t-.035)/.1,0,1)*Math.PI*.85))*st.beard*f;
+   bcone(q.p,V.nr(V.add(V.add(V.add(q.n,V.mul(dH,-.35)),V.mul(sH,e*(a===Math.PI?0:.45))),[0,-.1,0])),len*.85,R0*.085*Math.min(1,.5+st.beard)*(.7+.3*f))}
+  // jenggot berlanjut ke bawah leher
+  for(let t=.155;t<.2;t+=.012)for(const e of[-1,1])for(const[a,f]of[[2.2,.7],[2.6,.55],[2.95,.45]]){const q=sB(t+(f<.6?.006:0),e*a);
+   bcone(q.p,V.nr(V.add(V.add(q.n,V.mul(q.sd,e*.4)),V.mul(q.d,.35))),R0*.13*st.beard*f,R0*.06*Math.min(1,.5+st.beard))}
   // gugus duri di belakang kepala (di atas lubang telinga)
   if(st.beard>.5)for(const[s,a,l]of[[.1,1.25,.17],[.18,1.15,.14],[.26,1.3,.11],[.12,1.65,.13],[.22,1.7,.1],[.34,1.05,.07]])for(const e of[-1,1]){const q=sH2(s,e*a);cone(q.p,V.nr(V.add(V.add(q.n,V.mul(dH,-.45)),[0,.25,0])),R0*l*(st.scale<1?.6:1),R0*.03)}
   // pinggiran duri di sisi badan: baris bawah panjang + baris atas pendek

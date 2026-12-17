@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:70.0002,d:'2026-12-17',label:'v70 (web)',
+  id:['Jenggot bearded dragon 3D lebih lebat: duri kini memenuhi bagian bawah kepala sampai dagu dan bawah leher, makin ke bawah makin pendek.'],
+  en:['Fuller beard on 3D bearded dragons: spikes now cover the underside of the head down to the chin and under the neck, getting shorter further down.']},
  {v:70.0001,d:'2026-12-17',label:'v70 (web)',
   id:['<b>Bearded dragon kini tampil 3D</b> di detail hewan, saat memilih bayi, dan di kartu Morph Dex: kepala segitiga dengan jenggot duri, duri di sisi badan & punggung, kaki tebal bercakar. Duri mengikuti morph (Leatherback lebih kecil, Microscale & Silkback mulus). Seret untuk memutar.'],
   en:['<b>Bearded dragons now appear in 3D</b> in the animal detail, when picking babies, and on Morph Dex cards: a triangular head with a spiky beard, spikes along the sides & back, thick clawed legs. Spikes follow the morph (smaller on Leatherback, none on Microscale & Silkback). Drag to rotate.']},
