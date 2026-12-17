@@ -6,6 +6,15 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v71 (2026-12-18) · lima gen baru & gambar ball python dari foto
+- **Lima gen baru ball python:** Fire (`fire` → `superfire`), Orange Dream (`orangedream` → `superorangedream`), Leopard (`leopard`, dominan, tanpa bentuk super), Ghost (`ghost`, resesif), dan Black Pastel (alel 2 di lokus `cinnamon`).
+- **Jenis lokus baru `co`**: co-dominan dengan dua alel mutan (`al`) dan tiga bentuk super (`sup`). Cinnamon/Black Pastel = `eightball` (8-Ball), Black Pastel ×2 = `superblackpastel`. Save lama tetap berlaku karena hanya berisi 0/1; dites 60.000 genotipe acak, nama, sifat & harganya sama dengan v70.
+- **Kombinasi bernama:** 8-Ball, Firefly, Super Fly, Black Pewter, Black Bee, Honey Bee, Humble Bee; Silver Bullet juga dari 8-Ball / Super Black Pastel + Pastel. Morph Dex ball python 39 → **54** kartu.
+- **Harga:** Fire $60 / $400, Black Pastel $55 / $260, 8-Ball $260, Orange Dream $75 / $320, Leopard $65, Ghost $220. Tiket toko 6, 6, 5, 5, 5. Simulasi 60 game: uang & rak hampir sama dengan v70.
+- Super Fire menutup semua sifat line-bred seperti BEL; Black Pastel, Fire & Orange Dream termasuk gen warna (High Intensity). Pesanan Cinnamon/Black Pastel bisa dipenuhi 8-Ball.
+- **Gambar ball python dari foto berlapis** (`ball-foto.js`, `drawSnakeFoto`): ular melingkar, pola mengikuti lilitan & sisik lewat peta badan dua halaman. Lapisan di `assets/ball/` (±300 KB), dibuat `scripts/ball-lapisan.py`. Cadangan tetap `drawSnake`. Di mesin uji 8–14 ms per kartu (gambar lama 14–20 ms).
+- Database: `_valid_snake` (gen baru, alel 2 di `cinnamon`) & `_public_snake` (het Ghost disembunyikan), migrasi `v71_ball_genes`.
+
 ## v70 (web) (2026-12-17) · ekor Murphy Patternless putih
 - Ekor Murphy Patternless kini polos pucat (sebelumnya kuning seperti badan), sesuai keterangan pemelihara & breeder: putih keabu-abuan, dan putih bersih kalau juga albino (termasuk Ember & Cyclone). Murphy + Tangerine tetap berekor oranye (Carrot Tail); Banana Blizzard tidak berubah. Diatur di `leoLook`, jadi gambar foto & gambar cadangan sama.
 

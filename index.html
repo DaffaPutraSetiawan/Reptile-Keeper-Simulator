@@ -505,6 +505,7 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
 <script src="patchnotes.js"></script>
 <script src="gecko-foto.js"></script>
 <script src="bd-foto.js"></script>
+<script src="ball-foto.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -776,8 +777,8 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  lb_plan_hint_axo:'Anak biasanya mirip campuran kedua induk, tapi tiap anak bisa sedikit lebih baik atau lebih buruk. Sifat axolotl langsung terlihat saat menetas, jadi kamu bisa memilih bayi terbaik.',
  lb_cover_note_axo:p=>`Sebagian sifat tidak terlihat pada hewan ini: ${p.g}. Labelnya tidak tampil dan tidak menambah harga, tapi nilainya tetap diwariskan ke anak.`,
  lb_fade:'Pudar (Fader)',lb_inten:'Intensitas warna (High Intensity)',lb_btone:'Nada warna (Light ↔ Dark Line)',lbn_fade:'Pudar',lbn_inten:'Intensitas',lbn_btone:'Nada',
- lb_note_ball:'Perkiraan dari tampilan hewan. Nilai anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pudar Tinggi = Fader (pola memudar). Intensitas Tinggi = High Intensity (warna gen seperti Pastel atau Banana jadi lebih pekat; hanya pada ular dengan gen warna). Nada warna Terang = Light Line, Gelap = Dark Line. BEL menutup semua sifat, Albino menutup nada warna.',
- lbc_fade_bel:'pudar tertutup BEL',lbc_inten_bel:'intensitas tertutup BEL',lbc_inten:'intensitas hanya terlihat pada ular dengan gen warna (Pastel, Banana, Enchi, Yellow Belly, Cinnamon)',lbc_btone_bel:'nada warna tertutup BEL',lbc_btone:'nada warna tertutup Albino',
+ lb_note_ball:'Perkiraan dari tampilan hewan. Nilai anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pudar Tinggi = Fader (pola memudar). Intensitas Tinggi = High Intensity (warna gen seperti Pastel atau Banana jadi lebih pekat; hanya pada ular dengan gen warna). Nada warna Terang = Light Line, Gelap = Dark Line. BEL dan Super Fire menutup semua sifat, Albino menutup nada warna.',
+ lbc_fade_bel:'pudar tertutup BEL',lbc_inten_bel:'intensitas tertutup BEL',lbc_inten:'intensitas hanya terlihat pada ular dengan gen warna (Pastel, Banana, Enchi, Yellow Belly, Cinnamon, Black Pastel, Fire, Orange Dream)',lbc_btone_bel:'nada warna tertutup BEL',lbc_fade_superfire:'pudar tertutup Super Fire',lbc_inten_superfire:'intensitas tertutup Super Fire',lbc_btone_superfire:'nada warna tertutup Super Fire',lbc_btone:'nada warna tertutup Albino',
  lbc_iri:'kilau tertutup Melanoid',lbc_dspot_axalb:'bintik gelap tertutup Albino',lbc_dspot:'bintik gelap hanya terlihat pada Leucistic',lbc_tone:'nada warna hanya terlihat pada Wild Type',
  
  ped_h:'Silsilah',ped_c0:'Hewan ini',ped_c1:'Induk',ped_c2:'Kakek & nenek',ped_unk:'Tidak diketahui',ped_open:'Buka hewan ini',ped_note:'Kode yang tertulis adalah kode saat anak lahir. Kotak berbingkai bisa diklik karena hewannya masih milikmu.',d_status:'Status kawin',d_value:'Nilai pasar',
@@ -926,15 +927,15 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  gate_login:'Masuk',gate_signup:'Daftar gratis',gate_loading:'Memuat game dari server…',
  gate_down_h:'Server tidak bisa dihubungi',gate_down:'Game ini butuh koneksi ke server. Periksa internet atau matikan pemblokir iklan untuk situs ini, lalu muat ulang halaman.',
  gate_err_h:'Gagal memuat game',gate_retry:'Coba lagi',gate_reload:'Muat ulang halaman',
- guide_ball:`<h3>1. Resesif: Albino, Piebald, Clown, Axanthic</h3><p>Butuh <b>dua salinan</b> gen agar terlihat (visual). Ular dengan satu salinan disebut <b>het</b>: tampak normal, tapi membawa gen tersebut.</p>
+ guide_ball:`<h3>1. Resesif: Albino, Piebald, Clown, Axanthic, Ghost</h3><p>Butuh <b>dua salinan</b> gen agar terlihat (visual). Ular dengan satu salinan disebut <b>het</b>: tampak normal, tapi membawa gen tersebut.</p>
 <ul><li>Visual × Normal → 100% bayi het (tampak normal)</li><li>Het × Het → 25% visual, dan bayi yang tampak normal = <b>66% pos het</b></li><li>Visual × Het → 50% visual, sisanya 100% het</li></ul>
-<p>"Pos het" artinya <i>mungkin</i> het. Satu-satunya cara membuktikan adalah mengawinkannya dan melihat apakah ada bayi visual. Game akan menandai induk sebagai <b>terbukti het</b> kalau itu terjadi.</p>
-<h3>2. Co-dominan: Pastel, Enchi, Yellow Belly, Cinnamon, Banana, Mojave, Lesser</h3><p>Satu salinan sudah terlihat. Dua salinan menghasilkan <b>bentuk super</b> yang berbeda: Super Pastel, Super Enchi, Ivory (super Yellow Belly), Super Cinnamon, Super Banana.</p><ul><li>Pastel × Normal → 50% Pastel, 50% Normal</li><li>Pastel × Pastel → 25% Super Pastel, 50% Pastel, 25% Normal</li></ul>
-<h3>3. BEL complex (Mojave &amp; Lesser)</h3><p>Mojave dan Lesser adalah <b>alel di lokus yang sama</b>. Kombinasi dua alel apa pun (Super Mojave, Super Lesser, Mojave Lesser) menghasilkan <b>Blue-Eyed Leucistic</b>: putih bersih bermata biru. Karena satu lokus, ular BEL selalu menurunkan tepat satu alel Mojave/Lesser ke tiap bayinya.</p>
-<h3>4. Dominan: Spider, Pinstripe</h3><p>Satu salinan sudah terlihat penuh, dan dua salinan tampak sama.</p>
-<h3>5. Kombinasi terkenal</h3><p>Pastel + Spider = <b>Bumblebee</b> · Super Pastel + Spider = <b>Killer Bee</b> · Pastel + Pinstripe = <b>Lemon Blast</b> · Spider + Pinstripe = <b>Spinner</b> · Pastel + Spider + Pinstripe = <b>Spinnerblast</b> · Albino + Axanthic = <b>Snow</b> · Super Pastel + Pinstripe = <b>Super Blast</b> · Lesser + Pastel + Spider = <b>Queen Bee</b> · Pastel + Spider + Yellow Belly = <b>Bumble Belly</b> · Cinnamon + Pastel = <b>Pewter</b> · Super Cinnamon + Pastel = <b>Silver Bullet</b> · Cinnamon + Super Pastel = <b>Sterling</b> · Cinnamon + Mojave = <b>Savannah</b> · Piebald + Super Pastel = <b>Killer Pied</b> · Piebald + Yellow Belly = <b>Pumpkin Pied</b>.</p>
+<p>"Pos het" artinya <i>mungkin</i> het. Satu-satunya cara membuktikan adalah mengawinkannya dan melihat apakah ada bayi visual. Game akan menandai induk sebagai <b>terbukti het</b> kalau itu terjadi.</p><p><b>Ghost</b> (nama lain: Hypo) mengurangi pigmen gelap, jadi warnanya lembut dan pudar.</p>
+<h3>2. Co-dominan: Pastel, Enchi, Yellow Belly, Cinnamon, Black Pastel, Banana, Fire, Orange Dream, Mojave, Lesser</h3><p>Satu salinan sudah terlihat. Dua salinan menghasilkan <b>bentuk super</b> yang berbeda: Super Pastel, Super Enchi, Ivory (super Yellow Belly), Super Cinnamon, Super Black Pastel, Super Banana, Super Orange Dream, dan Super Fire (putih krem bermata hitam).</p><ul><li>Pastel × Normal → 50% Pastel, 50% Normal</li><li>Pastel × Pastel → 25% Super Pastel, 50% Pastel, 25% Normal</li></ul>
+<h3>3. BEL complex (Mojave &amp; Lesser)</h3><p>Mojave dan Lesser adalah <b>alel di lokus yang sama</b>. Kombinasi dua alel apa pun (Super Mojave, Super Lesser, Mojave Lesser) menghasilkan <b>Blue-Eyed Leucistic</b>: putih bersih bermata biru. Karena satu lokus, ular BEL selalu menurunkan tepat satu alel Mojave/Lesser ke tiap bayinya.</p><p><b>Cinnamon dan Black Pastel</b> juga satu lokus. Cinnamon + Black Pastel menghasilkan <b>8-Ball</b> yang hampir hitam, dan 8-Ball selalu menurunkan salah satu dari keduanya. Di dunia nyata Super Cinnamon, Super Black Pastel, dan 8-Ball kadang lahir dengan moncong pendek atau tulang bengkok; di game ini tidak.</p>
+<h3>4. Dominan: Spider, Pinstripe, Leopard</h3><p>Satu salinan sudah terlihat penuh, dan dua salinan tampak sama.</p>
+<h3>5. Kombinasi terkenal</h3><p>Pastel + Spider = <b>Bumblebee</b> · Super Pastel + Spider = <b>Killer Bee</b> · Pastel + Pinstripe = <b>Lemon Blast</b> · Spider + Pinstripe = <b>Spinner</b> · Pastel + Spider + Pinstripe = <b>Spinnerblast</b> · Albino + Axanthic = <b>Snow</b> · Super Pastel + Pinstripe = <b>Super Blast</b> · Lesser + Pastel + Spider = <b>Queen Bee</b> · Pastel + Spider + Yellow Belly = <b>Bumble Belly</b> · Cinnamon + Pastel = <b>Pewter</b> · Super Cinnamon + Pastel = <b>Silver Bullet</b> · Cinnamon + Super Pastel = <b>Sterling</b> · Cinnamon + Mojave = <b>Savannah</b> · Piebald + Super Pastel = <b>Killer Pied</b> · Piebald + Yellow Belly = <b>Pumpkin Pied</b> · Cinnamon + Black Pastel = <b>8-Ball</b> · Fire + Pastel = <b>Firefly</b> · Fire + Super Pastel = <b>Super Fly</b> · Black Pastel + Pastel = <b>Black Pewter</b> · Black Pastel + Spider = <b>Black Bee</b> · Ghost + Spider = <b>Honey Bee</b> · Ghost + Pastel + Spider = <b>Humble Bee</b>. Silver Bullet juga bisa dari 8-Ball atau Super Black Pastel + Pastel.</p>
 <h3>Sifat line-bred (poligenik)</h3><p>Selain gen, tiap ball python punya 3 nilai sifat yang naik turun pelan-pelan lewat seleksi (nilai anak ≈ rata-rata kedua induk ± sedikit acak). Sifat bayi <b>belum jelas sampai umur 12 bulan</b>: tingkatnya hanya tebakan bertanda ?, dan bonus harganya baru dihitung saat itu.</p>
-<ul><li><b>Pudar</b>: tinggi = <b>Fader</b> (pola memudar).</li><li><b>Intensitas</b>: tinggi = <b>High Intensity</b> (warna gen seperti Pastel atau Banana jadi lebih pekat). Hanya terlihat pada ular dengan gen warna (Pastel, Banana, Enchi, Yellow Belly, Cinnamon).</li><li><b>Nada warna</b>: terang = <b>Light Line</b>, gelap = <b>Dark Line</b>. Albino menutup nada warna.</li></ul><p>BEL (putih polos) menutup semua sifat. Sifat yang tertutup tetap diwariskan ke anak. Label line-bred menambah harga dan ikut tercatat di Morph Dex.</p>
+<ul><li><b>Pudar</b>: tinggi = <b>Fader</b> (pola memudar).</li><li><b>Intensitas</b>: tinggi = <b>High Intensity</b> (warna gen seperti Pastel atau Banana jadi lebih pekat). Hanya terlihat pada ular dengan gen warna (Pastel, Banana, Enchi, Yellow Belly, Cinnamon, Black Pastel, Fire, Orange Dream).</li><li><b>Nada warna</b>: terang = <b>Light Line</b>, gelap = <b>Dark Line</b>. Albino menutup nada warna.</li></ul><p>BEL dan Super Fire (putih polos) menutup semua sifat. Sifat yang tertutup tetap diwariskan ke anak. Label line-bred menambah harga dan ikut tercatat di Morph Dex.</p>
 <h3>6. Siklus breeding</h3><ul><li>Tidak ada musim kawin: ular bisa dikawinkan kapan saja asal umurnya cukup.</li><li>Jantan bisa dipasangkan dengan maksimal 4 betina per bulan, tapi beratnya turun ±1,5% untuk tiap pasangan.</li><li>Betina siap kawin lagi 8 bulan setelah bertelur.</li><li>Setelah ovulasi, betina bertelur ±2 bulan kemudian, dan telur menetas ±2 bulan setelah itu.</li><li><b>Memilih bayi</b>: bayi menetas sebagai satu kelompok di tab Inkubator. Pilih <b>sampai 3 ekor</b> untuk masuk koleksi; sisanya otomatis dijual cepat (60% nilainya). Sifat line-bred bayi belum jelas sampai 12 bulan, jadi pilihanmu masih berdasarkan tebakan. Bayi wajib dipilih sebelum “Lanjut bulan”.</li><li><b>Jumlah telur bergantung berat betina saat bertelur:</b> ±1.300 g → 2 telur, ±1.750 g → ±5 telur, ±2.000 g → ±6 telur, ±2.300 g → ±8 telur. ±12% telur adalah slug (tidak subur).</li><li>Betina turun ±28% berat setelah bertelur dan 1% per bulan selama bunting.</li></ul>
 <h3>7. Suhu inkubasi</h3><p>29 °C = ♀80% / ♂20% · 31 °C = 50/50 · 33 °C = ♀20% / ♂80%. Suhu hanya bisa diubah di tab Inkubator selama sepertiga pertama masa inkubasi.</p>
 <h3>8. Kesehatan &amp; ekonomi</h3><p>Catatan dunia nyata: Spider membawa masalah neurologis ("wobble"), dan banyak breeder memilih tidak memproduksinya lagi. Di game ini gen tersebut tetap ada untuk keperluan edukasi.</p><p>Harga tiap gen naik turun. Kalau kamu terus menjual morph yang sama, pasar jadi jenuh dan harganya turun. Betina lebih mahal, dan ular yang lebih berat lebih mahal (bonus berat maksimal tercapai di ±1.840 g). Jual cepat memberi 60% nilai langsung, sedangkan iklan memberi 100% nilai tapi butuh waktu.</p>`,
@@ -1192,8 +1193,8 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  lb_plan_hint_axo:'Offspring usually look like a mix of both parents, but each one can be a little better or worse. Axolotl traits show right at hatching, so you can pick the best babies.',
  lb_cover_note_axo:p=>`Some traits can’t be seen on this animal: ${p.g}. Their labels don’t show and don’t add value, but the values are still passed on to offspring.`,
  lb_fade:'Fading (Fader)',lb_inten:'Colour intensity (High Intensity)',lb_btone:'Colour tone (Light ↔ Dark Line)',lbn_fade:'Fading',lbn_inten:'Intensity',lbn_btone:'Tone',
- lb_note_ball:'Estimated from how the animal looks. Offspring values are roughly the average of both parents plus a little randomness. High fading = Fader (pattern fades). High intensity = High Intensity (gene colours like Pastel or Banana look richer; only on snakes with a colour gene). Light tone = Light Line, dark tone = Dark Line. BEL hides every trait, Albino hides colour tone.',
- lbc_fade_bel:'fading is hidden by BEL',lbc_inten_bel:'intensity is hidden by BEL',lbc_inten:'intensity only shows on snakes with a colour gene (Pastel, Banana, Enchi, Yellow Belly, Cinnamon)',lbc_btone_bel:'colour tone is hidden by BEL',lbc_btone:'colour tone is hidden by Albino',
+ lb_note_ball:'Estimated from how the animal looks. Offspring values are roughly the average of both parents plus a little randomness. High fading = Fader (pattern fades). High intensity = High Intensity (gene colours like Pastel or Banana look richer; only on snakes with a colour gene). Light tone = Light Line, dark tone = Dark Line. BEL and Super Fire hide every trait, Albino hides colour tone.',
+ lbc_fade_bel:'fading is hidden by BEL',lbc_inten_bel:'intensity is hidden by BEL',lbc_inten:'intensity only shows on snakes with a colour gene (Pastel, Banana, Enchi, Yellow Belly, Cinnamon, Black Pastel, Fire, Orange Dream)',lbc_btone_bel:'colour tone is hidden by BEL',lbc_fade_superfire:'fading is hidden by Super Fire',lbc_inten_superfire:'intensity is hidden by Super Fire',lbc_btone_superfire:'colour tone is hidden by Super Fire',lbc_btone:'colour tone is hidden by Albino',
  lbc_iri:'shine is hidden by Melanoid',lbc_dspot_axalb:'dark spots are hidden by Albino',lbc_dspot:'dark spots only show on Leucistic',lbc_tone:'colour tone only shows on Wild Type',
  
  ped_h:'Pedigree',ped_c0:'This animal',ped_c1:'Parents',ped_c2:'Grandparents',ped_unk:'Unknown',ped_open:'Open this animal',ped_note:'IDs shown are the IDs at the time of hatching. Outlined boxes can be clicked because you still own that animal.',d_status:'Breeding status',d_value:'Market value',
@@ -1340,15 +1341,15 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  gate_login:'Log in',gate_signup:'Sign up free',gate_loading:'Loading your game from the server…',
  gate_down_h:'Can’t reach the server',gate_down:'This game needs a connection to the server. Check your internet or turn off ad blockers for this site, then reload the page.',
  gate_err_h:'Couldn’t load the game',gate_retry:'Try again',gate_reload:'Reload page',
- guide_ball:`<h3>1. Recessive: Albino, Piebald, Clown, Axanthic</h3><p>A snake needs <b>two copies</b> of the gene to show it (visual). A snake with one copy is <b>het</b>: it looks normal but carries the gene.</p>
+ guide_ball:`<h3>1. Recessive: Albino, Piebald, Clown, Axanthic, Ghost</h3><p>A snake needs <b>two copies</b> of the gene to show it (visual). A snake with one copy is <b>het</b>: it looks normal but carries the gene.</p>
 <ul><li>Visual × Normal → 100% het babies (normal-looking)</li><li>Het × Het → 25% visual, and the normal-looking babies are <b>66% pos het</b></li><li>Visual × Het → 50% visual, the rest 100% het</li></ul>
-<p>"Pos het" means <i>possibly</i> het. The only way to prove it is to breed the snake and see whether visual babies appear. The game marks the parent as <b>proven het</b> when that happens.</p>
-<h3>2. Co-dominant: Pastel, Enchi, Yellow Belly, Cinnamon, Banana, Mojave, Lesser</h3><p>One copy is already visible. Two copies produce a distinct <b>super form</b>: Super Pastel, Super Enchi, Ivory (super Yellow Belly), Super Cinnamon, Super Banana.</p><ul><li>Pastel × Normal → 50% Pastel, 50% Normal</li><li>Pastel × Pastel → 25% Super Pastel, 50% Pastel, 25% Normal</li></ul>
-<h3>3. BEL complex (Mojave &amp; Lesser)</h3><p>Mojave and Lesser are <b>alleles at the same locus</b>. Any combination of two of them (Super Mojave, Super Lesser, Mojave Lesser) produces a <b>Blue-Eyed Leucistic</b>: solid white with blue eyes. Because it is one locus, a BEL always passes exactly one Mojave/Lesser allele to each baby.</p>
-<h3>4. Dominant: Spider, Pinstripe</h3><p>One copy shows fully, and two copies look the same.</p>
-<h3>5. Famous combos</h3><p>Pastel + Spider = <b>Bumblebee</b> · Super Pastel + Spider = <b>Killer Bee</b> · Pastel + Pinstripe = <b>Lemon Blast</b> · Spider + Pinstripe = <b>Spinner</b> · Pastel + Spider + Pinstripe = <b>Spinnerblast</b> · Albino + Axanthic = <b>Snow</b> · Super Pastel + Pinstripe = <b>Super Blast</b> · Lesser + Pastel + Spider = <b>Queen Bee</b> · Pastel + Spider + Yellow Belly = <b>Bumble Belly</b> · Cinnamon + Pastel = <b>Pewter</b> · Super Cinnamon + Pastel = <b>Silver Bullet</b> · Cinnamon + Super Pastel = <b>Sterling</b> · Cinnamon + Mojave = <b>Savannah</b> · Piebald + Super Pastel = <b>Killer Pied</b> · Piebald + Yellow Belly = <b>Pumpkin Pied</b>.</p>
+<p>"Pos het" means <i>possibly</i> het. The only way to prove it is to breed the snake and see whether visual babies appear. The game marks the parent as <b>proven het</b> when that happens.</p><p><b>Ghost</b> (also called Hypo) reduces dark pigment, so its colours look soft and faded.</p>
+<h3>2. Co-dominant: Pastel, Enchi, Yellow Belly, Cinnamon, Black Pastel, Banana, Fire, Orange Dream, Mojave, Lesser</h3><p>One copy is already visible. Two copies produce a distinct <b>super form</b>: Super Pastel, Super Enchi, Ivory (super Yellow Belly), Super Cinnamon, Super Black Pastel, Super Banana, Super Orange Dream, and Super Fire (creamy white with black eyes).</p><ul><li>Pastel × Normal → 50% Pastel, 50% Normal</li><li>Pastel × Pastel → 25% Super Pastel, 50% Pastel, 25% Normal</li></ul>
+<h3>3. BEL complex (Mojave &amp; Lesser)</h3><p>Mojave and Lesser are <b>alleles at the same locus</b>. Any combination of two of them (Super Mojave, Super Lesser, Mojave Lesser) produces a <b>Blue-Eyed Leucistic</b>: solid white with blue eyes. Because it is one locus, a BEL always passes exactly one Mojave/Lesser allele to each baby.</p><p><b>Cinnamon and Black Pastel</b> also share one locus. Cinnamon + Black Pastel gives an almost black <b>8-Ball</b>, which always passes on one of the two. In real life Super Cinnamon, Super Black Pastel and 8-Ball babies sometimes hatch with a short snout or a kinked spine; in this game they don’t.</p>
+<h3>4. Dominant: Spider, Pinstripe, Leopard</h3><p>One copy shows fully, and two copies look the same.</p>
+<h3>5. Famous combos</h3><p>Pastel + Spider = <b>Bumblebee</b> · Super Pastel + Spider = <b>Killer Bee</b> · Pastel + Pinstripe = <b>Lemon Blast</b> · Spider + Pinstripe = <b>Spinner</b> · Pastel + Spider + Pinstripe = <b>Spinnerblast</b> · Albino + Axanthic = <b>Snow</b> · Super Pastel + Pinstripe = <b>Super Blast</b> · Lesser + Pastel + Spider = <b>Queen Bee</b> · Pastel + Spider + Yellow Belly = <b>Bumble Belly</b> · Cinnamon + Pastel = <b>Pewter</b> · Super Cinnamon + Pastel = <b>Silver Bullet</b> · Cinnamon + Super Pastel = <b>Sterling</b> · Cinnamon + Mojave = <b>Savannah</b> · Piebald + Super Pastel = <b>Killer Pied</b> · Piebald + Yellow Belly = <b>Pumpkin Pied</b> · Cinnamon + Black Pastel = <b>8-Ball</b> · Fire + Pastel = <b>Firefly</b> · Fire + Super Pastel = <b>Super Fly</b> · Black Pastel + Pastel = <b>Black Pewter</b> · Black Pastel + Spider = <b>Black Bee</b> · Ghost + Spider = <b>Honey Bee</b> · Ghost + Pastel + Spider = <b>Humble Bee</b>. Silver Bullet can also come from 8-Ball or Super Black Pastel + Pastel.</p>
 <h3>Line-bred (polygenic) traits</h3><p>Besides genes, every ball python has 3 trait values that shift slowly through selection (offspring ≈ average of both parents ± a little randomness). A baby’s traits <b>aren’t clear until 12 months old</b>: levels are only a guess marked ?, and the price bonus only counts from then.</p>
-<ul><li><b>Fading</b>: high = <b>Fader</b> (pattern fades).</li><li><b>Intensity</b>: high = <b>High Intensity</b> (gene colours like Pastel or Banana look richer). Only shows on snakes with a colour gene (Pastel, Banana, Enchi, Yellow Belly, Cinnamon).</li><li><b>Colour tone</b>: light = <b>Light Line</b>, dark = <b>Dark Line</b>. Albino hides colour tone.</li></ul><p>BEL (plain white) hides every trait. Hidden traits are still passed on. Line-bred labels add value and are recorded in the Morph Dex.</p>
+<ul><li><b>Fading</b>: high = <b>Fader</b> (pattern fades).</li><li><b>Intensity</b>: high = <b>High Intensity</b> (gene colours like Pastel or Banana look richer). Only shows on snakes with a colour gene (Pastel, Banana, Enchi, Yellow Belly, Cinnamon, Black Pastel, Fire, Orange Dream).</li><li><b>Colour tone</b>: light = <b>Light Line</b>, dark = <b>Dark Line</b>. Albino hides colour tone.</li></ul><p>BEL and Super Fire (plain white) hide every trait. Hidden traits are still passed on. Line-bred labels add value and are recorded in the Morph Dex.</p>
 <h3>6. Breeding cycle</h3><ul><li>There is no breeding season: snakes can be paired any time once they’re old enough.</li><li>A male can be paired with up to 4 females per month, but loses ~1.5% of his weight for each pairing.</li><li>Females can be paired again 8 months after laying.</li><li>After ovulating, a female lays about 2 months later, and the eggs hatch about 2 months after that.</li><li><b>Picking babies</b>: babies hatch as one group in the Incubator tab. Keep <b>up to 3</b> for your collection; the rest are sold automatically (60% of their value). Line-bred traits aren’t clear until 12 months, so your pick is still a guess. If you haven’t picked by “Next month”, the 3 most valuable are kept automatically.</li><li><b>Clutch size depends on the female’s weight when she lays:</b> ~1,300 g → 2 eggs, ~1,750 g → ~5 eggs, ~2,000 g → ~6 eggs, ~2,300 g → ~8 eggs. About 12% of eggs are slugs (infertile).</li><li>Females lose about 28% of their weight after laying, and 1% per month while gravid.</li></ul>
 <h3>7. Incubation temperature</h3><p>29 °C = ♀80% / ♂20% · 31 °C = 50/50 · 33 °C = ♀20% / ♂80%. You can change it in the Incubator tab only during the first third of incubation.</p>
 <h3>8. Health &amp; economy</h3><p>Real-world note: Spider is linked to a neurological problem ("wobble"), and many breeders have stopped producing it. It stays in this game for educational purposes.</p><p>Prices for each gene rise and fall. If you keep selling the same morph, the market gets saturated and its price drops. Females are worth more, and heavier snakes are worth more (the weight bonus maxes out at ~1,840 g). Quick selling pays 60% of the value right away; a listing pays 100% but takes time.</p>`,
@@ -1525,6 +1526,14 @@ function appearance(tr,lb){
  if(s.has('superpastel')){g=[240,206,72];p=[112,88,58];st.reduce+=.14}
  if(s.has('cinnamon')){g=lerp(g,[124,64,34],.75);p=lerp(p,[30,16,10],.6)}   // v57: cokelat kayu manis lebih gelap
  if(s.has('supercinnamon')){g=[74,43,28];p=[50,29,20];st.solid=.85}
+ // v71: Black Pastel (satu lokus dengan Cinnamon), Fire, Orange Dream, Leopard
+ if(s.has('blackpastel')){g=lerp(g,[104,78,56],.62);p=lerp(p,[12,10,11],.8);st.reduce-=.05;st.hollow=1}
+ if(s.has('superblackpastel')){g=[50,43,44];p=[27,23,25];st.solid=.8}
+ if(s.has('eightball')){g=[58,42,35];p=[26,20,19];st.solid=.72}
+ if(s.has('fire')){g=lerp(g,[222,164,78],.6);p=lerp(p,[98,64,36],.65);st.fire=1}
+ if(s.has('orangedream')){g=lerp(g,[250,150,20],.74);p=lerp(p,[70,36,14],.5);st.reduce+=.07;st.tailStripe=[255,206,70];st.flame=true}
+ if(s.has('superorangedream')){g=lerp(g,[255,146,16],.92);p=lerp(p,[196,96,24],.72);st.reduce+=.34;st.tailStripe=[255,214,86];st.flame=true}
+ if(s.has('leopard')){st.leo=1;g=lerp(g,[206,152,60],.25)}
  if(s.has('enchi')){g=lerp(g,[232,138,38],.68);st.reduce+=.22}   // v57: lebih oranye, pola lebih sedikit
  if(s.has('superenchi')){g=lerp(g,[232,138,36],.85);p=lerp(p,[128,80,42],.6);st.reduce+=.38}
  if(s.has('banana')){g=lerp(g,[242,196,96],.7);p=[178,146,178];st.speckle=[64,42,36]}
@@ -1533,6 +1542,9 @@ function appearance(tr,lb){
  if(s.has('lesser')){g=lerp(g,[214,178,116],.65);p=lerp(p,[112,82,60],.55);st.outline=[230,212,172];st.blush=1}   // v57: lebih pucat, kepala terang
  if(s.has('yb')){st.flame=true;st.clean=1;st.reduce+=.03}   // v57: pinggiran lebih bersih
  if(s.has('clown'))g=lerp(g,[208,146,62],.4);
+ if(s.has('fire')&&s.has('pastel')){g=[248,212,74];p=[40,30,24];st.reduce+=.06}          // Firefly: kuning neon, pola hitam pekat
+ if(s.has('fire')&&s.has('superpastel')){g=[252,228,112];p=[122,104,76];st.reduce+=.16}   // Super Fly
+ if(s.has('ghost')){g=lerp(g,[214,186,140],.42);p=lerp(p,[142,126,106],.66);eye=[74,62,50];st.ghost=1}   // Ghost: pigmen gelap memudar
  if(s.has('albino')){p=[250,246,234];g=lerp([Math.min(255,g[0]+45),Math.min(255,g[1]+40),Math.max(0,g[2]-25)],[250,204,72],.5);eye=[214,58,72];if(st.speckle)st.speckle=[232,170,160];belly=[252,248,236];st.solid=Math.min(st.solid,.2)}
  if(s.has('axanthic')){const ds=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*.97,l*.97,l*1.03],.88)};g=ds(g);p=ds(p);if(!s.has('albino'))p=lerp(p,[22,22,26],.3);belly=[226,226,228];if(st.speckle)st.speckle=ds(st.speckle)}
  if(s.has('albino')&&s.has('axanthic')){g=[244,238,222];p=[252,250,244];belly=[255,255,252]}
@@ -1541,7 +1553,10 @@ function appearance(tr,lb){
  if(s.has('cinnamon')&&s.has('pastel')){g=[184,162,140];p=[112,92,82];st.reduce=Math.max(st.reduce,.28)}          // Pewter
  if(s.has('supercinnamon')&&s.has('pastel')){g=[168,164,166];p=[118,112,116];st.solid=.55}                         // Silver Bullet
  if(s.has('cinnamon')&&s.has('superpastel')){g=[204,192,172];p=[146,130,116];st.reduce=Math.max(st.reduce,.42)}  // Sterling
- if(s.has('bel')){g=[247,247,243];p=[247,247,243];eye=[86,148,222];st.solid=1;st.dorsal=null;st.speckle=null;st.outline=null;belly=[252,252,250]}
+ if(s.has('blackpastel')&&s.has('pastel')){g=[164,156,148];p=[70,64,66];st.reduce=Math.max(st.reduce,.16)}   // Black Pewter
+ if((s.has('superblackpastel')||s.has('eightball'))&&s.has('pastel')){g=[160,158,164];p=[104,100,108];st.solid=.5}   // Silver Bullet
+ if(s.has('superfire')){g=[250,246,234];p=[250,246,234];eye=[12,10,12];st.solid=1;st.dorsal=null;st.speckle=null;st.outline=null;st.tailStripe=null;st.leo=0;st.blot=[250,228,150];belly=[253,251,246]}
+ if(s.has('bel')){st.blot=null;g=[247,247,243];p=[247,247,243];eye=[86,148,222];st.solid=1;st.dorsal=null;st.speckle=null;st.outline=null;belly=[252,252,250]}
  // v57: label line-bred yang terlihat (BEL menutup semua, jadi tidak pernah sampai sini dengan label)
  const L=new Set(lb||[]);
  if(L.has('High Intensity')){const sat=(c,f)=>{const m=(c[0]+c[1]+c[2])/3;return c.map(v=>clamp(m+(v-m)*f,0,255))};g=sat(g,1.45);if(s.has('banana')||s.has('superbanana'))p=sat(p,1.4)}
@@ -1565,9 +1580,12 @@ function colorAt(t,u,A,st,n1,n2,n3,bands,seed){
   const al=d/((.37+.07*hk)*(1-.34*ac)),r1=Math.hypot(al,ac);
   const s2=sn+.24+.1*n3(t*6),k2=Math.round(s2),d2=s2-k2,on2=hash3(k2,7,seed)>.28,r2=on2?Math.hypot(d2/.17,au/.24):9;
   pat=!(r1<rd||r2<rd);
-  if(!pat){const e=Math.min(rd-r1,rd-r2);rim=e<.2&&au>=.12;if(r1<rd&&st.reduce<.3&&hk>.22&&Math.hypot(al*.9,(ac-.08)*1.2)<.27)eyeDot=true}
+  if(!pat){const e=Math.min(rd-r1,rd-r2);rim=e<.2&&au>=.12;if(r1<rd&&st.reduce<.3&&hk>(st.hollow?1.1:st.fire?.75:.22)&&Math.hypot(al*.9,(ac-.08)*1.2)<.27)eyeDot=true}
   else{const o=Math.min(r1-rd,r2-rd);if(o<.24)edgeD=1-o/.24;
    if(st.keyhole&&au>.3&&r1>rd+.5&&r2>rd+.6){c0=lerp(g,[244,232,206],.25);pat=null}}}
+ if(st.leo&&pat!==null&&!st.clown&&!st.spider){   // Leopard: pola pecah jadi totol
+  const a=t*40,b=(u+1)*2.7,ci=Math.floor(a),cj=Math.floor(b);let near=9;for(let q=-1;q<2;q++)for(let w=-1;w<2;w++){const x1=ci+q+.2+.6*hash3(ci+q,cj+w,seed+21),y1=cj+w+.2+.6*hash3(cj+w,ci+q,seed+22),rr=.24+.26*hash3(ci+q,cj+w,seed+23);near=Math.min(near,Math.hypot(a-x1,(b-y1)*1.15)/rr)}
+  if(pat){if(near<1&&hash3(ci,9,seed)<.8){pat=false;rim=null;eyeDot=false}}else if(near<.95&&au<.86){pat=true;faint=.12}}
  let c;
  if(pat&&st.fade)faint=Math.max(faint,.35+.35*t);
  if(pat&&st.keyhole&&au>=.22&&rim===null&&v<T-.82){c=lerp(g,[244,232,206],.25);pat=null}
@@ -1580,6 +1598,8 @@ function colorAt(t,u,A,st,n1,n2,n3,bands,seed){
  if(au>.8)c=lerp(c,A.belly,(au-.8)/.2*(st.flame?.55:.25));
  if(st.clean&&au>.62&&au<=.8)c=lerp(c,A.g,.55);
  if(st.blush&&t<.24)c=lerp(c,[244,226,190],.32*(1-t/.24));
+ if(st.tailStripe&&au<.2&&t>.4)c=lerp(c,st.tailStripe,.8*(1-au/.2)*clamp((t-.4)/.25,0,1));
+ if(st.blot){const bl=n2(t*9+5)+n3(t*21+u*1.5)*.5;if(bl>.82&&au<.55)c=lerp(c,st.blot,Math.min(.8,(bl-.82)*5)*(1-au*1.5))}
  if(st.dorsal&&au<.14)c=lerp(c,st.dorsal,.75*(1-au/.14));
  if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
  // sisik: baris berselang-seling, celah tipis lebih gelap, sedikit beda terang tiap sisik
@@ -2128,7 +2148,7 @@ function drawBeardie(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
   x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(cx-er*.3,cy-er*.3,er*.22,0,6.283);x.fill()}
  // lubang hidung
  const[nx0,ny0]=pos(.015);x.fillStyle='rgba(20,14,10,.6)';for(const sd of[-1,1]){x.beginPath();x.arc(nx0+R0*.05,ny0+sd*R0*.07,R0*.025,0,6.283);x.fill()}}
-// v70 (web): gambar 2D dari foto: leopard gecko (gecko-foto.js) & bearded dragon (bd-foto.js). Lapisan foto tiap spesies baru dimuat saat
+// v70 (web): gambar 2D dari foto: leopard gecko (gecko-foto.js), bearded dragon (bd-foto.js) & ball python (ball-foto.js). Lapisan foto tiap spesies baru dimuat saat
 // spesies itu pertama kali digambar. Selama dimuat, kartu memakai gambar kosong yang lalu diganti; kalau gagal atau lebih dari 5 detik,
 // dipakai gambar kode lama (kode) dan diganti lagi kalau lapisannya menyusul.
 const fotoSp=(load,foto,kode)=>({st:'',n:0,by:new Map(),keys:[],
@@ -2138,7 +2158,7 @@ const fotoSp=(load,foto,kode)=>({st:'',n:0,by:new Map(),keys:[],
  init(){if(this.st)return;this.st='wait';const w=setTimeout(()=>this.swap('kode'),5000),end=st=>{clearTimeout(w);this.swap(st)};
   try{load().then(()=>end('foto'),()=>end('kode'))}catch(e){clearTimeout(w);this.st='kode'}},
  draw(cv,...a){if(this.st==='foto')try{return foto(cv,...a)}catch(e){console.warn('gambar foto',e)}kode(cv,...a)}});
-const FOTO={leo:fotoSp(()=>gfLoad(GF_SRC,GF_META),(...a)=>drawGeckoFoto(...a),drawGecko),bd:fotoSp(()=>bfLoad(BF_SRC,BF_META),(...a)=>drawBeardieFoto(...a),drawBeardie)};
+const FOTO={leo:fotoSp(()=>gfLoad(GF_SRC,GF_META),(...a)=>drawGeckoFoto(...a),drawGecko),bd:fotoSp(()=>bfLoad(BF_SRC,BF_META),(...a)=>drawBeardieFoto(...a),drawBeardie),ball:fotoSp(()=>pfLoad(PF_SRC,PF_META),(...a)=>drawSnakeFoto(...a),drawSnake)};
 function thumb(tr,seed,big,sp,lb,juv,anim){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'');if(TH.has(k))return TH.get(k);
  const FT=FOTO[sp];if(FT)FT.init();const gw=FT&&FT.st!=='foto'&&[tr,seed,big,sp,lb,juv,anim];if(gw&&FT.st==='wait'){const u=FT.hold(gw,'',k);TH.set(k,u);return u}
  const q=big?TH_Q.b:TH_Q.s,c=document.createElement('canvas');c.width=Math.round((big?640:320)*q);c.height=Math.round((big?296:148)*q);const W=c.width,H=c.height,d=juv?document.createElement('canvas'):c;if(juv){d.width=W;d.height=H}
@@ -2373,15 +2393,15 @@ function colStatus(s,st){switch(st){case 'ready':return !readyMsg(s);case 'paire
  case 'baby':return isBaby(s);case 'old':return lifeLeft(s)<=OLD_WARN;case 'inbred':return inbOf(s)>0;case 'listed':return !!s.listed}return true}
 // Gen filter: satu pilihan per lokus (Mack Snow = Mack Snow atau Super Snow; Mojave & Lesser terpisah).
 const raOpts=l=>l.al.includes(l.mx)?l.al.slice():l.al.concat(l.mx);   // v65: lokus alel ganda (Amel / Ultra / Ultramel, Motley / Stripe)
-const colGenes=sp=>SPECIES[sp].loci.flatMap(l=>l.t==='bel'?['mojave','lesser']:l.t==='ra'?raOpts(l):[l.k]);
+const colGenes=sp=>SPECIES[sp].loci.flatMap(l=>l.t==='bel'?['mojave','lesser']:l.t==='co'?l.al:l.t==='ra'?raOpts(l):[l.k]);
 // gen yang punya pilihan visual / het (resesif biasa & alel resesif lokus alel ganda, kecuali Ultramel)
 const hetGene=k=>{const l=LOCI_ALL.find(x=>x.k===TLOC[k]);return !!l&&(l.t==='rec'||(l.t==='ra'&&l.al.includes(k)))};
-const colGeneLabel=k=>{const l=LOCI_ALL.find(x=>x.k===k);return l&&l.sk?TL[k]+' / '+TL[l.sk]:TL[k]};
+const colGeneLabel=k=>{const l=LOCI_ALL.find(x=>x.k===k);if(l&&l.sk)return TL[k]+' / '+TL[l.sk];const c=LOCI_ALL.find(x=>x.t==='co'&&x.al.includes(k));return c?TL[k]+' / '+TL[c.sup[c.al.indexOf(k)*2]]:TL[k]};
 const LOCI_ALL=SPECIES_LIST.flatMap(sp=>SPECIES[sp].loci);
 function colGene(s,k,mode){const l=lociOf(s.g).find(x=>x.k===TLOC[k]);if(!l)return false;const a=s.g[l.k]||[0,0];
  if(l.t==='rec'){if(traitsOf(s.g).includes(k))return true;const h=(s.hp||{})[k]||0;return mode==='het'?h>=.999:mode==='any'?h>0.005:false}
  if(l.t==='ra'){if(traitsOf(s.g).includes(k))return true;if(!l.al.includes(k))return false;const h=Core.raHid(s,l)[k]||0;return mode==='het'?h>=.999:mode==='any'?h>0.005:false}
- if(l.t==='bel')return a.includes(k==='mojave'?1:2);return !!(a[0]||a[1])}
+ if(l.t==='bel')return a.includes(k==='mojave'?1:2);if(l.t==='co')return a.includes(l.al.indexOf(k)+1);return !!(a[0]||a[1])}
 function colMatchQ(s,q){if(!q)return true;q=q.toLowerCase().trim();const c=code(s).toLowerCase();
  if(/^\d+$/.test(q))return String(s.id)===String(+q)||c.includes(q);
  return c.includes(q)||(s.nick||'').toLowerCase().includes(q)||dispName(s).toLowerCase().includes(q)||fullName(s).toLowerCase().includes(q)||hetText(s).toLowerCase().includes(q)||lbVisibleLabels(s).join(' ').toLowerCase().includes(q)}
@@ -2467,7 +2487,7 @@ function snakeOpts(list,other){const ok=list.filter(x=>!readyMsg(x)&&!x.pairedWi
 const PLAN={open:false,tr:{}};   // v63 (web): filter jenis kelamin dihapus (peluangnya selalu 50:50 untuk semua pasangan, jadi tidak mengubah urutan)
 const planTr=()=>PLAN.tr[BRSP]||(PLAN.tr[BRSP]=[]);
 // Pilihan gen per lokus: lokus co-dominan & BEL punya beberapa bentuk yang saling meniadakan.
-const planOpts=l=>l.t==='id'?[l.k,l.sk]:l.t==='bel'?['mojave','lesser','bel']:l.t==='ra'?raOpts(l):[l.k];
+const planOpts=l=>l.t==='id'?[l.k,l.sk]:l.t==='bel'?['mojave','lesser','bel']:l.t==='co'?[...l.al,...l.sup]:l.t==='ra'?raOpts(l):[l.k];
 // Peluang satu bayi punya trait t (bentuk persis, mis. Mack Snow ≠ Super Snow) dari pasangan m × f.
 function planLocusP(m,f,t){const l=SPECIES[BRSP].loci.find(x=>x.k===TLOC[t]);if(!l)return 0;
  if(l.t==='rec')return transmitP(m,l)*transmitP(f,l);
@@ -2481,6 +2501,8 @@ function planCarrier(s,k){const l=SPECIES[BRSP].loci.find(x=>x.k===TLOC[k]),a=s.
   if(vt&&ks.some(x=>vt===x||(vt===l.mx&&!l.al.includes(l.mx))))return TL[vt];
   const h=Math.max(0,...ks.map(x=>Core.raHid(s,l)[x]||0));return h>=.999?t('pl_het'):h>0.005?t('pl_pos',{p:Math.round(h*100)}):''}
  if(l.t==='bel'){const ok=k==='mojave'?a.includes(1):k==='lesser'?a.includes(2):!!(a[0]||a[1]);return ok?locusTraits(l,a).map(x=>TL[x]).join(''):''}
+ // v71: Cinnamon / Black Pastel: target bentuk super butuh pembawa alel penyusunnya
+ if(l.t==='co'){const i=l.al.indexOf(k)+1,sp=l.sup.indexOf(k),ok=i?a.includes(i):(sp===1?a[0]||a[1]:a.includes(sp?2:1));return ok?locusTraits(l,a).map(x=>TL[x]).join(''):''}
  return (a[0]||a[1])?locusTraits(l,a).map(x=>TL[x]).join(''):''}
 // Perkiraan bayi menetas per musim dari betina ini (sebelum dikali peluang target), memperhitungkan inbreeding.
 function planHatch(f,F){const P=SPECIES[BRSP],dead=1-Math.min(.95,HATCH_DEAD+INB_DEAD*F),sl=i=>1-Math.min(.95,P.slug+P.slugStep*i+INB_SLUG*F);
@@ -2973,7 +2995,7 @@ const dexWhen=e=>e.wt!=null?dateOf(e.wt):(e.when||'');
 /* v69 (web): kartu Morph Dex yang sudah ditemukan bisa dibuka: gambar besar dari contoh hewan dewasa morph itu.
    genoOfTraits: susun genotipe dari daftar sifat terlihat (per lokus dipilih pasangan alel yang menghasilkan sifat itu). */
 function genoOfTraits(tr,sp){const g=Core.G({},sp),want=new Set(tr);
- for(const l of SPECIES[sp].loci){const mx=l.t==='bel'?2:l.t==='ra'?l.al.length:1;let best=[0,0],bn=0;
+ for(const l of SPECIES[sp].loci){const mx=l.t==='bel'||l.t==='co'?2:l.t==='ra'?l.al.length:1;let best=[0,0],bn=0;
   for(let a=0;a<=mx;a++)for(let b=a;b<=mx;b++){const tt=traitsOf(Core.G({[l.k]:[a,b]},sp));if(tt.length>bn&&tt.every(x=>want.has(x))){best=[a,b];bn=tt.length}}g[l.k]=best}return g}
 function dexView(sp,tr,L){const n=L?'✨ '+L:nameOf(tr,null,sp),P=SPECIES[sp],s={id:'dex_'+sp+'_'+(L||tr.join('+')||'normal'),sex:'F',age:Math.round(P.fAge*1.6),w:0,g:genoOfTraits(tr,sp),seed:strHash(L||nameOf(tr,null,sp)),_lb:L?[L]:null,_p0:1};
  if(sp!=='ball')s.sp=sp;const fresh=!$('modal').querySelector(`img.big[data-sid="${s.id}"]`),e=S.dex[L?Core.dexLbKey(L,sp):dexKey(tr,sp)];

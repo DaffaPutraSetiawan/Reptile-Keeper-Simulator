@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:70,date:'2026-12-17'};
+const VERSION={v:71,date:'2026-12-18'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -16,19 +16,25 @@ const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 
 // t: 'id' = co-dominan (2 salinan = bentuk super sk) · 'dom' = dominan · 'rec' = resesif · 'bel' = kompleks BEL
 //  'ra' (v65) = resesif dengan dua alel mutan di satu lokus: al = [alel 1, alel 2] (nilai 1 & 2 di genotipe), mx = sifat yang tampil
 //  kalau alel 1 bertemu alel 2 (Amel/Ultra → Ultramel; Motley/Stripe → Motley, karena Motley dominan atas Stripe)
+//  'co' (v71) = co-dominan dengan dua alel mutan di satu lokus: al = [alel 1, alel 2] (nilai 1 & 2 di genotipe), sup = bentuk super
+//  per pasangan alel [1/1, 1/2, 2/2] (Cinnamon/Black Pastel → Super Cinnamon, 8-Ball, Super Black Pastel)
 const BALL_LOCI=[
  {k:'pastel',t:'id',a:'Pastel',sk:'superpastel'},
  {k:'bel',t:'bel',a:'Mojave/Lesser'},
  {k:'enchi',t:'id',a:'Enchi',sk:'superenchi'},
  {k:'yb',t:'id',a:'Yellow Belly',sk:'ivory'},
- {k:'cinnamon',t:'id',a:'Cinnamon',sk:'supercinnamon'},
+ {k:'cinnamon',t:'co',a:'Cinnamon/Black Pastel',al:['cinnamon','blackpastel'],sup:['supercinnamon','eightball','superblackpastel']},   // v71: + Black Pastel (alel 2)
  {k:'banana',t:'id',a:'Banana',sk:'superbanana'},
+ {k:'fire',t:'id',a:'Fire',sk:'superfire'},                          // v71
+ {k:'orangedream',t:'id',a:'Orange Dream',sk:'superorangedream'},     // v71
  {k:'spider',t:'dom',a:'Spider'},
  {k:'pinstripe',t:'dom',a:'Pinstripe'},
+ {k:'leopard',t:'dom',a:'Leopard'},   // v71: dominan (menurut Morphpedia), tanpa bentuk super
  {k:'albino',t:'rec',a:'Albino'},
  {k:'piebald',t:'rec',a:'Piebald'},
  {k:'clown',t:'rec',a:'Clown'},
  {k:'axanthic',t:'rec',a:'Axanthic'},
+ {k:'ghost',t:'rec',a:'Ghost'},       // v71 (nama lain: Hypo)
 ];
 // Leopard gecko. Tiga strain albino ada di lokus berbeda, jadi Tremper × Bell tidak menghasilkan albino.
 const LEO_LOCI=[
@@ -94,6 +100,7 @@ const BD_LOCI=[
 ];
 const LOCI=BALL_LOCI;     // nama lama, tetap dipakai untuk ball python
 const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Lesser',bel:'BEL',enchi:'Enchi',superenchi:'Super Enchi',yb:'Yellow Belly',ivory:'Ivory',cinnamon:'Cinnamon',supercinnamon:'Super Cinnamon',banana:'Banana',superbanana:'Super Banana',spider:'Spider',pinstripe:'Pinstripe',albino:'Albino',piebald:'Piebald',clown:'Clown',axanthic:'Axanthic',
+ blackpastel:'Black Pastel',superblackpastel:'Super Black Pastel',eightball:'8-Ball',fire:'Fire',superfire:'Super Fire',orangedream:'Orange Dream',superorangedream:'Super Orange Dream',leopard:'Leopard',ghost:'Ghost',
  tremper:'Tremper Albino',bell:'Bell Albino',rainwater:'Rainwater Albino',eclipse:'Eclipse',blizzard:'Blizzard',murphy:'Murphy Patternless',marble:'Marble Eye',macksnow:'Mack Snow',supersnow:'Super Snow',giant:'Giant',supergiant:'Super Giant',lemonfrost:'Lemon Frost',superlemonfrost:'Super Lemon Frost',enigma:'Enigma',wy:'White & Yellow',
  axleu:'Leucistic',axalb:'Albino',axmel:'Melanoid',axaxa:'Axanthic',axcop:'Copper',gfp:'GFP',rfp:'RFP',
  realb:'Albino',recar:'Caramel Pink',rehyp:'Hypo',rechar:'Charcoal',releu:'Leucistic',regf:'Golden Flame',resgf:'Super Golden Flame',
@@ -102,12 +109,14 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
 // v59: penyeimbangan mengikuti kelangkaan dunia nyata — ball python Banana 140→80, Clown 520→420, Axanthic 300→360, BEL 600→450;
 // axolotl Axanthic 12→18 (gen alami termahal), Copper 15→13. Tiket toko: Banana 4→7, Albino 5→6, axolotl Axanthic 5→3, Copper 4→5.
 const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:450,enchi:60,superenchi:260,yb:40,ivory:280,cinnamon:50,supercinnamon:260,banana:80,superbanana:500,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
+ blackpastel:55,superblackpastel:260,eightball:260,fire:60,superfire:400,orangedream:75,superorangedream:320,leopard:65,ghost:220,
  tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:85,marble:110,macksnow:45,supersnow:140,giant:55,supergiant:150,lemonfrost:110,superlemonfrost:190,enigma:50,wy:55,
  axleu:6,axalb:9,axmel:6,axaxa:18,axcop:13,gfp:10,rfp:15,
  realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,
  csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:40,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45,   // v65: corn snake (spesies murah)
  bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:35};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
+ blackpastel:'cinnamon',superblackpastel:'cinnamon',eightball:'cinnamon',fire:'fire',superfire:'fire',orangedream:'orangedream',superorangedream:'orangedream',leopard:'leopard',ghost:'ghost',
  tremper:'tremper',bell:'bell',rainwater:'rainwater',eclipse:'eclipse',blizzard:'blizzard',murphy:'murphy',marble:'marble',macksnow:'macksnow',supersnow:'macksnow',giant:'giant',supergiant:'giant',lemonfrost:'lemonfrost',superlemonfrost:'lemonfrost',enigma:'enigma',wy:'wy',
  axleu:'axleu',axalb:'axalb',axmel:'axmel',axaxa:'axaxa',axcop:'axcop',gfp:'gfp',rfp:'rfp',
  realb:'realb',recar:'recar',rehyp:'rehyp',rechar:'rechar',releu:'releu',regf:'regf',resgf:'regf',
@@ -130,8 +139,8 @@ const SPECIES={
   temp:{min:29,max:33,mid:31,step:.5},brood:3,   // v61: bayi menetas sebagai satu kelompok, simpan maks. 3 per clutch
   eggs:f=>clamp(Math.round(2+(f.w-1300)/170+R()*2.5-1),2,11),
   mk:{baby:{a:[1,3],w:[70,180]},F:{a:[24,30],w:[1500,1900]},M:{a:[10,16],w:[550,900]}},
-  pool:[['normal',8],['pastel',10],['mojave',6],['lesser',6],['enchi',6],['yb',7],['cinnamon',6],['banana',7],['spider',6],['pinstripe',6],['albino',6],['piebald',4],['clown',3],['axanthic',4]],
-  orderBase:['pastel','spider','albino','enchi'],orderSkip:['bel','superbanana','supercinnamon']},
+  pool:[['normal',8],['pastel',10],['mojave',6],['lesser',6],['enchi',6],['yb',7],['cinnamon',6],['banana',7],['spider',6],['pinstripe',6],['albino',6],['piebald',4],['clown',3],['axanthic',4],['fire',6],['blackpastel',6],['orangedream',5],['leopard',5],['ghost',5]],
+  orderBase:['pastel','spider','albino','enchi'],orderSkip:['bel','superbanana','supercinnamon','superblackpastel','eightball','superfire','superorangedream']},
  leo:{name:'leopard gecko',orderBonus:30,code:'LG',loci:LEO_LOCI,maxAge:240,base:35,fAge:10,mAge:9,recover:3,ovul:.7,layIn:1,slug:.1,layLoss:.94,gravidLoss:1,clutches:[4,6],minLayW:40,slugStep:.04,
   K:{F:65,M:75,H:70},r:{F:.4,M:.4,H:.4},hatchW:[3,5],wBonus:[4,40],foodBase:1,inc:2,
   temp:{min:26,max:34,mid:30,step:.5},brood:1,   // v63: simpan 1 bayi per clutch, sisanya dijual otomatis
@@ -176,7 +185,7 @@ const SPECIES={
   orderBase:['bdhypo','bdleather','bdtrans','bddunner'],orderSkip:['bdsilk']},
 };
 const SPECIES_LIST=Object.keys(SPECIES);
-const TSP={};for(const sp of SPECIES_LIST)for(const l of SPECIES[sp].loci){TSP[l.k]=sp;if(l.sk)TSP[l.sk]=sp;if(l.al){for(const a of l.al)TSP[a]=sp;TSP[l.mx]=sp}}
+const TSP={};for(const sp of SPECIES_LIST)for(const l of SPECIES[sp].loci){TSP[l.k]=sp;if(l.sk)TSP[l.sk]=sp;if(l.al){for(const a of l.al)TSP[a]=sp;if(l.mx)TSP[l.mx]=sp}if(l.sup)for(const a of l.sup)TSP[a]=sp}
 TSP.mojave=TSP.lesser='ball';
 for(const sp of SPECIES_LIST)SPECIES[sp].traits=ALLT.filter(t=>TSP[t]===sp);
 // spesies sebuah objek (ular, clutch, listing pasar, pesanan); data lama tanpa sp = ball python
@@ -223,17 +232,20 @@ function G(spec,sp){const g=emptyGeno(sp);for(const k in spec)g[k]=spec[k].slice
 function locusTraits(l,a){const n=(a[0]?1:0)+(a[1]?1:0);
  if(l.t==='id')return n===1?[l.k]:n===2?[l.sk]:[];
  if(l.t==='bel')return n===1?[(a[0]||a[1])===1?'mojave':'lesser']:n===2?['bel']:[];
+ if(l.t==='co')return n===1?[l.al[(a[0]||a[1])-1]]:n===2?[l.sup[a[0]+a[1]-2]]:[];
  if(l.t==='dom')return n?[l.k]:[];
  if(l.t==='ra')return n===2?[a[0]===a[1]?l.al[a[0]-1]:l.mx]:[];
  return n===2?[l.k]:[]}
 function traitsOf(g){const o=[];for(const l of lociOf(g))o.push(...locusTraits(l,g[l.k]||[0,0]));return o}
-const INC_ORDER=['superpastel','pastel','superenchi','enchi','superbanana','banana','supercinnamon','cinnamon','mojave','lesser','bel','yb','ivory'];
+const INC_ORDER=['superpastel','pastel','superenchi','enchi','superorangedream','orangedream','superfire','fire','superbanana','banana','eightball','superblackpastel','blackpastel','supercinnamon','cinnamon','mojave','lesser','bel','yb','ivory'];
 const BLABEL={'1,1':'Super Mojave','2,2':'Super Lesser','1,2':'Mojave Lesser','2,1':'Mojave Lesser'};
 const LEO_ORDER=['supergiant','giant','supersnow','macksnow','superlemonfrost','lemonfrost','wy','enigma','murphy','blizzard','marble','eclipse','tremper','bell','rainwater'];
 // v57: + Queen Bee (Lesser + Pastel + Spider), Bumble Belly (Pastel + Spider + Yellow Belly), Super Blast (Pinstripe + Super Pastel),
 //  Killer Pied (Piebald + Super Pastel), Pumpkin Pied (Piebald + Yellow Belly), dan kombinasi warna Silver Bullet (Super Cinnamon + Pastel),
 //  Sterling (Cinnamon + Super Pastel), Pewter (Cinnamon + Pastel), Savannah (Cinnamon + Mojave). Urutan: pola → Pied → warna,
 //  jadi nama kombinasi lama tidak berubah.
+// v71: + Humble Bee (Ghost + Pastel + Spider), Honey Bee (Ghost + Spider), Black Bee (Black Pastel + Spider), Firefly (Fire + Pastel),
+//  Super Fly (Fire + Super Pastel), Black Pewter (Black Pastel + Pastel). Silver Bullet juga untuk 8-Ball / Super Black Pastel + Pastel.
 function nameBall(tr,g){
  const s=new Set(tr);let combo='',pied='',col='';
  const take=(...k)=>{if(k.every(x=>s.has(x))){k.forEach(x=>s.delete(x));return true}return false};
@@ -241,17 +253,23 @@ function nameBall(tr,g){
  else if(take('superpastel','spider'))combo='Killer Bee';
  else if(take('lesser','pastel','spider'))combo='Queen Bee';
  else if(take('pastel','spider','yb'))combo='Bumble Belly';
+ else if(take('ghost','pastel','spider'))combo='Humble Bee';
  else if(take('pastel','spider'))combo='Bumblebee';
  else if(take('superpastel','pinstripe'))combo='Super Blast';
  else if(take('pastel','pinstripe'))combo='Lemon Blast';
  else if(take('spider','pinstripe'))combo='Spinner';
+ else if(take('ghost','spider'))combo='Honey Bee';
+ else if(take('blackpastel','spider'))combo='Black Bee';
+ else if(take('fire','superpastel'))combo='Super Fly';
+ else if(take('fire','pastel'))combo='Firefly';
  if(take('superpastel','piebald'))pied='Killer Pied';else if(take('piebald','yb'))pied='Pumpkin Pied';
- if(take('supercinnamon','pastel'))col='Silver Bullet';else if(take('cinnamon','superpastel'))col='Sterling';
- else if(take('cinnamon','pastel'))col='Pewter';else if(take('cinnamon','mojave'))col='Savannah';
+ if(take('supercinnamon','pastel')||take('eightball','pastel')||take('superblackpastel','pastel'))col='Silver Bullet';else if(take('cinnamon','superpastel'))col='Sterling';
+ else if(take('cinnamon','pastel'))col='Pewter';else if(take('blackpastel','pastel'))col='Black Pewter';else if(take('cinnamon','mojave'))col='Savannah';
  const out=[];if(col)out.push(col);
  for(const k of INC_ORDER)if(s.has(k))out.push(k==='bel'&&g?BLABEL[g.bel.join(',')]+' (BEL)':TL[k]);
- if(s.has('spider'))out.push('Spider');if(s.has('pinstripe'))out.push('Pinstripe');
+ if(s.has('spider'))out.push('Spider');if(s.has('pinstripe'))out.push('Pinstripe');if(s.has('leopard'))out.push('Leopard');
  if(combo)out.push(combo);
+ if(s.has('ghost'))out.push('Ghost');
  if(s.has('clown'))out.push('Clown');if(s.has('piebald'))out.push('Piebald');if(pied)out.push(pied);
  if(s.has('albino')&&s.has('axanthic'))out.push('Snow');else{if(s.has('axanthic'))out.push('Axanthic');if(s.has('albino'))out.push('Albino')}
  return out.length?out.join(' '):'Normal'}
@@ -435,14 +453,15 @@ const AX_PRICE={label:8,sup:15,combo:10,step:.1,maxSteps:2};
 /* ---- Ball python (v57): 3 nilai, belum jelas sampai umur 12 bulan (seperti gecko, LB_REVEAL_SP) ----
    fade = Pudar: Fader 60+ (85+ tingkat tertinggi). Ditutup BEL (putih polos).
    inten = Intensitas: High Intensity 60+ (85+ tertinggi). Hanya terlihat pada ular dengan gen warna (Pastel, Banana, Enchi,
-     Yellow Belly, Cinnamon, termasuk bentuk super-nya); ditutup BEL.
+     Yellow Belly, Cinnamon; v71: + Black Pastel, Fire, Orange Dream, termasuk bentuk super-nya); ditutup BEL.
+   v71: Super Fire menutup semua sifat seperti BEL (badan hampir putih polos).
    btone = Nada warna (1 sumbu): Light Line di bawah 30, Dark Line 70+. Ditutup BEL dan Albino (termasuk Snow).
    Nilai awal: pudar & intensitas 0–15, nada 44–55. Bonus harga: label $30, tingkat tertinggi $60, dikali 1 + 10% per label
    tambahan (maks. +20%). */
 const BALL_KEYS=['fade','inten','btone'];
 const BALL_INIT={fade:[0,15],inten:[0,15],btone:[44,55]};
 const BALL_PRICE={label:30,sup:60,step:.1,maxSteps:2};
-const BALL_COLOR=['pastel','superpastel','banana','superbanana','enchi','superenchi','yb','ivory','cinnamon','supercinnamon'];
+const BALL_COLOR=['pastel','superpastel','banana','superbanana','enchi','superenchi','yb','ivory','cinnamon','supercinnamon','blackpastel','superblackpastel','eightball','fire','orangedream','superorangedream'];
 /* ---- Corn snake (v65): 2 nilai, belum jelas sampai umur 12 bulan (seperti ball python) ----
    bord = Batas sadel (1 sumbu, nilai awal 44–55): corn biasa 60+ = Okeetee (batas hitam tebal); Amel 60+ = Reverse Okeetee
      (batas putih tebal), 85+ = Extreme Reverse Okeetee, 19 ke bawah = Sunglow (hampir tanpa batas putih).
@@ -528,8 +547,8 @@ function axCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);
  if(k==='dspot')return tr.includes('axalb')?'axalb':tr.includes('axleu')?'':'noleu';
  if(k==='tone'){for(const g of ['axleu','axalb','axmel','axaxa','axcop'])if(tr.includes(g))return g}
  return''}
-// penutup sifat ball python: 'bel' (semua), 'nocolor' (intensitas: tanpa gen warna), 'albino' (nada warna)
-function ballCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);if(tr.includes('bel'))return'bel';
+// penutup sifat ball python: 'bel' & 'superfire' (semua), 'nocolor' (intensitas: tanpa gen warna), 'albino' (nada warna)
+function ballCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);if(tr.includes('bel'))return'bel';if(tr.includes('superfire'))return'superfire';
  if(k==='inten')return tr.some(t=>BALL_COLOR.includes(t))?'':'nocolor';
  if(k==='btone')return tr.includes('albino')?'albino':'';
  return''}
@@ -801,11 +820,13 @@ function dexAdd(tr,sp){sp=sp||spOfTr(tr);const k=dexKey(tr,sp);if(S.dex[k])retur
 //  v62: Dex hanya berisi gen tunggal (termasuk bentuk super & Normal / Wild Type) dan kombinasi yang punya NAMA SENDIRI
 //  (keputusan pemilik game). Gabungan yang namanya hanya nama gen-gennya (mis. Pastel Albino, Copper Leucistic, Charcoal Hypo)
 //  dihapus dari target; morph itu tetap tercatat di S.dex tapi tidak ditampilkan & tidak dihitung. Label line-bred tetap jadi target.
-//  ball: Normal + 19 gen + 15 combo bernama + 4 label line-bred = 39 · leo: Normal + 15 gen + 18 combo bernama + 17 label = 51 ·
+//  ball (v71): Normal + 27 gen + 22 combo bernama + 4 label line-bred = 54 · leo: Normal + 15 gen + 18 combo bernama + 17 label = 51 ·
 //  axo: Wild Type + 7 gen + White Albino & MAC + 7 label = 17 · rs: Normal + 7 gen + Snow, Lubino, Hybino = 11.
 const DEX_TARGETS={
  ball:[[],['pastel'],['superpastel'],['mojave'],['lesser'],['bel'],['enchi'],['superenchi'],['yb'],['ivory'],['cinnamon'],['supercinnamon'],['banana'],['superbanana'],['spider'],['pinstripe'],['albino'],['piebald'],['clown'],['axanthic'],['pastel','spider'],['superpastel','spider'],['pastel','pinstripe'],['spider','pinstripe'],['pastel','spider','pinstripe'],['albino','axanthic'],
-  ['cinnamon','pastel'],['superpastel','pinstripe'],['supercinnamon','pastel'],['lesser','pastel','spider'],['cinnamon','superpastel'],['pastel','spider','yb'],['superpastel','piebald'],['piebald','yb'],['cinnamon','mojave']],   // v57: Pewter, Super Blast, Silver Bullet, Queen Bee, Sterling, Bumble Belly, Killer Pied, Pumpkin Pied, Savannah
+  ['cinnamon','pastel'],['superpastel','pinstripe'],['supercinnamon','pastel'],['lesser','pastel','spider'],['cinnamon','superpastel'],['pastel','spider','yb'],['superpastel','piebald'],['piebald','yb'],['cinnamon','mojave'],   // v57: Pewter, Super Blast, Silver Bullet, Queen Bee, Sterling, Bumble Belly, Killer Pied, Pumpkin Pied, Savannah
+  ['fire'],['superfire'],['ghost'],['blackpastel'],['superblackpastel'],['orangedream'],['superorangedream'],['leopard'],   // v71: 8 gen & bentuk super
+  ['eightball'],['fire','pastel'],['fire','superpastel'],['blackpastel','pastel'],['blackpastel','spider'],['ghost','spider'],['ghost','pastel','spider']],   // v71: 8-Ball, Firefly, Super Fly, Black Pewter, Black Bee, Honey Bee, Humble Bee
  leo:[[],['tremper'],['bell'],['rainwater'],['eclipse'],['blizzard'],['murphy'],['marble'],['macksnow'],['supersnow'],['giant'],['supergiant'],['lemonfrost'],['superlemonfrost'],['enigma'],['wy'],
  ['tremper','eclipse'],['bell','eclipse'],['rainwater','eclipse'],['tremper','eclipse','blizzard'],['tremper','eclipse','murphy'],['tremper','eclipse','enigma'],['macksnow','enigma','tremper','eclipse'],['supersnow','tremper','eclipse'],['blizzard','tremper'],['supersnow','eclipse'],
   ['bell','eclipse','wy','macksnow','enigma'],['rainwater','eclipse','murphy'],['blizzard','murphy'],['blizzard','murphy','tremper'],
@@ -845,7 +866,7 @@ const MARKET_SIZE=3,MARKET_EVERY=50,BUY_MULT={baby:10,adult:20};
 function wpick(pool){const tot=pool.reduce((a,b)=>a+b[1],0);let r=R()*tot;for(const p of pool){r-=p[1];if(r<=0)return p[0]}return pool[0][0]}
 function listingGeno(gene,sp){const g=emptyGeno(sp),hp={};if(gene==='normal')return{g,hp};
  if(gene==='mojave'){g.bel=[1,0];return{g,hp}}if(gene==='lesser'){g.bel=[2,0];return{g,hp}}
- const l=SPECIES[sp].loci.find(x=>x.k===TLOC[gene]);if(l.t==='ra'){const i=l.al.indexOf(gene)+1;g[l.k]=[i,i];return{g,hp}}
+ const l=SPECIES[sp].loci.find(x=>x.k===TLOC[gene]);if(l.t==='co'){g[l.k]=[l.al.indexOf(gene)+1,0];return{g,hp}}if(l.t==='ra'){const i=l.al.indexOf(gene)+1;g[l.k]=[i,i];return{g,hp}}
  if(l.t==='rec'){g[gene]=[1,1];hp[gene]=1}else g[gene]=[1,0];return{g,hp}}
 const listingTraits=L=>L.gene==='normal'?[]:[L.gene];
 const marketBase=L=>Math.round(baseValue(listingTraits(L),spOf(L))/5)*5;     // harga dasar (ikut harga pasar morph)
@@ -908,9 +929,11 @@ const bigPay=(o,list)=>Math.max(o.reward,Math.ceil(list.reduce((a,s)=>a+value(s)
 function addRep(n){const before=repLevel(S.rep);S.rep=(S.rep||0)+n;const L=repLevel(S.rep);
  if(L>before)log(L===BIG_LEVEL?'l_replevel_big':'l_replevel',{l:L},'star');return L>before?L:0}
 // Bentuk super ikut memenuhi pesanan gen aslinya (Super Cinnamon untuk pesanan Cinnamon, Ivory untuk Yellow Belly, dst.);
-// BEL memenuhi pesanan Mojave/Lesser kalau membawa alel itu. Pesanan bentuk super tetap butuh bentuk super.
+// BEL memenuhi pesanan Mojave/Lesser kalau membawa alel itu; v71: 8-Ball memenuhi pesanan Cinnamon maupun Black Pastel. Pesanan bentuk super tetap butuh bentuk super.
 const SUPER_OF={};for(const sp of SPECIES_LIST)for(const l of SPECIES[sp].loci)if(l.sk)SUPER_OF[l.k]=l.sk;
+const CO_OF={};for(const l of ALL_LOCI)if(l.t==='co')for(const k of l.al)CO_OF[k]=l;
 function hasTrait(s,tr,t){if(tr.includes(t))return true;if(SUPER_OF[t]&&tr.includes(SUPER_OF[t]))return true;
+ const l=CO_OF[t];if(l)return(s.g[l.k]||[]).includes(l.al.indexOf(t)+1);
  if((t==='mojave'||t==='lesser')&&tr.includes('bel'))return s.g.bel.includes(t==='mojave'?1:2);return false}
 // Bayaran pesanan: hadiah tetap pesanan, atau ORDER_PREMIUM × nilai hewan yang dikirim kalau itu lebih tinggi.
 // Dengan begitu mengirim ke pembeli selalu lebih untung daripada iklan (100% nilai) dan jual cepat (60%).

@@ -155,7 +155,7 @@ returns jsonb language plpgsql immutable set search_path = '' as $$
 declare k text; g jsonb := coalesce(s -> 'g', '{}'::jsonb);
 begin
   -- gen resesif yang tidak terlihat (het) disembunyikan dari pemain lain
-  foreach k in array array['albino', 'piebald', 'clown', 'axanthic',
+  foreach k in array array['albino', 'piebald', 'clown', 'axanthic', 'ghost',   -- v71: + Ghost
                            'tremper', 'bell', 'rainwater', 'eclipse', 'blizzard', 'murphy', 'marble',
                            'axleu', 'axalb', 'axmel', 'axaxa', 'axcop',
                            'realb', 'recar', 'rehyp', 'rechar', 'releu',   -- v65: kura-kura brazil (sejak v60 belum disembunyikan)
@@ -194,14 +194,14 @@ begin
   if jsonb_typeof(s -> 'age') <> 'number' or (s ->> 'age')::numeric not between 0 and 600 then return false; end if;
   if jsonb_typeof(s -> 'w') <> 'number' or (s ->> 'w')::numeric not between 1 and 6000 then return false; end if;
   for k, a in select * from jsonb_each(s -> 'g') loop
-    if v_sp = 'ball' and k not in ('pastel','bel','enchi','yb','cinnamon','banana','spider','pinstripe','albino','piebald','clown','axanthic') then return false; end if;
+    if v_sp = 'ball' and k not in ('pastel','bel','enchi','yb','cinnamon','banana','spider','pinstripe','albino','piebald','clown','axanthic','fire','orangedream','leopard','ghost') then return false; end if;
     if v_sp = 'leo' and k not in ('tremper','bell','rainwater','eclipse','blizzard','murphy','marble','macksnow','giant','lemonfrost','enigma','wy') then return false; end if;
     if v_sp = 'axo' and k not in ('axleu','axalb','axmel','axaxa','axcop','gfp','rfp') then return false; end if;
     if v_sp = 'rs' and k not in ('realb','recar','rehyp','rechar','releu','regf') then return false; end if;
     if v_sp = 'cs' and k not in ('csamel','csanery','cschar','cscar','cshypo','cslava','cslav','csdif','csmotley','cstess') then return false; end if;
     if v_sp = 'bd' and k not in ('bdhypo','bdtrans','bdwit','bdzero','bdleather','bdsmooth','bddunner') then return false; end if;
     if jsonb_typeof(a) <> 'array' or jsonb_array_length(a) <> 2 then return false; end if;
-    maxv := case when k in ('bel', 'csamel', 'csmotley') then 2 else 1 end;   -- v65: lokus alel ganda corn snake (Amel/Ultra, Motley/Stripe)
+    maxv := case when k in ('bel', 'cinnamon', 'csamel', 'csmotley') then 2 else 1 end;   -- v65: lokus alel ganda corn snake (Amel/Ultra, Motley/Stripe); v71: cinnamon (2 = Black Pastel)
     for v in select * from jsonb_array_elements(a) loop
       if jsonb_typeof(v) <> 'number' or (v #>> '{}')::numeric not in (0, 1, 2) or (v #>> '{}')::numeric > maxv then return false; end if;
     end loop;
