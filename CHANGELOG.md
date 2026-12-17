@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (2026-12-18) · tema kontes lengkap & gen tema harus terlihat
+- **Tema kontes 50 → 116** (migrasi `v73_contest_all_themes`, juga di `contest.sql`): semua gen tunggal termasuk bentuk super jadi tema Kontes Morph (90 = 83 gen + 7 kombinasi bernama lama), semua sifat di `CT_LB` jadi tema Kontes Line-bred (26). Kombinasi bernama baru tidak ditambahkan (keputusan pemilik game). Undian tema tidak diubah.
+- **Gen tertutup di Kontes Morph** (`CT_HIDE`, `ctHiddenBy`, alasan `ct_hidden`): gen tema yang tertutup gen lain di luar tema membuat hewan tidak bisa ikut. Ball python: BEL & Super Fire menutup semua gen warna & pola, Albino menutup Axanthic · gecko: Blizzard menutup Enigma, Murphy, Mack Snow, W&Y; Murphy menutup Enigma; Eclipse menutup Marble Eye · axolotl: Albino menutup Copper, Melanoid, Axanthic · kura-kura: Leucistic menutup Hypo, Caramel Pink, Charcoal, Golden Flame · corn: Palmetto menutup gen pola · bearded dragon: Zero & Witblits menutup Dunner. Daftar hewan di kontes menulis "Gen tema tertutup …" dengan nama penutupnya. Pendaftaran lama tetap sah.
+- Edge Function `game` v73 (3 file sama persis dengan repo). E2E: tes tema, daftar kontes, server (handler) menolak `ct_hidden` — 514 PASS.
+
 ## v72 (web) (2026-12-18) · gambar kura-kura dari foto
 - **Gambar kura-kura brazil dari foto berlapis** (`rs-foto.js`, `drawTurtleFoto`, tanda tangan sama dengan `drawTurtle`): tampak samping, kepala ke kanan. Garis tepi & susunan keping dari foto; kulit & bayangan digambar ulang. Lapisan di `assets/turtle/` (±205 KB), dibuat `scripts/rs-lapisan.py`. Warna tetap dari `rsLook`; corak tiap keping digambar kode dari seed. Cadangan tetap `drawTurtle`.
 - Animasi kepala keluar-masuk di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badan tetap bernapas).

@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:72,date:'2026-12-18'};
+const VERSION={v:73,date:'2026-12-18'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -661,6 +661,23 @@ const CT_LB={
  cs:[{n:'Okeetee',k:'bord',d:1,ex:['csamel']},{n:'Reverse Okeetee',k:'bord',d:1,req:['csamel']},{n:'Sunglow',k:'bord',d:-1,req:['csamel']},
   {n:'Miami',k:'gnd',d:1,ex:['csamel']},{n:'Candy Cane',k:'gnd',d:1,req:['csamel']}],
  bd:[{n:'Red',k:'red',d:1},{n:'Citrus',k:'yel',d:1},{n:'Tiger',k:'bpat',d:1},{n:'Genetic Stripe',k:'bpat',d:-1},{n:'Blue',k:'blue',d:1,req:['bdtrans']}]};
+// v73: gen penutup untuk Kontes Morph. Gen tema yang efeknya hilang karena gen lain (yang bukan bagian tema) tidak terlihat,
+// jadi hewannya tidak bisa ikut (alasan 'ct_hidden'). Hanya kasus yang jelas (keputusan pemilik game 2026-12-18):
+// ball python: BEL & Super Fire (leusistik) menutup semua gen warna & pola; Albino menutup Axanthic.
+// leopard gecko: Blizzard menutup Enigma, Murphy Patternless, Mack Snow, W&Y; Murphy menutup Enigma; Eclipse menutup Marble Eye.
+// axolotl: Albino menutup Copper, Melanoid, Axanthic. Kura-kura: Leucistic menutup Hypo, Caramel Pink, Charcoal, Golden Flame.
+// corn snake: Palmetto (2 salinan) menutup gen pola. Bearded dragon: Zero & Witblits menutup Dunner.
+const BALL_LEU=['pastel','superpastel','mojave','lesser','enchi','superenchi','yb','ivory','cinnamon','supercinnamon','blackpastel','superblackpastel','eightball','banana','superbanana','fire','orangedream','superorangedream','spider','pinstripe','leopard','piebald','clown','ghost','axanthic'];
+const CT_HIDE={
+ ball:{bel:BALL_LEU,superfire:BALL_LEU,albino:['axanthic']},
+ leo:{blizzard:['enigma','murphy','macksnow','wy'],murphy:['enigma'],eclipse:['marble']},
+ axo:{axalb:['axcop','axmel','axaxa']},
+ rs:{releu:['rehyp','recar','rechar','regf','resgf']},
+ cs:{cspalm:['csmotley','csstripe','cstess','csdif']},
+ bd:{bdzero:['bddunner'],bdwit:['bddunner']}};
+// gen penutup yang membuat gen tema Kontes Morph tidak terlihat ('' kalau tidak ada)
+function ctHiddenBy(s,th){if(!s||!s.g||!th||th.kind!=='morph'||!Array.isArray(th.tr))return'';const H=CT_HIDE[th.sp]||{},tr=traitsOf(s.g);
+ for(const m of tr){if(th.tr.includes(m)||!H[m])continue;if(th.tr.some(t=>H[m].includes(t)))return m}return''}
 const ctLbOpt=th=>th&&th.kind==='lb'?(CT_LB[th.sp]||[]).find(o=>o.n===th.lb)||null:null;
 // nama tema tanpa nama spesies, mis. "Ultramel", "Tangerine"
 const ctName=th=>th.kind==='lb'?th.lb:nameOf(th.tr||[],null,th.sp);
@@ -668,7 +685,7 @@ const ctName=th=>th.kind==='lb'?th.lb:nameOf(th.tr||[],null,th.sp);
 function contestCheck(s,th){if(!s||!s.g||!th||spOfG(s.g)!==th.sp)return 'ct_species';
  if(!qOf(s))return 'ct_noq';if(!qRevealed(s))return 'ct_young';
  const tr=traitsOf(s.g);
- if(th.kind==='morph')return Array.isArray(th.tr)&&th.tr.length&&th.tr.every(t=>tr.includes(t))?'':'ct_morph';
+ if(th.kind==='morph')return !(Array.isArray(th.tr)&&th.tr.length&&th.tr.every(t=>tr.includes(t)))?'ct_morph':ctHiddenBy(s,th)?'ct_hidden':'';
  const o=ctLbOpt(th);if(!o)return 'ct_theme';const i=(lbKeysOf(th.sp)||[]).indexOf(o.k);if(i<0||!lbOf(s))return 'ct_theme';
  if(!lbRevealed(s))return 'ct_young';if(lbCover(s,o.k))return 'ct_cover';
  if((o.req||[]).some(t=>!tr.includes(t))||(o.ex||[]).some(t=>tr.includes(t)))return 'ct_req';
@@ -1356,7 +1373,7 @@ root.MorphCore={
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
- LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_REP_JOIN,CT_LB,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
+ LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_REP_JOIN,CT_LB,CT_HIDE,ctHiddenBy,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
  QUESTS,checkQuests,WQ,WQ_BONUS,wqWeek,wqEnds,wqSync,checkWeekly,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
  newGame,advance,applyAction,syncDex,isState,ACTION_TYPES:Object.keys(ACTIONS)

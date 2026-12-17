@@ -1451,14 +1451,14 @@ Object.assign(I18N.id,{
  ct_enter_lb:p=>`Peringkat ditentukan oleh sifat ${p.k}. Kartu Morph hanya dipakai kalau ada yang seri.`,
  ct_p_c:'Corak',ct_p_w:'Warna',ct_p_b:'Bentuk',ct_p_p:'Silsilah',ct_p_o:'Breeding sendiri',ct_p_a:'Umur',
  ct_age_ok:'pas',ct_age_young:'muda',ct_age_old:'tua',ct_notbred:'hasil beli/trade',ct_pick:'Pilih',ct_chosen:'Terdaftar',ct_nosp:p=>`Kamu belum punya ${p.sp}.`,
- ctw_ct_young:p=>`Bintang belum terlihat (${p.a})`,ctw_ct_morph:p=>`Bukan ${p.n}`,ctw_ct_cover:'Sifat tertutup gen lain',ctw_ct_req:'Gen tidak sesuai syarat',ctw_ct_noq:'Belum punya nilai kualitas',ctw_ct_theme:'Tidak bisa ikut',ctw_ct_species:'Beda spesies',
+ ctw_ct_young:p=>`Bintang belum terlihat (${p.a})`,ctw_ct_morph:p=>`Bukan ${p.n}`,ctw_ct_cover:'Sifat tertutup gen lain',ctw_ct_hidden:p=>`Gen tema tertutup ${p.g}`,ctw_ct_req:'Gen tidak sesuai syarat',ctw_ct_noq:'Belum punya nilai kualitas',ctw_ct_theme:'Tidak bisa ikut',ctw_ct_species:'Beda spesies',
  ct_list_h:p=>`Pendaftar Kontes ${p.n}`,ct_list_note:'Skor dan peringkat belum ditampilkan supaya tidak ada yang mengganti hewan hanya untuk menyalip di menit terakhir.',
  ct_res_h:p=>`Hasil akhir · Kontes ${p.n} (Minggu ${p.w})`,ct_res_note:'Poin Corak, Warna, dan Bentuk dihitung dari nilai asli hewan, jadi bisa berbeda walaupun bintangnya sama.',
  ct_res_note_lb:'Peringkat ditentukan oleh nilai sifat line-bred (yang ditampilkan hanya tingkatnya). Kalau seri, total kartu Kontes Morph yang menentukan.',
  t_ct_enter:'Hewan didaftarkan ke kontes.',
  l_ct_result:p=>p.r<=3?`🏆 Kontes ${p.t}: ${p.c} juara ${p.r} dari ${p.of} peserta. Hadiah ${money(p.v)} dan +${p.rp} reputasi.`:`🏆 Kontes ${p.t}: ${p.c} peringkat ${p.r} dari ${p.of} peserta. +${p.rp} reputasi.`,
  e_ct_closed:'Kontes ini sudah ditutup.',e_ct_not_found:'Kontes tidak ditemukan.',e_ct_morph:'Hewan ini tidak sesuai tema kontes.',e_ct_young:'Bintang kualitas hewan ini belum terlihat, jadi belum bisa didaftarkan.',
- e_ct_species:'Spesies hewan ini tidak sesuai kontes.',e_ct_noq:'Hewan ini belum punya nilai kualitas.',e_ct_theme:'Hewan ini tidak bisa ikut kontes ini.',e_ct_cover:'Sifat yang dinilai tertutup gen lain.',e_ct_req:'Gen hewan ini tidak sesuai syarat kontes.',
+ e_ct_species:'Spesies hewan ini tidak sesuai kontes.',e_ct_noq:'Hewan ini belum punya nilai kualitas.',e_ct_theme:'Hewan ini tidak bisa ikut kontes ini.',e_ct_cover:'Sifat yang dinilai tertutup gen lain.',e_ct_hidden:'Gen tema kontes ini tertutup gen lain pada hewan ini, jadi tidak terlihat.',e_ct_req:'Gen hewan ini tidak sesuai syarat kontes.',
  e_ct_theme_dup:'Tema ini sudah ada.',e_ct_queue_sp:'Minggu itu sudah ada tema untuk spesies ini.',e_ct_queue_full:'Minggu itu sudah ada 2 tema jenis ini.',e_ct_week_past:'Pilih minggu depan atau sesudahnya.',
  e_ct_theme_off:'Tema ini sedang dimatikan.',e_ct_has_entries:'Kontes ini sudah punya peserta, jadi temanya tidak bisa diganti.',e_ct_kind:'Jenis tema harus sama.',
  q_h:'Kualitas',q_corak:'Corak',q_warna:'Warna',q_bentuk:'Bentuk',q_unseen:'? belum jelas',q_young:p=>`Kualitas baru terlihat di umur ${p.a} (${p.n} lagi).`,
@@ -1490,14 +1490,14 @@ Object.assign(I18N.en,{
  ct_enter_lb:p=>`Ranking is decided by the ${p.k} trait. The Morph card only breaks ties.`,
  ct_p_c:'Pattern',ct_p_w:'Color',ct_p_b:'Build',ct_p_p:'Pedigree',ct_p_o:'Self-bred',ct_p_a:'Age',
  ct_age_ok:'prime',ct_age_young:'young',ct_age_old:'old',ct_notbred:'bought/traded',ct_pick:'Pick',ct_chosen:'Entered',ct_nosp:p=>`You don’t have a ${p.sp} yet.`,
- ctw_ct_young:p=>`Stars not visible yet (${p.a})`,ctw_ct_morph:p=>`Not ${p.n}`,ctw_ct_cover:'Trait covered by another gene',ctw_ct_req:'Genes don’t meet the rule',ctw_ct_noq:'No quality values yet',ctw_ct_theme:'Can’t enter',ctw_ct_species:'Different species',
+ ctw_ct_young:p=>`Stars not visible yet (${p.a})`,ctw_ct_morph:p=>`Not ${p.n}`,ctw_ct_cover:'Trait covered by another gene',ctw_ct_hidden:p=>`Theme gene hidden by ${p.g}`,ctw_ct_req:'Genes don’t meet the rule',ctw_ct_noq:'No quality values yet',ctw_ct_theme:'Can’t enter',ctw_ct_species:'Different species',
  ct_list_h:p=>`Entries for the ${p.n} contest`,ct_list_note:'Scores and rankings stay hidden so nobody swaps animals just to overtake at the last minute.',
  ct_res_h:p=>`Final results · ${p.n} contest (Week ${p.w})`,ct_res_note:'Pattern, Color and Build points come from the animal’s real values, so they can differ even with the same stars.',
  ct_res_note_lb:'Ranking is decided by the line-bred trait value (only its level is shown). Ties are broken by the Morph Contest card total.',
  t_ct_enter:'Animal entered in the contest.',
  l_ct_result:p=>p.r<=3?`🏆 ${p.t} contest: ${p.c} placed ${['1st','2nd','3rd'][p.r-1]} of ${p.of}. Prize ${money(p.v)} and +${p.rp} reputation.`:`🏆 ${p.t} contest: ${p.c} ranked ${p.r} of ${p.of}. +${p.rp} reputation.`,
  e_ct_closed:'This contest has closed.',e_ct_not_found:'Contest not found.',e_ct_morph:'This animal doesn’t fit the contest theme.',e_ct_young:'This animal’s quality stars aren’t visible yet, so it can’t enter.',
- e_ct_species:'This animal’s species doesn’t match the contest.',e_ct_noq:'This animal has no quality values yet.',e_ct_theme:'This animal can’t enter this contest.',e_ct_cover:'The judged trait is covered by another gene.',e_ct_req:'This animal’s genes don’t meet the contest rule.',
+ e_ct_species:'This animal’s species doesn’t match the contest.',e_ct_noq:'This animal has no quality values yet.',e_ct_theme:'This animal can’t enter this contest.',e_ct_cover:'The judged trait is covered by another gene.',e_ct_hidden:'This contest’s theme gene is hidden by another gene on this animal, so it isn’t visible.',e_ct_req:'This animal’s genes don’t meet the contest rule.',
  e_ct_theme_dup:'This theme already exists.',e_ct_queue_sp:'That week already has a theme for this species.',e_ct_queue_full:'That week already has 2 themes of this kind.',e_ct_week_past:'Pick next week or later.',
  e_ct_theme_off:'This theme is turned off.',e_ct_has_entries:'This contest already has entries, so its theme can’t be changed.',e_ct_kind:'The theme must be the same kind.',
  q_h:'Quality',q_corak:'Pattern',q_warna:'Color',q_bentuk:'Build',q_unseen:'? not clear yet',q_young:p=>`Quality shows at ${p.a} old (${p.n} to go).`,
@@ -2891,7 +2891,7 @@ function ctEnterAsk(cid){const c=CT.find(cid);if(!c)return;const th=ctTheme(c),o
   return `<tr${why?' class="off"':chosen?' class="me"':''}><td><img class="snk" style="width:80px;height:auto" src="${sThumbP(s)}" alt=""></td><td><b>${code(s)} ${sexIcon(s.sex)} ${esc(dispName(s))}</b><div class="kbd">${ageTxt(s.age)}${s.src&&s.src.t==='bred'?'':' · '+t('ct_notbred')}</div>${!why&&lifeLeft(s)<=OLD_WARN?`<div class="kbd bad">⚠️ ${t('ct_old_warn',{a:ageTxt(lifeLeft(s))})}</div>`:''}</td>
   ${o?`<td class="c">${why==='ct_young'||!Core.lbOf(s)?'?':esc(lbTierTxt(s,li))}</td>`:''}${[0,1,2].map(i=>`<td class="c">${q&&rv?ctStars(Core.qStars(q[i])):'?'}</td>`).join('')}
   <td class="c">${pct(inbOf(s))}</td><td class="c">${s.src&&s.src.t==='bred'?'✅':'—'}</td><td class="c">${ctAgeTxt(s)}</td><td class="num"><b>${sc?ctNum(sc.tot):'—'}</b></td>
-  <td>${why?`<span class="kbd">${t('ctw_'+why,{a:ageTxt(Core.qRevealAge(c.sp)),n:esc(c.name)})}</span>`:chosen?`<span class="tag g">${t('ct_chosen')}</span>`:`<button class="sm" data-act="ct_pick" data-id="${c.id}" data-s="${s.id}">${t('ct_pick')}</button>`}</td></tr>`};
+  <td>${why?`<span class="kbd">${t('ctw_'+why,{a:ageTxt(Core.qRevealAge(c.sp)),n:esc(c.name),g:esc(TL[Core.ctHiddenBy(s,th)]||'')})}</span>`:chosen?`<span class="tag g">${t('ct_chosen')}</span>`:`<button class="sm" data-act="ct_pick" data-id="${c.id}" data-s="${s.id}">${t('ct_pick')}</button>`}</td></tr>`};
  modal(`<h2>🏆 ${t('ct_enter_h',{n:esc(ctTitle(c))})}</h2><p class="kbd">${t('ct_enter_note')}</p><p class="kbd">🔒 ${t('ct_lock_note')}</p>${o?`<p class="kbd">${t('ct_enter_lb',{k:t('lb_'+o.k)})}</p>`:''}
  ${L.length?`<div class="tblwrap"><table class="cttab ctpick"><tr><th></th><th>${t('ct_th_animal')}</th>${o?`<th>${esc(o.n)}</th>`:''}<th>${t('q_corak')}</th><th>${t('q_warna')}</th><th>${t('q_bentuk')}</th><th>${t('ct_p_p')}</th><th>${t('ct_p_o')}</th><th>${t('ct_p_a')}</th><th class="num">${t(o?'ct_th_tie':'ct_th_score')}</th><th></th></tr>${ok.concat(bad).map(row).join('')}</table></div>`
   :`<div class="empty">${t('ct_nosp',{sp:t('sp_'+c.sp)})}</div>`}
