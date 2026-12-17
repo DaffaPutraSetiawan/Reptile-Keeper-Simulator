@@ -37,10 +37,10 @@ JDEP=[(R2('1126,585 1114,645 1112,712'),35,26,R2('1112,730 1110,776 1094,818')),
 KBEL=P('140,388 128,393 120,398 110,406 102,413 98,420 96.5,430 98,438 103,446 111,453.5 121,459.5 134,463.5 150,464.5 166,461.5 180,454.5 189,446 192,438 189,433.5 185,429 183.5,422 186,416 192,410 180,396')
 JBEL=[(P('110,436 107,449 106,461'),8.2,6.2,P('106,465.5 105,474 100,481')),      # jari kelima berkuku (keputusan pemilik game)
  (P('125,441 124.5,456 125.5,470'),8.8,6.6,P('126,475 126,484 121.5,492')),(P('141,442 145,460 148,476'),9.4,7.0,P('149,481 150.5,491 146.5,500')),(P('158,440 167,456 173.5,470.5'),9.4,7.0,P('176,475.5 180.5,484.5 179.5,493.5')),(P('173,434 186,446 195.5,458'),8.6,6.5,P('198.5,462.5 204,470 205,479'))]
-EKOR=P('82,277 68,293 54,309 41,324.5 30,340 21,356 14.5,372 11.5,386 12,394')      # keluar di garis tengah: sambungan dua keping paling belakang
+EKOR=P('74,262 60,264 45,268 31,276 18,288 6.5,303 -2.5,320 -8.5,338 -11,354')      # keluar tepat di garis tengah: sambungan dua keping paling belakang (nomor 11), searah punggung
 
 # ---- alat & lukisan ----
-S=1.5;OX,OY=0,290;W,H=int(2060*S),int(1260*S);rng=np.random.default_rng(7)
+S=1.5;OX,OY=-80,290;W,H=int(2140*S),int(1260*S);rng=np.random.default_rng(7)
 T=lambda p:(np.asarray(p,float)-(OX,OY))*S
 B=lambda a,s:cv2.GaussianBlur(a.astype('float32'),(0,0),s*S)
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
@@ -161,7 +161,7 @@ kl=np.clip(oval(EX+2,EY+.5,39.5,33,HA,1.2)-oval(EX,EY+.5,32.5,30.5,HA,1.),0,1);a
 # ---- lapisan ----
 from PIL import Image
 rs=lambda a,w,h,m=cv2.INTER_AREA:cv2.resize(a.astype('float32'),(w,h),interpolation=m);u8=lambda a:np.clip(a+.5,0,255).astype('uint8')
-LW,LH=1600,round(1600*H/W);U=LW/(W/S)            # piksel lapisan per satuan
+LW,LH=1662,round(1662*H/W);U=LW/(W/S)            # piksel lapisan per satuan
 # ---- kulit: R = bayangan, G = kilau, alfa
 gl=sinar(B(z,9),(16,1.),.6)[1];sp_=np.zeros((H,W),'float32');sp_=sp_*(1-mh)+(.05*hd+.02)*mh*0;sp_=sp_*(1-mk)+mk*np.clip(kil*2.2+gl*.55*(1-np.exp(-dS/9)*kb)*(1-np.exp(-np.minimum(dM,dR)/7)*(~kb)),0,1)*(~bw)
 Ai=A>.5;idx=nd.distance_transform_edt(~cv2.erode(Ai.astype('uint8'),np.ones((5,5))).astype(bool),return_indices=True)[1];isi_=lambda a:a[idx[0],idx[1]]

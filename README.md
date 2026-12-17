@@ -107,6 +107,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `corn-foto.js` | Gambar 2D corn snake dari foto berlapis (lapisan di `assets/corn/`, dibuat `scripts/corn-lapisan.py`) |
 | `axo-foto.js` | Gambar 2D axolotl dari foto berlapis (lapisan di `assets/axolotl/`, dibuat `scripts/axo-lapisan.py`) |
 | `rs-foto.js` | Gambar 2D kura-kura brazil dari foto berlapis (lapisan di `assets/turtle/`, dibuat `scripts/rs-lapisan.py`) |
+| `foto-gerak.js` | Gerakan halus di detail hewan untuk gambar dari foto (insang axolotl, kepala kura-kura) |
 | `patchnotes.js` | Catatan pembaruan untuk pemain (ID & EN), tampil di game |
 | `CHANGELOG.md` | Riwayat perubahan per versi |
 | `supabase/functions/game/` | Edge Function `game` (`index.ts`, `handler.js`, salinan `core.js`) |

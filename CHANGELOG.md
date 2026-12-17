@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · gerakan axolotl & kura-kura, buntut kura-kura
+- **Gerakan di detail hewan untuk gambar dari foto** (`foto-gerak.js`, `cv._fx` jenis `warp`): sebagian gambar dibengkokkan per piksel di kanvas, jadi corak & bayangannya ikut bergerak. Axolotl: tiap tangkai insang berayun, bulunya beriak, sesekali mengibas (lapisan baru `assets/axolotl/alas.webp`, kulit di bawah insang). Kura-kura: leher memanjang/memendek, kepala menoleh, sesekali ditarik ke tempurung.
+- Perbaikan: sejak gambar axolotl & kura-kura dari foto dipasang, badan keduanya juga berhenti bernapas di detail hewan (`FX.idle` dilewati kalau `cv._fx` kosong). Sekarang bernapas lagi.
+- **Buntut kura-kura** dipindah ke garis tengah tempurung (sambungan keping tepi nomor 11); lapisan `assets/turtle/` dibuat ulang dengan ruang lebih di kiri.
+- Di mesin uji ±1–3 ms per bingkai, 30 bingkai per detik. Dengan animasi dimatikan atau gambar cadangan, perilakunya seperti sebelumnya.
+
 ## v73 (2026-12-18) · tema kontes lengkap & gen tema harus terlihat
 - **Tema kontes 50 → 116** (migrasi `v73_contest_all_themes`, juga di `contest.sql`): semua gen tunggal termasuk bentuk super jadi tema Kontes Morph (90 = 83 gen + 7 kombinasi bernama lama), semua sifat di `CT_LB` jadi tema Kontes Line-bred (26). Kombinasi bernama baru tidak ditambahkan (keputusan pemilik game). Undian tema tidak diubah.
 - **Gen tertutup di Kontes Morph** (`CT_HIDE`, `ctHiddenBy`, alasan `ct_hidden`): gen tema yang tertutup gen lain di luar tema membuat hewan tidak bisa ikut. Ball python: BEL & Super Fire menutup semua gen warna & pola, Albino menutup Axanthic · gecko: Blizzard menutup Enigma, Murphy, Mack Snow, W&Y; Murphy menutup Enigma; Eclipse menutup Marble Eye · axolotl: Albino menutup Copper, Melanoid, Axanthic · kura-kura: Leucistic menutup Hypo, Caramel Pink, Charcoal, Golden Flame · corn: Palmetto menutup gen pola · bearded dragon: Zero & Witblits menutup Dunner. Daftar hewan di kontes menulis "Gen tema tertutup …" dengan nama penutupnya. Pendaftaran lama tetap sah.
@@ -13,7 +19,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ## v72 (web) (2026-12-18) · gambar kura-kura dari foto
 - **Gambar kura-kura brazil dari foto berlapis** (`rs-foto.js`, `drawTurtleFoto`, tanda tangan sama dengan `drawTurtle`): tampak samping, kepala ke kanan. Garis tepi & susunan keping dari foto; kulit & bayangan digambar ulang. Lapisan di `assets/turtle/` (±205 KB), dibuat `scripts/rs-lapisan.py`. Warna tetap dari `rsLook`; corak tiap keping digambar kode dari seed. Cadangan tetap `drawTurtle`.
-- Animasi kepala keluar-masuk di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badan tetap bernapas).
+- Animasi kepala keluar-masuk di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badannya juga tidak bernapas; diperbaiki di pembaruan berikutnya).
 - Semua spesies kini memakai gambar dari foto.
 - Di mesin uji ±19 ms per kartu (gambar lama 4 ms), ±112 ms untuk gambar besar (lama 41 ms).
 
@@ -22,7 +28,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ## v72 (web) (2026-12-18) · gambar axolotl dari foto, perbaikan gecko & bearded dragon
 - **Gambar axolotl dari foto berlapis** (`axo-foto.js`, `drawAxoFoto`, tanda tangan sama dengan `drawAxo`): tampak samping, kepala ke kanan. Pose & garis tepi dari foto; kulit, sirip, insang, jari, dan dua kaki sisi jauh digambar ulang. Lapisan di `assets/axolotl/` (±93 KB), dibuat `scripts/axo-lapisan.py`. Warna tetap dari `axoLook` (gen & label line-bred); bintik, bercak Piebald, dan kilau digambar kode dari seed. Wild Type, Axanthic, MAC & Melanoid sedikit dicerahkan supaya terbaca di kartu gelap. Cadangan tetap `drawAxo`.
-- Animasi insang bergoyang di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badan tetap bernapas).
+- Animasi insang bergoyang di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badannya juga tidak bernapas; diperbaiki di pembaruan berikutnya).
 - **Leopard gecko:** jempol kaki belakang kiri dibentuk ulang (dulu terpotong saat dipisahkan dari ekor, tersisa bulatan). **Black Night** hitam pekat: warna di `leoLook` digelapkan dan pencerahan di `gecko-foto.js` dihapus.
 - **Bearded dragon:** cakar ditambahkan di dua jari kaki depan kiri & jempol kaki belakang kanan, dan cakar jari dalam kaki belakang kiri kini berwarna cakar.
 - Di mesin uji ±22 ms per kartu axolotl (gambar lama 11 ms), ±137 ms untuk gambar besar (lama 36 ms).

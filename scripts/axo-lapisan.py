@@ -211,6 +211,12 @@ for J in(JDN,JBN,JDJ,JBJ):
         e=p[-1];uj=np.maximum(uj,1-ss(0,95,np.hypot(X-e[0],Y-e[1])))
 hw,hh=LW//2,LH//2;simpan([rs(t,hw,hh)*255,rs(lg,hw,hh)*255,rs(uj*lg,hw,hh)*255],84,OUT+'/peta.webp')
 bs=cv2.GaussianBlur(cv2.warpAffine(rs(A,LW//4,LH//4),np.float32([[1,0,2],[0,1,5]]),(LW//4,LH//4)),(0,0),3)*.55;o=np.zeros_like(bs);simpan([o,o,o,bs*255],60,OUT+'/bayang.webp',70)
+# ---- alas: kulit di bawah insang (untuk insang yang bergerak); lukisan yang sama, tanpa insang & bayangannya
+_g=dict(globals());_s=open(os.path.abspath(__file__)).read();_s=_s[_s.index('# ---- garis (dari foto) ----'):_s.index('# ---- lapisan '+'----')].replace('    C=1-(1-C)*(1-m)\n','    if l in(3,8):return\n    C=1-(1-C)*(1-m)\n')
+N={'sys':sys,'os':os};exec('import cv2,numpy as np\n'+_s,N)
+ax0,ay0,aw,ah=1080,28,290,397;vA,AA2,wb2=N['val'],N['A'],N['wb'];g2=sinar(B(N['z'],7),(26,1.),.6)[1]*(1-ss(0,1,1-wb2))*(N['mb']>.5)*(1-N['lg'])+N['lg']*.25*ss(.86,1.02,vA)
+i2=nd.distance_transform_edt(~cv2.erode((AA2>.35).astype('uint8'),np.ones((3,3))).astype(bool),return_indices=True)[1];pt_=lambda a:rs(a[i2[0],i2[1]],LW,LH)[ay0:ay0+ah,ax0:ax0+aw]
+simpan([pt_(np.clip(vA,0,1.15))/1.15*255,pt_(g2)*255,pt_(g2)*255,rs(AA2,LW,LH)[ay0:ay0+ah,ax0:ax0+aw]*255],88,OUT+'/alas.webp')
 meta=dict(W=LW,H=LH,U=round(U,5),ox=OX,oy=OY,mata=[float(v) for v in MATA],akar=[float(v) for v in pt])
-ys,xs=np.where(AA>.1);meta['kotak']=[int(xs.min()),int(ys.min()),int(xs.max()),int(ys.max())]
+meta['alas']=[ax0,ay0,aw,ah];ys,xs=np.where(AA>.1);meta['kotak']=[int(xs.min()),int(ys.min()),int(xs.max()),int(ys.max())]
 print('const XF_META='+json.dumps(meta,separators=(',',':'))+';')

@@ -3,12 +3,13 @@
 // peta (R punggung 0 -> perut 1, G kaki, B ujung jari). Warna & aturan gen tetap dari axoLook(); bintik & kilau digambar kode dari seed.
 // Memakai fungsi game di index.html (axoLook, lerp, clamp) dan gecko-foto.js (gfH, gfVN, ss01). Dipanggil dari thumb() lewat FOTO.
 // Lapisan ada di assets/axolotl/, dibuat oleh scripts/axo-lapisan.py (XF_META ikut dicetak skrip itu).
-const XF_SRC={kulit:'assets/axolotl/kulit.webp',jenis:'assets/axolotl/jenis.webp',peta:'assets/axolotl/peta.webp',bayang:'assets/axolotl/bayang.webp'};
-const XF_META={"W":1600,"H":634,"U":0.50314,"ox":20,"oy":950,"mata":[2981.6969696969695,1545.4545454545455],"akar":[2592.757575757576,1540.3030303030303],"kotak":[46,44,1543,589]};
+const XF_SRC={kulit:'assets/axolotl/kulit.webp',jenis:'assets/axolotl/jenis.webp',peta:'assets/axolotl/peta.webp',bayang:'assets/axolotl/bayang.webp',alas:'assets/axolotl/alas.webp'};
+const XF_META={"W":1600,"H":634,"U":0.50314,"ox":20,"oy":950,"mata":[2981.6969696969695,1545.4545454545455],"akar":[2592.757575757576,1540.3030303030303],"alas":[1080,28,290,397],"kotak":[46,44,1543,589]};
 const XF={ok:false,im:{},cache:new Map(),M:null};
 function xfLoad(src,meta){XF.M=meta;return Promise.all(Object.entries(src).map(([k,u])=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{XF.im[k]=i;res()};i.onerror=()=>rej(new Error('lapisan '+k));i.src=u}))).then(()=>{XF.ok=true})}
-function xfLayers(pw){if(XF.cache.has(pw))return XF.cache.get(pw);const M=XF.M,ph=Math.round(M.H*pw/M.W),px=im=>{const c=document.createElement('canvas');c.width=pw;c.height=ph;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,pw,ph);return x.getImageData(0,0,pw,ph).data};
- const L={s:pw/M.W,pw,ph,k:px(XF.im.kulit),j:px(XF.im.jenis),p:px(XF.im.peta)};if(XF.cache.size>4)XF.cache.delete(XF.cache.keys().next().value);XF.cache.set(pw,L);return L}
+// alas=true: kulit di bawah insang (lapisan alas ditempel di kotaknya, tanpa insang), dipakai saat insang bergerak
+function xfLayers(pw,alas){const ck=pw+(alas?'a':'');if(XF.cache.has(ck))return XF.cache.get(ck);const M=XF.M,ph=Math.round(M.H*pw/M.W),px=(im,g)=>{const c=document.createElement('canvas');c.width=pw;c.height=ph;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,pw,ph);if(alas&&g){const s=pw/M.W,[a,b,w,h]=M.alas;x.clearRect(a*s,b*s,w*s,h*s);if(g===1)x.drawImage(XF.im.alas,a*s,b*s,w*s,h*s)}return x.getImageData(0,0,pw,ph).data};
+ const L={s:pw/M.W,pw,ph,k:px(XF.im.kulit,1),j:px(XF.im.jenis),p:px(XF.im.peta)};if(alas)for(let i=0;i<L.j.length;i+=4)L.j[i]=L.j[i+1]=0;if(XF.cache.size>4)XF.cache.delete(XF.cache.keys().next().value);XF.cache.set(ck,L);return L}
 function xfLook(tr,lb){const A=axoLook(tr,lb),has=k=>tr.includes(k),alb=has('axalb'),leu=has('axleu'),mel=has('axmel'),lum=c=>c[0]*.3+c[1]*.59+c[2]*.11,st=A.st;
  A.alb=alb;A.leu=leu;A.terang=alb||leu;
  // sedikit lebih terang supaya terbaca di kartu gelap (tampak samping lebih banyak bayangannya daripada gambar lama)
@@ -20,7 +21,7 @@ function xfLook(tr,lb){const A=axoLook(tr,lb),has=k=>tr.includes(k),alb=has('axa
  A.loreng=A.terang?0:mel?.30:has('axcop')?.62:has('axaxa')?.80:1;                 // bintik rapat khas kulit berpigmen
  A.kil=mel?.35:1;A.gelap=1-clamp((lum(A.g)-40)/150,0,1);
  if(!A.sp)A.sp=A.g.map(v=>v*.6);return A}
-function xfRender(pw,tr,seed,lb){const L=xfLayers(pw),M=XF.M,A=xfLook(tr,lb),st=A.st,n=L.pw*L.ph,out=new ImageData(L.pw,L.ph),o=out.data,k0=seed%991,ss=(a,b,x)=>ss01((x-a)/(b-a)),u1=1/(L.s*M.U),V=(x,y,j)=>gfVN(x,y,k0+j),H=(i,j,k)=>gfH(i,j,k0+k);
+function xfRender(pw,tr,seed,lb,alas){const L=xfLayers(pw,alas),M=XF.M,A=xfLook(tr,lb),st=A.st,n=L.pw*L.ph,out=new ImageData(L.pw,L.ph),o=out.data,k0=seed%991,ss=(a,b,x)=>ss01((x-a)/(b-a)),u1=1/(L.s*M.U),V=(x,y,j)=>gfVN(x,y,k0+j),H=(i,j,k)=>gfH(i,j,k0+k);
  const [ax,ay]=M.akar,hx=ax+40;                                  // kepala: x > hx
  // bintik bulat acak: jarak bertanda ke bintik terdekat di petak ukuran c (satuan), peluang p
  // (tiap petak dihitung sekali lalu disimpan, supaya kartu cepat digambar)
@@ -65,4 +66,5 @@ function drawAxoFoto(cv,tr,seed,lb,o){o=o||{};const W=cv.width,H=cv.height,x=cv.
  const s=pw/M.W,h=Math.round(M.H*s),ox=Math.round(W/2-(B[0]+B[2])/2*s),oy=Math.round(H/2-(B[1]+B[3])/2*s),g=r.A.st.glow;x.imageSmoothingQuality='high';if(o.shadow!==false){x.globalAlpha=.8;x.drawImage(XF.im.bayang,ox,oy,pw,h);x.globalAlpha=1}
  // pendar GFP / RFP: halo lembut mengikuti siluet (dibuat dari gambar kecil supaya ringan)
  if(g){const q=document.createElement('canvas'),f=Math.max(1,pw/160);q.width=Math.round(W/f);q.height=Math.round(H/f);const y=q.getContext('2d');y.drawImage(c,ox/f,oy/f,pw/f,h/f);y.globalCompositeOperation='source-in';y.fillStyle=`rgb(${g})`;y.fillRect(0,0,q.width,q.height);const z=document.createElement('canvas');z.width=q.width;z.height=q.height;const v=z.getContext('2d');v.globalCompositeOperation='lighter';for(let i=0;i<60;i++){const rad=7.5*Math.sqrt((i+.5)/60),th=i*2.39996;v.globalAlpha=.026*(1.25-rad/9);v.drawImage(q,Math.cos(th)*rad,Math.sin(th)*rad)}x.drawImage(z,0,0,W,H)}
- x.drawImage(c,ox,oy,pw,h)}
+ if(o.alas){const a=xfRender(c.width,tr,seed,lb,true);c.getContext('2d').putImageData(a.img,0,0)}
+ x.drawImage(c,ox,oy,pw,h);if(o.anim)cv._fx=gerakInsang(pw,ox,oy,a=>drawAxoFoto(a,tr,seed,lb,{alas:true}))}

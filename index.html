@@ -509,6 +509,7 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
 <script src="corn-foto.js"></script>
 <script src="axo-foto.js"></script>
 <script src="rs-foto.js"></script>
+<script src="foto-gerak.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -3188,14 +3189,17 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
   const H='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>';
   const big=document.createElement('div');big.className='fxheart';big.innerHTML=H;big.style.cssText=`left:${cx-28}px;top:${cy-28}px`;document.body.appendChild(big);setTimeout(()=>big.remove(),1500);
   for(let i=0;i<6;i++){const h=document.createElement('div');h.className='fxheart sm';h.innerHTML=H;h.style.cssText=`left:${cx-8}px;top:${cy-8}px;--dx:${Math.random()*90-45}px;--dy:${-60-Math.random()*70}px;animation-delay:${.15+i*.08}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),1900)}},
- // hewan "hidup" di detail: lidah ular menjulur, gecko berkedip, insang axolotl bergoyang & kepala kura-kura keluar-masuk (gambar cadangan saja), badan bernapas.
+ // hewan "hidup" di detail: lidah ular menjulur, gecko berkedip, insang axolotl bergoyang, kepala kura-kura keluar-masuk, badan bernapas.
  // Bagian yang bergerak digambar di kanvas tipis di atas (atau di belakang, untuk kepala kura-kura) gambar hewan.
  idle(img,s){if(!img||!FX.full()||img.closest('.idlew'))return;const sp=spOfG(s.g),tr=traitsOf(s.g),lb=s._lb||Core.lbVisibleLabels(s),jv=s._p0?0:juvOf(s),M=thumbFx(tr,s.seed,true,sp,lb,jv);if(!M)return;
   img.src=thumb(tr,s.seed,true,sp,lb,jv,true);const w=document.createElement('span'),bw=document.createElement('span');w.className='idlew';bw.className='idleb';img.parentNode.insertBefore(w,img);w.appendChild(bw);bw.appendChild(img);
   if(img.style.background){w.style.background=img.style.background;img.style.background='none'}
-  const mk=cl=>{const c=document.createElement('canvas');c.width=M.W;c.height=M.H;c.className='idlec '+cl;bw.appendChild(c);return c.getContext('2d')},front=mk('fr'),back=M.k==='head'?mk('bk'):null;
+  const mk=cl=>{const c=document.createElement('canvas');c.width=M.W;c.height=M.H;c.className='idlec '+cl;bw.appendChild(c);return c.getContext('2d')},front=mk('fr'),back=M.k==='head'?mk('bk'):null,warp=M.k==='warp';let gerak=null;
+  // gambar dari foto (axolotl, kura-kura): kanvas memuat gambar utuh lalu membengkokkan bagian yang bergerak (foto-gerak.js)
+  if(warp){const im=new Image();im.onload=()=>{try{gerak=fotoGerak(front,im,M);if(gerak){gerak(0,0);img.style.opacity=0}}catch(e){console.warn('gerak foto',e)}};im.src=img.src}
   const t0=performance.now();let nextEv=t0+600+Math.random()*900,ev=null,last=0;
   const frame=n=>{if(!w.isConnected||!FX.full())return;requestAnimationFrame(frame);if(n-last<33)return;last=n;const T=(n-t0)/1000;
+   if(warp){if(!gerak)return;if(n>nextEv&&!ev){ev={t:n,d:sp==='axo'?1000:1900};nextEv=n+5000+Math.random()*5000}const p=ev?(n-ev.t)/ev.d:0;if(ev&&p>=1)ev=null;gerak(T,ev?p:0);return}
    for(const x of [front,back])if(x){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,M.W,M.H);x.setTransform(M.s,0,0,M.s,M.ox,M.oy)}
    if(n>nextEv&&!ev){ev={t:n,d:M.k==='tongue'?900:220};nextEv=n+3000+Math.random()*3500}
    const p=ev?(n-ev.t)/ev.d:0;if(ev&&p>=1)ev=null;
