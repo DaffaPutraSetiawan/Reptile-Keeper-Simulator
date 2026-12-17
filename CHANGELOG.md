@@ -6,6 +6,15 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v72 (2026-12-18) · empat gen baru corn snake
+- **Empat gen baru corn snake:** Palmetto (co-dominan: `cshetpalm` = "Het Palmetto" yang sudah terlihat → `cspalm` = Palmetto), Cinder (`cscinder`), Sunkissed (`cssunk`), dan Dilute (`csdilute`), ketiganya resesif.
+- **Kombinasi bernama:** Peppermint (Amel + Cinder), Blue (Anery + Dilute), Honey (Caramel + Sunkissed), Orchid (Lavender + Sunkissed), Shatter (Cinder + Sunkissed). Ditaruh di akhir `CS_COMBOS`, jadi nama kombinasi lama tidak berubah. Palmetto ditulis di belakang seperti gen pola ("Amel Palmetto"). Morph Dex corn snake 44 → **54** kartu.
+- **Harga:** Het Palmetto $60, Palmetto $180, Cinder $26, Sunkissed $24, Dilute $28. Tiket toko 2, 4, 5, 3. Pesanan acak tidak meminta Palmetto dua salinan.
+- Cinder & Palmetto menutup sifat line-bred seperti Anery/Charcoal; Het Palmetto & Sunkissed tidak.
+- Gambar: warna di `cornLook` (dipakai gambar foto & cadangan); sadel Cinder bertepi gelombang, sadel Sunkissed membulat, Palmetto putih dengan bercak seukuran sisik.
+- Save lama tetap berlaku: 60.000 genotipe corn snake acak (dan 8.000 tiap spesies lain) sama nama, sifat & harganya dengan v71. Simulasi ekonomi hampir sama dengan v71.
+- Database: `_valid_snake` (4 lokus baru) & `_public_snake` (het Cinder, Sunkissed & Dilute disembunyikan), migrasi `v72_corn_genes`.
+
 ## v71 (web) (2026-12-18) · gambar corn snake dari foto
 - **Gambar corn snake dari foto berlapis** (`corn-foto.js`, `drawCornFoto`, tanda tangan sama dengan `drawCorn`): pose dari foto, sisik & bayangan digambar ulang, peta badan empat halaman karena lilitannya bertumpuk. Lapisan di `assets/corn/` (±285 KB), dibuat `scripts/corn-lapisan.py`. Warna tetap dari `cornLook`; cadangan tetap `drawCorn`.
 - Pola kepala menyambung dengan pola badan: bercak seperti sadel pada corn bersadel; Motley, Stripe & Tessera berlanjut sampai ke atas kepala dengan garis tipis di belakang mata.

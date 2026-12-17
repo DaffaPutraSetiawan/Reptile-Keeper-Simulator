@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:71,date:'2026-12-18'};
+const VERSION={v:72,date:'2026-12-18'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -73,7 +73,7 @@ const RS_LOCI=[
  {k:'releu',t:'rec',a:'Leucistic'},
  {k:'regf',t:'id',a:'Golden Flame',sk:'resgf'},
 ];
-// v65: Corn snake. Semua gen resesif kecuali Tessera (dominan). Amel & Ultra satu lokus (Amel/Ultra = Ultramel), begitu juga
+// v65: Corn snake. Semua gen resesif kecuali Tessera (dominan) dan Palmetto (v72, co-dominan). Amel & Ultra satu lokus (Amel/Ultra = Ultramel), begitu juga
 // Motley & Stripe (Motley/Stripe tampil Motley). Kuncinya diberi awalan cs supaya tidak bentrok dengan gen spesies lain.
 const CS_LOCI=[
  {k:'csamel',t:'ra',al:['csamel','csultra'],mx:'csultramel',a:'Amel/Ultra'},
@@ -86,6 +86,10 @@ const CS_LOCI=[
  {k:'csdif',t:'rec',a:'Diffused'},
  {k:'csmotley',t:'ra',al:['csmotley','csstripe'],mx:'csmotley',a:'Motley/Stripe'},
  {k:'cstess',t:'dom',a:'Tessera'},
+ {k:'cshetpalm',t:'id',a:'Palmetto',sk:'cspalm'},   // v72: satu salinan = "Het Palmetto" (nama aslinya; tetap terlihat), dua salinan = Palmetto
+ {k:'cscinder',t:'rec',a:'Cinder'},      // v72
+ {k:'cssunk',t:'rec',a:'Sunkissed'},     // v72
+ {k:'csdilute',t:'rec',a:'Dilute'},      // v72
 ];
 // v70: Bearded dragon. Resesif Hypo, Translucent, Witblits, Zero, American Smoothie; co-dominan Leatherback (2 salinan = Silkback);
 // dominan Dunner. Genetic Stripe & warna (Red, Citrus, dll.) adalah sifat line-bred, bukan gen. Kunci diberi awalan bd.
@@ -104,7 +108,7 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
  tremper:'Tremper Albino',bell:'Bell Albino',rainwater:'Rainwater Albino',eclipse:'Eclipse',blizzard:'Blizzard',murphy:'Murphy Patternless',marble:'Marble Eye',macksnow:'Mack Snow',supersnow:'Super Snow',giant:'Giant',supergiant:'Super Giant',lemonfrost:'Lemon Frost',superlemonfrost:'Super Lemon Frost',enigma:'Enigma',wy:'White & Yellow',
  axleu:'Leucistic',axalb:'Albino',axmel:'Melanoid',axaxa:'Axanthic',axcop:'Copper',gfp:'GFP',rfp:'RFP',
  realb:'Albino',recar:'Caramel Pink',rehyp:'Hypo',rechar:'Charcoal',releu:'Leucistic',regf:'Golden Flame',resgf:'Super Golden Flame',
- csamel:'Amel',csultra:'Ultra',csultramel:'Ultramel',csanery:'Anery',cschar:'Charcoal',cscar:'Caramel',cshypo:'Hypo',cslava:'Lava',cslav:'Lavender',csdif:'Diffused',csmotley:'Motley',csstripe:'Stripe',cstess:'Tessera',
+ csamel:'Amel',csultra:'Ultra',csultramel:'Ultramel',csanery:'Anery',cschar:'Charcoal',cscar:'Caramel',cshypo:'Hypo',cslava:'Lava',cslav:'Lavender',csdif:'Diffused',csmotley:'Motley',csstripe:'Stripe',cstess:'Tessera',cshetpalm:'Het Palmetto',cspalm:'Palmetto',cscinder:'Cinder',cssunk:'Sunkissed',csdilute:'Dilute',
  bdhypo:'Hypo',bdtrans:'Translucent',bdwit:'Witblits',bdzero:'Zero',bdleather:'Leatherback',bdsilk:'Silkback',bdsmooth:'American Smoothie',bddunner:'Dunner'};
 // v59: penyeimbangan mengikuti kelangkaan dunia nyata — ball python Banana 140→80, Clown 520→420, Axanthic 300→360, BEL 600→450;
 // axolotl Axanthic 12→18 (gen alami termahal), Copper 15→13. Tiket toko: Banana 4→7, Albino 5→6, axolotl Axanthic 5→3, Copper 4→5.
@@ -114,13 +118,14 @@ const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:450,enchi:60,superen
  axleu:6,axalb:9,axmel:6,axaxa:18,axcop:13,gfp:10,rfp:15,
  realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,
  csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:40,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45,   // v65: corn snake (spesies murah)
+ cshetpalm:60,cspalm:180,cscinder:26,cssunk:24,csdilute:28,   // v72 (Palmetto = gen corn termahal)
  bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:35};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
  blackpastel:'cinnamon',superblackpastel:'cinnamon',eightball:'cinnamon',fire:'fire',superfire:'fire',orangedream:'orangedream',superorangedream:'orangedream',leopard:'leopard',ghost:'ghost',
  tremper:'tremper',bell:'bell',rainwater:'rainwater',eclipse:'eclipse',blizzard:'blizzard',murphy:'murphy',marble:'marble',macksnow:'macksnow',supersnow:'macksnow',giant:'giant',supergiant:'giant',lemonfrost:'lemonfrost',superlemonfrost:'lemonfrost',enigma:'enigma',wy:'wy',
  axleu:'axleu',axalb:'axalb',axmel:'axmel',axaxa:'axaxa',axcop:'axcop',gfp:'gfp',rfp:'rfp',
  realb:'realb',recar:'recar',rehyp:'rehyp',rechar:'rechar',releu:'releu',regf:'regf',resgf:'regf',
- csamel:'csamel',csultra:'csamel',csultramel:'csamel',csanery:'csanery',cschar:'cschar',cscar:'cscar',cshypo:'cshypo',cslava:'cslava',cslav:'cslav',csdif:'csdif',csmotley:'csmotley',csstripe:'csmotley',cstess:'cstess',
+ csamel:'csamel',csultra:'csamel',csultramel:'csamel',csanery:'csanery',cschar:'cschar',cscar:'cscar',cshypo:'cshypo',cslava:'cslava',cslav:'cslav',csdif:'csdif',csmotley:'csmotley',csstripe:'csmotley',cstess:'cstess',cshetpalm:'cshetpalm',cspalm:'cshetpalm',cscinder:'cscinder',cssunk:'cssunk',csdilute:'csdilute',
  bdhypo:'bdhypo',bdtrans:'bdtrans',bdwit:'bdwit',bdzero:'bdzero',bdleather:'bdleather',bdsilk:'bdleather',bdsmooth:'bdsmooth',bddunner:'bddunner'};
 const ALLT=Object.keys(TL);
 
@@ -171,8 +176,8 @@ const SPECIES={
   temp:null,brood:2,   // v66: simpan maks. 2 bayi per clutch (keputusan pemilik game; v65: 3)
   eggs:f=>clamp(Math.round(8+(f.w-400)/40+R()*6-3),6,24),
   mk:{baby:{a:[1,3],w:[9,20]},F:{a:[24,30],w:[400,520]},M:{a:[18,24],w:[380,500]}},
-  pool:[['normal',8],['csamel',10],['csanery',9],['cshypo',8],['cscar',6],['cschar',6],['csdif',5],['csmotley',7],['csstripe',6],['cslav',4],['cslava',3],['cstess',3],['csultra',4]],
-  orderBase:['csamel','csanery','cshypo','csmotley'],orderSkip:[]},
+  pool:[['normal',8],['csamel',10],['csanery',9],['cshypo',8],['cscar',6],['cschar',6],['csdif',5],['csmotley',7],['csstripe',6],['cslav',4],['cslava',3],['cstess',3],['csultra',4],['cssunk',5],['cscinder',4],['csdilute',3],['cshetpalm',2]],
+  orderBase:['csamel','csanery','cshypo','csmotley'],orderSkip:['cspalm']},
  // v70: bearded dragon. Dewasa ±8–18 bulan (breeder menyarankan 18 untuk betina), 11–30 telur per clutch, 3–4 clutch dari sekali
  // kawin (selang 3–4 minggu), inkubasi 55–75 hari, berat dewasa ±300–550 g, menetas ±4 g, umur ±8–15 tahun.
  // Jenis kelamin: kromosom ZZ/ZW, tapi embrio ZZ berbalik jadi betina kalau diinkubasi di atas 32 °C (bdRev, lihat inkubator).
@@ -323,14 +328,16 @@ function nameRs(tr){
  return out.length?out.join(' '):'Normal'}
 // v65: nama corn snake. Kombinasi warna bernama diambil dari yang paling besar (4 gen → 3 gen → 2 gen), boleh lebih dari satu
 // (mis. Amber + Diamond). Gen warna sisanya disebut di depan, kombinasi di tengah, gen pola (Motley, Stripe, Tessera) di belakang:
-// "Hypo Avalanche", "Snow Motley", "Fire Tessera". Kombinasi hanya memakai Amel asli (Ultra/Ultramel disebut sendiri).
+// "Hypo Avalanche", "Snow Motley", "Fire Tessera", "Amel Palmetto". Kombinasi hanya memakai Amel asli (Ultra/Ultramel disebut sendiri).
+// v72: + Peppermint, Blue, Honey, Orchid, Shatter (di akhir daftar, jadi nama kombinasi lama tidak berubah).
 const CS_COMBOS=[
  [['csamel','csanery','csdif','cslava'],'Lavalanche'],[['csamel','csanery','cschar','cshypo'],'Powder'],[['csamel','csanery','cschar','csdif'],'Quartz'],
  [['csamel','csanery','csdif'],'Avalanche'],[['csamel','csanery','cslav'],'Snopal'],[['csamel','cschar','csdif'],'Whiteout'],[['csamel','cscar','csdif'],'Sulfur'],[['csamel','csanery','cscar'],'Xanthic Snow'],
  [['csamel','csanery'],'Snow'],[['csamel','cschar'],'Blizzard'],[['csamel','cscar'],'Butter'],[['csamel','csdif'],'Fire'],[['csamel','cslava'],'Lavamel'],[['csamel','cslav'],'Opal'],
  [['csanery','cshypo'],'Ghost'],[['csanery','csdif'],'Granite'],[['csanery','cslava'],'Ice'],[['csanery','cslav'],'Moonstone'],
- [['cschar','csdif'],'Pewter'],[['cschar','cshypo'],'Phantom'],[['cschar','cslava'],'Diamond'],[['cscar','cshypo'],'Amber'],[['cscar','cslava'],'Topaz'],[['csdif','cslav'],'Plasma']];
-const CS_COLOR=['csultramel','csultra','csamel','csanery','cschar','cscar','cshypo','cslava','cslav','csdif'],CS_PATTERN=['csmotley','csstripe','cstess'];
+ [['cschar','csdif'],'Pewter'],[['cschar','cshypo'],'Phantom'],[['cschar','cslava'],'Diamond'],[['cscar','cshypo'],'Amber'],[['cscar','cslava'],'Topaz'],[['csdif','cslav'],'Plasma'],
+ [['csamel','cscinder'],'Peppermint'],[['csanery','csdilute'],'Blue'],[['cscar','cssunk'],'Honey'],[['cslav','cssunk'],'Orchid'],[['cscinder','cssunk'],'Shatter']];
+const CS_COLOR=['csultramel','csultra','csamel','csanery','cschar','cscar','cshypo','cslava','cslav','csdif','cscinder','cssunk','csdilute'],CS_PATTERN=['csmotley','csstripe','cstess','cshetpalm','cspalm'];
 function nameCorn(tr){const s=new Set(tr),combo=[];
  for(const [k,n] of CS_COMBOS)if(k.every(x=>s.has(x))){k.forEach(x=>s.delete(x));combo.push(n)}
  const out=[];for(const k of CS_COLOR)if(s.has(k))out.push(TL[k]);out.push(...combo);for(const k of CS_PATTERN)if(s.has(k))out.push(TL[k]);
@@ -466,12 +473,13 @@ const BALL_COLOR=['pastel','superpastel','banana','superbanana','enchi','superen
    bord = Batas sadel (1 sumbu, nilai awal 44–55): corn biasa 60+ = Okeetee (batas hitam tebal); Amel 60+ = Reverse Okeetee
      (batas putih tebal), 85+ = Extreme Reverse Okeetee, 19 ke bawah = Sunglow (hampir tanpa batas putih).
    gnd = Warna dasar (nilai awal 0–15): 60+ = Miami (dasar abu-abu perak) pada corn biasa, Candy Cane (dasar putih) pada Amel.
-   Keduanya hanya terlihat pada corn bersadel merah: ditutup Anery, Charcoal, Lavender, Caramel, Stripe & Tessera.
+   Keduanya hanya terlihat pada corn bersadel merah: ditutup Anery, Charcoal, Lavender, Caramel, Stripe,
+   Tessera, Cinder & Palmetto (dua salinan; Het Palmetto tidak menutup).
    Bonus harga: label $12, Extreme Reverse Okeetee / Okeetee 85+ $25, dikali 1 + 10% kalau ada dua label. */
 const CS_KEYS=['bord','gnd'];
 const CS_INIT={bord:[44,55],gnd:[0,15]};
 const CS_PRICE={label:12,sup:25,step:.1,maxSteps:1};
-const CS_MASK=['csanery','cschar','cslav','cscar','csstripe','cstess'];
+const CS_MASK=['csanery','cschar','cslav','cscar','csstripe','cstess','cscinder','cspalm'];
 const CS_AMEL_LB=['Reverse Okeetee','Extreme Reverse Okeetee','Sunglow','Candy Cane'];   // label yang hanya ada pada Amel
 function csCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);for(const g of CS_MASK)if(tr.includes(g))return g;return''}
 function csLabels(s){const v=lbOf(s);if(!v||csCover(s))return[];const am=traitsOf(s.g).includes('csamel'),[b,gd]=v,o=[];
@@ -835,8 +843,8 @@ const DEX_TARGETS={
  ['axalb','axleu'],['axmel','axaxa','axcop']],   // White Albino, MAC (urutan M-A-C)
  // v60: kura-kura brazil: Normal + 7 gen + Snow, Lubino, Hybino (tanpa line-bred)
  rs:[[],['realb'],['recar'],['rehyp'],['rechar'],['releu'],['regf'],['resgf'],['realb','recar'],['releu','realb'],['rehyp','realb']],
- // v65: corn snake: Normal + 12 gen + Ultramel + 24 kombinasi bernama (+ 6 label line-bred di DEX_LBS) = 44
- cs:[[],['csamel'],['csultra'],['csultramel'],['csanery'],['cschar'],['cscar'],['cshypo'],['cslava'],['cslav'],['csdif'],['csmotley'],['csstripe'],['cstess']]};
+ // corn snake (v72): Normal + 16 gen + Ultramel + Palmetto 2 salinan + 29 kombinasi bernama (+ 6 label line-bred di DEX_LBS) = 54
+ cs:[[],['csamel'],['csultra'],['csultramel'],['csanery'],['cschar'],['cscar'],['cshypo'],['cslava'],['cslav'],['csdif'],['csmotley'],['csstripe'],['cstess'],['cshetpalm'],['cspalm'],['cscinder'],['cssunk'],['csdilute']]};
 for(const [k] of CS_COMBOS)DEX_TARGETS.cs.push(k.slice());
 // v70: bearded dragon: Normal + 7 gen + Silkback + Wero + Microscale (+ 7 label line-bred di DEX_LBS) = 18
 DEX_TARGETS.bd=[[],['bdhypo'],['bdtrans'],['bdwit'],['bdzero'],['bdleather'],['bdsilk'],['bdsmooth'],['bddunner'],['bdwit','bdzero'],['bdleather','bdsmooth']];

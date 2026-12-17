@@ -159,7 +159,7 @@ begin
                            'tremper', 'bell', 'rainwater', 'eclipse', 'blizzard', 'murphy', 'marble',
                            'axleu', 'axalb', 'axmel', 'axaxa', 'axcop',
                            'realb', 'recar', 'rehyp', 'rechar', 'releu',   -- v65: kura-kura brazil (sejak v60 belum disembunyikan)
-                           'csanery', 'cschar', 'cscar', 'cshypo', 'cslava', 'cslav', 'csdif',
+                           'csanery', 'cschar', 'cscar', 'cshypo', 'cslava', 'cslav', 'csdif', 'cscinder', 'cssunk', 'csdilute',   -- v72: + Cinder, Sunkissed, Dilute
                            'bdhypo', 'bdtrans', 'bdwit', 'bdzero', 'bdsmooth'] loop   -- v70: bearded dragon
     if g ? k and (g -> k) <> '[1, 1]'::jsonb then
       g := jsonb_set(g, array[k], '[0, 0]'::jsonb);
@@ -198,7 +198,7 @@ begin
     if v_sp = 'leo' and k not in ('tremper','bell','rainwater','eclipse','blizzard','murphy','marble','macksnow','giant','lemonfrost','enigma','wy') then return false; end if;
     if v_sp = 'axo' and k not in ('axleu','axalb','axmel','axaxa','axcop','gfp','rfp') then return false; end if;
     if v_sp = 'rs' and k not in ('realb','recar','rehyp','rechar','releu','regf') then return false; end if;
-    if v_sp = 'cs' and k not in ('csamel','csanery','cschar','cscar','cshypo','cslava','cslav','csdif','csmotley','cstess') then return false; end if;
+    if v_sp = 'cs' and k not in ('csamel','csanery','cschar','cscar','cshypo','cslava','cslav','csdif','csmotley','cstess','cshetpalm','cscinder','cssunk','csdilute') then return false; end if;
     if v_sp = 'bd' and k not in ('bdhypo','bdtrans','bdwit','bdzero','bdleather','bdsmooth','bddunner') then return false; end if;
     if jsonb_typeof(a) <> 'array' or jsonb_array_length(a) <> 2 then return false; end if;
     maxv := case when k in ('bel', 'cinnamon', 'csamel', 'csmotley') then 2 else 1 end;   -- v65: lokus alel ganda corn snake (Amel/Ultra, Motley/Stripe); v71: cinnamon (2 = Black Pastel)
