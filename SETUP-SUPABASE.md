@@ -85,6 +85,7 @@ Saat pemain login, game berjalan dalam **mode online ("server-authoritative")**.
   supabase functions deploy game --project-ref <project-ref>
   ```
   (Atau minta Claude men-deploy lewat konektor Supabase.)
+  Sejak v71, deploy lewat konektor memakai `index.ts` satu baris yang mengimpor `supabase/functions/game/index.ts` dari GitHub pada commit tertentu (dibundel saat deploy, jadi perubahan repo sesudahnya tidak ikut sampai di-deploy ulang). Deploy lewat CLI tetap bisa seperti biasa.
 - Fungsi ini memakai kunci rahasia server yang otomatis tersedia di Supabase (`SUPABASE_SECRET_KEYS`). Kunci itu tidak pernah dikirim ke browser.
 - Setiap save punya nomor versi (`rev`). Kalau dua perubahan terjadi bersamaan (misalnya trade diterima saat kamu klik "Lanjut bulan"), server membaca ulang dan mengulang aksinya, jadi tidak ada yang saling menimpa.
 
