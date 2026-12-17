@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · tampilan 3D dihapus
+- **3D dihapus untuk semua spesies** (keputusan pemilik game): objek `B3` (WebGL), `rsShell3`, tombol 2D | 3D, gaya & teksnya, dan suara kecil hewan 3D (`cr_*`). `index.html` ±87 KB lebih kecil. Kode lamanya ada di riwayat git (commit `0ac9ebb`).
+- Detail hewan, lihat bayi (`broodView`), dan kartu Morph Dex (`dexView`) selalu memakai gambar 2D + animasi `FX.idle`.
+- Perbaikan: di Morph Dex, animasi 2D membuang label line-bred contoh hewan (mis. kartu Tangerine tampil Normal); kini labelnya dipertahankan (`s._lb`).
+
 ## v70 (web) (2026-12-17) · gambar leopard gecko dari foto
 - **Gambar 2D gecko dari foto berlapis** (`gecko-foto.js`, `drawGeckoFoto`, tanda tangan sama dengan `drawGecko`): satu foto dasar dipisah jadi kulit (bayangan + tekstur), area (kaki, kepala, lubang telinga/hidung), mata, bayangan lantai, dan peta tubuh (posisi sepanjang badan + sudut dari punggung ke perut). Lapisan di `assets/gecko/` (±200 KB), dibuat `scripts/gecko-lapisan.py`.
 - Warna tetap dari `leoLook` (gen + label), disesuaikan di `gfLook` (kuning Normal lebih kalem, Black Night sedikit lebih terang supaya terbaca di kartu). Bintik, cincin ekor, Jungle, Stripe, Reverse Stripe, Enigma & bercak Lemon Frost digambar kode dari seed hewan, jadi tiap gecko unik; aturan mata & gen penutup tidak berubah.

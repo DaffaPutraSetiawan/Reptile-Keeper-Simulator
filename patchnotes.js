@@ -2,9 +2,12 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:70.0004,d:'2026-12-17',label:'v70 (web)',
+  id:['<b>Tampilan 3D dihapus untuk semua hewan.</b> Detail hewan, bayi di Inkubator, dan kartu Morph Dex kini langsung menampilkan gambar yang sama dengan di kartu. Hewan tetap bergerak kecil (berkedip, menjulurkan lidah, insang bergoyang) dengan Animasi Penuh.'],
+  en:['<b>The 3D view has been removed for all animals.</b> Animal details, Incubator babies and Morph Dex cards now show the same picture as on the cards. Animals still make small movements (blinking, tongue flicks, swaying gills) with Full animations.']},
  {v:70.0003,d:'2026-12-17',label:'v70 (web)',
-  id:['<b>Leopard gecko kini tampil jauh lebih realistis</b> di semua kartu dan gambar 2D: kulit, sisik, dan mata dari foto, diwarnai menurut gen. Semua morph & sifat line-bred ikut berubah, dan tiap gecko tetap punya bintik & belang sendiri. Model 3D belum berubah.'],
-  en:['<b>Leopard geckos now look far more realistic</b> on every card and 2D picture: skin, scales and eyes come from a photo, colored by genes. All morphs & line-bred traits are included, and every gecko still has its own spots & bands. The 3D model is unchanged for now.']},
+  id:['<b>Leopard gecko kini tampil jauh lebih realistis</b> di semua kartu dan gambar 2D: kulit, sisik, dan mata dari foto, diwarnai menurut gen. Semua morph & sifat line-bred ikut berubah, dan tiap gecko tetap punya bintik & belang sendiri.'],
+  en:['<b>Leopard geckos now look far more realistic</b> on every card and 2D picture: skin, scales and eyes come from a photo, colored by genes. All morphs & line-bred traits are included, and every gecko still has its own spots & bands.']},
  {v:70.0002,d:'2026-12-17',label:'v70 (web)',
   id:['Jenggot bearded dragon 3D lebih lebat: duri kini memenuhi bagian bawah kepala sampai dagu dan bawah leher, makin ke bawah makin pendek.'],
   en:['Fuller beard on 3D bearded dragons: spikes now cover the underside of the head down to the chin and under the neck, getting shorter further down.']},
