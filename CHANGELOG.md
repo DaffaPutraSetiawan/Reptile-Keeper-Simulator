@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · ekor Murphy Patternless putih
+- Ekor Murphy Patternless kini polos pucat (sebelumnya kuning seperti badan), sesuai keterangan pemelihara & breeder: putih keabu-abuan, dan putih bersih kalau juga albino (termasuk Ember & Cyclone). Murphy + Tangerine tetap berekor oranye (Carrot Tail); Banana Blizzard tidak berubah. Diatur di `leoLook`, jadi gambar foto & gambar cadangan sama.
+
 ## v70 (web) (2026-12-17) · gambar bearded dragon dari foto
 - **Gambar 2D bearded dragon dari foto berlapis** (`bd-foto.js`, `drawBeardieFoto`, tanda tangan sama dengan `drawBeardie`). Lapisan di `assets/bearded/` (±340 KB), dibuat `scripts/bd-lapisan.py`. Selain lapisan yang sama dengan gecko, ada siluet tanpa duri + kulit halus (Leatherback, American Smoothie, Silkback, Microscale), letak duri, posisi sepanjang kaki (belang kaki), dan cakar (bening di Hypo).
 - Warna tetap dari `bdLook`, disesuaikan di `bfLook`; pola (bercak, Tiger, Genetic Stripe, Dunner, Wero, cincin ekor) digambar kode dari seed hewan.

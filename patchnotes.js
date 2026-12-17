@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:70.0006,d:'2026-12-17',label:'v70 (web)',
+  id:['<b>Leopard gecko Murphy Patternless kini berekor putih</b>, seperti di dunia nyata. Yang juga albino (termasuk Ember & Cyclone) ekornya putih bersih. Hanya tampilan, harga tidak berubah.'],
+  en:['<b>Murphy Patternless leopard geckos now have white tails</b>, like in real life. Albino ones (including Ember & Cyclone) have clean white tails. Looks only, prices are unchanged.']},
  {v:70.0005,d:'2026-12-17',label:'v70 (web)',
   id:['<b>Bearded dragon kini tampil jauh lebih realistis</b>, sama seperti leopard gecko: sisik, duri, dan mata dari foto, diwarnai menurut gen. Semua morph & sifat line-bred ikut berubah, dan tiap hewan tetap punya pola sendiri.'],
   en:['<b>Bearded dragons now look far more realistic</b>, just like leopard geckos: scales, spikes and eyes come from a photo, colored by genes. All morphs & line-bred traits are included, and every animal still has its own pattern.']},
