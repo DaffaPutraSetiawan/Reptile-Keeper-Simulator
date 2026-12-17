@@ -234,7 +234,7 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .gated nav,.gated aside{display:none}.gated main{grid-template-columns:minmax(0,1fr);max-width:860px}
 .gate{padding:26px}.gate h2{font-size:26px}
 .gate-logo{display:block;width:min(340px,78%);height:auto;margin:2px auto 20px}
-.gate-f{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px;color:var(--prose)}
+
 /* v67 (web): halaman depan untuk pengunjung yang belum masuk */
 .gated main:has(.lp){max-width:1080px}
 .lp{display:grid;gap:18px}.lp h2{font-size:22px;margin:0 0 12px}
@@ -527,8 +527,8 @@ id:{
  buyers:['Bu Rina','Pak Darto','Komunitas Herp Jogja','Kevin Reptile Shop','Bu Mei Ling','Toko Sisik Surabaya','Bu Ayu','Expo Serpent Jakarta','Pak Budi','Pak Andi','Pak Rizky','Pak Fajar','Pak Hendra','Pak Yusuf','Pak Agus','Pak Bayu','Pak Dimas','Pak Eko','Pak Gilang','Pak Joko','Pak Reza','Bu Sari','Bu Dewi','Bu Putri','Bu Lestari','Bu Nadia','Bu Fitri','Bu Wulan','Bu Indah','Bu Citra','Bu Maya','Bu Siska','Bu Tania','Bu Yuni','Exotic Pets Bandung','Komunitas Herper Semarang','Herp Corner Bali','Toko Satwa Nusantara','Morph House Jakarta','Rumah Satwa Malang','Wild Things Bogor','Pameran Satwa Eksotis Surabaya','Klub Herpetologi Depok','Galeri Morph Yogyakarta','Exotic Hub Tangerang','Toko Hewan Sahabat','Kebun Binatang Mini Solo','Petshop Ceria Makassar','Galeri Satwa Bekasi','Pasar Hewan Kota Lama','Herp Kingdom Balikpapan','Paguyuban Pecinta Satwa Palembang','Morph Hunter Pontianak','Toko Kolektor Langka','Wild Ark Manado','Pet Paradise Batam','Exotica Lombok','Toko Satwa Unik Padang','Rimba Exotic Pekanbaru','Herp & Aqua Cirebon'],
  lang_label:'Bahasa',
  // status siap kawin
- r_gravid:'Sedang bunting',r_fage:'Umur belum cukup (min. 24 bulan)',r_fweight:'Berat belum cukup (min. 1.500 g)',r_recover:'Masih pemulihan setelah bertelur',r_listed:'Sedang diiklankan',
- r_mage:'Umur belum cukup (min. 10 bulan)',r_mweight:'Berat belum cukup (min. 650 g)',r_mpairs:'Sudah 4 pasangan bulan ini',r_paired:'Sudah dipasangkan bulan ini',
+ r_gravid:'Sedang bunting',r_fage:'Umur belum cukup (min. 24 bulan)',r_recover:'Masih pemulihan setelah bertelur',r_listed:'Sedang diiklankan',
+ r_mage:'Umur belum cukup (min. 10 bulan)',r_mpairs:'Sudah 4 pasangan bulan ini',r_paired:'Sudah dipasangkan bulan ini',
  // catatan
  l_welcome:p=>`Selamat datang di Morph Lab! Kamu mulai dengan sepasang ball python — jantan Normal het Albino dan betina Albino — ${p.v} dan 2 rak (20 space). Keduanya sudah cukup umur dan bisa langsung dikawinkan: rata-rata separuh anaknya Albino!`,
  l_hatch:p=>`🥚 Clutch ${p.dam} × ${p.sire} menetas: ${p.born} bayi${p.nm!=null?` (♂ ${p.nm} · ♀ ${p.nf})`:''}${p.dead?`, ${p.dead} mati dalam telur`:''}.`,
@@ -542,7 +542,7 @@ id:{
  l_orderexp:p=>`Pesanan ${buyerName(p)} (${p.n}) kedaluwarsa.`,
  l_ordernew:p=>`📬 Pesanan baru dari ${buyerName(p)}: ${p.sx}${p.n} — hadiah ${p.r}.`,
  l_event:p=>'📢 '+t(p.e,p),
- l_seasonend:'Musim kawin berakhir. Fokus membesarkan bayi dan menjual.',
+ 
  l_debt:'⚠️ Saldo minus! Jual beberapa hewan sebelum utangmu makin besar.',
  l_listed:p=>`${p.c} diiklankan.`,l_unlisted:p=>`Iklan ${p.c} dibatalkan.`,
  l_quick:p=>`💰 ${p.c} ${p.n} dijual cepat: ${p.v}.`,
@@ -550,7 +550,7 @@ id:{
  l_buy:p=>`🛒 Membeli ${p.c} ${p.n}${p.h?' '+p.h:''} seharga ${p.v}.`,
  l_rack:p=>`Membeli rak baru${p.v?' seharga '+p.v:''}. Kapasitas sekarang ${p.cap} space.`,l_rack_sell:p=>`Menjual 1 rak, uang kembali ${p.v}. Kapasitas sekarang ${p.cap} space.`,
  l_fulfill:p=>`📦 ${p.c} ${p.n} dikirim ke ${buyerName(p)}. Hadiah ${p.r}!${p.rp?` ⭐ +${p.rp} reputasi.`:''}`,l_fulfill_big:p=>`📦📦 ${p.c} dikirim ke ${buyerName(p)}. Hadiah ${p.r}! ⭐ +${p.rp} reputasi.`,l_replevel:p=>`⭐ Reputasi naik ke level ${p.l}!`,l_replevel_big:p=>`⭐ Reputasi naik ke level ${p.l}! Pembeli besar mulai datang: pesanan 2 hewan sekaligus, dibayar 250% nilai hewan.`,
- l_cloud:'☁️ Akun tersambung. Progres di perangkat ini sekarang tersimpan juga di cloud.',
+ 
  // event
  ev_expo:'Expo hewan eksotis bulan ini! Iklan 2× lebih cepat laku.',
  ev_flood:p=>`Pasar kebanjiran ${p.g}, harganya turun 20%.`,
@@ -559,7 +559,7 @@ id:{
  // ringkasan bulan (toast)
  h_born:p=>`${p.n} bayi menetas`,h_new:p=>'Morph baru: '+p.n,h_laid:p=>`${p.c} bertelur ${p.n} telur subur`,h_gravid:p=>`${p.c} bunting`,h_sold:p=>`${p.c} laku ${p.v}`,h_oldage:p=>`${p.c} mati karena tua`,h_quiet:' — bulan tenang.',
  // header & tab
- hdr_date:'Turn dimainkan',hdr_bal:'Saldo',hdr_tubs:'Space terpakai',hdr_season:'Musim',season_on:'Kawin 🌙',season_off:'Istirahat',advance:'Lanjut bulan ▶',
+ hdr_date:'Turn dimainkan',hdr_bal:'Saldo',hdr_tubs:'Space terpakai',advance:'Lanjut bulan ▶',
  tab_koleksi:'Koleksi',tab_breeding:'Kawinkan',tab_inkubator:'Inkubator',tab_pasar:'Pasar',tab_pesanan:'Pesanan',tab_dex:'Morph Dex',tab_panduan:'Panduan spesies',gd_h:'Panduan spesies',gd_sub:'Pilih spesies untuk melihat genetika, siklus breeding, suhu inkubasi, dan angka-angka pentingnya di game ini.',gd_facts:'Sekilas',gd_size:'Berat dewasa',gd_size_v:p=>`♀ ±${p.f} · ♂ ±${p.m}`,gd_giant:p=>` (Giant ±${p.g}, Super Giant ±${p.s})`,gd_life:'Batas umur',gd_mature:'Siap kawin',gd_mature_v:p=>`♂ ${p.m} · ♀ ${p.f}`,gd_ovul:'Peluang ovulasi',gd_lay:'Bertelur',gd_lay_v:p=>`${p.n} bulan setelah ovulasi`+(p.more?', lalu 1 clutch tiap bulan':''),gd_eggs:'Telur per clutch',gd_eggs_ball:'2–9, tergantung berat betina',gd_eggs_leo:'1–2 per clutch, 4–6 clutch dari sekali kawin',gd_recover:'Jeda kawin lagi',gd_recover_v:p=>`${p.n} bulan setelah clutch terakhir`,gd_inc:'Inkubasi',gd_inc_v:p=>`±${p.n} bulan`,gd_temp:'Suhu inkubator',gd_temp_v:p=>`${p.a}–${p.b} (50:50 di ${p.m})`,gd_food:'Pakan',gd_food_v:p=>`$${p.b} + $1 per 250 g per bulan`,
  og_got:'Didapat dari',og_origin:'Origin keeper',og_chain:'Riwayat keeper',og_you:'kamu',
  og_got_market:'Dibeli dari pasar',og_got_bred:'Hasil breeding-mu',og_got_trade:p=>`Trade dengan ${p.u}`,og_got_unknown:'Tidak tercatat (ular lama)',
@@ -682,7 +682,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  t_bulk_sell:'Hewan terpilih sudah dijual cepat.',t_bulk_list:'Hewan terpilih sudah diiklankan.',t_bulk_unlist:'Iklan hewan terpilih dibatalkan.',
  l_bulk_sell:p=>`💰 ${p.n} hewan dijual cepat sekaligus: ${p.v}.`,l_bulk_list:p=>`📣 ${p.n} hewan diiklankan sekaligus.`,l_bulk_unlist:p=>`✖ Iklan ${p.n} hewan dibatalkan.`,col_empty:'Belum ada hewan di koleksi.',
  // kawinkan
- br_sub:'Pilih pasangan, lihat peluang tiap morph keturunannya, lalu pasangkan kapan saja selama keduanya sudah cukup umur (jantan ≥10 bulan, betina ≥24 bulan). Peluang ovulasi ±55% per bulan.',
+ 
  br_need:'Kamu butuh minimal 1 jantan dan 1 betina.',ready_ok:'✓ Siap kawin',pair_btn:'Pasangkan bulan ini',
  odds_h:'Peluang keturunan',
  odds_sub:p=>`Estimasi nilai rata-rata per bayi: <b>${p.v}</b>. Keturunan yang tampak normal untuk gen resesif: ${p.h||'tidak membawa het yang diketahui'}.`,
@@ -695,8 +695,8 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  inc_gravid_h:'Betina bunting',inc_gravid_empty:'Belum ada betina bunting.',inc_clutch_h:'Clutch di inkubator',
  th_dam:'Induk betina',th_sire:'Induk jantan',th_fertile:'Subur',th_slug:'Slug',th_hatch:'Menetas',mo:p=>`${p.n} bln`,inc_empty:'Inkubator kosong.',
  // pasar
- mk_sub:'Stok penjual berganti tiap bulan. Status het dari penjual selalu jujur, tapi "pos het" artinya belum pasti.',
- mk_sub2:'Pasar menjual 3 hewan per spesies, masing-masing dengan gen tunggal (atau Normal) yang berbeda-beda. Beli sebanyak yang kamu mau: pilih jenis kelamin, lalu beli sebagai bayi (10× harga dasar) atau siap kawin (20× harga dasar).',mk_reset:p=>`Stok berganti dalam ${p.n} turn`,mk_base:p=>`harga dasar ${p.v}`,mk_kind_one:'Gen tunggal',mk_kind_rec:'Gen tunggal (resesif, visual)',mk_kind_normal:'Tanpa gen',mk_f:'Betina',mk_m:'Jantan',mk_baby:'Bayi',mk_baby_d:'1–3 bulan · 70–180 g',mk_adult:'Siap kawin',mk_adult_f:'2 th+ · ±1,5–1,9 kg · bisa langsung dikawinkan',mk_adult_m:'10 bln+ · ±550–900 g · bisa langsung dikawinkan',
+ 
+ mk_sub2:'Pasar menjual 3 hewan per spesies, masing-masing dengan gen tunggal (atau Normal) yang berbeda-beda. Beli sebanyak yang kamu mau: pilih jenis kelamin, lalu beli sebagai bayi (10× harga dasar) atau siap kawin (20× harga dasar).',mk_reset:p=>`Stok berganti dalam ${p.n} turn`,mk_base:p=>`harga dasar ${p.v}`,mk_kind_one:'Gen tunggal',mk_kind_rec:'Gen tunggal (resesif, visual)',mk_kind_normal:'Tanpa gen',mk_f:'Betina',mk_m:'Jantan',mk_baby:'Bayi',mk_adult:'Siap kawin',
  rack_btn:p=>`Beli rak baru (+10 space) · ${p.v}`,rack_h:'Beli rak baru?',rack_q:p=>`Kamu akan membeli 1 rak seharga <b>${p.v}</b>. Kapasitas naik dari ${p.c} menjadi ${p.n} space.`,rack_price:'Harga rak',rack_after:'Saldo setelah beli',rack_n_next:p=>`Harga rak naik $5.000 setiap pembelian: rak berikutnya ${p.v}.`,rack_n_util:'Setiap rak menambah biaya listrik $8/bulan.',rack_yes:p=>`Ya, beli · ${p.v}`,racks_btn:p=>`Jual 1 rak · +${p.v}`,racks_h:'Jual 1 rak?',racks_q:p=>`Kamu mendapat kembali <b>${p.v}</b> (50% dari harga rak terakhir). Kapasitas turun dari ${p.c} menjadi ${p.n} space.`,racks_back:'Uang kembali',racks_after:'Saldo setelah jual',racks_over:p=>`Kamu punya ${p.n} hewan, ${p.x} lebih banyak dari kapasitas baru (${p.c} space). Kelebihannya kena biaya space darurat $15/ekor/bulan (sekarang ${p.v}/bulan) sampai kamu menjual hewan atau membeli rak lagi.`,racks_n_next:p=>`Harga beli rak berikutnya turun jadi ${p.v}.`,racks_n_util:'Biaya listrik berkurang $8/bulan.',racks_n_min:p=>`${p.n} rak awal tidak bisa dijual.`,racks_yes:p=>`Ya, jual · +${p.v}`,rack_note:p=>`Kapasitas sekarang ${p.n} space. Lewat kapasitas kena biaya space darurat $15/ekor/bulan.`,buy:'Beli',
  // pesanan
  ord_h:'Pesanan pembeli',ord_sub:'Pembeli membayar hadiah pesanan, atau 200% dari nilai hewan yang kamu kirim kalau itu lebih tinggi, langsung saat dikirim. Jadi mengirim ke pembeli selalu lebih untung daripada iklan atau jual cepat. Hewan yang dikirim harus punya semua gen visual yang diminta; gen tambahan boleh, dan bentuk super juga memenuhi gen aslinya (mis. Super Cinnamon untuk Cinnamon).',pl_h:'Planner breeding',pl_sub:'Centang gen yang ingin kamu dapatkan. Planner mencari hewan pembawa tiap gen dan pasangan terbaik di koleksimu untuk 1 generasi.',pl_open:'Buka planner',pl_close:'Tutup',pl_genes:'Gen target',pl_clear:'Hapus pilihan',
@@ -786,16 +786,16 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  // akun & cloud
  acct_nolib:'⚠️ Cloud tidak tersedia',acct_nolib_t:'Library Supabase gagal dimuat',acct_login:'☁️ Masuk / Daftar',acct_default:'Akun',
  st_sync:'Menyimpan…',st_saved:'Tersimpan',st_error:'Gagal sync',st_conflict:'Perlu dipilih',
- cf_h:'Pilih save yang dipakai',cf_login:'Akunmu sudah punya save di cloud, dan perangkat ini juga punya progres yang berbeda.',cf_device:'Save di akunmu baru saja diubah dari perangkat atau tab lain.',
- cf_over:'Save yang tidak dipilih akan ditimpa.',cf_acc:'☁️ Save di akun',cf_useacc:'Pakai save akun',cf_dev:'💻 Perangkat ini',cf_usedev:'Pakai save ini',
- au_login:'Masuk',au_signup_h:'Daftar akun',au_signup:'Daftar',au_sub:'Progres dihitung dan disimpan di server, bisa dilanjutkan dari perangkat mana pun, dan bisa trading dengan teman.',
- au_note:' Username dipakai sebagai nama publikmu (nanti juga untuk trading) dan tidak bisa diganti.',
+ 
+ 
+ au_login:'Masuk',au_signup:'Daftar',
+ 
  au_uname_ph:'3–20 karakter: huruf, angka, _',au_email_ph:'nama@email.com',au_pw_ph:'minimal 6 karakter',au_create:'Buat akun',au_forgot:'Lupa password?',
  un_h:'Pilih username',un_sub:'Username jadi nama publikmu di Morph Lab dan nanti dipakai untuk trading. Tidak bisa diganti setelah dibuat.',un_save:'Simpan username',
  un_taken_meta:p=>`Username <b>${p.u}</b> sudah dipakai pemain lain. Pilih yang lain.`,
  pw_h:'Buat password baru',pw_new:'Password baru',pw_save:'Simpan password',pw_show:'Lihat password',pw_hide:'Sembunyikan password',
  ac_h:'Akun',ac_status:'Status cloud',ac_notset:'<i>belum dipilih</i>',ac_syncing:'Sedang menyimpan…',ac_saved:p=>'Tersimpan'+(p.t?' '+p.t:''),
- ac_error:p=>`Gagal sync: ${p.e}. Dicoba lagi otomatis.`,ac_conflict:'Menunggu pilihan save',ac_syncnow:'Muat ulang dari server',ac_pick:'Pilih username',ac_logout:'Keluar',
+ ac_error:p=>`Gagal sync: ${p.e}. Dicoba lagi otomatis.`,ac_syncnow:'Muat ulang dari server',ac_pick:'Pilih username',ac_logout:'Keluar',
  sh_btn:'Bagikan',sh_h:'Bagikan hewan',sh_sub:'Kartu ini bisa kamu bagikan ke WhatsApp, Instagram, atau Discord. Teman yang membuka link-nya langsung masuk ke Morph Lab.',sh_making:'Membuat kartu…',sh_share:'Bagikan',sh_dl:'Unduh gambar',sh_link:'Salin link',sh_copied:'Link morphlab.my.id disalin.',sh_saved:'Gambar diunduh.',sh_fail:'Kartu tidak bisa dibuat di browser ini.',sh_breeder:'Breeder',sh_text:p=>`Hasil breeding-ku di Morph Lab 🦎 Main gratis: ${p.u}`,
  e_captcha:'Tunggu verifikasi keamanan di atas tombol selesai, lalu coba lagi.',e_captcha_load:'Verifikasi keamanan tidak bisa dimuat. Matikan pemblokir iklan untuk situs ini, lalu muat ulang halaman.',e_captcha_fail:'Verifikasi keamanan gagal atau kedaluwarsa. Coba lagi.',
  e_cred:'Email atau password salah.',e_unconf:'Email belum dikonfirmasi. Buka link di email pendaftaranmu dulu.',e_rate:'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.',
@@ -804,7 +804,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  processing:'Memproses…',
  t_login:'Berhasil masuk. Menyinkronkan save…',t_signup:'Akun dibuat! Menyinkronkan save…',
  su_confirm:p=>`Akun dibuat. Cek email <b>${p.e}</b> dan klik link konfirmasi, lalu kembali ke halaman ini untuk masuk.`,
- t_uname:p=>`Username <b>${p.u}</b> tersimpan.`,t_pw:'Password baru tersimpan.',t_cloudload:p=>`☁️ Save dari akunmu dimuat: <b>${p.d}</b>`,t_logout:'Kamu sudah keluar. Progresmu aman tersimpan di server.',
+ t_uname:p=>`Username <b>${p.u}</b> tersimpan.`,t_pw:'Password baru tersimpan.',t_logout:'Kamu sudah keluar. Progresmu aman tersimpan di server.',
  nolib_h:'Cloud save tidak tersedia',nolib_b:'Library Supabase gagal dimuat (koneksi internet atau pemblokir iklan). Game tetap jalan dan progres tersimpan di browser ini. Muat ulang halaman untuk mencoba lagi.',
  fg_need:'Isi email dulu, lalu klik "Lupa password?" lagi.',fg_sent:p=>`Link reset password dikirim ke <b>${p.e}</b>.`,
  set_about:'Tentang',pn_btn:'📜 Catatan pembaruan',pn_h:'Catatan pembaruan',pn_sub:'Perubahan game dari versi terbaru sampai rilis awal.',pn_new_h:'Yang baru di Morph Lab',pn_new_sub:'Ringkasan pembaruan sejak terakhir kamu bermain.',pn_all:'Lihat semua catatan',pn_ok:'Oke',pn_more:'+{n} versi lainnya di Catatan pembaruan.',ver_server:'Versi server game',ver_web:'Versi web',ver_ok:'Web & server sudah versi terbaru yang sama.',ver_old_web:'Halaman ini masih versi lama. Muat ulang (Ctrl+Shift+R) untuk memakai versi terbaru.',ver_old_server:'Server sedang diperbarui; versi web lebih baru dari server.',ver_reload:'Muat ulang halaman',
@@ -816,7 +816,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  st_btn:'📊 Statistik saya',st_h:'📊 Statistik saya',st_sub:'Hanya kamu yang bisa melihat halaman ini.',st_since:p=>`Grafik, penjualan per saluran, morph, pengeluaran, dan rincian breeding dihitung sejak bulan ke-${p.t} (Tahun ${p.y}).`,
  st_nw:'Kekayaan bersih',st_money:'Uang',st_coll:'Nilai koleksi',st_animals:'Hewan',st_months:'Bulan dimainkan',st_rep:'Reputasi',
  st_chart:'Uang & kekayaan bersih',st_r12:'12 bulan',st_r60:'5 tahun',st_rall:'Semua',st_nodata:'Belum cukup data. Tekan Lanjut bulan beberapa kali dulu.',
- st_month:p=>`Bulan ke-${p.t} · Tahun ${p.y}`,st_yearend:p=>`Akhir Tahun ${p.y}`,st_year:p=>`Th ${p.y}`,st_table:'Lihat sebagai tabel',st_when:'Waktu',st_n:'Hewan',st_ev:'Event',
+ st_month:p=>`Bulan ke-${p.t} · Tahun ${p.y}`,st_yearend:p=>`Akhir Tahun ${p.y}`,st_year:p=>`Th ${p.y}`,st_table:'Lihat sebagai tabel',st_when:'Waktu',st_n:'Hewan',
  stev_ev_expo:'Expo',stev_ev_flood:'Pasar kebanjiran',stev_ev_trend:'Morph lagi tren',stev_ev_food:'Harga pakan naik',
  st_breed:'🥚 Breeding',st_hatched:'Bayi menetas (total)',st_clutches:'Clutch (total)',st_eggs:'Rata-rata telur per clutch',st_slug:'Telur tidak subur',st_dead:'Gagal menetas',st_hs:'Menetas per spesies',st_dexyr:'Morph baru di Morph Dex per tahun',
  st_sales:'💰 Penjualan per saluran',st_sold_all:p=>`Total sepanjang permainan: ${p.n} hewan terjual · ${p.v}`,st_ch_v:p=>`${p.v} · ${p.n} hewan`,
@@ -855,7 +855,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  so_rm_trades:p=>p.n?`<b>${p.n} trade</b> yang sedang berlangsung dengan ${p.u} akan <b>dibatalkan</b>. Hewan dan uang di dalamnya dikembalikan ke penawarnya.`:`Tidak ada trade yang sedang berlangsung dengan ${p.u}.`,
  so_rm_final:'Tindakan ini tidak bisa dibatalkan.',
  so_remove_yes:'Ya, hapus teman & chat',so_you:'Kamu',so_loading:'Memuat…',
- tr_h:'Trading',tr_in_h:'Tawaran masuk',tr_out_h:'Tawaran kamu',tr_hist_h:'Riwayat trade',tr_none:'Belum ada tawaran.',
+ tr_in_h:'Tawaran masuk',tr_out_h:'Tawaran kamu',tr_hist_h:'Riwayat trade',tr_none:'Belum ada tawaran.',
  tr_from:p=>`Dari ${p.u}`,tr_gone:'(akun dihapus)',tr_to:p=>`Ke ${p.u}`,tr_get:'Kamu dapat',tr_give:'Kamu berikan',tr_nothing:'Tidak ada',
  tr_accept:'Terima',tr_decline:'Tolak',tr_cancel:'Batalkan tawaran',
  tr_escrow:'Barangmu dititipkan (escrow) sampai tawaran diterima, ditolak, atau dibatalkan.',
@@ -909,9 +909,9 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  e_order_gone:'Pesanan ini sudah tidak berlaku.',e_order_mismatch:'Hewan ini tidak cocok dengan pesanan.',e_bad_action:'Aksi tidak valid.',
  e_busy_retry:'Server sedang sibuk. Coba lagi.',e_rate_limited:'Terlalu banyak aksi dalam waktu singkat. Tunggu sebentar, lalu coba lagi.',e_network:'Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.',
  e_db_error:'Server gagal menyimpan. Coba lagi.',e_server_error:'Terjadi kesalahan di server. Coba lagi.',
- gate_title:'Selamat datang di Morph Lab',gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase());return `Simulasi breeding hewan eksotis (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) dengan genetika morph seperti dunia nyata, kontes mingguan, dan trading dengan pemain lain. Gratis, langsung main di browser.`},
- gate_f1:()=>`🧬 ${SPECIES_LIST.length} spesies, ${SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0)} gen asli (resesif, co-dominan, dominan, kompleks BEL) + sifat line-bred`,gate_f2:'🥚 Kawinkan kapan saja, ovulasi, inkubasi, dan het yang harus dibuktikan',
- gate_f3:'🤝 Tambah teman, chat, dan trading hewan dengan escrow',gate_f4:'🌐 Progres disimpan & dihitung di server, main dari perangkat mana pun',
+ gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase());return `Simulasi breeding hewan eksotis (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) dengan genetika morph seperti dunia nyata, kontes mingguan, dan trading dengan pemain lain. Gratis, langsung main di browser.`},
+ 
+ 
  lp_h1:'Breeding reptil & amfibi dengan genetika sungguhan',lp_note:'Gratis · main langsung di browser HP atau komputer · butuh email untuk mendaftar',
  lp_c_sp:'spesies',lp_c_gene:'gen asli',lp_c_ct:'Kontes tiap minggu',lp_c_free:'Gratis',lp_gal_h:'Hasil breeding di Morph Lab',lp_feat_h:'Kenapa seru?',
  lp_f1_h:'🧬 Genetika seperti dunia nyata',lp_f1:'Gen resesif, co-dominan, dominan, dan sifat line-bred. Hewan het tampak normal, jadi kamu harus membuktikannya lewat anaknya. Tabel peluang dan planner breeding membantu merencanakan morph incaranmu.',
@@ -922,7 +922,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  lp_s2_h:'Tetaskan & pilih',lp_s2:'Atur suhu inkubator, tetaskan telurnya, dan simpan bayi terbaik untuk generasi berikutnya.',
  lp_s3_h:'Jual & kembangkan',lp_s3:'Penuhi pesanan pembeli, jual ke pemain lain, beli spesies baru, dan lengkapi Morph Dex-mu.',
  lp_end_h:'Siap menetaskan morph pertamamu?',lp_end:'Daftar gratis dan mulai dengan pasangan ball python pertamamu.',
- gate_login:'Masuk',gate_signup:'Daftar gratis',gate_loading:'Memuat game dari server…',gate_note:'Butuh email untuk mendaftar.',
+ gate_login:'Masuk',gate_signup:'Daftar gratis',gate_loading:'Memuat game dari server…',
  gate_down_h:'Server tidak bisa dihubungi',gate_down:'Game ini butuh koneksi ke server. Periksa internet atau matikan pemblokir iklan untuk situs ini, lalu muat ulang halaman.',
  gate_err_h:'Gagal memuat game',gate_retry:'Coba lagi',gate_reload:'Muat ulang halaman',
  guide_ball:`<h3>1. Resesif: Albino, Piebald, Clown, Axanthic</h3><p>Butuh <b>dua salinan</b> gen agar terlihat (visual). Ular dengan satu salinan disebut <b>het</b>: tampak normal, tapi membawa gen tersebut.</p>
@@ -953,8 +953,8 @@ en:{
  age:p=>p.m<12?p.m+' mo':Math.floor(p.m/12)+' yr'+(p.m%12?' '+p.m%12+' mo':''),
  buyers:['Ms. Rina','Mr. Darto','Jogja Herp Community','Kevin Reptile Shop','Ms. Mei Ling','Sisik Reptile Store, Surabaya','Ms. Ayu','Serpent Expo Jakarta','Mr. Budi','Mr. Andi','Mr. Rizky','Mr. Fajar','Mr. Hendra','Mr. Yusuf','Mr. Agus','Mr. Bayu','Mr. Dimas','Mr. Eko','Mr. Gilang','Mr. Joko','Mr. Reza','Ms. Sari','Ms. Dewi','Ms. Putri','Ms. Lestari','Ms. Nadia','Ms. Fitri','Ms. Wulan','Ms. Indah','Ms. Citra','Ms. Maya','Ms. Siska','Ms. Tania','Ms. Yuni','Exotic Pets Bandung','Semarang Herper Community','Herp Corner Bali','Nusantara Pet Store','Morph House Jakarta','Malang Animal House','Wild Things Bogor','Surabaya Exotic Animal Fair','Depok Herpetology Club','Morph Gallery Yogyakarta','Exotic Hub Tangerang','Sahabat Pet Shop','Solo Mini Zoo','Ceria Pet Shop, Makassar','Bekasi Animal Gallery','Old Town Animal Market','Herp Kingdom Balikpapan','Palembang Animal Lovers Society','Morph Hunter Pontianak','Rare Collector Store','Wild Ark Manado','Pet Paradise Batam','Exotica Lombok','Padang Unique Pets','Rimba Exotic Pekanbaru','Herp & Aqua Cirebon'],
  lang_label:'Language',
- r_gravid:'Currently gravid',r_fage:'Too young (min. 24 months)',r_fweight:'Underweight (min. 1,500 g)',r_recover:'Still recovering after laying',r_listed:'Listed for sale',
- r_mage:'Too young (min. 10 months)',r_mweight:'Underweight (min. 650 g)',r_mpairs:'Already paired with 4 females this month',r_paired:'Already paired this month',
+ r_gravid:'Currently gravid',r_fage:'Too young (min. 24 months)',r_recover:'Still recovering after laying',r_listed:'Listed for sale',
+ r_mage:'Too young (min. 10 months)',r_mpairs:'Already paired with 4 females this month',r_paired:'Already paired this month',
  l_welcome:p=>`Welcome to Morph Lab! You start with a pair of ball pythons — a Normal het Albino male and an Albino female — ${p.v} and 2 racks (20 spaces). Both are old enough to pair right away: on average half of the babies will be Albino!`,
  l_hatch:p=>`🥚 Clutch ${p.dam} × ${p.sire} hatched: ${p.born} ${p.born===1?'baby':'babies'}${p.nm!=null?` (♂ ${p.nm} · ♀ ${p.nf})`:''}${p.dead?`, ${p.dead} died in the egg`:''}.`,
  l_newmorph:p=>`✨ New morph added to the Morph Dex: ${p.n}!`,
@@ -967,7 +967,7 @@ en:{
  l_orderexp:p=>`The order from ${buyerName(p)} (${p.n}) expired.`,
  l_ordernew:p=>`📬 New order from ${buyerName(p)}: ${p.sx}${p.n} — reward ${p.r}.`,
  l_event:p=>'📢 '+t(p.e,p),
- l_seasonend:'Breeding season is over. Focus on raising hatchlings and selling.',
+ 
  l_debt:'⚠️ Negative balance! Sell some animals before your debt grows.',
  l_listed:p=>`${p.c} listed for sale.`,l_unlisted:p=>`Listing for ${p.c} cancelled.`,
  l_quick:p=>`💰 ${p.c} ${p.n} quick-sold for ${p.v}.`,
@@ -975,13 +975,13 @@ en:{
  l_buy:p=>`🛒 Bought ${p.c} ${p.n}${p.h?' '+p.h:''} for ${p.v}.`,
  l_rack:p=>`Bought a new rack${p.v?' for '+p.v:''}. Capacity is now ${p.cap} spaces.`,l_rack_sell:p=>`Sold 1 rack and got ${p.v} back. Capacity is now ${p.cap} spaces.`,
  l_fulfill:p=>`📦 ${p.c} ${p.n} shipped to ${buyerName(p)}. Reward ${p.r}!${p.rp?` ⭐ +${p.rp} reputation.`:''}`,l_fulfill_big:p=>`📦📦 ${p.c} shipped to ${buyerName(p)}. Reward ${p.r}! ⭐ +${p.rp} reputation.`,l_replevel:p=>`⭐ Reputation reached level ${p.l}!`,l_replevel_big:p=>`⭐ Reputation reached level ${p.l}! Big buyers start coming: orders for 2 animals at once, paying 250% of their value.`,
- l_cloud:'☁️ Account connected. Progress on this device is now also saved to the cloud.',
+ 
  ev_expo:'Exotic animal expo this month! Listings sell twice as fast.',
  ev_flood:p=>`The market is flooded with ${p.g}; prices are down 20%.`,
  ev_trend:p=>`${p.g} is trending on the forums; prices are up 25%.`,
  ev_food:'Feeder prices are up this month (+50% feeding costs).',
  h_born:p=>`${p.n} hatched`,h_new:p=>'New morph: '+p.n,h_laid:p=>`${p.c} laid ${p.n} fertile eggs`,h_gravid:p=>`${p.c} is gravid`,h_sold:p=>`${p.c} sold for ${p.v}`,h_oldage:p=>`${p.c} died of old age`,h_quiet:' — a quiet month.',
- hdr_date:'Turns played',hdr_bal:'Balance',hdr_tubs:'Space used',hdr_season:'Season',season_on:'Breeding 🌙',season_off:'Off-season',advance:'Next month ▶',
+ hdr_date:'Turns played',hdr_bal:'Balance',hdr_tubs:'Space used',advance:'Next month ▶',
  tab_koleksi:'Collection',tab_breeding:'Breeding',tab_inkubator:'Incubator',tab_pasar:'Market',tab_pesanan:'Orders',tab_dex:'Morph Dex',tab_panduan:'Species guide',gd_h:'Species guide',gd_sub:'Pick a species to see its genetics, breeding cycle, incubation temperatures and key numbers in this game.',gd_facts:'At a glance',gd_size:'Adult weight',gd_size_v:p=>`♀ ~${p.f} · ♂ ~${p.m}`,gd_giant:p=>` (Giant ~${p.g}, Super Giant ~${p.s})`,gd_life:'Lifespan',gd_mature:'Breeding age',gd_mature_v:p=>`♂ ${p.m} · ♀ ${p.f}`,gd_ovul:'Ovulation chance',gd_lay:'Laying',gd_lay_v:p=>`${p.n} ${p.n===1?'month':'months'} after ovulation`+(p.more?', then 1 clutch every month':''),gd_eggs:'Eggs per clutch',gd_eggs_ball:'2–9, depending on the female’s weight',gd_eggs_leo:'1–2 per clutch, 4–6 clutches from one pairing',gd_recover:'Next pairing',gd_recover_v:p=>`${p.n} months after the last clutch`,gd_inc:'Incubation',gd_inc_v:p=>`~${p.n} months`,gd_temp:'Incubator temperature',gd_temp_v:p=>`${p.a}–${p.b} (50:50 at ${p.m})`,gd_food:'Feeding',gd_food_v:p=>`$${p.b} + $1 per 250 g per month`,
  og_got:'Acquired',og_origin:'Origin keeper',og_chain:'Keeper history',og_you:'you',
  og_got_market:'Bought from the market',og_got_bred:'Bred by you',og_got_trade:p=>`Traded with ${p.u}`,og_got_unknown:'Not recorded (older snake)',
@@ -1101,7 +1101,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  cq_h:p=>`Quick sell ${p.n} animal${p.n===1?'':'s'}?`,cq_sub:p=>`You get ${p.q} (60% of the ${p.v} market value).`,cq_final:'The animals are sold right away and can’t be brought back.',cq_yes:p=>`Yes, quick sell (${p.q})`,
  t_bulk_sell:'Selected animals quick-sold.',t_bulk_list:'Selected animals listed for sale.',t_bulk_unlist:'Selected listings cancelled.',
  l_bulk_sell:p=>`💰 ${p.n} animals quick-sold at once: ${p.v}.`,l_bulk_list:p=>`📣 ${p.n} animals listed at once.`,l_bulk_unlist:p=>`✖ ${p.n} listings cancelled.`,col_empty:'No animals in your collection yet.',
- br_sub:'Pick a pair, check the odds for every possible offspring, then pair them any time once both are old enough (males ≥10 months, females ≥24 months). Each month a paired female has a ~55% chance to ovulate.',
+ 
  br_need:'You need at least 1 male and 1 female.',ready_ok:'✓ Ready to breed',pair_btn:'Pair this month',
  odds_h:'Offspring odds',
  odds_sub:p=>`Estimated average value per hatchling: <b>${p.v}</b>. Normal-looking offspring for recessive genes: ${p.h||'carry no known hets'}.`,
@@ -1112,8 +1112,8 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  th_temp:'Incubation temp',inc_locked:'Locked — this temperature has set the sexes',inc_open:p=>`Can still be changed for ${p.n} more “Next month” ${p.n===1?'press':'presses'}`,inc_default:'default',t_temp:p=>`🌡️ Incubation set to ${p.t} (${p.o}).`,e_temp_locked:'The temperature is locked: past the first third of incubation.',e_bad_temp:'Invalid temperature (29–33 °C, steps of 0.5).',e_clutch_not_found:'Clutch not found.',
  inc_gravid_h:'Gravid females',inc_gravid_empty:'No gravid females yet.',inc_clutch_h:'Clutches in the incubator',
  th_dam:'Dam',th_sire:'Sire',th_fertile:'Fertile',th_slug:'Slugs',th_hatch:'Hatches in',mo:p=>`${p.n} mo`,inc_empty:'The incubator is empty.',
- mk_sub:'Sellers restock every month. Het claims from sellers are always honest, but "pos het" means it isn’t certain.',
- mk_sub2:'The market sells 3 animals per species, each with a different single gene (or Normal). Buy as many as you like: pick a sex, then buy as a baby (10× base price) or breeding-ready (20× base price).',mk_reset:p=>`Restocks in ${p.n} ${p.n===1?'turn':'turns'}`,mk_base:p=>`base price ${p.v}`,mk_kind_one:'Single gene',mk_kind_rec:'Single gene (recessive, visual)',mk_kind_normal:'No genes',mk_f:'Female',mk_m:'Male',mk_baby:'Baby',mk_baby_d:'1–3 months · 70–180 g',mk_adult:'Breeding-ready',mk_adult_f:'2 yr+ · ~1.5–1.9 kg · can be paired right away',mk_adult_m:'10 mo+ · ~550–900 g · can be paired right away',
+ 
+ mk_sub2:'The market sells 3 animals per species, each with a different single gene (or Normal). Buy as many as you like: pick a sex, then buy as a baby (10× base price) or breeding-ready (20× base price).',mk_reset:p=>`Restocks in ${p.n} ${p.n===1?'turn':'turns'}`,mk_base:p=>`base price ${p.v}`,mk_kind_one:'Single gene',mk_kind_rec:'Single gene (recessive, visual)',mk_kind_normal:'No genes',mk_f:'Female',mk_m:'Male',mk_baby:'Baby',mk_adult:'Breeding-ready',
  rack_btn:p=>`Buy a new rack (+10 spaces) · ${p.v}`,rack_h:'Buy a new rack?',rack_q:p=>`You’re about to buy 1 rack for <b>${p.v}</b>. Capacity goes from ${p.c} to ${p.n} spaces.`,rack_price:'Rack price',rack_after:'Balance after buying',rack_n_next:p=>`Rack prices go up by $5,000 with every purchase: the next one costs ${p.v}.`,rack_n_util:'Each rack adds $8/month in power costs.',rack_yes:p=>`Yes, buy · ${p.v}`,racks_btn:p=>`Sell 1 rack · +${p.v}`,racks_h:'Sell 1 rack?',racks_q:p=>`You get back <b>${p.v}</b> (50% of the last rack’s price). Capacity goes down from ${p.c} to ${p.n} spaces.`,racks_back:'Money back',racks_after:'Balance after selling',racks_over:p=>`You have ${p.n} animals, ${p.x} more than the new capacity (${p.c} spaces). The extra ones cost $15 each per month for emergency space (${p.v}/month right now) until you sell animals or buy another rack.`,racks_n_next:p=>`The next rack will cost ${p.v} to buy.`,racks_n_util:'Power costs go down by $8/month.',racks_n_min:p=>`The ${p.n} starting racks can’t be sold.`,racks_yes:p=>`Yes, sell · +${p.v}`,rack_note:p=>`Current capacity: ${p.n} spaces. Going over capacity costs $15 per animal per month for emergency space.`,buy:'Buy',
  ord_h:'Buyer orders',ord_sub:'Buyers pay the order reward, or 200% of the value of the animal you ship if that’s higher, right when you ship. So shipping to a buyer always beats listing or quick selling. The animal you ship must show every requested visual gene; extra genes are fine, and a super form also covers its base gene (e.g. Super Cinnamon for Cinnamon).',pl_h:'Breeding planner',pl_sub:'Tick the genes you want. The planner finds animals that carry each gene and the best pairs in your collection for 1 generation.',pl_open:'Open planner',pl_close:'Close',pl_genes:'Target genes',pl_clear:'Clear',
  pl_none_sel:'Pick at least one target gene.',pl_target:'Target',pl_map_h:'Animals carrying each gene',pl_th_gene:'Gene',pl_het:'het',pl_pos:p=>`${p.p}% pos het`,pl_more:p=>`+${p.n} more`,
@@ -1200,16 +1200,16 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  btn_cancel:'Cancel',
  acct_nolib:'⚠️ Cloud unavailable',acct_nolib_t:'The Supabase library failed to load',acct_login:'☁️ Log in / Sign up',acct_default:'Account',
  st_sync:'Saving…',st_saved:'Saved',st_error:'Sync failed',st_conflict:'Needs your choice',
- cf_h:'Choose which save to keep',cf_login:'Your account already has a cloud save, and this device has different progress.',cf_device:'Your account save was just changed from another device or tab.',
- cf_over:'The save you don’t pick will be overwritten.',cf_acc:'☁️ Account save',cf_useacc:'Use account save',cf_dev:'💻 This device',cf_usedev:'Use this save',
- au_login:'Log in',au_signup_h:'Create an account',au_signup:'Sign up',au_sub:'Progress is calculated and saved on the server, works on any device, and lets you trade with friends.',
- au_note:' Your username is your public name (also used for trading later) and can’t be changed.',
+ 
+ 
+ au_login:'Log in',au_signup:'Sign up',
+ 
  au_uname_ph:'3–20 characters: letters, numbers, _',au_email_ph:'name@email.com',au_pw_ph:'at least 6 characters',au_create:'Create account',au_forgot:'Forgot password?',
  un_h:'Choose a username',un_sub:'Your username is your public name in Morph Lab and will be used for trading later. It can’t be changed once set.',un_save:'Save username',
  un_taken_meta:p=>`The username <b>${p.u}</b> is already taken. Please choose another.`,
  pw_h:'Set a new password',pw_new:'New password',pw_save:'Save password',pw_show:'Show password',pw_hide:'Hide password',
  ac_h:'Account',ac_status:'Cloud status',ac_notset:'<i>not set</i>',ac_syncing:'Saving…',ac_saved:p=>'Saved'+(p.t?' at '+p.t:''),
- ac_error:p=>`Sync failed: ${p.e}. Retrying automatically.`,ac_conflict:'Waiting for you to pick a save',ac_syncnow:'Reload from server',ac_pick:'Choose username',ac_logout:'Log out',
+ ac_error:p=>`Sync failed: ${p.e}. Retrying automatically.`,ac_syncnow:'Reload from server',ac_pick:'Choose username',ac_logout:'Log out',
  sh_btn:'Share',sh_h:'Share animal',sh_sub:'Share this card on WhatsApp, Instagram, or Discord. Friends who open the link go straight to Morph Lab.',sh_making:'Making the card…',sh_share:'Share',sh_dl:'Download image',sh_link:'Copy link',sh_copied:'morphlab.my.id link copied.',sh_saved:'Image downloaded.',sh_fail:'The card can’t be made in this browser.',sh_breeder:'Breeder',sh_text:p=>`Bred in Morph Lab 🦎 Play free: ${p.u}`,
  e_captcha:'Wait for the security check above the button to finish, then try again.',e_captcha_load:'The security check couldn’t load. Turn off your ad blocker for this site, then reload the page.',e_captcha_fail:'The security check failed or expired. Try again.',
  e_cred:'Wrong email or password.',e_unconf:'Your email isn’t confirmed yet. Open the link in your sign-up email first.',e_rate:'Too many attempts. Wait a moment and try again.',
@@ -1218,7 +1218,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  processing:'Working…',
  t_login:'Logged in. Syncing your save…',t_signup:'Account created! Syncing your save…',
  su_confirm:p=>`Account created. Check <b>${p.e}</b> for a confirmation link, then come back to this page to log in.`,
- t_uname:p=>`Username <b>${p.u}</b> saved.`,t_pw:'New password saved.',t_cloudload:p=>`☁️ Loaded the save from your account: <b>${p.d}</b>`,t_logout:'You’re logged out. Your progress is safe on the server.',
+ t_uname:p=>`Username <b>${p.u}</b> saved.`,t_pw:'New password saved.',t_logout:'You’re logged out. Your progress is safe on the server.',
  nolib_h:'Cloud save unavailable',nolib_b:'The Supabase library failed to load (internet connection or an ad blocker). The game still works and progress is saved in this browser. Reload the page to try again.',
  fg_need:'Enter your email first, then click "Forgot password?" again.',fg_sent:p=>`A password reset link was sent to <b>${p.e}</b>.`,
  set_about:'About',pn_btn:'📜 Patch notes',pn_h:'Patch notes',pn_sub:'Game changes, from the latest version back to the first release.',pn_new_h:'What’s new in Morph Lab',pn_new_sub:'A summary of updates since you last played.',pn_all:'See all notes',pn_ok:'OK',pn_more:'+{n} more versions in Patch notes.',ver_server:'Game server version',ver_web:'Web version',ver_ok:'Web & server are on the same latest version.',ver_old_web:'This page is an older version. Reload (Ctrl+Shift+R) to get the latest.',ver_old_server:'The server is being updated; the web version is newer than the server.',ver_reload:'Reload page',
@@ -1230,7 +1230,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  st_btn:'📊 My statistics',st_h:'📊 My statistics',st_sub:'Only you can see this page.',st_since:p=>`Charts, sales per channel, morphs, expenses and breeding details are counted from month ${p.t} (Year ${p.y}).`,
  st_nw:'Net worth',st_money:'Money',st_coll:'Collection value',st_animals:'Animals',st_months:'Months played',st_rep:'Reputation',
  st_chart:'Money & net worth',st_r12:'12 months',st_r60:'5 years',st_rall:'All',st_nodata:'Not enough data yet. Press Next month a few times first.',
- st_month:p=>`Month ${p.t} · Year ${p.y}`,st_yearend:p=>`End of Year ${p.y}`,st_year:p=>`Yr ${p.y}`,st_table:'Show as a table',st_when:'When',st_n:'Animals',st_ev:'Event',
+ st_month:p=>`Month ${p.t} · Year ${p.y}`,st_yearend:p=>`End of Year ${p.y}`,st_year:p=>`Yr ${p.y}`,st_table:'Show as a table',st_when:'When',st_n:'Animals',
  stev_ev_expo:'Expo',stev_ev_flood:'Market flooded',stev_ev_trend:'Morph trending',stev_ev_food:'Feed prices up',
  st_breed:'🥚 Breeding',st_hatched:'Babies hatched (total)',st_clutches:'Clutches (total)',st_eggs:'Average eggs per clutch',st_slug:'Infertile eggs',st_dead:'Failed to hatch',st_hs:'Hatched per species',st_dexyr:'New Morph Dex entries per year',
  st_sales:'💰 Sales per channel',st_sold_all:p=>`All-time total: ${p.n} animals sold · ${p.v}`,st_ch_v:p=>`${p.v} · ${p.n} animals`,
@@ -1269,7 +1269,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  so_rm_trades:p=>p.n?`<b>${p.n} ${p.n===1?'trade':'trades'}</b> in progress with ${p.u} will be <b>cancelled</b>. The animals and money in them go back to whoever offered them.`:`There are no trades in progress with ${p.u}.`,
  so_rm_final:'This can’t be undone.',
  so_remove_yes:'Yes, remove friend & chat',so_you:'You',so_loading:'Loading…',
- tr_h:'Trading',tr_in_h:'Incoming offers',tr_out_h:'Your offers',tr_hist_h:'Trade history',tr_none:'No offers.',
+ tr_in_h:'Incoming offers',tr_out_h:'Your offers',tr_hist_h:'Trade history',tr_none:'No offers.',
  tr_from:p=>`From ${p.u}`,tr_gone:'(deleted account)',tr_to:p=>`To ${p.u}`,tr_get:'You get',tr_give:'You give',tr_nothing:'Nothing',
  tr_accept:'Accept',tr_decline:'Decline',tr_cancel:'Cancel offer',
  tr_escrow:'Your items are held in escrow until the offer is accepted, declined or cancelled.',
@@ -1323,9 +1323,9 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  e_order_gone:'This order is no longer available.',e_order_mismatch:'This animal doesn’t match the order.',e_bad_action:'Invalid action.',
  e_busy_retry:'The server is busy. Try again.',e_rate_limited:'Too many actions in a short time. Wait a moment, then try again.',e_network:'Can’t reach the server. Check your internet and try again.',
  e_db_error:'The server couldn’t save. Try again.',e_server_error:'Something went wrong on the server. Try again.',
- gate_title:'Welcome to Morph Lab',gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase()+'s');return `An exotic animal breeding sim (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) with real-world morph genetics, weekly contests and trading with other players. Free to play in your browser.`},
- gate_f1:()=>`🧬 ${SPECIES_LIST.length} species, ${SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0)} real genes (recessive, co-dominant, dominant, BEL complex) + line-bred traits`,gate_f2:'🥚 Breed any time, ovulation, incubation, and hets you have to prove',
- gate_f3:'🤝 Add friends, chat, and trade animals with escrow',gate_f4:'🌐 Progress is saved & calculated on the server, play from any device',
+ gate_sub:()=>{const n=SPECIES_LIST.map(k=>t('sp_'+k).toLowerCase()+'s');return `An exotic animal breeding sim (${n.slice(0,-1).join(', ')} &amp; ${n[n.length-1]}) with real-world morph genetics, weekly contests and trading with other players. Free to play in your browser.`},
+ 
+ 
  lp_h1:'Breed reptiles & amphibians with real genetics',lp_note:'Free · play right in your phone or computer browser · an email is required to sign up',
  lp_c_sp:'species',lp_c_gene:'real genes',lp_c_ct:'Weekly contests',lp_c_free:'Free',lp_gal_h:'Bred in Morph Lab',lp_feat_h:'Why it’s fun',
  lp_f1_h:'🧬 Real-world genetics',lp_f1:'Recessive, co-dominant, and dominant genes plus line-bred traits. Hets look normal, so you have to prove them through their babies. Odds tables and a breeding planner help you plan the morphs you want.',
@@ -1336,7 +1336,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  lp_s2_h:'Hatch & pick',lp_s2:'Set the incubator temperature, hatch the eggs, and keep the best babies for the next generation.',
  lp_s3_h:'Sell & grow',lp_s3:'Fill buyer orders, sell to other players, buy new species, and complete your Morph Dex.',
  lp_end_h:'Ready to hatch your first morph?',lp_end:'Sign up free and start with your first pair of ball pythons.',
- gate_login:'Log in',gate_signup:'Sign up free',gate_loading:'Loading your game from the server…',gate_note:'An email address is required to sign up.',
+ gate_login:'Log in',gate_signup:'Sign up free',gate_loading:'Loading your game from the server…',
  gate_down_h:'Can’t reach the server',gate_down:'This game needs a connection to the server. Check your internet or turn off ad blockers for this site, then reload the page.',
  gate_err_h:'Couldn’t load the game',gate_retry:'Try again',gate_reload:'Reload page',
  guide_ball:`<h3>1. Recessive: Albino, Piebald, Clown, Axanthic</h3><p>A snake needs <b>two copies</b> of the gene to show it (visual). A snake with one copy is <b>het</b>: it looks normal but carries the gene.</p>
@@ -1548,26 +1548,8 @@ function appearance(tr,lb){
  if(L.has('Dark Line')){g=lerp(g,[58,34,18],.72);p=lerp(p,[8,6,4],.6)}
  if(L.has('Fader'))st.fade=1;
  return{g,p,eye,belly,st}}
-// v69 (web): pose dari seed (tetap sama untuk hewan yang sama). 0 = bentuk lama; nomor lain = pose baru. Morph Dex, halaman depan & login selalu pose 0 (p0).
-// v69 (web): atas keputusan pemilik game hanya pose bawaan (0) yang dipakai di semua spesies; pose lain (lengkung, melingkar, dll.) tidak tampil lagi.
-// Kodenya dibiarkan supaya bisa diaktifkan lagi dengan mengembalikan rumus lama: Math.floor(rngSeed(seed+77)()*n). Arah hadap (poseSide) tetap bervariasi.
-const poseOf=(seed,n)=>0,poseSide=seed=>rngSeed(seed+78)()<.5?-1:1;
-// ular: 0 gelombang S · 1 lengkung C · 2 melingkar (kepala di luar, ekor di tengah)
-function snakePath(seed,W,H,mx,amp,base,p0,R0){const P=p0?0:poseOf(seed,3),sd=poseSide(seed);R0=R0||H*.1;
- if(P===1){/* v69 (web): lengkung C = busur lingkaran sungguhan (sebelumnya hampir lurus) */const L=W-2*mx,TH=2.3,R=L/TH,cy=H*.5-sd*R*(1+Math.cos(TH/2))/2;return t=>{const a=-TH/2+t*TH;return[W*.5+R*Math.sin(a),cy+sd*R*Math.cos(a)]}}
- if(P===2){/* v69 (web): gulungan bulat & rapat (spiral Archimedes, jarak lilitan = tebal badan; panjang sama dengan pose S),
-    ekor di tengah, leher menyeberang di atas gulungan sehingga kepala bersandar di atasnya */
-  let L=0;{let q=base(0);for(let i=1;i<=400;i++){const p=base(i/400);L+=Math.hypot(p[0]-q[0],p[1]-q[1]);q=p}}
-  const qn=.16,spc=R0*1.8,XS=1.22,k=spc/6.2832,rI=R0*.35,Lc=L*(1-qn)*.98,TH=(-rI+Math.sqrt(rI*rI+2*k*Lc))/k,ph0=seed%7*.9,cx=W*.5,cy=H*.5;
-  const sp=th=>{const r=rI+k*th,a=ph0+sd*th;return[cx+r*XS*Math.cos(a),cy+r*Math.sin(a)]};   /* sedikit melebar (XS) supaya mengisi gambar yang lebar */
-  const thOf=u=>{const l=u*Lc;return(-rI+Math.sqrt(rI*rI+2*k*l))/k};   /* panjang busur → sudut, supaya pola badan tidak meregang */
-  const Q0=sp(TH),Q1=sp(TH-.01),T0=[(Q0[0]-Q1[0])/Math.hypot(Q0[0]-Q1[0],Q0[1]-Q1[1]),(Q0[1]-Q1[1])/Math.hypot(Q0[0]-Q1[0],Q0[1]-Q1[1])],rO=rI+k*TH;
-  const N0=[cx-Q0[0],cy-Q0[1]],nl=Math.hypot(N0[0],N0[1])||1,C1=[Q0[0]+T0[0]*rO*.55,Q0[1]+T0[1]*rO*.55],E=[Q0[0]+T0[0]*rO*.85+N0[0]/nl*rO*.55,Q0[1]+T0[1]*rO*.85+N0[1]/nl*rO*.55];   /* kepala bersandar di atas gulungan, menghadap ke samping */
-  return t=>{if(t<qn){const v=1-t/qn,a=(1-v)*(1-v),b=2*v*(1-v),c=v*v;return[Q0[0]*a+C1[0]*b+E[0]*c,Q0[1]*a+C1[1]*b+E[1]*c]}return sp(thOf(1-(t-qn)/(1-qn)))}}
- return base}
 // ===== Ball python (v69 web, gambar v2): pola "alien head", tepi pola halus, badan bulat (bayangan + kilau), sisik, kepala lebih detail =====
-// flat = warna polos tanpa bayangan/kilau (dulu untuk tekstur 3D, yang dihapus di v70 web)
-function colorAt(t,u,A,st,n1,n2,n3,bands,seed,flat){
+function colorAt(t,u,A,st,n1,n2,n3,bands,seed){
  const au=Math.abs(u),g=A.g,p=A.p;
  const v=Math.sin((t*bands+.45*n1(t*7)+.55*au*au+(u<0?.08:0))*6.2832);
  const T=-.05-st.reduce*1.6;let pat=false,faint=0,eyeDot=false,rim=null,edgeD=0,c0=null;
@@ -1600,17 +1582,17 @@ function colorAt(t,u,A,st,n1,n2,n3,bands,seed,flat){
  if(st.dorsal&&au<.14)c=lerp(c,st.dorsal,.75*(1-au/.14));
  if(st.pied){const wm=n2(t*3.1+20)+.3*au-(t<.13?1:0)-(t>.9?.15:0);if(wm>.52)c=[250,249,245]}
  // sisik: baris berselang-seling, celah tipis lebih gelap, sedikit beda terang tiap sisik
- const sr=t*118,row=Math.floor(sr),fr=sr-row,su=(u+1)*(flat?11:7)+(row&1)*.5,col=Math.floor(su),fc=su-col;
- const lum=(c[0]+c[1]+c[2])/765,sk=1-.5*Math.max(0,lum-.6)/.4;let f=flat?1:(fr<.14||fc<.1?1-.06*sk:1)*(1+(hash3(row,col,seed)-.5)*.045*sk);
+ const sr=t*118,row=Math.floor(sr),fr=sr-row,su=(u+1)*7+(row&1)*.5,col=Math.floor(su),fc=su-col;
+ const lum=(c[0]+c[1]+c[2])/765,sk=1-.5*Math.max(0,lum-.6)/.4;let f=(fr<.14||fc<.1?1-.06*sk:1)*(1+(hash3(row,col,seed)-.5)*.045*sk);
  // badan bulat: sisi lebih gelap, garis kilau di punggung, tepi gelap (memisahkan badan yang bertumpuk)
- if(!flat){f*=1.12-.5*au*au;if(au>.92)f*=.72}
- c=[c[0]*f,c[1]*f,c[2]*f];if(!flat){const hq=(u+.36)/.13,hl=Math.exp(-hq*hq)*.2;if(hl>.01)c=lerp(c,[255,250,236],hl)}
+ f*=1.12-.5*au*au;if(au>.92)f*=.72;
+ c=[c[0]*f,c[1]*f,c[2]*f];{const hq=(u+.36)/.13,hl=Math.exp(-hq*hq)*.2;if(hl>.01)c=lerp(c,[255,250,236],hl)}
  return[clamp(c[0],0,255),clamp(c[1],0,255),clamp(c[2],0,255)]}
 function drawSnake(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=appearance(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),rr=rngSeed(seed+9);
  const R0=H*.12,amp=H*.22,mx=W*.12,ph=rr()*6.283,fq=1.2+rr()*.35,bands=8.5+rr()*2;
- const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.5+.5*t)],o.p0,R0);
+ const pos=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.5+.5*t)];
  const rad=t=>t<.22?R0*(.6+.4*t/.22):t<.66?R0:R0*Math.max(.1,1-(t-.66)/.34*.92);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.035,rad(t)*1.05,0,6.283);x.fill()}
@@ -1699,7 +1681,7 @@ function leoLook(tr,lb){const s=new Set(tr);
  return{g,p,eye,belly,tail,st}}
 const LEO_W=[[0,.34],[.05,.68],[.11,.84],[.17,.58],[.24,.9],[.4,1],[.52,.95],[.6,.6],[.7,.74],[.82,.5],[.99,.05]];
 function leoRad(t){for(let i=1;i<LEO_W.length;i++){const[a,ra]=LEO_W[i-1],[b,rb]=LEO_W[i];if(t<=b){const f=(t-a)/(b-a),e=f*f*(3-2*f);return ra+(rb-ra)*e}}return .05}
-function leoColor(t,u,A,n1,n2,seed,flat){const st=A.st,au=Math.abs(u);
+function leoColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);
  const tb=clamp((t-.55)/.12,0,1);let c=lerp(A.g,A.tail,tb*tb*(3-2*tb));
  if(!st.pl){
   const dens=t<.17?1.6:1;let spot=false;
@@ -1729,17 +1711,12 @@ function leoColor(t,u,A,n1,n2,seed,flat){const st=A.st,au=Math.abs(u);
  if(st.wy&&au>.5)c=lerp(c,[252,250,246],.55*(au-.5)/.5+.2);
  if(st.frost&&hash3(Math.floor(t*190),Math.floor((u+1)*14),seed+4)<.07*st.frost)c=lerp(c,[255,255,255],.85);
  if(au>.84)c=lerp(c,A.belly,(au-.84)/.16*.5);
- const f=flat?1:1.08-.3*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}   // flat = tanpa bayangan
+ const f=1.08-.3*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
 function drawGecko(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=leoLook(tr,lb),st=A.st,n1=noise(seed+1),n2=noise(seed+2),rr=rngSeed(seed+9);
  const R0=H*.17*st.size,mx=W*.08,ph=rr()*6.283,amp=H*.07;
- const P=o.p0?0:poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*5.2+ph)*(.3+.9*Math.max(0,t-.55))];
- const pos=P===1?t=>[mx+t*(W-2*mx),H*.5+sd0*amp*2.4*(Math.sin(t*Math.PI*1.1)-.45)]
-  :P===2?(()=>{/* v69 (web): ekor melingkar dengan belokan yang makin lama makin kuat (sebelumnya langsung berbelok tajam) */
-   const p0=base(.6),p1=base(.602),th0=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]),n=100,seg=(W-2*mx)*.4/n,TP=[p0];let a=p0[0],b=p0[1];
-   for(let i=1;i<=n;i++){const q=(i-.5)/n,an=th0+sd0*2.7*Math.pow(q,1.7);a+=Math.cos(an)*seg;b+=Math.sin(an)*seg;TP.push([a,b])}
-   return t=>{if(t<=.6)return base(t);const f=(t-.6)/.4*n,i=Math.min(n-1,Math.floor(f)),u=f-i;return[TP[i][0]+(TP[i+1][0]-TP[i][0])*u,TP[i][1]+(TP[i+1][1]-TP[i][1])*u]}})():base;
+ const pos=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*5.2+ph)*(.3+.9*Math.max(0,t-.55))];
  const sh=(c,f)=>`rgb(${c.map(v=>clamp(v*f,0,255)|0).join(',')})`;
  // bayangan
  x.fillStyle='rgba(0,0,0,.2)';for(let i=0;i<=160;i++){const t=i/160,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.035,leoRad(t)*R0,0,6.283);x.fill()}
@@ -1803,9 +1780,7 @@ function axoRad(t){for(let i=1;i<AXO_W.length;i++){const[a,ra]=AXO_W[i-1],[b,rb]
 function drawAxo(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=axoLook(tr,lb),st=A.st,nz=noise(seed+5),nz2=noise(seed+6),rr=rngSeed(seed+9),R0=H*.15,mx=W*.08,ph=rr()*6.283,amp=H*.09;
- const P=o.p0?0:poseOf(seed,3),sd0=poseSide(seed),base=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*4.6+ph)*(.15+1.1*Math.max(0,t-.45))];
- const rot=(f,an)=>t=>{const[px,py]=f(t),cx=W*.5,cy=H*.5,c=Math.cos(an),s=Math.sin(an);return[cx+(px-cx)*c-(py-cy)*s,cy+(px-cx)*s+(py-cy)*c]};
- const pos=P===1?t=>[mx+t*(W-2*mx),H*.5+sd0*amp*1.7*(Math.sin(t*Math.PI)-.5)]:P===2?rot(base,sd0*.16):base;
+ const pos=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*4.6+ph)*(.15+1.1*Math.max(0,t-.45))];
  const sh=(c,f,a)=>`rgba(${c.map(v=>clamp(v*f,0,255)|0).join(',')},${a==null?1:a})`;
  // pendar GFP/RFP: halo lembut di sekeliling tubuh
  if(st.glow){x.save();x.filter=`blur(${Math.round(H*.05)}px)`;x.fillStyle=sh(st.glow,1,.5);
@@ -1946,7 +1921,7 @@ const TH=new Map();
 // v69 (web): umur → tahap gambar (bayi < 30% umur dewasa, remaja < 70%)
 const juvOf=s=>{const P=SPECIES[spOfG(s.g)];if(!P||typeof s.age!=='number')return 0;const m=(P.fAge+P.mAge)/2;return s.age<m*.3?1:s.age<m*.7?.5:0};
 const sThumb=(s,big,anim)=>thumb(traitsOf(s.g),s.seed,!!big,spOfG(s.g),Core.lbVisibleLabels(s),juvOf(s),anim);   // gambar hewan milik siapa pun
-const sThumbP=s=>thumb(traitsOf(s.g),s.seed,false,spOfG(s.g),Core.lbVisibleLabels(s),juvOf(s),false,true);   // v69 (web): pose bawaan, untuk Pasar & Kontes
+const sThumbP=s=>thumb(traitsOf(s.g),s.seed,false,spOfG(s.g),Core.lbVisibleLabels(s),juvOf(s),false);   // v69 (web): pose bawaan, untuk Pasar & Kontes
 // v65: gambar corn snake. Tampak atas, kepala di kiri.
 // Gambar berlapis: warna (gen pigmen merah: Anery/Charcoal/Caramel/Lavender) → melanin (Amel/Hypo/Lava/Ultra/Ultramel)
 // → pola (normal sadel / Motley / Stripe / Tessera / Diffused) → line-bred (Okeetee, Reverse Okeetee, Sunglow, Miami, Candy Cane).
@@ -1982,7 +1957,7 @@ function cornLook(tr,lb){const s=new Set(tr),L=new Set(lb||[]);
  if(L.has('Candy Cane'))g=lerp(g,[252,250,246],.75);
  return{g,sd,bd,kk,eye,st,belly:lerp([250,246,238],g,.15)}}
 
-function cornColor(t,u,A,n1,n2,seed,flat){const st=A.st,au=Math.abs(u);let c=A.g.slice();
+function cornColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);let c=A.g.slice();
  const bands=13+(seed%3);
  const ph=t*bands+.18*n1(t*9);
  const fx=ph-Math.floor(ph),dx=Math.abs(fx-.5)*2;   // 0 di tengah sadel, 1 di antara sadel
@@ -2010,13 +1985,13 @@ function cornColor(t,u,A,n1,n2,seed,flat){const st=A.st,au=Math.abs(u);let c=A.g
  if(au>.86){const clear=st.dif||st.pat==='motley'||st.pat==='stripe';const k=!clear&&Math.floor(t*60)%2===0&&(Math.floor((au-.86)*40)%2===0);
   c=k?lerp(A.kk,c,.3):lerp(c,A.belly,.55)}
  if(st.flat)c=lerp(c,[150,150,156],.15);
- const f=flat?1:1.1-.32*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}   // flat = tanpa bayangan
+ const f=1.1-.32*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
 
 function drawCorn(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
  const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const A=cornLook(tr,lb),n1=noise(seed+1),n2=noise(seed+2),rr=rngSeed(seed+9);
  const R0=H*.085,amp=H*.24,mx=W*.1,ph=rr()*6.283,fq=1.35+rr()*.3;
- const pos=snakePath(seed,W,H,mx,amp,t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)],o.p0,R0);
+ const pos=t=>[mx+t*(W-2*mx),H*.5+amp*Math.sin(t*6.283*fq+ph)*(.55+.45*t)];
  const rad=t=>t<.18?R0*(.62+.38*t/.18):t<.7?R0:R0*Math.max(.08,1-(t-.7)/.3*.94);
  x.fillStyle='rgba(0,0,0,.22)';
  for(let i=0;i<=220;i++){const t=.02+i/220*.98,[px,py]=pos(t);x.beginPath();x.arc(px+H*.02,py+H*.032,rad(t)*1.05,0,6.283);x.fill()}
@@ -2159,10 +2134,10 @@ const GFT={st:'wait',n:0,by:new Map(),keys:[],
  init(){if(typeof gfLoad!=='function'){this.st='kode';return}const w=setTimeout(()=>this.swap('kode'),5000);
   gfLoad(GF_SRC,GF_META).then(()=>{clearTimeout(w);this.swap('foto')},()=>{clearTimeout(w);this.swap('kode')})},
  draw(cv,...a){if(this.st==='foto')try{return drawGeckoFoto(cv,...a)}catch(e){console.warn('gecko foto',e)}drawGecko(cv,...a)}};
-function thumb(tr,seed,big,sp,lb,juv,anim,p0){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'')+(p0?'P0':'');if(TH.has(k))return TH.get(k);
- const gw=sp==='leo'&&GFT.st!=='foto'&&[tr,seed,big,sp,lb,juv,anim,p0];if(gw&&GFT.st==='wait'){const u=GFT.hold(gw,'',k);TH.set(k,u);return u}
+function thumb(tr,seed,big,sp,lb,juv,anim){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'');if(TH.has(k))return TH.get(k);
+ const gw=sp==='leo'&&GFT.st!=='foto'&&[tr,seed,big,sp,lb,juv,anim];if(gw&&GFT.st==='wait'){const u=GFT.hold(gw,'',k);TH.set(k,u);return u}
  const q=big?TH_Q.b:TH_Q.s,c=document.createElement('canvas');c.width=Math.round((big?640:320)*q);c.height=Math.round((big?296:148)*q);const W=c.width,H=c.height,d=juv?document.createElement('canvas'):c;if(juv){d.width=W;d.height=H}
- (sp==='leo'?GFT.draw.bind(GFT):sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:sp==='bd'?drawBeardie:drawSnake)(d,tr,seed,lb,{juv,anim,p0});
+ (sp==='leo'?GFT.draw.bind(GFT):sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:sp==='bd'?drawBeardie:drawSnake)(d,tr,seed,lb,{juv,anim});
  const sc=1-.3*juv,ox=(W-W*sc)/2,oy=(H-H*sc)/2+H*.04*juv;
  if(juv){const x=c.getContext('2d');x.drawImage(d,ox,oy,W*sc,H*sc);const im=x.getImageData(0,0,W,H),p=im.data,bs=1+.07*juv,sat=1+.16*juv;
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const m=(p[i]+p[i+1]+p[i+2])/3;for(let q=0;q<3;q++)p[i+q]=clamp((m+(p[i+q]-m)*sat)*bs,0,255)}x.putImageData(im,0,0)}
@@ -2362,7 +2337,7 @@ const LP_GAL=[['ball',{pastel:[1,0],banana:[1,0],clown:[1,1]},11],['leo',{trempe
 function vLanding(){
  const cta=`<div class="actions"><button class="pri" data-act="signup">${t('gate_signup')}</button><button data-act="login">${t('gate_login')}</button></div>`;
  const gal=LP_GAL.map(([sp,set,seed])=>{const g=emptyGeno(sp);Object.assign(g,set);const s={sp,g,sex:'F',age:30,seed};if(sp==='ball')delete s.sp;const n=dispName(s);
-  return `<figure><img src="${thumb(traitsOf(g),seed,false,sp,null,0,false,true)}" width="320" height="148" alt="${esc(n)}" loading="lazy"><figcaption>${esc(n)}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('');
+  return `<figure><img src="${thumb(traitsOf(g),seed,false,sp,null,0,false)}" width="320" height="148" alt="${esc(n)}" loading="lazy"><figcaption>${esc(n)}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('');
  const nGene=SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0);
  return `<div class="lp">
  <section class="panel lp-hero"><img class="gate-logo" src="${logoSrc(true)}" width="968" height="704" alt="Morph Lab — Exotic Breeder Sim"><h1>${t('lp_h1')}</h1><p class="sub">${t('gate_sub')}</p>${cta}<p class="kbd" style="margin:10px 0 0">${t('lp_note')}</p>
@@ -2643,7 +2618,7 @@ function vPasarNpc(sub){
  if(!marketOk())return h+`</div>${SKEL()}`;
  h+='</div>'+SPECIES_LIST.map(sp=>`<h3>${SP_ICON[sp]} ${t('sp_'+sp)}</h3><div class="grid">`+S.market.filter(L=>spOf(L)===sp).map(L=>{const tr=listingTraits(L),sx=MKSEX[L.lid]||'F',base=marketBase(L),pb=marketPrice(L,'baby'),pa=marketPrice(L,'adult');
   const rec=tr.length&&isRec(tr[0]);
-  return `<div class="card mk"><img class="snk" src="${thumb(tr,L.lid,false,spOf(L),null,0,false,true)}"><div class="nm">${esc(nameOf(tr,null,spOf(L)))}</div>
+  return `<div class="card mk"><img class="snk" src="${thumb(tr,L.lid,false,spOf(L),null,0,false)}"><div class="nm">${esc(nameOf(tr,null,spOf(L)))}</div>
   <div class="meta">${t(tr.length?(rec?'mk_kind_rec':'mk_kind_one'):'mk_kind_normal')} · ${t('mk_base',{v:money(base)})}</div>
   <div class="sexsw" role="group">${['F','M'].map(x=>`<button class="${sx===x?'on':''}" data-act="mk_sex" data-id="${L.lid}" data-v="${x}" aria-pressed="${sx===x}">${x==='F'?'♀ '+t('mk_f'):'♂ '+t('mk_m')}</button>`).join('')}</div>
   <div class="buyopt"><div><b>🐣 ${t('mk_baby')}</b><span class="kbd">${mkRange(spOf(L),'baby')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="baby" ${S.money<pb?'disabled':''}>${money(pb)}</button></div>
@@ -2771,7 +2746,7 @@ function studAsk(id,fid){const L=STD.find(id);if(!L||!L.snake)return;const m=L.s
  const head=`<h2>🧬 ${t('stud_book_h')}</h2><p class="sub">${t('stud_book_of',{n:esc(dispName(m)),c:esc(L.code),u:esc(L.owner_name),l:L.max_uses-L.uses,m:L.max_uses})}</p>${miniList([m])}`;
  if(!F.length){modal(head+`<div class="warn">${t('stud_nof',{sp:t('sp_'+sp)})}</div><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return}
  const f=F.find(x=>x.id===fid)||F[0],od=odds(m,f),rel=relation(m,f);
- const rows=od.slice(0,6).map(o=>{const n=nameOf(o.tr,null,sp);return `<tr><td style="width:90px"><img class="mini" src="${thumb(o.tr,strHash(n),false,sp,null,0,false,true)}"></td><td>${esc(n)}${S.dex[dexKey(o.tr,sp)]?'':` <span class="tag a">${t('tag_new')}</span>`}</td><td class="num">${(o.p*100).toFixed(o.p<.01?2:1)}%</td><td class="num">${money(Math.round(baseValue(o.tr,sp)/5)*5)}</td></tr>`}).join('');
+ const rows=od.slice(0,6).map(o=>{const n=nameOf(o.tr,null,sp);return `<tr><td style="width:90px"><img class="mini" src="${thumb(o.tr,strHash(n),false,sp,null,0,false)}"></td><td>${esc(n)}${S.dex[dexKey(o.tr,sp)]?'':` <span class="tag a">${t('tag_new')}</span>`}</td><td class="num">${(o.p*100).toFixed(o.p<.01?2:1)}%</td><td class="num">${money(Math.round(baseValue(o.tr,sp)/5)*5)}</td></tr>`}).join('');
  modal(head+`<label style="display:flex;flex-direction:column;gap:4px;margin-top:8px">${t('stud_pickf')}<select id="studf" data-lid="${id}">${F.map(x=>`<option value="${x.id}" ${x.id===f.id?'selected':''}>${code(x)} · ${esc(dispName(x))}${hetText(x)?' · '+esc(hetText(x)):''}</option>`).join('')}</select></label>
   <h3 style="margin-top:12px">${t('odds_h')}</h3><div class="panel" style="padding:4px 8px"><table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('th_chance')}</th><th class="num">${t('th_value')}</th></tr>${rows}</table>${od.length>6?`<p class="kbd">${t('odds_more',{n:od.length-6})}</p>`:''}</div>
   <p class="kbd">${t('stud_odds_note')}</p>
@@ -2820,7 +2795,7 @@ function ctIsoWk(iso){const d=new Date(new Date(iso).getTime()+7*36e5),u=new Dat
  const day=u.getUTCDay()||7;u.setUTCDate(u.getUTCDate()+4-day);const y0=new Date(Date.UTC(u.getUTCFullYear(),0,1));return Math.ceil(((u-y0)/864e5+1)/7)}
 const ctStars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 function ctImg(c,w){const th=ctTheme(c),o=Core.ctLbOpt(th),tr=o?(o.req||(o.k==='dspot'?['axleu']:[])):th.tr;
- return `<img class="snk" style="width:${w||150}px;height:auto;flex:none" src="${thumb(tr,strHash(c.sp+':'+c.name),false,c.sp,o?[o.n]:null,0,false,true)}" alt="">`}
+ return `<img class="snk" style="width:${w||150}px;height:auto;flex:none" src="${thumb(tr,strHash(c.sp+':'+c.name),false,c.sp,o?[o.n]:null,0,false)}" alt="">`}
 function ctRule(c){const th=ctTheme(c),o=Core.ctLbOpt(th),sp=t('sp_'+c.sp).toLowerCase(),a=Core.qRevealAge(c.sp);
  if(!o)return t('ct_rule_morph',{sp,n:esc(c.name),a:a?t('ct_rule_age',{a:ageTxt(a)}):''});
  const r=(o.req||[]).map(g=>t('ct_rule_req',{g:TL[g]})).concat((o.ex||[]).map(g=>t('ct_rule_ex',{g:TL[g]}))).join('');
@@ -2977,7 +2952,7 @@ function ordOptions(list,o,sel){return list.slice().sort((a,b)=>value(a)-value(b
 function bigCard(o){const ms=o.items.map(x=>matches(x));
  const d0=ms[0].length?ms[0].slice().sort((a,b)=>value(a)-value(b))[0].id:null,c1=ms[1].slice().sort((a,b)=>value(a)-value(b)),d1=(c1.find(s=>s.id!==d0)||c1[0]||{}).id;
  const ok=ms[0].length&&ms[1].length&&(ms[0].length+ms[1].length>2||ms[0][0]!==ms[1][0]);
- const item=(x,i)=>{const n=nameOf(x.tr);return `<div class="bigitem"><img class="snk" src="${thumb(x.tr,strHash(n),false,spOf(x),null,0,false,true)}"><div><div class="nm">${x.sex?sexIcon(x.sex)+' ':''}${esc(n)}</div>
+ const item=(x,i)=>{const n=nameOf(x.tr);return `<div class="bigitem"><img class="snk" src="${thumb(x.tr,strHash(n),false,spOf(x),null,0,false)}"><div><div class="nm">${x.sex?sexIcon(x.sex)+' ':''}${esc(n)}</div>
   ${ms[i].length?`<select id="ord-${o.oid}-${i}">${ordOptions(ms[i],null,i?d1:d0)}</select>`:`<div class="kbd">${t('ord_nomatch')}</div>`}</div></div>`};
  return `<div class="card bigorder"><div class="meta">${esc(buyerName(o))} · ${t('ord_left',{n:o.left})}</div>${o.items.map(item).join('')}
   <div class="val">${t('ord_reward',{v:money(o.reward)})} · <span class="tag a">⭐ +${REP_BIG}</span></div><div class="kbd">${t('ord_min_big')}</div>
@@ -2985,7 +2960,7 @@ function bigCard(o){const ms=o.items.map(x=>matches(x));
 function vPesanan(){
  let h=`<h2>${t('ord_h')}</h2><p class="sub subs">${t('ord_short')}</p>${howTo(t('ord_sub'))}${repPanel()}`;
  if(!S.orders.length)return h+`<div class="empty">${t('ord_empty')}</div>`;
- return h+`<div class="grid">${S.orders.map(o=>{if(isBig(o))return bigCard(o);const ms=matches(o);const n=nameOf(o.tr);return `<div class="card"><img class="snk" src="${thumb(o.tr,strHash(n),false,spOf(o),null,0,false,true)}"><div class="nm">${o.sex?sexIcon(o.sex)+' ':''}${esc(n)}</div><div class="meta">${esc(buyerName(o))} · ${t('ord_left',{n:o.left})}</div><div class="val">${t('ord_reward',{v:money(o.reward)})} · <span class="tag">⭐ +${REP_ORDER}</span></div><div class="kbd">${t('ord_min')}</div>${ms.length?`<select id="ord-${o.oid}" style="margin-top:8px">${ordOptions(ms,o)}</select><button class="pri" style="margin-top:8px;width:100%" data-act="fulfill" data-id="${o.oid}">${t('ord_ship')}</button>`:`<div class="kbd" style="margin-top:8px">${t('ord_nomatch')}</div>`}</div>`}).join('')}</div>`}
+ return h+`<div class="grid">${S.orders.map(o=>{if(isBig(o))return bigCard(o);const ms=matches(o);const n=nameOf(o.tr);return `<div class="card"><img class="snk" src="${thumb(o.tr,strHash(n),false,spOf(o),null,0,false)}"><div class="nm">${o.sex?sexIcon(o.sex)+' ':''}${esc(n)}</div><div class="meta">${esc(buyerName(o))} · ${t('ord_left',{n:o.left})}</div><div class="val">${t('ord_reward',{v:money(o.reward)})} · <span class="tag">⭐ +${REP_ORDER}</span></div><div class="kbd">${t('ord_min')}</div>${ms.length?`<select id="ord-${o.oid}" style="margin-top:8px">${ordOptions(ms,o)}</select><button class="pri" style="margin-top:8px;width:100%" data-act="fulfill" data-id="${o.oid}">${t('ord_ship')}</button>`:`<div class="kbd" style="margin-top:8px">${t('ord_nomatch')}</div>`}</div>`}).join('')}</div>`}
 const DEX_T=Core.DEX_TARGETS;
 const dispName=s=>Core.displayName(s);   // nama tampilan: label line-bred + nama gen (Morph Dex, pesanan & riwayat harga tetap nama gen)   // target Morph Dex per spesies (dari core.js, sama dengan hitungan server)
 
@@ -2997,7 +2972,7 @@ function genoOfTraits(tr,sp){const g=Core.G({},sp),want=new Set(tr);
   for(let a=0;a<=mx;a++)for(let b=a;b<=mx;b++){const tt=traitsOf(Core.G({[l.k]:[a,b]},sp));if(tt.length>bn&&tt.every(x=>want.has(x))){best=[a,b];bn=tt.length}}g[l.k]=best}return g}
 function dexView(sp,tr,L){const n=L?'✨ '+L:nameOf(tr,null,sp),P=SPECIES[sp],s={id:'dex_'+sp+'_'+(L||tr.join('+')||'normal'),sex:'F',age:Math.round(P.fAge*1.6),w:0,g:genoOfTraits(tr,sp),seed:strHash(L||nameOf(tr,null,sp)),_lb:L?[L]:null,_p0:1};
  if(sp!=='ball')s.sp=sp;const fresh=!$('modal').querySelector(`img.big[data-sid="${s.id}"]`),e=S.dex[L?Core.dexLbKey(L,sp):dexKey(tr,sp)];
- modal(`<img class="big" src="${thumb(traitsOf(s.g),s.seed,true,sp,s._lb,0,false,true)}" data-sp="${sp}" data-sid="${s.id}">
+ modal(`<img class="big" src="${thumb(traitsOf(s.g),s.seed,true,sp,s._lb,0,false)}" data-sp="${sp}" data-sid="${s.id}">
   <h2 style="margin-top:12px">${SP_ICON[sp]} ${esc(n)}</h2><p class="kbd">${e?esc(t('dex_found',{d:dexWhen(e)})):''}${!L?` · ${t('dexv_val')} ${money(Math.round(baseValue(tr,sp)/5)*5)}`:''}</p><p class="kbd">${t('dexv_note')}</p>
   <div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);
  if(fresh)Snd.spec(sp);
@@ -3008,9 +2983,9 @@ function vDex(){
  // gen contoh untuk gambar kartu label (label yang hanya muncul bersama gen tertentu)
  const LB_DEX_TR={Sunglow:['tremper'],'Bell Sunglow':['bell'],'Rainwater Sunglow':['rainwater'],Sunburst:['axalb'],Moonburst:['axcop'],'Dirty Leucistic':['axleu'],Piebald:['axleu'],'High Intensity':['pastel'],Blue:['bdtrans']};
  const found=TG.filter(x=>S.dex[dexKey(x,sp)]).length+LBT.filter(L=>S.dex[Core.dexLbKey(L,sp)]).length;
- const cell=(tr,e)=>{const n=nameOf(tr,null,sp);return `<div class="card"${e?` data-dex="${esc(dexKey(tr,sp))}" data-act="dex_view" data-tr="${esc(tr.join(','))}" role="button" tabindex="0" title="${t('dexv_tip')}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(tr,strHash(n),false,sp,null,0,false,true)}"></div><div class="nm">${e?esc(n):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}</div>${e?`<div class="val">${money(Math.round(baseValue(tr,sp)/5)*5)}</div>`:''}</div>`};
+ const cell=(tr,e)=>{const n=nameOf(tr,null,sp);return `<div class="card"${e?` data-dex="${esc(dexKey(tr,sp))}" data-act="dex_view" data-tr="${esc(tr.join(','))}" role="button" tabindex="0" title="${t('dexv_tip')}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(tr,strHash(n),false,sp,null,0,false)}"></div><div class="nm">${e?esc(n):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}</div>${e?`<div class="val">${money(Math.round(baseValue(tr,sp)/5)*5)}</div>`:''}</div>`};
  // label line-bred: gambar gecko biasa + tanda ✨ (gambar belum menampilkan warna line-bred)
- const lbCell=(L,e)=>`<div class="card"${e?` data-dex="${esc(Core.dexLbKey(L,sp))}" data-act="dex_view" data-tr="${esc((LB_DEX_TR[L]||[]).join(','))}" data-lb="${esc(L)}" role="button" tabindex="0" title="${t('dexv_tip')}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(LB_DEX_TR[L]||[],strHash(L),false,sp,[L],0,false,true)}"></div><div class="nm">${e?'✨ '+esc(L):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}${e?'':' · ✨'}</div></div>`;
+ const lbCell=(L,e)=>`<div class="card"${e?` data-dex="${esc(Core.dexLbKey(L,sp))}" data-act="dex_view" data-tr="${esc((LB_DEX_TR[L]||[]).join(','))}" data-lb="${esc(L)}" role="button" tabindex="0" title="${t('dexv_tip')}"`:''}><div class="qwrap"><img class="snk ${e?'':'dexq'}" src="${thumb(LB_DEX_TR[L]||[],strHash(L),false,sp,[L],0,false)}"></div><div class="nm">${e?'✨ '+esc(L):'???'}</div><div class="meta">${e?esc(t('dex_found',{d:dexWhen(e)})):t('dex_notfound')}${e?'':' · ✨'}</div></div>`;
  // v69 (web): cincin progres spesies ini + total semua spesies
  const tot=SPECIES_LIST.reduce((a,k)=>a+DEX_T[k].length+(Core.DEX_LBS[k]||[]).length,0),totF=SPECIES_LIST.reduce((a,k)=>a+DEX_T[k].filter(x=>S.dex[dexKey(x,k)]).length+(Core.DEX_LBS[k]||[]).filter(L=>S.dex[Core.dexLbKey(L,k)]).length,0);
  const ring=(f,n,big)=>{const r=big?34:22,C=2*Math.PI*r,o=C*(1-(n?f/n:0)),sz=(r+6)*2;return `<svg class="dexring${big?' big':''}" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rb"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" class="rf" style="--c:${C.toFixed(1)};--o:${o.toFixed(1)}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="${big?'41%':'51%'}" text-anchor="middle" dominant-baseline="central">${n?Math.round(f/n*100):0}%</text>${big?`<text x="50%" y="63%" text-anchor="middle" dominant-baseline="central" class="rs">${f}/${n}</text>`:''}</svg>`};
@@ -3838,7 +3813,7 @@ const AUTH_EYE=`<svg class="aeye" viewBox="0 0 120 120" aria-hidden="true"><path
  <circle cx="42" cy="54" r="2.6" fill="#a8432f"/><circle cx="79" cy="66" r="2.2" fill="#a8432f"/><circle cx="74" cy="49" r="1.8" fill="#a8432f"/>
  <g class="pup"><ellipse cx="60" cy="60" rx="5.5" ry="21" fill="#1b140b"/></g></g></svg>`;
 function authGal(){return LP_GAL.map(([sp,set,seed],i)=>{const g=emptyGeno(sp);Object.assign(g,set);const o={sp,g,sex:'F',age:30,seed};if(sp==='ball')delete o.sp;
- return `<figure class="${i?'':'on'}"><img src="${thumb(traitsOf(g),seed,false,sp,null,0,false,true)}" width="320" height="148" alt=""><figcaption>${esc(dispName(o))}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('')}
+ return `<figure class="${i?'':'on'}"><img src="${thumb(traitsOf(g),seed,false,sp,null,0,false)}" width="320" height="148" alt=""><figcaption>${esc(dispName(o))}<span>${SP_ICON[sp]} ${t('sp_'+sp)}</span></figcaption></figure>`}).join('')}
 function showAuth(mode,msg){mode=mode==='signup'?'signup':'login';
  const old=document.querySelector('#modal .auth');if(old){authMode(mode);return}
  const nGene=SPECIES_LIST.reduce((a,k)=>a+SPECIES[k].loci.length,0);
@@ -3906,7 +3881,6 @@ function showSettings(){const c=Cloud;const tm=c.lastSaved?new Date(c.lastSaved)
   ${S?`<div class="dzrow"><div><b>${t('dzr_h')}</b><p>${t('dzr_short')}</p></div><button class="danger sm" data-act="dz_open" data-k="reset">${t('dzr_btn')}</button></div>`:''}
   <div class="dzrow"><div><b>${t('dzd_h')}</b><p>${t('dzd_short')}</p></div><button class="danger sm" data-act="dz_open" data-k="delete">${t('dzd_btn')}</button></div></div>`:'';
  modal(`<div class="settings"><h2>⚙️ ${t('set_title')}</h2>${acct}${lang}${theme}${anim}${sound}${about}${danger}<div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div></div>`)}
-const showAccount=showSettings;
 // Opsi berbahaya: verifikasi 2 langkah (1. yakin? 2. ketik RESET / DELETE)
 const DZ={reset:{w:'RESET',p:'dzr'},delete:{w:'DELETE',p:'dzd'}};
 function dangerStep1(k){const d=DZ[k];modal(`<h2>${t(d.p+'_h')}?</h2><div class="warnbox">${t(d.p+'_list')}</div>
@@ -4120,7 +4094,6 @@ async function profileAct(a,el){
 const PROFILE_ACTS=new Set(['prof_stats','st_range','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','prof_add']);
 
 /* ========= TEMAN, CHAT & TRADING ========= */
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const tradeBlock=s=>Core.ctLocked(s)?'tb_r_ct':s.gravid?'tb_r_gravid':s.listed?'tb_r_listed':(s.pairedWith||s.pairs)?'tb_r_paired':(s.tradeable===false?'tb_r_locked':'');
 const errText=e=>{const m=String((e&&e.message)||e||'');const k=(m.match(/[a-z_]+/g)||[]).find(x=>I18N.id['e_'+x]);return k?t('e_'+k):t('e_generic',{e:esc(m)})};
 const hm=iso=>{try{return new Date(iso).toLocaleTimeString(LANG==='id'?'id-ID':'en-GB',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};

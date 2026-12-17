@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · bersih-bersih kode tak terpakai
+- **Pose cadangan dihapus:** `poseOf` (selalu 0 sejak v69), `poseSide`, `snakePath` beserta pose lengkung C & melingkar di gambar ular, corn snake, gecko (gambar cadangan) & axolotl; parameter `p0` di `thumb()` & pemanggilnya.
+- **Mode warna `flat`** (dulu untuk tekstur 3D) dihapus dari `colorAt`, `leoColor` & `cornColor`.
+- **33 teks terjemahan tak terpakai** (ID & EN) dihapus: daftar fitur layar login lama (`gate_f1–4`, `gate_note`, `gate_title`) + CSS `.gate-f`, dialog bentrok akun/perangkat lama (`cf_*`, `ac_conflict`), teks login lama (`au_note`, `au_signup_h`, `au_sub`), musim kawin & syarat berat lama (`season_on/off`, `hdr_season`, `l_seasonend`, `r_fweight`, `r_mweight`), teks Pasar/Kawinkan versi panjang (`mk_adult_f/m`, `mk_baby_d`, `mk_sub`, `br_sub`), `l_cloud`, `t_cloudload`, `st_ev`, `tr_h`.
+- Sisa kecil: `showAccount`, `sleep`; di `core.js` nama lama `POOL`/`MARKET_POOL` (Edge Function tidak di-deploy ulang untuk ini karena perilakunya sama; ikut terpasang di deploy server berikutnya).
+- Gambar tidak berubah: 104 gambar (6 spesies, kecil/besar, dewasa/bayi) dibandingkan sebelum & sesudah, semuanya identik. E2E: tes 3D diganti tes gambar 2D — 509 PASS.
+
 ## v70 (web) (2026-12-17) · tampilan 3D dihapus
 - **3D dihapus untuk semua spesies** (keputusan pemilik game): objek `B3` (WebGL), `rsShell3`, tombol 2D | 3D, gaya & teksnya, dan suara kecil hewan 3D (`cr_*`). `index.html` ±87 KB lebih kecil. Kode lamanya ada di riwayat git (commit `0ac9ebb`).
 - Detail hewan, lihat bayi (`broodView`), dan kartu Morph Dex (`dexView`) selalu memakai gambar 2D + animasi `FX.idle`.
