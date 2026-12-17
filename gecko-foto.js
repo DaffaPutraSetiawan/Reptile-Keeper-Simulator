@@ -78,7 +78,6 @@ function gfPattern(A,seed,L){const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/
 // penyesuaian warna untuk foto: sumber tetap leoLook (aturan gen & label game)
 function gfLook(tr,lb){const A=leoLook(tr,lb),s=new Set(tr),st=A.st,W=[255,252,244];A.sup=s.has('supersnow');
  const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
- if(st.bn){A.g=lerp(A.g,[92,84,80],.4);A.tail=lerp(A.tail,[84,76,72],.4)}   // Black Night: tetap hitam, tapi masih terbaca di kartu gelap
  if(st.lav)A.tail=lerp(A.tail,[214,196,222],.5);
  const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
  A.lid=st.bn?[120,108,98]:bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);

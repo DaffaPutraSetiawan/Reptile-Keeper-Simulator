@@ -14,6 +14,12 @@ def poly(pts):
 al=a[...,3].astype('float32')/255
 al*=1-poly([(1026,794),(1042,776),(1055,802),(1038,807)])   # buang serpihan di tumit
 rgb=a[...,2::-1].astype('float32')/255
+# jempol kaki belakang kiri: di foto ujungnya menempel ke ekor (sisanya bulatan tumpul), jadi dibentuk ulang dari jempol kaki depan kiri
+M_=cv2.getAffineTransform(np.float32([(660.7,665.7),(684.4,695.5),(687,668)]),np.float32([(998,769),(1021,809),(1035,773)]))
+jp=poly([(660,666),(660.5,657),(664,649),(670,643.5),(677,641.5),(684,645),(688,653),(689,664),(687.5,672),(688.5,682),(688,691),(685,695.5),(680,695),(674,688),(667,678)])
+jw=cv2.warpAffine(rgb,M_,(W,H),flags=cv2.INTER_CUBIC);jm=cv2.warpAffine(jp*al,M_,(W,H),flags=cv2.INTER_LINEAR);zn=poly([(994,769.5),(1040,773),(1048,801),(1036,806),(1028,816),(994,816)])
+yj=np.mgrid[0:H,0:W][0];pu=np.clip(cv2.GaussianBlur(jm,(0,0),3)*1.9-.75,0,1);mj=np.where(yj>768,jm>.02,pu)*1.;mj=np.where(yj>768,np.clip((yj-768)/6.,0,1)*(1-pu)+pu,pu)*(cv2.dilate(jm,np.ones((3,3)))>0)
+rgb=np.clip(rgb*(1-mj[...,None])+jw*mj[...,None],0,1);al=al*(1-zn)+np.maximum(jm,al*0)*zn;al=np.where((yj<=771)&(zn>0),np.maximum(al,a[...,3]/255.*(yj<=771)),al).astype('float32')
 # isi warna di luar alpha supaya tepi bersih
 in_=al>.6;idx=edt(~in_,return_indices=True)[1];rgb=rgb[idx[0],idx[1]]
 Y=rgb@np.array([.299,.587,.114],'float32')

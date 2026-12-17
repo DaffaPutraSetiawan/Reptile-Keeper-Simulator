@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v72 (web) (2026-12-18) · gambar axolotl dari foto, perbaikan gecko & bearded dragon
+- **Gambar axolotl dari foto berlapis** (`axo-foto.js`, `drawAxoFoto`, tanda tangan sama dengan `drawAxo`): tampak samping, kepala ke kanan. Pose & garis tepi dari foto; kulit, sirip, insang, jari, dan dua kaki sisi jauh digambar ulang. Lapisan di `assets/axolotl/` (±93 KB), dibuat `scripts/axo-lapisan.py`. Warna tetap dari `axoLook` (gen & label line-bred); bintik, bercak Piebald, dan kilau digambar kode dari seed. Wild Type, Axanthic, MAC & Melanoid sedikit dicerahkan supaya terbaca di kartu gelap. Cadangan tetap `drawAxo`.
+- Animasi insang bergoyang di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badan tetap bernapas).
+- **Leopard gecko:** jempol kaki belakang kiri dibentuk ulang (dulu terpotong saat dipisahkan dari ekor, tersisa bulatan). **Black Night** hitam pekat: warna di `leoLook` digelapkan dan pencerahan di `gecko-foto.js` dihapus.
+- **Bearded dragon:** cakar ditambahkan di dua jari kaki depan kiri & jempol kaki belakang kanan, dan cakar jari dalam kaki belakang kiri kini berwarna cakar.
+- Di mesin uji ±22 ms per kartu axolotl (gambar lama 11 ms), ±137 ms untuk gambar besar (lama 36 ms).
+
 ## v72 (web) (2026-12-18) · judul planner lebih singkat
 - Judul "Pasangan terbaik (1 generasi)" → "Pasangan terbaik" (EN "Best pairs"). Keterangan 1 generasi tetap ada di teks penjelasan planner.
 

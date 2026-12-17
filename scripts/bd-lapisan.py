@@ -12,6 +12,16 @@ def poly(p):
     m=np.zeros((H,W),'uint8');cv2.fillPoly(m,[np.int32(np.array(p)*16)],255,cv2.LINE_AA,4);return m.astype('float32')/255
 def ell(c,ax,an=0):
     m=np.zeros((H,W),'uint8');cv2.ellipse(m,(int(c[0]*16),int(c[1]*16)),(int(ax[0]*16),int(ax[1]*16)),an,0,360,255,-1,cv2.LINE_AA,4);return m.astype('float32')/255
+# cakar yang tidak ada di foto: dua jari kaki depan kiri & jempol kaki belakang kanan (garis tengah, tebal pangkal)
+CAKAR=[([(201,1151),(187,1143),(175,1143),(166,1150),(162,1163)],7.6),([(126,1203),(114,1206),(106,1215),(103,1226),(104,1240)],7.8),([(1168,344),(1166,330),(1161,320),(1152,314),(1143,315)],7.0)]
+def cakar(a,P,r0):
+    P=np.array(P,float);k=np.arange(len(P));t=np.linspace(0,len(P)-1,160);q=np.stack([PC(k,P[:,0])(t),PC(k,P[:,1])(t)],1);h=np.zeros((H,W),'float32');Y_,X_=np.mgrid[0:H,0:W]
+    for (x,y),u in zip(q,np.linspace(0,1,160)):
+        r=r0*(1-u)**.62+.9;x0,y0=int(x-9),int(y-9);c=(slice(max(y0,0),y0+20),slice(max(x0,0),x0+20));h[c]=np.maximum(h[c],r*np.sqrt(np.clip(1-((X_[c]-x)**2+(Y_[c]-y)**2)/r**2,0,1)))
+    m=np.clip(cv2.GaussianBlur((h>0).astype('float32'),(0,0),.8),0,1);gy,gx=np.gradient(cv2.GaussianBlur(h,(0,0),1.));n=1/np.sqrt(gx*gx+gy*gy+1);v=np.clip(.52+.42*np.clip((gx*.45+gy*.6+.66)*n,0,1),0,1)
+    awal=np.clip(np.hypot(X_-q[0,0],Y_-q[0,1])/9.-.35,0,1);w=m*awal;o=a.astype('float32');c=np.dstack([v*215,v*226,v*240])
+    o[...,:3]=np.where((a[...,3:]>0),o[...,:3]*(1-w[...,None])+c*w[...,None],c);o[...,3]=np.maximum(o[...,3],m*255);return np.rint(o).clip(0,255).astype('uint8')
+for P_,r_ in CAKAR:a=cakar(a,P_,r_)
 al=a[...,3].astype('float32')/255;in_=al>.6;ix=edt(~in_,return_indices=True)[1];rgb=(a[...,2::-1].astype('float32')/255)[ix[0],ix[1]];Y=rgb@np.array([.3,.59,.11],'float32')
 hole=np.maximum(ell((351,590),(28,19),4),ell((109,385),(14,8),32));mata=ell((220,427),(31,27));buka=ell((220,427.5),(22.5,18),-12)
 mk=((cv2.dilate(hole,np.ones((9,9)))>.05)|(buka>.02)).astype('uint8');mk=cv2.dilate(mk,np.ones((7,7)))
@@ -62,7 +72,7 @@ Image.fromarray(u8(np.dstack([rs(g(sh),LW,LH)]*3+[rs(al*255,LW,LH)]))).save(OUT+
 Image.fromarray(u8(np.dstack([rs(leg*255,1010,740),rs(head*255,1010,740),rs(hole*255,1010,740)]))).save(OUT+'/area.webp',quality=88,method=6)
 Image.fromarray(u8(np.dstack([rs(licin*255,1010,740),rs(duri*255,1010,740),rs(g(hal),1010,740)]))).save(OUT+'/bantu.webp',quality=88,method=6)
 ck=np.zeros((H,W),'uint8')
-for p,q_ in(((64,1287),(86,1262)),((94,1384),(108,1348)),((247,1390),(245,1350)),((1516,1322),(1506,1288)),((1576,1396),(1562,1352)),((1686,1450),(1658,1412)),((1757,1237),(1738,1206)),((970,328),(990,322)),((972,392),(992,382)),((1036,456),(1050,446))):cv2.line(ck,p,q_,255,17,cv2.LINE_AA)
+for p,q_ in(((64,1287),(86,1262)),((94,1384),(108,1348)),((247,1390),(245,1350)),((1516,1322),(1506,1288)),((1576,1396),(1562,1352)),((1686,1450),(1658,1412)),((1757,1237),(1738,1206)),((970,328),(990,322)),((972,392),(992,382)),((1036,456),(1050,446)),((162,1160),(177,1143)),((104,1237),(108,1213)),((1144,314),(1163,323)),((1505,1254),(1495,1234))):cv2.line(ck,p,q_,255,17,cv2.LINE_AA)
 ck=B(ck/255.,3)
 Image.fromarray(u8(np.dstack([rs(np.clip(kaki/900,0,1)*255,1010,740),rs(ck*255,1010,740),np.zeros((740,1010))]))).save(OUT+'/kaki.webp',quality=92,method=6)
 # mata: R iris, G bukaan, B kilau ; baris kedua R pupil
