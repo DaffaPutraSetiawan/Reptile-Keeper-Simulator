@@ -10,6 +10,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 - **Pose cadangan dihapus:** `poseOf` (selalu 0 sejak v69), `poseSide`, `snakePath` beserta pose lengkung C & melingkar di gambar ular, corn snake, gecko (gambar cadangan) & axolotl; parameter `p0` di `thumb()` & pemanggilnya.
 - **Mode warna `flat`** (dulu untuk tekstur 3D) dihapus dari `colorAt`, `leoColor` & `cornColor`.
 - **33 teks terjemahan tak terpakai** (ID & EN) dihapus: daftar fitur layar login lama (`gate_f1–4`, `gate_note`, `gate_title`) + CSS `.gate-f`, dialog bentrok akun/perangkat lama (`cf_*`, `ac_conflict`), teks login lama (`au_note`, `au_signup_h`, `au_sub`), musim kawin & syarat berat lama (`season_on/off`, `hdr_season`, `l_seasonend`, `r_fweight`, `r_mweight`), teks Pasar/Kawinkan versi panjang (`mk_adult_f/m`, `mk_baby_d`, `mk_sub`, `br_sub`), `l_cloud`, `t_cloudload`, `st_ev`, `tr_h`.
+- Gambar tak terpakai dihapus: `assets/favicon.png` (ikon lama 64 px) & `assets/favicon-48.png` (bahan `favicon.ico`).
 - Sisa kecil: `showAccount`, `sleep`; di `core.js` nama lama `POOL`/`MARKET_POOL` (Edge Function tidak di-deploy ulang untuk ini karena perilakunya sama; ikut terpasang di deploy server berikutnya).
 - Gambar tidak berubah: 104 gambar (6 spesies, kecil/besar, dewasa/bayi) dibandingkan sebelum & sesudah, semuanya identik. E2E: tes 3D diganti tes gambar 2D — 509 PASS.
 
