@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · judul sifat bearded dragon
+- Judul sifat line-bred: "Merah (Red ↔ Blood Red)" → "Merah (Red → Blood Red)" (sifat satu arah, bukan dua arah); "Biru (Blue)" → "Biru (khusus Translucent)" (EN: "Red (Red → Blood Red)", "Blue (Translucent only)").
+
 ## v70 (web) (2026-12-17) · jenggot bearded dragon 3D lebih lebat
 - `bdSpikes`: jenggot dari 2 baris jadi 5 baris (sisi rahang → bawah dagu) + 1 baris tengah tenggorokan, berselang-seling, + 3 baris pendek di bawah leher (`sB`, t .155–.2). Baris paling luar tetap panjang, baris bawah makin pendek (×.6 → ×.26). Ujung duri yang mengarah ke bawah dipotong supaya tidak menembus tanah.
 
