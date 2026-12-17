@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · gambar leopard gecko dari foto
+- **Gambar 2D gecko dari foto berlapis** (`gecko-foto.js`, `drawGeckoFoto`, tanda tangan sama dengan `drawGecko`): satu foto dasar dipisah jadi kulit (bayangan + tekstur), area (kaki, kepala, lubang telinga/hidung), mata, bayangan lantai, dan peta tubuh (posisi sepanjang badan + sudut dari punggung ke perut). Lapisan di `assets/gecko/` (±200 KB), dibuat `scripts/gecko-lapisan.py`.
+- Warna tetap dari `leoLook` (gen + label), disesuaikan di `gfLook` (kuning Normal lebih kalem, Black Night sedikit lebih terang supaya terbaca di kartu). Bintik, cincin ekor, Jungle, Stripe, Reverse Stripe, Enigma & bercak Lemon Frost digambar kode dari seed hewan, jadi tiap gecko unik; aturan mata & gen penutup tidak berubah.
+- Pemuatan (`GFT`): selama lapisan dimuat kartu gecko kosong lalu diganti; kalau gagal atau lebih dari 5 detik dipakai `drawGecko` lama, dan diganti lagi kalau lapisannya menyusul.
+- Kecepatan di ukuran kartu setara gambar lama (petak pola mengikuti ukuran gambar). Kedip mata memakai bentuk elips (`E.ry`).
+- Model 3D gecko tidak berubah.
+
 ## v70 (web) (2026-12-17) · judul sifat bearded dragon
 - Judul sifat line-bred: "Merah (Red ↔ Blood Red)" → "Merah (Red → Blood Red)" (sifat satu arah, bukan dua arah); "Biru (Blue)" → "Biru (khusus Translucent)" (EN: "Red (Red → Blood Red)", "Blue (Translucent only)").
 

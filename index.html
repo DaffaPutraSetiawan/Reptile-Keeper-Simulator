@@ -506,6 +506,7 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
 <script src="config.js"></script>
 <script src="core.js"></script>
 <script src="patchnotes.js"></script>
+<script src="gecko-foto.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -2170,14 +2171,24 @@ function drawBeardie(cv,tr,seed,lb,o){o=o||{};const jv=o.juv||0;
   x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(cx-er*.3,cy-er*.3,er*.22,0,6.283);x.fill()}
  // lubang hidung
  const[nx0,ny0]=pos(.015);x.fillStyle='rgba(20,14,10,.6)';for(const sd of[-1,1]){x.beginPath();x.arc(nx0+R0*.05,ny0+sd*R0*.07,R0*.025,0,6.283);x.fill()}}
+// v70 (web): gambar 2D leopard gecko dari foto (gecko-foto.js). Selama lapisan foto dimuat, kartu memakai gambar kosong yang lalu
+// diganti; kalau gagal atau lebih dari 5 detik, dipakai gambar kode lama (drawGecko) dan diganti lagi kalau lapisannya menyusul.
+const GFT={st:'wait',n:0,by:new Map(),keys:[],
+ hold(a,u,k){if(!u)u='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148" data-n="${++this.n}"/>`);this.by.set(u,a);this.keys.push(k);return u},
+ swap(st){if(this.st==='foto'||this.st===st)return;this.st=st;const by=this.by;this.by=new Map();for(const k of this.keys){TH.delete(k);TH_FX.delete(k)}this.keys=[];
+  for(const im of document.querySelectorAll('img')){const a=by.get(im.getAttribute('src'));if(a)im.src=thumb(...a)}},
+ init(){if(typeof gfLoad!=='function'){this.st='kode';return}const w=setTimeout(()=>this.swap('kode'),5000);
+  gfLoad(GF_SRC,GF_META).then(()=>{clearTimeout(w);this.swap('foto')},()=>{clearTimeout(w);this.swap('kode')})},
+ draw(cv,...a){if(this.st==='foto')try{return drawGeckoFoto(cv,...a)}catch(e){console.warn('gecko foto',e)}drawGecko(cv,...a)}};
 function thumb(tr,seed,big,sp,lb,juv,anim,p0){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'')+(p0?'P0':'');if(TH.has(k))return TH.get(k);
+ const gw=sp==='leo'&&GFT.st!=='foto'&&[tr,seed,big,sp,lb,juv,anim,p0];if(gw&&GFT.st==='wait'){const u=GFT.hold(gw,'',k);TH.set(k,u);return u}
  const q=big?TH_Q.b:TH_Q.s,c=document.createElement('canvas');c.width=Math.round((big?640:320)*q);c.height=Math.round((big?296:148)*q);const W=c.width,H=c.height,d=juv?document.createElement('canvas'):c;if(juv){d.width=W;d.height=H}
- (sp==='leo'?drawGecko:sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:sp==='bd'?drawBeardie:drawSnake)(d,tr,seed,lb,{juv,anim,p0});
+ (sp==='leo'?GFT.draw.bind(GFT):sp==='axo'?drawAxo:sp==='rs'?drawTurtle:sp==='cs'?drawCorn:sp==='bd'?drawBeardie:drawSnake)(d,tr,seed,lb,{juv,anim,p0});
  const sc=1-.3*juv,ox=(W-W*sc)/2,oy=(H-H*sc)/2+H*.04*juv;
  if(juv){const x=c.getContext('2d');x.drawImage(d,ox,oy,W*sc,H*sc);const im=x.getImageData(0,0,W,H),p=im.data,bs=1+.07*juv,sat=1+.16*juv;
   for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const m=(p[i]+p[i+1]+p[i+2])/3;for(let q=0;q<3;q++)p[i+q]=clamp((m+(p[i+q]-m)*sat)*bs,0,255)}x.putImageData(im,0,0)}
  if(anim&&d._fx)TH_FX.set(k,Object.assign({s:sc,ox,oy,W,H},d._fx));
- const u=c.toDataURL();TH.set(k,u);return u}
+ const u=c.toDataURL();TH.set(k,u);if(gw)GFT.hold(gw,u,k);return u}
 // v69 (web): latar terrarium untuk detail hewan & kartu bagikan. Ular & corn: serpihan kulit kayu; gecko: pasir & batu pipih;
 // axolotl: air & kerikil halus dengan pantulan cahaya; kura-kura: air kolam & batu besar. 3 variasi per spesies (dari seed hewan).
 const TBG=new Map();
@@ -3185,7 +3196,7 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
    if(M.k==='tongue'&&ev){const e=Math.max(0,Math.sin(p*Math.PI*2)),L=M.len*e;if(e>0){const x=front,ca=Math.cos(M.a),sa=Math.sin(M.a),tx=M.x+ca*L,ty=M.y+sa*L;
      x.strokeStyle='#c8323c';x.lineCap='round';x.lineWidth=M.w;x.beginPath();x.moveTo(M.x,M.y);x.lineTo(tx,ty);
      for(const f of[-.5,.5]){x.moveTo(tx,ty);x.lineTo(tx+Math.cos(M.a+f)*M.len*.3*e,ty+Math.sin(M.a+f)*M.len*.3*e)}x.stroke()}}
-   if(M.k==='blink'&&ev){const k=Math.sin(p*Math.PI),x=front;x.fillStyle=M.c;for(const E of M.eyes){x.beginPath();x.ellipse(E.x,E.y,E.r*1.18,E.r*1.18*k,0,0,6.283);x.fill()}}
+   if(M.k==='blink'&&ev){const k=Math.sin(p*Math.PI),x=front;x.fillStyle=M.c;for(const E of M.eyes){x.beginPath();x.ellipse(E.x,E.y,E.r*1.18,(E.ry||E.r)*1.18*k,0,0,6.283);x.fill()}}
    if(M.k==='gill')M.draw(front,T*2.6);
    if(M.k==='head')M.draw(back,M.H*.035*(Math.sin(T*.9)-.3),Math.sin(T*.45)*.08)};
   requestAnimationFrame(frame)},
@@ -5270,7 +5281,7 @@ async function socialForm(kind,f){
 }
 
 function boot(){
- setLang(LANG);
+ setLang(LANG);GFT.init();
  // grafik statistik: crosshair + tooltip (mouse & sentuh)
  document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.stchart');if(c)stHover(c,e);else document.querySelectorAll('.stchart').forEach(stHide)});
  document.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.closest('.stchart');if(c)stHover(c,e)});

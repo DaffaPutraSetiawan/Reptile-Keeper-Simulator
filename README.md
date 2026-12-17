@@ -101,6 +101,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `index.html` | Tampilan game (HTML + CSS + JavaScript) |
 | `core.js` | Logika inti game (genetika, ekonomi, aksi, misi, angka peringkat); dihitung di server, dipakai browser untuk tampilan |
 | `config.js` | URL & publishable key Supabase |
+| `gecko-foto.js` | Gambar 2D leopard gecko dari foto berlapis (lapisan di `assets/gecko/`, dibuat `scripts/gecko-lapisan.py`) |
 | `patchnotes.js` | Catatan pembaruan untuk pemain (ID & EN), tampil di game |
 | `CHANGELOG.md` | Riwayat perubahan per versi |
 | `supabase/functions/game/` | Edge Function `game` (`index.ts`, `handler.js`, salinan `core.js`) |
