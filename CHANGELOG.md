@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v70 (web) (2026-12-17) · bearded dragon 3D
+- **Model 3D bearded dragon** (`B3`, mode `M.bd` di `buildLeo`): badan dari `bdRad`/`bdColor` (tekstur sama dengan kartu), berdiri lebih tinggi; kepala segitiga sendiri (lebar di rahang, menyempit ke moncong), mata kecil berpupil bulat (Translucent hitam pekat), kelopak berkedip, lubang telinga.
+- Kaki lebih tebal & siku lebih rendah, jari pendek dengan cakar (`A.claw`, Hypo terang). Duri berbentuk kerucut (`bdSpikes`, mesh `M.xtra`): jenggot 2 baris di bawah rahang, gugus duri belakang kepala, pinggiran duri sisi badan 2 baris (Dunner tidak rapi), 2 baris duri kecil di punggung; Leatherback/American Smoothie lebih kecil, Microscale tanpa duri sisi, Silkback mulus & jenggot pendek. Sisik shader mengikuti `st.scale`.
+- Tanpa jilat mata & tanpa suara ketuk (khas gecko). Juga tampil di pilih bayi & kartu Morph Dex. Model 3D spesies lain tidak berubah.
+- E2E: tes 3D bearded dragon (4 kaki, cakar, duri; Silkback jauh lebih sedikit duri) — 529 PASS.
+
 ## v70 (2026-12-17) · spesies baru bearded dragon
 - **Bearded dragon (`bd`, kode BD):** 7 gen — resesif Hypo, Translucent, Witblits, Zero, American Smoothie; co-dominan Leatherback (`bdleather`, 2 salinan = Silkback `bdsilk`); dominan Dunner. Kombinasi bernama Wero (Witblits + Zero) & Microscale (Leatherback + American Smoothie). Urutan nama `nameBd`: Dunner → Hypo → Translucent → sisik → pola.
 - **Line-bred (`BD_KEYS` red/yel/bpat/blue, terlihat di umur 6 bulan):** Red 60+ / Blood Red 85+, Citrus 60+, Sandfire (Merah & Kuning 60+), Tiger 70+ / Genetic Stripe di bawah 30 (sumbu dua arah, tingkat `lbg_`), Blue 60+ (hanya Translucent). Penutup `bdCover`: Zero semua; Witblits & Dunner menutup pola. Bonus: label $15, Blood Red $30, Sandfire $50.
