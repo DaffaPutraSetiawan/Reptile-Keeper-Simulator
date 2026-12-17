@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:72.0001,d:'2026-12-18',label:'v72 (web)',
+  id:['Gambar kedua induk di tab <b>Kawinkan</b> kini tajam, tidak buram lagi di layar lebar.'],
+  en:['The pictures of both parents in the <b>Breeding</b> tab are now sharp instead of blurry on wide screens.']},
  {v:72,d:'2026-12-18',
   id:['<b>Empat gen baru corn snake!</b> <b>Palmetto</b> (putih dengan bercak warna acak), <b>Cinder</b>, <b>Sunkissed</b>, dan <b>Dilute</b>. Bisa dibeli di Pasar dan muncul di pesanan.','Palmetto co-dominan: satu salinan disebut <b>Het Palmetto</b> dan sudah terlihat berbeda. Kawinkan dua Het Palmetto untuk peluang 25% <b>Palmetto</b>, gen corn snake termahal.','Kombinasi bernama baru: <b>Peppermint, Blue, Honey, Orchid, Shatter</b>. Morph Dex corn snake kini 54 kartu. Corn snake yang sudah kamu punya tidak berubah.'],
   en:['<b>Four new corn snake genes!</b> <b>Palmetto</b> (white with random flecks of colour), <b>Cinder</b>, <b>Sunkissed</b>, and <b>Dilute</b>. Find them in the Market and in orders.','Palmetto is co-dominant: one copy is called <b>Het Palmetto</b> and already looks different. Pair two Het Palmettos for a 25% chance of a <b>Palmetto</b>, the priciest corn snake gene.','New named combos: <b>Peppermint, Blue, Honey, Orchid, Shatter</b>. The corn snake Morph Dex now has 54 cards. Corn snakes you already own are unchanged.']},

@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v72 (web) (2026-12-18) · gambar tab Kawinkan tajam
+- Gambar kedua induk di tab Kawinkan memakai ukuran besar (640 px, 1280 px di layar retina) seperti detail hewan. Sebelumnya ukuran kartu (320 px) yang ditarik sampai ±650 px, jadi buram.
+
 ## v72 (2026-12-18) · empat gen baru corn snake
 - **Empat gen baru corn snake:** Palmetto (co-dominan: `cshetpalm` = "Het Palmetto" yang sudah terlihat → `cspalm` = Palmetto), Cinder (`cscinder`), Sunkissed (`cssunk`), dan Dilute (`csdilute`), ketiganya resesif.
 - **Kombinasi bernama:** Peppermint (Amel + Cinder), Blue (Anery + Dilute), Honey (Caramel + Sunkissed), Orchid (Lavender + Sunkissed), Shatter (Cinder + Sunkissed). Ditaruh di akhir `CS_COMBOS`, jadi nama kombinasi lama tidak berubah. Palmetto ditulis di belakang seperti gen pola ("Amel Palmetto"). Morph Dex corn snake 44 → **54** kartu.

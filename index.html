@@ -2578,7 +2578,7 @@ function vBreeding(){
  if(!m||!f)return html+`<div class="empty">${brPj()?t('br_pj_need',{n:esc(brPj().n),sp:t('sp_'+BRSP)}):t('br_need')}</div>`;
  const rm=maleReady(m),rf=femaleReady(f);
  const can=!rm&&!rf&&!f.pairedWith;
- const box=(s,list,id,r,o)=>`<div class="panel"><select id="${id}">${snakeOpts(list,o)}</select><img class="snk" style="margin-top:10px" src="${sThumb(s)}"><div class="nm">${sexIcon(s.sex)} ${esc(dispName(s))}</div><div class="het">${esc(hetText(s))}</div><div class="meta">${ageTxt(s.age)} · ${fmt(s.w)} g</div>${r?`<div class="warn">⏳ ${t(r)}</div>`:`<div class="ok">${t('ready_ok')}</div>`}</div>`;
+ const box=(s,list,id,r,o)=>`<div class="panel"><select id="${id}">${snakeOpts(list,o)}</select><img class="snk" style="margin-top:10px" src="${sThumb(s,true)}"><div class="nm">${sexIcon(s.sex)} ${esc(dispName(s))}</div><div class="het">${esc(hetText(s))}</div><div class="meta">${ageTxt(s.age)} · ${fmt(s.w)} g</div>${r?`<div class="warn">⏳ ${t(r)}</div>`:`<div class="ok">${t('ready_ok')}</div>`}</div>`;
  const rel=relation(m,f);
  html+=`<div class="pair">${box(m,M,'selM',rm,f)}<div class="x">×</div>${box(f,F,'selF',rf||(f.pairedWith?'r_paired':''),m)}</div>
  ${rel?`<div class="inbwarn" id="inbwarn">⚠️ <b>${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</b><div>${inbEff(rel.F)}</div></div>`:''}
