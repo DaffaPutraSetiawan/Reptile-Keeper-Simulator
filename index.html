@@ -1703,7 +1703,7 @@ function leoLook(tr,lb){const s=new Set(tr);
  if(L.has('Rainwater Sunglow')){g=lerp(g,[252,190,146],.5);tail=lerp(tail,[248,182,150],.55);if(!st.solidEye)eye=[240,160,176]}
  if(L.has('Lavender')){g=lerp(g,[206,182,226],.45);p=lerp(p,[112,86,140],.55);st.lav=1}
  if(L.has('Emerine')){st.emer=1;p=lerp(p,[58,70,30],.5)}
- if(L.has('Black Night')){g=[20,18,19];tail=[18,17,17];p=[8,8,9];belly=[26,24,24];st.bn=1}
+ if(L.has('Black Night')){g=[20,18,19];tail=[18,17,17];p=[8,8,9];belly=[26,24,24];st.bn=1;if(!st.alb&&!st.solidEye){eye=[46,40,37];st.eyeBn=1}}   // iris arang, pupil masih terlihat (Eclipse tetap hitam polos, albino tetap warna albino)
  if(L.has('Bold')){st.spots*=1.55;st.bold=1}
  if(L.has('Hypo')){st.hypo=.45;st.hypoHead=1}if(L.has('Super Hypo')){st.hypo=0;st.hypoHead=.5;st.hypoTail=.5}
  st.pat=L.has('Reverse Stripe')?'rev':L.has('Stripe')?'stripe':L.has('Jungle')?'jungle':'';

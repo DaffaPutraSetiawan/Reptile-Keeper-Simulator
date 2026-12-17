@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v72 (web) (2026-12-18) · mata Black Night melanistik
+- Iris Black Night abu arang gelap dengan rona perunggu tipis di tepi pupil, kelopak ikut hitam (`st.eyeBn` di `leoLook`, digambar di `gfEye`). Pupil tetap terlihat, jadi beda dari Eclipse yang hitam polos. Eclipse, Marble Eye, dan albino tetap mengikuti gennya.
+
 ## v72 (web) (2026-12-18) · gambar axolotl dari foto, perbaikan gecko & bearded dragon
 - **Gambar axolotl dari foto berlapis** (`axo-foto.js`, `drawAxoFoto`, tanda tangan sama dengan `drawAxo`): tampak samping, kepala ke kanan. Pose & garis tepi dari foto; kulit, sirip, insang, jari, dan dua kaki sisi jauh digambar ulang. Lapisan di `assets/axolotl/` (±93 KB), dibuat `scripts/axo-lapisan.py`. Warna tetap dari `axoLook` (gen & label line-bred); bintik, bercak Piebald, dan kilau digambar kode dari seed. Wild Type, Axanthic, MAC & Melanoid sedikit dicerahkan supaya terbaca di kartu gelap. Cadangan tetap `drawAxo`.
 - Animasi insang bergoyang di detail hewan hanya ada di gambar cadangan; pada gambar baru belum dibuat ulang (badan tetap bernapas).

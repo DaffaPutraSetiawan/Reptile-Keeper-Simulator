@@ -80,9 +80,9 @@ function gfLook(tr,lb){const A=leoLook(tr,lb),s=new Set(tr),st=A.st,W=[255,252,2
  const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
  if(st.lav)A.tail=lerp(A.tail,[214,196,222],.5);
  const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
- A.lid=st.bn?[120,108,98]:bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);
+ A.lid=st.bn?(st.alb?[120,108,98]:[35,32,32]):bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);
  A.holeC=alb||bl?[176,100,96]:st.bn?[22,16,16]:[74,44,40];
- A.iris=st.solidEye?A.eye:alb||bl?A.eye:[150,138,116];return A}
+ A.iris=st.eyeBn?[45,39,36]:st.solidEye?A.eye:alb||bl?A.eye:[150,138,116];return A}
 function gfRender(pw,tr,seed,lb){const L=gfLayers(pw),M=GF.M,A=gfLook(tr,lb),st=A.st,P=gfPattern(A,seed,L),{F,I,fr,aw,ah}=P,n=L.pw*L.ph,{AX,AT}=L,out=new ImageData(L.pw,L.ph),o=out.data,n1=noise(seed+21),n2=noise(seed+22),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const tail=M.x_tail*M.Xmax,soft=Math.max(2.5,1/L.s),bump=17,g=A.g,tc=A.tail,be=A.under,lc=A.legc,p=A.p,lum=(g[0]*.3+g[1]*.59+g[2]*.11)/255,spec=26+46*(1-lum),CAR=[250,96,18],EM=[134,156,58],WY=[252,250,246],pat=!st.pl&&!st.bn;
  const plum=(p[0]*.3+p[1]*.59+p[2]*.11)/255;
@@ -118,6 +118,7 @@ function gfEye(o,L,A,seed){const M=GF.M,E=GF.E,[x0,y0,x1,y1]=M.eye,s=L.s,st=A.st
   if(op>0){const ex=(x/s-254)/44,ey=(y/s-158)/30,rd=ex*ex+ey*ey;let C;
    if(st.solidEye){const v=(.3+.66*clamp(ir/.5,0,1))*(1-.35*clamp(rd,0,1));C=A.eye.map(z=>z*v+14*clamp(-ey,0,1))}
    else{const v=clamp(ir/.47,0,1.35)*1.08;C=A.iris.map((z,c)=>z*v**(1+.1*c));
+    if(st.eyeBn){const f=(1-.62*clamp((rd-.12)/.8,0,1))*(.50+.50*clamp(ir/.47,0,1.3)**1.6),br=.34*Math.exp(-(((Math.abs(ex)-.20)/.13)**2));C=C.map((z,c)=>z*f*(1-br)+[92,66,42][c]*v*f*br)}   // Black Night: arang, sedikit perunggu di tepi pupil
     let w=pu;if(st.marble){const m=nA(ex*2.3+ey*1.1+9)+nB(ey*2.6-ex*.9+5)*.8;w=Math.max(w,clamp((m-1.02)/.1,0,1)*.95)}
     const P=st.alb?[120,26,40]:[8,7,9];for(let c=0;c<3;c++)C[c]+=(P[c]-C[c])*w*.96}
    const g2=Math.max(gl,st.solidEye?clamp(1.25-Math.hypot((x/s-246)/9,(y/s-141)/5.5),0,1)*.9:0);for(let c=0;c<3;c++){C[c]+=(250-C[c])*g2;o[k+c]+=(C[c]-o[k+c])*op}}}}
