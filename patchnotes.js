@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0005,d:'2026-12-18',label:'v73 (web)',
+  id:['<b>Tempurung kura-kura lebih rapi</b>: tepi atas tempurung sekarang melengkung mulus dan keping pinggirnya hampir sama besar.'],
+  en:['<b>Tidier turtle shell</b>: the upper edge of the shell now curves smoothly and its rim scutes are nearly even in size.']},
  {v:73.0004,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Bingkai kelangkaan di Koleksi</b>: tiga hewan termahal di koleksimu mendapat bingkai emas berlabel #1–#3 (mulai 10 hewan), dan hewan dengan Corak, Warna & Bentuk semuanya ★5 mendapat bingkai toska "★5 Sempurna". Di tampilan Daftar ditandai garis warna di kiri.','<b>Perayaan Morph Dex lengkap</b>: saat semua morph satu spesies ditemukan, muncul banner emas dengan konfeti, fanfare, dan tepuk tangan. Cincin spesies itu di Morph Dex berubah jadi emas dengan tanda 🏆 Lengkap!','<b>Suasana Inkubator</b>: di tab Inkubator terdengar desir kipas inkubator, dengung pemanas, dan sesekali klik termostat.'],
   en:['<b>Rarity frames in your Collection</b>: your three most valuable animals get a gold frame labelled #1–#3 (from 10 animals), and animals with ★5 Pattern, Colour & Shape get a teal "★5 Perfect" frame. In List view they’re marked with a coloured line on the left.','<b>Complete Morph Dex celebration</b>: when you find every morph of a species, a gold banner appears with confetti, a fanfare and applause. That species’ ring in the Morph Dex turns gold with a 🏆 Complete! badge.','<b>Incubator ambience</b>: the Incubator tab now hums with the incubator fan and heater, with the odd thermostat click.']},

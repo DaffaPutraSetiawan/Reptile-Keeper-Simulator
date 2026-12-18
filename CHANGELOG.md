@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · tepi atas tempurung kura-kura
+- Tepi atas (sisi jauh) tempurung dirapikan: takik di dekat kaki belakang & benjolan di tengah atas (tumpang tindih keping dari foto dasar) dihilangkan, lebar pinggiran berubah pelan, keping sisi itu dibagi ulang jadi hampir sama panjang (35 → 37 keping). `rapikan()` di `scripts/rs-lapisan.py`; nomor keping lama dipertahankan (`LAMA`) supaya corak keping lain tidak berubah. `TF_META` di `rs-foto.js` & lapisan `assets/turtle/` dibuat ulang.
+
 ## v73 (web) (2026-12-18) · bingkai kelangkaan, Morph Dex lengkap & suasana Inkubator
 - **Bingkai kelangkaan** (`rrMap`, `RR`, kelas `.rr`/`.rr-top`/`.rr-q5`, `.rbadge`): hanya di Koleksi milik sendiri (`colResults` mengisi `RR` lalu mengosongkannya, jadi kartu di tempat lain tidak berubah). Emas #1–#3 = 3 hewan dengan `value()` tertinggi bila koleksi ≥ 10 ekor; toska "★5 Sempurna" = `qOf` terungkap & ketiga `qStars` = 5 (didahulukan dari emas). Kilau lewat tiap ±5 dtk (`rrshine`, mati bila Animasi Mati). Tampilan Daftar: garis 3 px di kiri baris.
 - **Morph Dex lengkap** (`dexProg`, `FX.dexCheck` dipanggil tiap `render`, `FX.dexDone`): spesies yang baru lengkap (dari jalur apa pun) dirayakan sekali; yang sudah lengkap saat game dimuat tidak. Animasi Penuh: banner emas 5,2 dtk (`FX.banner(…,ms)`, kelas `.gold`) + konfeti 2×, menunggu ringkasan bulan tertutup (maks. ±10 dtk); Sedikit/Mati: toast `t_dex_done`. Suara `dexdone` (akor tiup C–F–G–C, tepuk tangan, kilau; `DUCK`, getar, `lift`). Tab Morph Dex: cincin emas & tanda 🏆 Lengkap!.

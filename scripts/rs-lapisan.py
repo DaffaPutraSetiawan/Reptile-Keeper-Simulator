@@ -53,6 +53,20 @@ def kukuatas(J,pj,gs):      # geser kaki ke dalam tempurung, lalu kuku dibuat pe
     return o
 _f,_b=np.array([-24.,20.]),np.array([24.,16.]);KDJ=KDJ+_f;JDJ=kukuatas(JDJ,33,_f);KBJ=KBJ+_b;JBJ=kukuatas(JBJ,38,_b)
 
+# ===== tepi atas (jauh) tempurung dirapikan: lebar pinggiran berubah pelan, tiap keping sedikit melekuk di sambungannya, keping panjang dibagi dua =====
+def rapikan():
+    q=RIMJAUH/3.;t=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))];u=np.linspace(0,t[-1],600);g=np.stack([np.interp(u,t,q[:,k]) for k in(0,1)],1)
+    ker=np.hanning(61);ker/=ker.sum();g=np.stack([np.convolve(np.pad(g[:,k],30,mode='reflect',reflect_type='odd'),ker,'valid') for k in(0,1)],1)
+    d=np.gradient(g,axis=0);d/=np.hypot(*d.T)[:,None];nm=np.stack([d[:,1],-d[:,0]],1)                                    # arah keluar (ke atas)
+    sb=np.array([104.,135.,199.,265.,332.,400.,464.]);i_=[int(np.argmin(abs(g[:,0]-x))) for x in sb]       # letak sambungan di tepi dalam
+    tb=np.interp(g[:,0],[92,104,135,178,221,264,307,350,393,432,470,480],[12.5,13.,14.3,14.,12.8,11.4,10.2,9.8,10.8,13.6,17.2,18.])
+    for k in i_:tb=tb-1.5*np.exp(-((np.arange(600)-k)/5.)**2)
+    o=g+nm*tb[:,None];a,b=int(np.argmin(abs(g[:,0]-106))),int(np.argmin(abs(g[:,0]-463)))
+    M2=[np.array([g[k]+nm[k]*tb[k]*f-d[k]*f*mr for f in((1.3 if k==i_[-1] else 1.),.5,0.)])*3 for k,mr in zip(i_,np.interp(sb,[104,300,464],[5.,0.,-5.]))]
+    return o[a:b:5]*3,M2
+_o,_M=rapikan();KARA=np.r_[_o,KARA[15:80]]
+M=[M[i] for i in range(len(M)) if i not in(13,14,15,16,17)]+_M
+
 # ---- alat & lukisan ----
 S=1.5;OX,OY=-80,290;W,H=int(2140*S),int(1260*S);rng=np.random.default_rng(7)
 T=lambda p:(np.asarray(p,float)-(OX,OY))*S
@@ -195,6 +209,15 @@ for k in ok:
     if tp=='M':
         rd=np.concatenate([halus(RIMDAL,False),halus(RIMJAUH,False)]);e0=rd[np.argmin(np.hypot(rd[:,0]-cx,rd[:,1]-cy))];ax=np.array([cx,cy])-e0;ax/=np.hypot(*ax)+1e-6;pr_=q[0]*ax[0]+q[1]*ax[1];pt_=-q[0]*ax[1]+q[1]*ax[0];w_=np.array([pt_.std()**2,pr_.std()**2])
     SK.append([tp,round(cx),round(cy),round(float(np.arctan2(ax[1],ax[0])),3),round(float(2*w_[1]**.5)),round(float(2*w_[0]**.5))]);R[m_]=len(SK)
+# nomor keping lama dipertahankan (keping baru mendapat nomor di belakang), supaya corak kura-kura pemain tidak berubah
+LAMA=[["M",895,342],["M",525,390],["M",1288,386],["C",710,403],["C",1010,384],["C",1310,445],["V",856,572],["M",1471,446],["V",1135,569],["C",446,488],["M",336,506],["V",562,599],["M",1553,513],["V",1402,610],["M",1576,588],["M",236,625],["V",306,714],["M",1583,665],["C",1307,868],["C",999,912],["C",688,902],["C",434,858],["M",167,745],["M",1571,771],["M",166,851],["M",1552,910],["M",224,935],["M",302,1026],["M",1463,1030],["M",427,1097],["M",1314,1116],["M",593,1159],["M",1146,1162],["M",786,1177],["M",969,1189]]
+jr=sorted((np.hypot(a[1]-b[1],a[2]-b[2]),i,k) for i,a in enumerate(SK) for k,b in enumerate(LAMA) if a[0]==b[0]);ke={};pakai=set()
+for d_,i,k in jr:
+    if i not in ke and k not in pakai:ke[i]=k;pakai.add(k)
+assert len(pakai)==len(LAMA);n_=len(LAMA)
+for i in range(len(SK)):
+    if i not in ke:ke[i]=n_;n_+=1
+lut=np.zeros(len(SK)+1,'int32');lut[1:]=[ke[i]+1 for i in range(len(SK))];R=lut[R];SK=[SK[i] for i in sorted(ke,key=ke.get)]
 R0=R.copy();ii=nd.distance_transform_edt(R0==0,return_indices=True)[1];R=np.where(cang,R0[ii[0],ii[1]],0);nS=len(SK)
 R[(lab==5)]=nS+1;R[lab==3]=nS+2;R[lab==2]=nS+3;R[lab==1]=nS+4;R[lab==7]=nS+2;R[lab==8]=nS+3
 # kuku
