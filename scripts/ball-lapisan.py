@@ -216,6 +216,6 @@ for n in 'AB':
 img=np.concatenate([np.dstack([e[0]>>8,e[0]&255,np.zeros_like(e[0])]) for e in pl],0)
 Image.fromarray(img.astype('uint8')).save(KELUAR+'/peta.webp',lossless=True,quality=100,method=6)
 # bayangan di lantai
-sa=cv2.warpAffine(rs(m),np.float32([[1,0,10],[0,1,20]]),(W,H));sd=np.maximum(B(sa,16)*.62,0);yy,xx=np.mgrid[0:H,0:W];sd*=np.clip((H-4-yy)/24,0,1)*np.clip((xx-3)/24,0,1)*np.clip((W-3-xx)/24,0,1)
-sd=cv2.resize((sd*255).astype('float32'),(W//4,H//4),interpolation=cv2.INTER_AREA);o=np.zeros_like(sd);Image.fromarray(u8(np.dstack([o,o,o,sd]))).save(KELUAR+'/bayang.webp',quality=60,alpha_quality=70,method=6)
+PB=120;gs=lambda dx,dy:cv2.warpAffine(rs(m),np.float32([[1,0,dx+PB],[0,1,dy+PB]]),(W+2*PB,H+2*PB));sd=1-(1-B(gs(8,13),10)*.85)*(1-B(gs(26,42),28)*.55)*(1-B(gs(40,66),60)*.40);yy,xx=np.mgrid[0:H+2*PB,0:W+2*PB];sd*=np.clip((H+2*PB-yy)/40,0,1)*np.clip((W+2*PB-xx)/40,0,1)
+sd=cv2.resize((sd*255).astype('float32'),((W+2*PB)//4,(H+2*PB)//4),interpolation=cv2.INTER_AREA);o=np.zeros_like(sd);Image.fromarray(u8(np.dstack([o,o,o,sd]))).save(KELUAR+'/bayang.webp',quality=60,alpha_quality=70,method=6)
 meta=dict(W=W,H=H,q=q,w4=w4,h4=h4,Amax=round(Am,3),ROW=ROW,Vmax=round(float(P['Vmax']),3),k=round(k,5));print('const PF_META='+json.dumps(meta)+';')

@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · lantai ular dilihat dari atas
+- Latar ball python & corn snake dilukis ulang dari sudut atas (`atas()` di `scripts/latar.py`), tanpa cakrawala & hutan kabur: kedua ular difoto dari atas, jadi di lantai miring tampak melayang. Ball: tanah hutan, serpihan kayu, daun, lumut. Corn: tanah, jarum pinus, daun kering.
+- Bayangan lantai kedua ular lebih tebal & menempel di bawah badan (`assets/{ball,corn}/bayang.webp`, sekarang berpinggiran 120 px supaya tidak terpotong). Ular sedikit lebih kecil di kartu (`.93` tinggi kartu).
+
 ## v73 (web) (2026-12-18) · latar habitat di balik gambar hewan
 - **Latar habitat per spesies** menggantikan gradasi gelap polos di semua gambar hewan (Koleksi, Pasar, Pesanan, Kawinkan, Inkubator, Kontes, Morph Dex, profil, detail, kartu bagikan): lantai hutan (ball), hutan pinus (cs), pasir & batu (leo), gurun merah (bd), dasar air (axo), tepi kolam (rs). Belakang kabur, tengah lebih terang, jadi hewan gelap (Black Night, Melanoid) kini terlihat.
 - 3 variasi per spesies dari seed hewan. Gambar jadi di `assets/latar/{sp}{0-2}.webp` (640×296) dan `…b.webp` (1280×592, detail & kartu bagikan), total ±570 KB, hanya yang tampil yang diunduh. Dibuat `scripts/latar.py`.

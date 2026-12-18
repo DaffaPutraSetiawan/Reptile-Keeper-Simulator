@@ -79,18 +79,23 @@ def jauh(im,bg,hz,tr=.10):
     y=((np.arange(H)+.5)/H)[:,None,None];w=np.clip((y-hz)/tr,0,1);w=w*w*(3-2*w);return bg*(1-w)+im*w
 def latbel(r,atas,bawah):
     y=((np.arange(H)+.5)/H)[:,None,None]/.4;y=np.clip(y,0,1);return (np.array(atas,'float32')*(1-y)+np.array(bawah,'float32')*y)*np.ones((H,W,1),'float32')
+# Ular difoto dari atas, jadi lantainya juga dilihat dari atas (sedikit miring): tanpa cakrawala & tanpa latar jauh.
+def atas(tex,sk,hz=-2.6,pj=.9):
+    y=(np.arange(H)+.5)/H;z=1/(y-hz);zc=1/(.5-hz);u=(np.arange(W)-W/2)[None]*(z/zc)[:,None]/sk;v=-(z-zc)/(zc*zc)*H/sk/pj
+    return cv2.remap(tex,(N/2+u).astype('float32'),np.repeat((N/2+v)[:,None],W,1).astype('float32'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+def tepikabur(im,s0=1.1,s1=5.):
+    yy,xx=np.mgrid[:H,:W].astype('float32');d=np.hypot((xx/W-.5)/.62,(yy/H-.5)/.72);w=np.clip((d-.55)/.5,0,1)[...,None];return cv2.GaussianBlur(im,(0,0),s0)*(1-w)+cv2.GaussianBlur(im,(0,0),s1)*w
+def lumut(F,f,hijau,a,amb=.56):
+    r=F.r;m=np.clip((nz(r,N,f,5)-amb)*7,0,1);b=nz(r,N,60,4);h=cv2.GaussianBlur(r.random((N,N)).astype('float32'),(0,0),1.6);h=(h-h.mean())*60+b*16;q=np.array(hijau,'float32')*((.35+.65*shade(h,.8)/L[2])*(.7+.6*b))[...,None]
+    S=cv2.GaussianBlur(m,(0,0),7)[...,None];F.c=F.c*(1-.35*S);m=(m*a)[...,None];F.c=F.c*(1-m)+q*m
 def ball(v=0):
-    r=np.random.default_rng(3+v*101);F=Lantai(r,pasir(r,(52,42,34)));sebar(F,1500,kulit,[(86,66,52),(70,54,44),(100,78,60),(58,46,38)],.35,.95,0);sebar(F,430,daun,[(92,78,56),(76,64,48),(106,90,66),(72,78,50),(88,62,48)],.5,1.1,0,1.)
-    g=ambil(F.c,-.28,1.05,.62);b=latbel(r,(26,34,20),(62,50,30))
-    for _ in range(5):
-        x=r.random()*W;w=30+r.random()*60;cv2.line(b,(int(x),-20),(int(x+r.normal()*60),int(H*.4)),(30,24,16),int(w))
-    b=cv2.GaussianBlur(b,(0,0),16);bokeh(b,r,26,[(90,110,50),(120,120,60),(140,110,60)],-.05,.22,14,40,.28);return cahaya(kabur(jauh(g,b,.06,.2),.8),(.97,.97,.92)),50
+    r=np.random.default_rng(3+v*101);F=Lantai(r,pasir(r,(62,47,36)));sebar(F,1500,batu,[(58,46,38),(74,58,46),(48,38,32)],.04,.13,0,1.6)
+    sebar(F,420,kulit,[(80,60,46),(64,49,39),(94,72,54),(54,43,36)],.35,1.1,0,1.3);lumut(F,7,(62,66,42),.62,.6);sebar(F,46,daun,[(88,70,50),(76,58,42),(92,78,56),(70,70,48)],1.0,1.7,0,.8)
+    return cahaya(tepikabur(atas(F.c,1.0)),(1.,.97,.91),lv=(.42,1.12)),54
 def cs(v=0):
-    r=np.random.default_rng(5+v*101);F=Lantai(r,pasir(r,(74,52,36)));sebar(F,380,kulit,[(112,70,48),(86,56,40),(130,86,60)],.4,1.05,0);sebar(F,3800,jarum,[(128,108,78),(106,88,62),(90,72,54),(142,122,92),(84,92,60)],.7,1.5,0,1.,.35);sebar(F,60,daun,[(140,82,44),(120,60,36)],.5,.9,0)
-    g=ambil(F.c,-.28,1.05,.62);b=latbel(r,(70,74,48),(92,76,48))
-    for _ in range(9):
-        x=r.random()*W;w=int(18+r.random()*62);k=.6+r.random()*.6;cv2.line(b,(int(x),-20),(int(x+r.normal()*18),int(H*.36)),(52*k,36*k,26*k),w)
-    b=cv2.GaussianBlur(b,(0,0),12);bokeh(b,r,22,[(190,170,90),(150,160,80)],-.05,.2,12,34,.24);return cahaya(kabur(jauh(g,b,.08,.16),.8),(.97,.98,.90)),54
+    r=np.random.default_rng(5+v*101);F=Lantai(r,pasir(r,(78,62,46)));sebar(F,900,batu,[(74,60,48),(92,76,58),(60,50,42)],.04,.14,0,1.6);lumut(F,6,(74,78,50),.66,.55)
+    sebar(F,150,kulit,[(82,61,46),(68,51,40),(94,71,53)],.5,1.3,0,1.3);sebar(F,420,jarum,[(98,76,54),(84,66,47),(74,57,42),(106,86,62)],1.3,2.1,0,.8,.4);sebar(F,18,daun,[(100,72,48),(86,61,42),(90,80,52)],1.3,2.0,0,.8)
+    return cahaya(tepikabur(atas(F.c,1.0)),(1.,.98,.91),lv=(.42,1.12)),58
 def leo(v=0):
     r=np.random.default_rng(7+v*101);F=Lantai(r,pasir(r,(168,134,92)));sebar(F,900,batu,[(150,122,90),(128,106,82),(170,140,104),(110,94,78)],.06,.2,0,2.);sebar(F,34,batu,[(142,120,94),(122,104,86),(156,130,98)],.7,1.7,0,1.5)
     g=ambil(F.c,-.28,1.05,.62);b=latbel(r,(78,60,42),(124,96,64))

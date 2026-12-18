@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0007,d:'2026-12-18',label:'v73 (web)',
+  id:['<b>Latar ball python & corn snake diperbaiki</b>: lantainya kini dilihat dari atas dengan bayangan yang lebih tebal, jadi ular benar-benar tampak rebah di tanah.'],
+  en:['<b>Better backgrounds for ball pythons & corn snakes</b>: the ground is now seen from above with a deeper shadow, so snakes really look like they’re lying on it.']},
  {v:73.0006,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Latar habitat di kartu hewan</b>: tiap spesies kini tampil di habitatnya, dari lantai hutan (ball python) sampai dasar air (axolotl), di Koleksi, Pasar, Morph Dex, detail hewan, dan kartu bagikan. Hewan berwarna gelap seperti Black Night dan Melanoid jadi jauh lebih jelas.'],
   en:['<b>Habitat backgrounds on animal cards</b>: each species now appears in its habitat, from the forest floor (ball python) to the lake bed (axolotl), in your Collection, the Market, the Morph Dex, animal details and share cards. Dark animals such as Black Night and Melanoid are much easier to see.']},

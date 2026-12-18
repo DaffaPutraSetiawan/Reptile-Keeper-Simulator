@@ -69,6 +69,6 @@ function cfEye(o,L,A){const K=CF.M.k,s=L.s,cx=755.6*K,cy=184.8*K,ca=Math.cos(.21
   put(red?[84,34,36]:lerp(E,[26,16,14],.78),cl(el(u,v,9.4,12.7),aa*1.8)*.95);const f=.92+.030*v+(red?0:.02*Math.abs(u));put(E.map((c,i)=>c*f),cl(el(u,v,8.2,11.4),aa*1.5));
   put(red?lerp(E,[70,4,12],.8):[12,8,8],cl(el(u-.4,v,red?4.6:5.3,red?6.2:7.2),aa*(red?3:1.4)));put([255,255,252],cl(el(X+3.9,Y+4.7,2.0,1.5),aa)*.94)}}
 function drawCornFoto(cv,tr,seed,lb,o){o=o||{};const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
- const M=CF.M,B=[36,28,947,481].map(v=>v*M.k),fit=Math.min(W/(B[2]-B[0])*.97,H/(B[3]-B[1])*.95),pw=Math.round(M.W*fit),r=cfRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
- const s=r.L.s,ox=Math.round(W/2-(B[0]+B[2])/2*s),oy=Math.round(H/2-(B[1]+B[3])/2*s);if(o.shadow!==false){x.globalAlpha=.8;x.drawImage(CF.im.bayang,ox,oy,c.width,c.height);x.globalAlpha=1}x.drawImage(c,ox,oy);
+ const M=CF.M,B=[36,28,947,481].map(v=>v*M.k),fit=Math.min(W/(B[2]-B[0])*.97,H/(B[3]-B[1])*.93),pw=Math.round(M.W*fit),r=cfRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
+ const s=r.L.s,ox=Math.round(W/2-(B[0]+B[2])/2*s),oy=Math.round(H/2-(B[1]+B[3])/2*s);if(o.shadow!==false){const q=c.width/M.W,pb=120*q;x.drawImage(CF.im.bayang,ox-pb,oy-pb,c.width+2*pb,M.H*q+2*pb);x.globalAlpha=1}x.drawImage(c,ox,oy);
  cv._fx={k:'tongue',x:ox+782*M.k*s,y:oy+181*M.k*s,a:.12,len:30*M.k*s,w:Math.max(1.3,2.2*M.k*s)}}

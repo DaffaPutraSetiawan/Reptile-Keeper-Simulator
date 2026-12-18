@@ -158,8 +158,8 @@ def lapisan(z,ras,isi):
         v,u=ras(gr)[:2];v,u=isi((v,u),v>-5);a=np.interp(v,ixv[1],Ac)+WA;b=np.arcsin(np.clip(u,-.999,.999))/np.pi*np.interp(v,ixv[1],Rl)+ROW/2+WB
         for x,lo,hi,bit in((pick(a),-1,Am,13),(pick(b),-1,ROW+1,11)):pl.append(np.round(np.clip((x-lo)/(hi-lo),0,1)*(2**bit-1)).astype('int')<<(16-bit))
     img=np.concatenate([np.dstack([e>>8,e&255,np.zeros_like(e)]) for e in pl],0);Image.fromarray(img.astype('uint8')).save(KELUAR+'/peta.webp',lossless=True,quality=100,method=6)
-    sa=cv2.warpAffine(rs(m),np.float32([[1,0,10],[0,1,20]]),(W,H));bs=B(sa,15)*.62;yy,xx=np.mgrid[0:H,0:W];bs*=np.clip((H-4-yy)/24,0,1)*np.clip((xx-3)/24,0,1)*np.clip((W-3-xx)/24,0,1)
-    bs=cv2.resize((bs*255).astype('float32'),(W//4,H//4),interpolation=cv2.INTER_AREA);o=np.zeros_like(bs);Image.fromarray(u8(np.dstack([o,o,o,bs]))).save(KELUAR+'/bayang.webp',quality=60,alpha_quality=70,method=6)
+    PB=120;gs=lambda dx,dy:cv2.warpAffine(rs(m),np.float32([[1,0,dx+PB],[0,1,dy+PB]]),(W+2*PB,H+2*PB));bs=1-(1-B(gs(8,13),10)*.85)*(1-B(gs(26,42),28)*.55)*(1-B(gs(40,66),60)*.40);yy,xx=np.mgrid[0:H+2*PB,0:W+2*PB];bs*=np.clip((H+2*PB-yy)/40,0,1)*np.clip((W+2*PB-xx)/40,0,1)
+    bs=cv2.resize((bs*255).astype('float32'),((W+2*PB)//4,(H+2*PB)//4),interpolation=cv2.INTER_AREA);o=np.zeros_like(bs);Image.fromarray(u8(np.dstack([o,o,o,bs]))).save(KELUAR+'/bayang.webp',quality=60,alpha_quality=70,method=6)
     t=np.linspace(0,Ac[-1],160);X=np.interp(t,Ac,ixv[1]);R=np.interp(t,Ac,Rl);v0=float(np.interp(7.4,ixv[0],ixv[1]))
     meta=dict(W=W,H=H,q=q,w4=w4,h4=h4,Amax=round(Am,3),ROW=ROW,Aend=round(float(Ac[-1]),3),X0=round(v0,3),Xend=round(float(ixv[1][-1]),3),k=round(k,5),TX=X.round(2).tolist(),TR=R.round(2).tolist());print('const CF_META='+json.dumps(meta)+';')
 z,ras,isi=peta();lapisan(lukis(z),ras,isi)

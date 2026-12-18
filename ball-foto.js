@@ -86,6 +86,6 @@ function pfEye(o,L,A,tr){const K=PF.M.k,s=L.s,cx=111*K,cy=556.5*K,ca=Math.cos(-.
   put(red?[150,24,28]:lt?lerp(eye,[20,6,10],.78):[7,5,5],cl(pu,aa*1.3)*.94);put([255,255,255],cl(gl,aa)*.92)}}
 function drawSnakeFoto(cv,tr,seed,lb,o){o=o||{};const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  // ular melingkar lebih tinggi daripada kartu: pas-kan badannya (bukan tepi lapisan) ke kartu, lalu taruh di tengah
- const M=PF.M,B=[32,32,956,822].map(v=>v*M.k),fit=Math.min(W/(B[2]-B[0])*.97,H/(B[3]-B[1])*.97),pw=Math.round(M.W*fit),r=pfRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
- const s=r.L.s,ox=Math.round(W/2-(B[0]+B[2])/2*s),oy=Math.round(H/2-(B[1]+B[3])/2*s);if(o.shadow!==false){x.globalAlpha=.8;x.drawImage(PF.im.bayang,ox,oy,c.width,c.height);x.globalAlpha=1}x.drawImage(c,ox,oy);
+ const M=PF.M,B=[32,32,956,822].map(v=>v*M.k),fit=Math.min(W/(B[2]-B[0])*.97,H/(B[3]-B[1])*.93),pw=Math.round(M.W*fit),r=pfRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
+ const s=r.L.s,ox=Math.round(W/2-(B[0]+B[2])/2*s),oy=Math.round(H/2-(B[1]+B[3])/2*s);if(o.shadow!==false){const q=c.width/M.W,pb=120*q;x.drawImage(PF.im.bayang,ox-pb,oy-pb,c.width+2*pb,M.H*q+2*pb);x.globalAlpha=1}x.drawImage(c,ox,oy);
  cv._fx={k:'tongue',x:ox+36*M.k*s,y:oy+584*M.k*s,a:2.62,len:46*M.k*s,w:Math.max(1.4,3.2*M.k*s)}}
