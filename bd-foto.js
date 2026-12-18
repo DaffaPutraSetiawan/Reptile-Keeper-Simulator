@@ -75,6 +75,6 @@ function bfEye(o,L,A){const M=BF.M,E=BF.E,[x0,y0,x1,y1]=M.eye,s=L.s,d=E.d,sub=s<
   const q=sub*sub;ir/=q;op/=q;gl/=q;pu/=q;if(op<.01)continue;const k=(y*L.pw+x)*4,so=A.st.solidEye,v=so?.8+ir*.6:clamp(ir/.3,.12,1.5),g2=Math.max(gl,clamp(1.2-Math.hypot((x/s-214)/5,(y/s-418)/3.4),0,1)*(so?.95:.75));
   for(let c=0;c<3;c++){let C=A.iris[c]*v;if(!so)C+=([10,8,8][c]-C)*pu*.97;C+=(250-C)*g2;o[k+c]+=(C-o[k+c])*op}}}
 function drawBeardieFoto(cv,tr,seed,lb,o){o=o||{};const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
- const M=BF.M,fit=Math.min(W/(M.W*.99),H/(M.H*1.0)),pw=Math.round(M.W*fit),r=bfRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
- const ox=Math.round((W-c.width)/2),oy=Math.round((H-c.height)/2);if(o.shadow!==false){x.globalAlpha=.75;x.drawImage(BF.im.bayang,ox,oy,c.width,c.height);x.globalAlpha=1}x.drawImage(c,ox,oy);
+ const M=BF.M,fit=Math.min(W/(M.W*.99),H/(M.H*1.04)),pw=Math.round(M.W*fit),r=bfRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
+ const ox=Math.round((W-c.width)/2),oy=Math.round((H-c.height)/2);if(o.shadow!==false){const pb=c.width*.075;x.drawImage(BF.im.bayang,ox-pb,oy-pb,c.width+2*pb,c.height+2*pb);x.globalAlpha=1}x.drawImage(c,ox,oy);
  const s=r.L.s;cv._fx={k:'blink',eyes:[{x:ox+220*s,y:oy+427*s,r:20*s,ry:16*s}],c:`rgb(${lerp(r.A.head,[70,50,40],.25).map(v=>v*.92|0).join(',')})`}}

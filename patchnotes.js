@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0008,d:'2026-12-18',label:'v73 (web)',
+  id:['<b>Latar bearded dragon diperbaiki</b>: pasir merahnya kini dilihat dari atas dengan bayangan yang lebih tebal, jadi badan dan ekornya tampak rebah di tanah.'],
+  en:['<b>Better background for bearded dragons</b>: the red sand is now seen from above with a deeper shadow, so the body and tail look like they’re resting on the ground.']},
  {v:73.0007,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Latar ball python & corn snake diperbaiki</b>: lantainya kini dilihat dari atas dengan bayangan yang lebih tebal, jadi ular benar-benar tampak rebah di tanah.'],
   en:['<b>Better backgrounds for ball pythons & corn snakes</b>: the ground is now seen from above with a deeper shadow, so snakes really look like they’re lying on it.']},

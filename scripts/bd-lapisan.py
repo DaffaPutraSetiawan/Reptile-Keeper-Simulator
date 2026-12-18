@@ -78,7 +78,8 @@ Image.fromarray(u8(np.dstack([rs(np.clip(kaki/900,0,1)*255,1010,740),rs(ck*255,1
 # mata: R iris, G bukaan, B kilau ; baris kedua R pupil
 eb=(180,390,262,466);c=(slice(eb[1],eb[3]),slice(eb[0],eb[2]));pup=ell((221,424.5),(10.5,10.5));gl=ell((221.5,415.5),(2.6,2.2));iris=cv2.inpaint((Y*255).astype('uint8'),((pup>.02)|(gl>.02)).astype('uint8'),3,cv2.INPAINT_TELEA)/255.
 Image.fromarray(u8(np.concatenate([np.dstack([iris,buka,gl])[c],np.dstack([pup,pup,pup])[c]],0)*255)).save(OUT+'/mata.png')
-sa=cv2.warpAffine(al,np.float32([[1,0,8],[0,1,18]]),(W,H));wide=poly([(560,900),(900,1140),(1260,1060),(1500,900),(1300,760),(800,700)]);sd=np.maximum(B(sa,14)*.6,B(wide,70)*.5)*np.clip((H-6-yy)/36,0,1)*np.clip((xx-4)/30,0,1)*np.clip((W-4-xx)/30,0,1)
-sd=rs(sd*255,505,370);z=np.zeros_like(sd);Image.fromarray(u8(np.dstack([z,z,z,sd]))).save(OUT+'/bayang.webp',quality=60,alpha_quality=70,method=6)
+q1=W/1440;PB=round(W*.075);gs=lambda dx,dy:cv2.warpAffine(al,np.float32([[1,0,dx*q1+PB],[0,1,dy*q1+PB]]),(W+2*PB,H+2*PB))   # pinggiran PB = .075 lebar, sama dengan pb di bd-foto.js
+sd=1-(1-B(gs(7,12),9*q1)*.85)*(1-B(gs(22,38),25*q1)*.55)*(1-B(gs(34,58),52*q1)*.40);y2,x2=np.mgrid[0:H+2*PB,0:W+2*PB];sd*=np.clip((H+2*PB-y2)/40,0,1)*np.clip((W+2*PB-x2)/40,0,1)
+sd=rs(sd*255,414,318);z=np.zeros_like(sd);Image.fromarray(u8(np.dstack([z,z,z,sd]))).save(OUT+'/bayang.webp',quality=60,alpha_quality=70,method=6)
 at=lambda i:float(np.interp(i,kk,X));meta=dict(W=W,H=H,q=q,w4=w4,h4=h4,Xmax=round(float(Xm),1),R=np.interp(np.linspace(0,Xm,64),X,R).round(1).tolist(),eye=eb,x_neck=round(at(1)/Xm,4),x_tail=round(at(10.5)/Xm,4))
 print('const BF_META='+json.dumps(meta,separators=(',',':'))+';')

@@ -79,7 +79,7 @@ def jauh(im,bg,hz,tr=.10):
     y=((np.arange(H)+.5)/H)[:,None,None];w=np.clip((y-hz)/tr,0,1);w=w*w*(3-2*w);return bg*(1-w)+im*w
 def latbel(r,atas,bawah):
     y=((np.arange(H)+.5)/H)[:,None,None]/.4;y=np.clip(y,0,1);return (np.array(atas,'float32')*(1-y)+np.array(bawah,'float32')*y)*np.ones((H,W,1),'float32')
-# Ular difoto dari atas, jadi lantainya juga dilihat dari atas (sedikit miring): tanpa cakrawala & tanpa latar jauh.
+# Ular & bearded dragon difoto dari atas, jadi lantainya juga dilihat dari atas (sedikit miring): tanpa cakrawala & tanpa latar jauh.
 def atas(tex,sk,hz=-2.6,pj=.9):
     y=(np.arange(H)+.5)/H;z=1/(y-hz);zc=1/(.5-hz);u=(np.arange(W)-W/2)[None]*(z/zc)[:,None]/sk;v=-(z-zc)/(zc*zc)*H/sk/pj
     return cv2.remap(tex,(N/2+u).astype('float32'),np.repeat((N/2+v)[:,None],W,1).astype('float32'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
@@ -102,14 +102,13 @@ def leo(v=0):
     for _ in range(12):
         x=r.random()*W;q=60+r.random()*130;k=.6+r.random()*.5;cv2.ellipse(b,(int(x),int(H*(.12+r.random()*.12))),(int(q),int(q*.45)),r.random()*20-10,0,360,(112*k,88*k,62*k),-1)
     b=cv2.GaussianBlur(b,(0,0),13);return cahaya(kabur(jauh(g,b,.10,.16)),(1.,.93,.80)),70
-def bd(v=0):
-    r=np.random.default_rng(11+v*101);F=Lantai(r,pasir(r,(160,98,66),8.));sebar(F,700,batu,[(150,84,54),(122,70,50),(176,112,74)],.05,.16,0,2.);sebar(F,14,batu,[(136,78,54),(152,92,62)],.6,1.3,0,1.5);sebar(F,60,kulit,[(140,112,84),(112,88,66)],.3,.7,0)
-    g=ambil(F.c,-.24,1.05,.62);b=latbel(r,(70,84,104),(170,128,96))
-    for _ in range(9):
-        x=r.random()*W;q=60+r.random()*150;k=.7+r.random()*.4;cv2.ellipse(b,(int(x),int(H*.22)),(int(q),int(q*.28)),0,0,360,(128*k,74*k,50*k),-1)
-    for _ in range(16):
-        x=r.random()*W;q=14+r.random()*34;cv2.ellipse(b,(int(x),int(H*.19)),(int(q),int(q*.6)),0,0,360,(84,82,50),-1)
-    b=cv2.GaussianBlur(b,(0,0),11);return cahaya(kabur(jauh(g,b,.16,.12)),(1.,.95,.88)),62
+def bd(v=0):   # difoto agak dari atas: lantai dari atas, sedikit lebih miring daripada ular
+    r=np.random.default_rng(11+v*101);F=Lantai(r,pasir(r,(150,90,60),3.2));sebar(F,1500,batu,[(132,76,52),(108,64,46),(158,102,70),(92,60,48)],.04,.15,0,1.8);sebar(F,70,batu,[(126,74,52),(142,88,62),(104,68,52)],.2,.5,0,1.5)
+    
+    for k in range(5):   # batu besar hanya di pinggir, tidak di bawah hewan
+        h,a,c=batu(r,[(128,78,56),(144,92,66),(112,74,58)][k%3]);F.stamp(h,a,c,N/2+(-1)**k*(450+r.random()*190),N/2+(r.random()-.5)*640,r.random()*360,.7+r.random()*.8,1.3)
+    sebar(F,60,kulit,[(122,98,74),(98,78,60),(138,114,88)],.35,.95,0,1.2);sebar(F,110,jarum,[(134,112,78),(112,92,62),(150,128,92)],.9,1.7,0,.8,.4)
+    return cahaya(tepikabur(atas(F.c,1.,-1.7,.82)),(1.,.96,.90),lv=(.42,1.12)),60
 def air(im,r,n,a,y0=0.,y1=1.):
     yy,xx=np.mgrid[:H,:W].astype('float32');q=np.abs(np.sin(xx*.011/(.35+yy/H)+nz(r,1280,5,3)[:H,:W]*13)+np.sin(yy*.05/(.25+yy/H)+nz(r,1280,6,3)[:H,:W]*11));c=np.exp(-(q/.16)**1.2);c=cv2.GaussianBlur(c,(0,0),2.4);w=np.clip((yy/H-y0)/(y1-y0),0,1);return im+(c*w)[...,None]*np.array(a,'float32')
 def axo(v=0):

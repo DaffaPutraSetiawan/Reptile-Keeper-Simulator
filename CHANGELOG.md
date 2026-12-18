@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · lantai bearded dragon dilihat dari atas
+- Latar bearded dragon dilukis ulang dari sudut atas (`bd()` di `scripts/latar.py`), tanpa langit: sebelumnya ujung ekor menimpa langit. Pasir merah, kerikil, ranting, rumput kering; batu besar hanya di pinggir.
+- Bayangan lantai lebih tebal & berpinggiran (`assets/bearded/bayang.webp`, `pb` di `bd-foto.js`). Hewan sedikit lebih kecil di kartu.
+
 ## v73 (web) (2026-12-18) · lantai ular dilihat dari atas
 - Latar ball python & corn snake dilukis ulang dari sudut atas (`atas()` di `scripts/latar.py`), tanpa cakrawala & hutan kabur: kedua ular difoto dari atas, jadi di lantai miring tampak melayang. Ball: tanah hutan, serpihan kayu, daun, lumut. Corn: tanah, jarum pinus, daun kering.
 - Bayangan lantai kedua ular lebih tebal & menempel di bawah badan (`assets/{ball,corn}/bayang.webp`, sekarang berpinggiran 120 px supaya tidak terpotong). Ular sedikit lebih kecil di kartu (`.93` tinggi kartu).
