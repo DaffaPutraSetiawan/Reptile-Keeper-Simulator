@@ -39,6 +39,20 @@ JBEL=[(P('110,436 107,449 106,461'),8.2,6.2,P('106,465.5 105,474 100,481')),    
  (P('125,441 124.5,456 125.5,470'),8.8,6.6,P('126,475 126,484 121.5,492')),(P('141,442 145,460 148,476'),9.4,7.0,P('149,481 150.5,491 146.5,500')),(P('158,440 167,456 173.5,470.5'),9.4,7.0,P('176,475.5 180.5,484.5 179.5,493.5')),(P('173,434 186,446 195.5,458'),8.6,6.5,P('198.5,462.5 204,470 205,479'))]
 EKOR=P('74,262 60,264 45,268 31,276 18,288 6.5,303 -2.5,320 -8.5,338 -11,354')      # keluar tepat di garis tengah: sambungan dua keping paling belakang (nomor 11), searah punggung
 
+# ===== dua kaki sisi kiri (jauh): keluar dari tepi tempurung seberang, di atas leher & di atas ekor, hanya telapaknya yang terlihat =====
+G_=lambda s:np.array([[(x-62)/.7457,(y-40)/.7457+321] for x,y in P(s)/3.])       # koordinat gambar 1600x960 -> satuan gambar
+KDJ=G_('1180,190 1215,140 1252,122 1288,104 1318,96 1350,98 1376,114 1388,140 1384,168 1364,192 1334,214 1306,234 1280,256 1240,290 1190,270')
+JDJ=[(G_('1318,124 1324,104 1332,80'),5.6,4.2,G_('1334,70 1334,56 1326,42')),(G_('1338,124 1352,104 1368,86'),5.8,4.3,G_('1374,78 1380,66 1378,50')),(G_('1352,132 1376,118 1397,106'),5.8,4.3,G_('1405,101 1416,92 1420,78')),(G_('1358,146 1386,140 1410,134'),5.6,4.2,G_('1419,131 1432,125 1440,113')),(G_('1352,162 1378,164 1402,164'),5.2,3.9,G_('1411,163 1424,159 1433,149'))]
+KBJ=G_('330,250 262,262 226,262 196,246 176,222 170,194 178,166 198,144 228,130 264,128 300,134 340,150 380,200')
+JBJ=[(G_('212,214 184,222 158,228'),6.8,5.0,G_('148,230 133,229 121,220')),(G_('204,196 174,194 148,192'),7.2,5.4,G_('138,190 123,184 114,172')),(G_('208,176 182,164 160,152'),7.4,5.6,G_('151,146 139,135 134,121')),(G_('222,162 204,142 190,124'),7.2,5.4,G_('184,115 177,101 177,87')),(G_('244,156 236,132 232,110'),6.6,4.9,G_('230,101 229,87 234,74'))]
+
+def kukuatas(J,pj,gs):      # geser kaki ke dalam tempurung, lalu kuku dibuat pendek & sedikit menunduk (dilihat dari atas)
+    o=[]
+    for q,a_,b_,_ in J:
+        q=q+gs;d=q[-1]-q[-2];d=d/np.hypot(*d);o.append((q,a_,b_,np.array([q[-1]+d*pj*t+np.array([0,pj*g]) for t,g in((.30,.0),(.68,.05),(1.,.20))])))
+    return o
+_f,_b=np.array([-24.,20.]),np.array([24.,16.]);KDJ=KDJ+_f;JDJ=kukuatas(JDJ,33,_f);KBJ=KBJ+_b;JBJ=kukuatas(JBJ,38,_b)
+
 # ---- alat & lukisan ----
 S=1.5;OX,OY=-80,290;W,H=int(2140*S),int(1260*S);rng=np.random.default_rng(7)
 T=lambda p:(np.asarray(p,float)-(OX,OY))*S
@@ -140,6 +154,8 @@ B1y=lambda y:(362+(y-280)*.19)*3
 md,DEP=kaki(isi(KDEP,1.2),[(p,a*.19,b*.19,c) for p,a,b,c in JDEP],10,-.6,
  [([R2('1380,95 1402,190 1392,280 1335,350')],6,2.6),([R2('1330,110 1350,190 1335,265')],5,1.8),([R2('1104,556 1190,596 1290,586 1390,556'),R2('1120,520 1200,556 1300,545 1410,512')],5,2.0),([R2('1455,120 1512,225 1508,345 1445,430 1350,500 1262,560')],5,-1.8)],1-.50*ss(B1y(500),B1y(640),Y))
 mb,BEL=kaki(isi(KBEL,1.4),JBEL,10,.3,[([P('98,432 114,428 130,425 148,425 164,423'),P('101,441 120,434 142,431 160,430 178,433')],5,2.4)],1-.50*ss(425*3,460*3,Y+.25*(X-150*3)),sb=.93)
+mdj,DEJ=kaki(isi(KDJ,1.4),JDJ,9,-.5,[([G_('1330,102 1342,128 1346,154 1338,186'),G_('1306,104 1320,132 1324,164 1314,204')],5,1.9)],1-.42*ss(G_('1290,0')[0,0],G_('1370,0')[0,0],X),sb=.80)
+mbj,BEJ=kaki(isi(KBJ,1.4),JBJ,9,.3,[([G_('196,232 206,204 222,178 246,158'),G_('222,250 232,220 250,192 276,172')],5,2.1)],1-.42*ss(-G_('262,0')[0,0],-G_('180,0')[0,0],-X),sb=.88)
 # ---------- ekor ----------
 hE=tabung(EKOR,15*3,1.6*3,1.05,160);me=B((hE>0).astype('float32'),.8);ke,rE=sisik(me>.5,9,-.75,1.5,.3)
 zE=hE*1.05+1.1*np.sqrt(ke)+ns(30,.5);sh,sk=sinar(zE,(30,.08),.62);EKR=sh+sk+(rE-.5)*.05-.08*(1-ke)**2
@@ -151,7 +167,7 @@ def tumpuk(m,v,k,ao,l):
         d=cv2.distanceTransform((m<.5).astype('uint8'),cv2.DIST_L2,5)/S;d2=cv2.distanceTransform(1-(cv2.warpAffine((m>.5).astype('uint8'),np.float32([[1,0,8*S],[0,1,14*S]]),(W,H))),cv2.DIST_L2,5)/S
         val=val*(1-ao*.50*np.exp(-d/5))*(1-ao*.42*np.exp(-d2/10))
     val=val*(1-m)+v*m;A=np.maximum(A,m);lab[m>.5]=l
-tumpuk(me,EKR*.98,0,0,1);tumpuk(mb,BEL,0,.6,2);tumpuk(md,DEP,0,0,3);tumpuk(mh,SKU,0,.7,5);tumpuk(mk,KAR,0,1.,6)
+tumpuk(mbj,BEJ*.77,0,0,8);tumpuk(mdj,DEJ*.77,0,0,7);tumpuk(me,EKR*.98,0,0,1);tumpuk(mb,BEL,0,.6,2);tumpuk(md,DEP,0,0,3);tumpuk(mh,SKU,0,.7,5);tumpuk(mk,KAR,0,1.,6)
 def oval(x,y,ax,ay,an,bl=.6):
     a=np.zeros((H,W),'uint8');p=T([(x,y)])[0];cv2.ellipse(a,(int(p[0]*16),int(p[1]*16)),(int(ax*S*16),int(ay*S*16)),an,0,360,255,-1,cv2.LINE_AA,4);return B(a/255.,bl)
 EX,EY=MATA;NX,NY=HIDUNG;HA=-4
@@ -180,10 +196,10 @@ for k in ok:
         rd=np.concatenate([halus(RIMDAL,False),halus(RIMJAUH,False)]);e0=rd[np.argmin(np.hypot(rd[:,0]-cx,rd[:,1]-cy))];ax=np.array([cx,cy])-e0;ax/=np.hypot(*ax)+1e-6;pr_=q[0]*ax[0]+q[1]*ax[1];pt_=-q[0]*ax[1]+q[1]*ax[0];w_=np.array([pt_.std()**2,pr_.std()**2])
     SK.append([tp,round(cx),round(cy),round(float(np.arctan2(ax[1],ax[0])),3),round(float(2*w_[1]**.5)),round(float(2*w_[0]**.5))]);R[m_]=len(SK)
 R0=R.copy();ii=nd.distance_transform_edt(R0==0,return_indices=True)[1];R=np.where(cang,R0[ii[0],ii[1]],0);nS=len(SK)
-R[(lab==5)]=nS+1;R[lab==3]=nS+2;R[lab==2]=nS+3;R[lab==1]=nS+4
+R[(lab==5)]=nS+1;R[lab==3]=nS+2;R[lab==2]=nS+3;R[lab==1]=nS+4;R[lab==7]=nS+2;R[lab==8]=nS+3
 # kuku
 def kukumask(J,sk_=3.):return np.max([tabung(np.r_[p[-1:],c],b*sk_*.74,.9,.72) for p,a,b,c in J if c is not None],0)>0,np.max([tabung(p,a*sk_,b*sk_) for p,a,b,_ in J],0)>0
-for J,l in(([(p,a*.19,b*.19,c) for p,a,b,c in JDEP],3),(JBEL,2)):
+for J,l in(([(p,a*.19,b*.19,c) for p,a,b,c in JDEP],3),(JBEL,2),(JDJ,7),(JBJ,8)):
     kc,hj=kukumask(J);ujung=kc&~hj&(lab==l);R[ujung]=nS+5
 R[cang&bw]=nS+6
 idl=cv2.resize(R.astype('uint8'),(LW,LH),interpolation=cv2.INTER_NEAREST);f_=nd.distance_transform_edt(idl==0,return_indices=True)[1];idl=idl[f_[0],f_[1]];luar_=cv2.dilate((cv2.resize(A,(LW,LH))>.02).astype('uint8'),np.ones((9,9)))>0;idl=np.where(luar_,idl,0).astype('uint8');Image.fromarray(idl*5).save(OUT+'/hal.png',optimize=True)
@@ -198,8 +214,9 @@ def medan(m,a,b,c=6):
     dg[D]=1;dg[dg==0]=1;r.append(np.arange(n));cc.append(np.arange(n));v.append(dg);q=np.zeros(n);q[D]=g[ys,xs][D]
     f=spsolve(sp.csr_matrix((np.concatenate(v),(np.concatenate(r),np.concatenate(cc))),(n,n)),q);o=np.full((h,w),np.nan);o[k]=f;jj=nd.distance_transform_edt(~k,return_indices=True)[1];return cv2.resize(o[jj[0],jj[1]].astype('float32'),(W,H),interpolation=cv2.INTER_LINEAR)
 tK=medan(mh>.5,KEPALA[1:19],KEPALA[21:37]);kd_=KDEP;tD=medan(isi(KDEP,0,True)>.5,kd_[[22,21,20,19,18,17,16,15,14]][::1],kd_[1:10]);kb_=KBEL;tB=medan(isi(KBEL,0,True)>.5,kb_[1:12],kb_[16:24])
+tJ=medan(isi(KDJ,0,True)>.5,KDJ[1:5],KDJ[8:13]);tBJ=medan(isi(KBJ,0,True)>.5,KBJ[1:5],KBJ[7:12])
 q=halus(EKOR,False,0);tr_=cKDTree(q);dd,jj=tr_.query(np.c_[X.ravel(),Y.ravel()],workers=-1);dq=np.gradient(q,axis=0);cr=dq[jj,0]*(Y.ravel()-q[jj,1])-dq[jj,1]*(X.ravel()-q[jj,0]);rad=1.6*3+(15-1.6)*3*(1-jj/len(q))**1.05;tE=(.5+.5*np.clip(np.sign(cr)*dd/rad,-1,1)).reshape(H,W)
-t_=np.where(lab==5,tK,np.where(lab==3,tD,np.where(lab==2,tB,np.where(lab==1,tE,np.nan))));jj=nd.distance_transform_edt(np.isnan(t_),return_indices=True)[1];t_=t_[jj[0],jj[1]]
+t_=np.where(lab==5,tK,np.where(lab==3,tD,np.where(lab==2,tB,np.where(lab==1,tE,np.where(lab==7,tJ,np.where(lab==8,tBJ,np.nan))))));jj=nd.distance_transform_edt(np.isnan(t_),return_indices=True)[1];t_=t_[jj[0],jj[1]]
 ds=np.where(kb,np.minimum(dS,dR),np.minimum(dM,dR));ds=np.where(cang,ds,np.nan);jj=nd.distance_transform_edt(np.isnan(ds),return_indices=True)[1];ds=ds[jj[0],jj[1]]
 EAR=P('548,272.5 556,270.5 562,268 562.5,258 567,253.5 578,249.5 590,246.5 599,242.5 604.5,241 604.5,244.5 600.5,250 594,256 588,261.5 581,267.5 575.5,274 570,279.5 566,279 562,276.5 552,279.5 547,280')
 e_=isi(EAR,.5)>.5;sd=(nd.distance_transform_edt(e_)-nd.distance_transform_edt(~e_))/S

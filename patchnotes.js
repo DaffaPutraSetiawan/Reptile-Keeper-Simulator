@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0002,d:'2026-12-18',label:'v73 (web)',
+  id:['<b>Kura-kura kini punya empat kaki yang terlihat</b>: kaki depan dan belakang di sisi kiri muncul dari balik tempurung, di semua morph.'],
+  en:['<b>Turtles now show all four legs</b>: the front and hind legs on the left side peek out from behind the shell, in every morph.']},
  {v:73.0001,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Axolotl dan kura-kura kini hidup lagi di detail hewan</b>: insang axolotl bergoyang dan sesekali mengibas, kepala kura-kura memanjang, menoleh, dan sesekali ditarik ke tempurung, dan badannya terlihat bernapas.','Buntut kura-kura kini tepat di tengah belakang tempurung.'],
   en:['<b>Axolotls and turtles come alive again in the animal details</b>: axolotl gills sway and flick now and then, turtles stretch, turn and sometimes pull back their heads, and their bodies breathe.','The turtle’s tail now sits right in the middle of the back of its shell.']},

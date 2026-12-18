@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · kaki kiri kura-kura
+- Dua kaki sisi kiri (jauh) ditambahkan di gambar kura-kura: keluar dari balik tepi tempurung, telapak depan di atas leher & telapak belakang di atas ekor, lebih kecil & lebih gelap. Dilukis di `scripts/rs-lapisan.py` (`KDJ`, `JDJ`, `KBJ`, `JBJ`); lapisan `assets/turtle/` dibuat ulang (±232 KB). Kode penggambar tidak berubah.
+
 ## v73 (web) (2026-12-18) · gerakan axolotl & kura-kura, buntut kura-kura
 - **Gerakan di detail hewan untuk gambar dari foto** (`foto-gerak.js`, `cv._fx` jenis `warp`): sebagian gambar dibengkokkan per piksel di kanvas, jadi corak & bayangannya ikut bergerak. Axolotl: tiap tangkai insang berayun, bulunya beriak, sesekali mengibas (lapisan baru `assets/axolotl/alas.webp`, kulit di bawah insang). Kura-kura: leher memanjang/memendek, kepala menoleh, sesekali ditarik ke tempurung.
 - Perbaikan: sejak gambar axolotl & kura-kura dari foto dipasang, badan keduanya juga berhenti bernapas di detail hewan (`FX.idle` dilewati kalau `cv._fx` kosong). Sekarang bernapas lagi.
