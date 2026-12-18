@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0003,d:'2026-12-18',label:'v73 (web)',
+  id:['<b>Momen "ternyata…!"</b>: saat bayi line-bred mencapai umur labelnya terungkap (gecko & bearded dragon 6 bulan, ball python & corn snake 12 bulan), ringkasan bulan menampilkannya paling atas dengan gambarnya, misalnya "✨ LG-0012 ternyata Tangerine!", diiringi bunyi "ta-daa".','<b>Suara kontes</b>: bunyi khusus saat mendaftar kontes, denting tiap medali jatuh di podium hasil lalu tiupan terompet & tepuk tangan, dan fanfare dengan tepuk tangan panjang saat kamu juara 1–3.','<b>Bearded dragon kini bersuara</b>: desis berat seperti saat jenggotnya mengembang, terdengar saat detail dibuka, gambarnya diketuk, atau bayinya menetas.'],
+  en:['<b>"Turns out…!" moments</b>: when a line-bred baby reaches the age its label shows (geckos & bearded dragons 6 months, ball pythons & corn snakes 12 months), the monthly recap puts it at the top with its picture, e.g. "✨ LG-0012 turns out to be Tangerine!", with a "ta-da" sound.','<b>Contest sounds</b>: a sound of its own when you enter a contest, a chime as each medal drops on the results podium followed by a horn and applause, and a fanfare with long applause when you place 1st–3rd.','<b>Bearded dragons now have a voice</b>: a heavy hiss like when they puff their beard, heard when you open their details, tap their picture, or when babies hatch.']},
  {v:73.0002,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Kura-kura kini punya empat kaki yang terlihat</b>: kaki depan dan belakang di sisi kiri muncul dari balik tempurung, di semua morph.'],
   en:['<b>Turtles now show all four legs</b>: the front and hind legs on the left side peek out from behind the shell, in every morph.']},

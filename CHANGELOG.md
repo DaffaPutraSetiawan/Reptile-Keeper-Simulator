@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · suara kontes, suara bearded dragon & momen "ternyata…!"
+- **Momen "ternyata…!"**: setelah Lanjut bulan, hewan line-bred yang umurnya tepat sama dengan `lbRevealAge` dan punya label (`lbLabels`, sama dengan catatan `l_lbreveal` di server) tampil paling atas di ringkasan bulan (`FX.recap(head,qs,rv)`, baris `.rlb` dengan gambar; maks. 2 baris + "+N lainnya"). Animasi Sedikit: satu baris di toast bulan. Suara baru `reveal` (desir naik + "ta-daa" + kilau, getar, musik `sparkle`); urutan suara bulan: jackpot/morph baru → bayi istimewa → `reveal` → menetas. Dihitung di browser, server tidak berubah.
+- **Suara kontes**: `ct_enter` (cap + denting) menggantikan bunyi kawin saat `contest_enter`; `ct_pod` (denting tiap medali 3 → 2 → 1, tiupan pendek, tepuk tangan) menggantikan bunyi misi di podium hasil; `ct_win` (fanfare "ta-ta-ta-taaa" + tepuk tangan panjang) di jendela hasil mingguan untuk juara 1–3, musik tetap dicerahkan (`lift`). Bahan baru `Snd.brass` (gergaji + segitiga) & `Snd.claps` (ledakan derau pendek acak). Ketiganya punya `DUCK`; `ct_enter` & `ct_win` punya pola getar.
+- **Suara khas bearded dragon** `sp_bd` (tarikan napas + desis berat yang lebih rendah dari desis ular). Sebelumnya `Snd.spec('bd')` diam karena `FX.sp_bd` belum ada.
+
 ## v73 (web) (2026-12-18) · kaki kiri kura-kura
 - Dua kaki sisi kiri (jauh) ditambahkan di gambar kura-kura: keluar dari balik tepi tempurung, telapak depan di atas leher & telapak belakang di atas ekor, lebih kecil & lebih gelap. Dilukis di `scripts/rs-lapisan.py` (`KDJ`, `JDJ`, `KBJ`, `JBJ`); lapisan `assets/turtle/` dibuat ulang (±232 KB). Kode penggambar tidak berubah.
 
