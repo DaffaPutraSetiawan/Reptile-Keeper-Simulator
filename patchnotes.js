@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0006,d:'2026-12-18',label:'v73 (web)',
+  id:['<b>Latar habitat di kartu hewan</b>: tiap spesies kini tampil di habitatnya, dari lantai hutan (ball python) sampai dasar air (axolotl), di Koleksi, Pasar, Morph Dex, detail hewan, dan kartu bagikan. Hewan berwarna gelap seperti Black Night dan Melanoid jadi jauh lebih jelas.'],
+  en:['<b>Habitat backgrounds on animal cards</b>: each species now appears in its habitat, from the forest floor (ball python) to the lake bed (axolotl), in your Collection, the Market, the Morph Dex, animal details and share cards. Dark animals such as Black Night and Melanoid are much easier to see.']},
  {v:73.0005,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Tempurung kura-kura lebih rapi</b>: tepi atas tempurung sekarang melengkung mulus dan keping pinggirnya hampir sama besar.'],
   en:['<b>Tidier turtle shell</b>: the upper edge of the shell now curves smoothly and its rim scutes are nearly even in size.']},

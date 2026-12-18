@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-18) · latar habitat di balik gambar hewan
+- **Latar habitat per spesies** menggantikan gradasi gelap polos di semua gambar hewan (Koleksi, Pasar, Pesanan, Kawinkan, Inkubator, Kontes, Morph Dex, profil, detail, kartu bagikan): lantai hutan (ball), hutan pinus (cs), pasir & batu (leo), gurun merah (bd), dasar air (axo), tepi kolam (rs). Belakang kabur, tengah lebih terang, jadi hewan gelap (Black Night, Melanoid) kini terlihat.
+- 3 variasi per spesies dari seed hewan. Gambar jadi di `assets/latar/{sp}{0-2}.webp` (640×296) dan `…b.webp` (1280×592, detail & kartu bagikan), total ±570 KB, hanya yang tampil yang diunduh. Dibuat `scripts/latar.py`.
+- Dipasang lewat variabel CSS `--lt` (`ltUrl`, `ltv`, `ltA`, `ltS`); gradasi lama tetap jadi cadangan kalau gambar gagal dimuat. Kartu Morph Dex yang belum ditemukan tetap polos. `terrBg` & `TBG` (latar terrarium v69) dihapus.
+
 ## v73 (web) (2026-12-18) · tepi atas tempurung kura-kura
 - Tepi atas (sisi jauh) tempurung dirapikan: takik di dekat kaki belakang & benjolan di tengah atas (tumpang tindih keping dari foto dasar) dihilangkan, lebar pinggiran berubah pelan, keping sisi itu dibagi ulang jadi hampir sama panjang (35 → 37 keping). `rapikan()` di `scripts/rs-lapisan.py`; nomor keping lama dipertahankan (`LAMA`) supaya corak keping lain tidak berubah. `TF_META` di `rs-foto.js` & lapisan `assets/turtle/` dibuat ulang.
 

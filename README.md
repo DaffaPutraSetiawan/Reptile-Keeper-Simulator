@@ -121,7 +121,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `supabase/contest.sql` | Kontes mingguan: tema, pergantian minggu, pendaftaran, hadiah, menu admin |
 | `scripts/sync-core.sh` | Menyalin `core.js` ke Edge Function |
 | `scripts/sim-economy.cjs` | Simulasi ekonomi: bot memainkan ratusan game untuk menguji keseimbangan harga |
-| `assets/` | Logo, favicon, ikon aplikasi, gambar preview link, dan lapisan foto tiap spesies (`gecko/`, `bearded/`, `ball/`, `corn/`, `axolotl/`, `turtle/`) |
+| `assets/` | Logo, favicon, ikon aplikasi, gambar preview link, lapisan foto tiap spesies (`gecko/`, `bearded/`, `ball/`, `corn/`, `axolotl/`, `turtle/`), dan latar habitat (`latar/`, dibuat `scripts/latar.py`) |
 | `SETUP-SUPABASE.md` | Panduan menyiapkan login, database, Storage, dan Edge Function |
 
 Urutan menjalankan SQL di Supabase: `schema.sql` → `social.sql` → `bugs.sql` → `leaderboard.sql` → `moderation.sql` → `market.sql` → `stud.sql` → `contest.sql`, lalu deploy Edge Function `game`.
