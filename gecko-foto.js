@@ -80,13 +80,14 @@ function gfLook(tr,lb){const A=leoLook(tr,lb),s=new Set(tr),st=A.st,W=[255,252,2
  const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
  if(st.lav)A.tail=lerp(A.tail,[214,196,222],.5);
  const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
+ st.halus=s.has('murphy');   // Murphy Patternless: bayangan di sela benjolan kulit diredam (di badan polos terlihat seperti flek hitam)
  A.lid=st.bn?(st.alb?[120,108,98]:[35,32,32]):bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);
  A.holeC=alb||bl?[176,100,96]:st.bn?[22,16,16]:[74,44,40];
  A.iris=st.eyeBn?[45,39,36]:st.solidEye?A.eye:alb||bl?A.eye:[150,138,116];return A}
 function gfRender(pw,tr,seed,lb){const L=gfLayers(pw),M=GF.M,A=gfLook(tr,lb),st=A.st,P=gfPattern(A,seed,L),{F,I,fr,aw,ah}=P,n=L.pw*L.ph,{AX,AT}=L,out=new ImageData(L.pw,L.ph),o=out.data,n1=noise(seed+21),n2=noise(seed+22),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
- const tail=M.x_tail*M.Xmax,soft=Math.max(2.5,1/L.s),bump=17,g=A.g,tc=A.tail,be=A.under,lc=A.legc,p=A.p,lum=(g[0]*.3+g[1]*.59+g[2]*.11)/255,spec=26+46*(1-lum),CAR=[250,96,18],EM=[134,156,58],WY=[252,250,246],pat=!st.pl&&!st.bn;
+ const tail=M.x_tail*M.Xmax,soft=Math.max(2.5,1/L.s),bump=17,g=A.g,tc=A.tail,be=A.under,lc=A.legc,p=A.p,lum=(g[0]*.3+g[1]*.59+g[2]*.11)/255,spec=26+46*(1-lum),CAR=[250,96,18],EM=[134,156,58],WY=[252,250,246],pat=!st.pl&&!st.bn,hal=st.halus;
  const plum=(p[0]*.3+p[1]*.59+p[2]*.11)/255;
- for(let i=0,k=0;i<n;i++,k+=4){const al=L.al[i];if(al<3)continue;const X=L.X[i],T=L.T[i],au=Math.abs(T),S=L.S[i],D=L.D[i],lg=L.leg[i],hd=L.head[i];
+ for(let i=0,k=0;i<n;i++,k+=4){const al=L.al[i];if(al<3)continue;const X=L.X[i],T=L.T[i],au=Math.abs(T),D=L.D[i],lg=L.leg[i],hd=L.head[i];let S=L.S[i];if(hal){const w=(1-.75*hd)*(1-.6*lg)*(1-ss(tail-60,tail+60,X));if(w>0){const B=S-D,b=B<.93?B+(.93-B)*.82:B,d=D<0?-.042*Math.tanh(-D/.06):D*.72;S+=(b+d-S)*w}}
   // warna dasar per area
   const kt=ss(tail-150,tail+90,X)*(1-lg);let r=g[0]+(tc[0]-g[0])*kt,gg=g[1]+(tc[1]-g[1])*kt,b=g[2]+(tc[2]-g[2])*kt,c;
   const mix=(C,w)=>{r+=(C[0]-r)*w;gg+=(C[1]-gg)*w;b+=(C[2]-b)*w};

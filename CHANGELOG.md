@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · badan corn snake & Murphy Patternless
+- **Corn snake:** lengkungan tinggi di atas badan dihapus. Badan sekarang melengkung landai dari lilitan kiri, lewat di belakang lilitan tengah & kepala, menyambung jadi satu lengkungan ke belokan kanan. Titik 88–114 di `PQ` (`scripts/corn-lapisan.py`) tidak lagi dari foto; `CF_META` & semua lapisan `assets/corn/` dibuat ulang. Badan sedikit lebih pendek, jadi letak bercak dari bagian itu sampai ekor bergeser. Ular sedikit lebih besar di kartu.
+- **Murphy Patternless** (termasuk Ember, Cyclone, Banana Blizzard): bayangan di sela benjolan kulit diredam di badan (`st.halus` di `gecko-foto.js`), karena di badan polos terlihat seperti flek hitam. Morph lain tidak berubah.
+
 ## v73 (web) (2026-12-18) · lantai bearded dragon dilihat dari atas
 - Latar bearded dragon dilukis ulang dari sudut atas (`bd()` di `scripts/latar.py`), tanpa langit: sebelumnya ujung ekor menimpa langit. Pasir merah, kerikil, ranting, rumput kering; batu besar hanya di pinggir.
 - Bayangan lantai lebih tebal & berpinggiran (`assets/bearded/bayang.webp`, `pb` di `bd-foto.js`). Hewan sedikit lebih kecil di kartu.

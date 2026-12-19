@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0009,d:'2026-12-20',label:'v73 (web)',
+  id:['<b>Pose corn snake lebih rapi</b>: badannya kini melengkung halus di belakang kepala, dan ularnya tampil sedikit lebih besar di kartu. Letak bercak di bagian belakang badan sedikit bergeser; gen, warna, dan harga tidak berubah.','<b>Murphy Patternless kini benar-benar polos</b>: bayangan gelap yang terlihat seperti flek di badannya sudah dihaluskan, termasuk di Ember, Cyclone, dan Banana Blizzard.'],
+  en:['<b>Tidier corn snake pose</b>: the body now curves smoothly behind the head, and the snake appears slightly larger on cards. Markings on the rear half of the body shift a little; genes, colours and prices are unchanged.','<b>Murphy Patternless is now truly patternless</b>: the dark shading that looked like flecks on the body has been smoothed out, including on Ember, Cyclone and Banana Blizzard.']},
  {v:73.0008,d:'2026-12-18',label:'v73 (web)',
   id:['<b>Latar bearded dragon diperbaiki</b>: pasir merahnya kini dilihat dari atas dengan bayangan yang lebih tebal, jadi badan dan ekornya tampak rebah di tanah.'],
   en:['<b>Better background for bearded dragons</b>: the red sand is now seen from above with a deeper shadow, so the body and tail look like they’re resting on the ground.']},
