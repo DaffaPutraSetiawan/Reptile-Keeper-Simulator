@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0017,d:'2026-12-21',label:'v73 (web)',
+  id:['<b>Pasar Pemain</b>: riwayat harga (median, termahal) kini hanya terlihat oleh penjual, di kartu jualannya sendiri dan saat mengisi form jual.'],
+  en:['<b>Player market</b>: price history (median, highest) is now only shown to sellers, on their own listings and in the sell form.']},
  {v:73.0016,d:'2026-12-20',label:'v73 (web)',
   id:['<b>Hapus pesan sendiri</b>: di chat Global dan chat teman, pesanmu bisa dihapus dalam 15 menit setelah dikirim (tombol 🗑️, klik lagi untuk yakin). Pesannya berganti jadi “Pesan dihapus” untuk semua orang.'],
   en:['<b>Delete your own messages</b>: in Global and friend chat, you can delete a message within 15 minutes of sending it (🗑️ button, tap again to confirm). It turns into “Message deleted” for everyone.']},

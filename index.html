@@ -2722,11 +2722,12 @@ function pmLeft(iso){const ms=Math.max(0,new Date(iso)-Date.now());return t('pm_
 function pmList(){const f=PM.f,q=PM.q.toLowerCase().trim(),mn=+f.min||0,mx=f.max===''?Infinity:+f.max;
  return (PM.list||[]).filter(L=>(f.sp==='all'||L.sp===f.sp)&&(f.sex==='all'||L.sex===f.sex)&&L.price>=mn&&L.price<=mx&&(!f.adult||!isBaby(L.snake))&&(!f.gene||colGene(L.snake,f.gene,f.gm))
   &&(!q||[L.name,dispName(L.snake),L.code,L.seller_name,hetText(L.snake),L.snake.nick||'',lbVisibleLabels(L.snake).join(' ')].some(x=>String(x).toLowerCase().includes(q))))}
+// v73 (web): riwayat harga (median dll.) hanya di kartu jualan sendiri & form jual, tidak terlihat pembeli
 function pmCard(L){const s=L.snake,tr=traitsOf(s.g),sp=spOfG(s.g),ph=PM.price(L.sp,L.name,L.sex,lbKey(s)),ht=hetText(s);
  return `<div class="card pm${L.mine?' mine':''}"><img${ltS(s)} class="snk" src="${sThumbP(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon(L.sex)} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'pm'+L.id)}
   <div class="meta"><span class="tbid">${esc(L.code)}</span> · ${ageTxt(s.age)} · ${fmt(s.w)} g${s.nick?' · '+esc(s.nick):''}</div>
   <div class="meta">${t('pm_seller')}: ${L.mine?t('og_you'):profLink(L.seller_name)} · ⭐ Lv ${repLevel(L.rep||0)}</div>
-  <div class="meta">⏳ ${pmLeft(L.expires_at)} · ${t('pm_val',{v:money(value(s))})}</div>${ph?`<div class="meta">${pmHist(ph)}</div>`:''}
+  <div class="meta">⏳ ${pmLeft(L.expires_at)} · ${t('pm_val',{v:money(value(s))})}</div>${ph&&L.mine?`<div class="meta">${pmHist(ph)}</div>`:''}
   <div class="val">${money(L.price)}</div>
   ${L.mine?`<button class="ghost" style="width:100%" data-act="pm_cancel" data-id="${L.id}">✖ ${t('pm_cancel')}</button>`:`<button class="pri" style="width:100%" data-act="pm_buy" data-id="${L.id}" ${S.money<L.price?'disabled':''}>${t('pm_buy')} · ${money(L.price)}</button>`}</div>`}
 function pmBody(){if(PM.list===null)return `${SKEL()}`;const L=pmList();

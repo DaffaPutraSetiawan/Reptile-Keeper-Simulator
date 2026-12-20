@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-21) · riwayat harga tidak terlihat pembeli
+- `pmCard`: baris 📊 riwayat harga (median, rentang, termahal, jumlah terjual) kini hanya tampil di kartu jualan sendiri; pembeli tidak melihatnya. Form "Jual di Pasar Pemain" tetap menampilkannya untuk penjual.
+
 ## v73 (web) (2026-12-20) · hapus pesan sendiri (15 menit)
 - **Database** (migrasi `v73_hapus_pesan_sendiri`, `social.sql`, `moderation.sql`): kolom `deleted_at` di `messages` & `global_messages` (check constraint isi pesan kini juga lolos kalau `deleted_at` terisi). Fungsi baru `delete_my_message(p_id)` & `delete_my_global_message(p_id)`: hanya pengirimnya, maks. 15 menit setelah dikirim (`delete_expired`), idempoten; isi, kartu hewan & kutipannya dikosongkan, `deleted_at = now()`, dan balasan yang mengutipnya jadi "pesan dihapus" (`reply_body = null`). `report_global_message` menolak pesan yang sudah dihapus (`msg_deleted`); laporan lama tetap menyimpan salinan isinya.
 - **Web**: tombol 🗑️ di pesan sendiri yang belum 15 menit (chat Global & chat teman; klik sekali = "Yakin?" merah, klik lagi = hapus). Pesan terhapus tampil 🚫 *Pesan dihapus* tanpa tombol balas/lapor; cuplikan Global ikut. Realtime: event `UPDATE` di `messages` (penerima/pengirim) & `global_messages` → `Social.onUpd` / `Global.onUpd` (hanya menggambar ulang kalau `deleted_at` atau kutipan berubah, jadi tanda dibaca tidak memicu render).
