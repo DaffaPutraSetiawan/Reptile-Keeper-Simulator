@@ -3643,7 +3643,7 @@ function act(a,id,el){
    PM.load().then(()=>{if(PM.find(lid))pmBuyAsk(lid)});return}
   case 'gpeek_go':TAB='global';Global.view='chat';Global.unread=0;Global.focus=false;if(!Global.loaded)Global.load();break;
   case 'gpeek_x':Global.unread=0;Global.paintPeek();render();return;
-  case 'on_tog':Online.open=!Online.open;{const el2=$('onl');if(el2)el2.outerHTML=Online.html()}return;
+  case 'on_tog':Presence.open=!Presence.open;{const el2=$('onl');if(el2)el2.outerHTML=Presence.html()}return;
   case 'share_dl':Share.dl();return;
   case 'share_link':Share.link();return;
   case 'pm_sell_yes':pmSell(id);return;
@@ -4260,7 +4260,7 @@ function attView(k){const{m,ctx}=attFind(k),s=attSnake(m);if(!s)return;const ht=
   <p class="kbd">${t('att_owner')}: ${owner} · ${t('att_snap')}</p>
   <div class="actions">${m.sale?`<button data-act="att_sale" data-lid="${m.sale.id}" data-c="${esc(code(s))}">${t('att_sale',{p:money(m.sale.price)})}</button>`:''}${ctx==='dm'&&Cloud.user&&m.sender!==Cloud.user.id?`<button class="pri" data-act="att_trade" data-uid="${m.sender}" data-sid="${s.id}">${t('att_trade')}</button>`:''}<button class="ghost" data-act="close">${t('close')}</button></div></div>`)}
 // v73 (web): pemain online lewat Realtime Presence (tidak ada data yang disimpan). Kunci = id pemain, isi = username.
-var Online={ch:null,users:new Map(),
+var Presence={ch:null,users:new Map(),
  start(){if(this.ch||!Cloud.user||!Cloud.sb)return;const uid=Cloud.user.id;
   this.ch=Cloud.sb.channel('online',{config:{presence:{key:uid}}});
   this.ch.on('presence',{event:'sync'},()=>{const st=this.ch.presenceState(),m=new Map();for(const k in st){const v=st[k]&&st[k][0];m.set(k,(v&&v.u)||'')}this.users=m;this.paint()})
@@ -4312,7 +4312,7 @@ var Global={msgs:[],unread:0,loaded:false,draft:'',focus:false,view:'chat',mute:
  peekLine(m){const s=attSnake(m);return `<b>${esc(m.username)}</b>: ${s?esc(t('gp_card',{n:s.nick||dispName(s)}))+(m.body?' · ':''):''}${esc(m.body||'')}`},
  paintPeek(){const pk=$('gpeek'),gs=$('gstrip');if(!pk||!gs)return;
   const ok=!!(Cloud.user&&S&&this.loaded&&this.msgs.length&&TAB!=='global'),last=this.msgs.slice(-3);
-  pk.innerHTML=ok?`<div class="panel gpeek"><div class="gh"><b>💬 ${t('tab_global')}</b><span class="kbd">${this.unread?t('gp_new',{n:this.unread}):Online.n()?t('on_n',{n:Online.n()}):''}</span></div>${last.map(m=>`<div class="gl">${this.peekLine(m)}</div>`).join('')}<button class="go sm" data-act="gpeek_go">${t('gp_open')}</button></div>`:'';
+  pk.innerHTML=ok?`<div class="panel gpeek"><div class="gh"><b>💬 ${t('tab_global')}</b><span class="kbd">${this.unread?t('gp_new',{n:this.unread}):Presence.n()?t('on_n',{n:Presence.n()}):''}</span></div>${last.map(m=>`<div class="gl">${this.peekLine(m)}</div>`).join('')}<button class="go sm" data-act="gpeek_go">${t('gp_open')}</button></div>`:'';
   const on=ok&&this.unread>0;gs.classList.toggle('on',on);document.body.classList.toggle('gstrip-on',on);
   gs.innerHTML=on?`<button type="button" class="gs" data-act="gpeek_go">💬<span class="gt">${this.peekLine(this.msgs[this.msgs.length-1])}</span><span class="gbadge">${this.unread}</span>›</button><button type="button" class="gx" data-act="gpeek_x" aria-label="${t('gp_close')}" title="${t('gp_close')}">✕</button>`:''},
  paint(){this.paintPeek();const el=$('glog');if(TAB==='global'&&el){const near=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=this.html();if(near||this.focus)el.scrollTop=el.scrollHeight}else if(TAB==='global'&&!MODAL_LOCK)render();else renderTabs()},
@@ -4607,7 +4607,7 @@ var Rank={cat:'wealth',sp:'',fr:false,data:{},loading:false,
 function vGlobal(){
  const sub=`<div class="toolbar gsub"><button class="chip ${Global.view==='chat'?'on':''}" data-act="gview" data-v="chat">💬 ${t('gv_chat')}${Global.unread&&Global.view!=='chat'?` <span class="cnt hot">${Global.unread}</span>`:''}</button><button class="chip ${Global.view==='rank'?'on':''}" data-act="gview" data-v="rank">🏆 ${t('gv_rank')}</button></div>`;
  if(Global.view==='rank')return `<h2>🌐 ${t('tab_global')}</h2>${sub}<p class="sub">${t('rk_sub')}</p>${Rank.html()}`;
- let h=`<h2>🌐 ${t('tab_global')}</h2>${sub}<p class="sub">${t('gc_sub',{n:GLOBAL_MAX})}</p>${Online.html()}`;
+ let h=`<h2>🌐 ${t('tab_global')}</h2>${sub}<p class="sub">${t('gc_sub',{n:GLOBAL_MAX})}</p>${Presence.html()}`;
  return h+`<div class="panel gchat"><div class="chatlog" id="glog">${Global.html()}</div>
  ${Cloud.profile&&Global.muted()?`<div class="gmuted">🔇 <b>${t('gm_h',{w:Mod.untilTxt(Global.mute.until)})}</b><div>${t('gm_reason')}: “${esc(Global.mute.reason)}”</div></div>`
   :Cloud.profile?`${replyBar(Global.reply,'g')}<form data-form="gchat" class="row chatin" novalidate><input id="gchatin" name="body" maxlength="${GMSG_MAX}" autocomplete="off" placeholder="${t('gc_ph')}" value="${esc(Global.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`
@@ -4628,11 +4628,11 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'global_messages'},p=>Global.onDel(p.old&&p.old.id))
    .on('postgres_changes',{event:'*',schema:'public',table:'chat_mutes',filter:'user_id=eq.'+uid},()=>Global.loadMute())
    .subscribe();
-  Global.load();Global.loadMute();Bugs.init();Online.start();
+  Global.load();Global.loadMute();Bugs.init();Presence.start();
   this.timer=setInterval(()=>{this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global')Global.load()},45000);   // cadangan kalau realtime terputus
   this.refresh();
  },
- stop(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;Online.stop();Global.reset();Bugs.reset();Mod.reset();clearInterval(this.timer);this.data=null;this.open=null;this.msgs=[];this.seen=null},
+ stop(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;Presence.stop();Global.reset();Bugs.reset();Mod.reset();clearInterval(this.timer);this.data=null;this.open=null;this.msgs=[];this.seen=null},
  badge(){const d=this.data;if(!d)return 0;return d.friends.reduce((a,f)=>a+(f.unread||0),0)+d.incoming.length+d.trades.filter(x=>x.dir==='in'&&x.status==='pending').length},
  friend(id){return this.data&&this.data.friends.find(f=>f.id===id)},
  async refresh(){
@@ -4724,12 +4724,12 @@ function vTeman(){
  <form data-form="addfriend" class="panel addf" novalidate><div class="lbl">${t('so_add_h')}</div><div class="row"><input name="username" maxlength="20" placeholder="${t('so_add_ph')}" autocomplete="off"><button class="pri" type="submit">${t('so_add_btn')}</button><button type="button" data-act="profile_lookup" title="${t('pf_view')}" aria-label="${t('pf_view')}">👤</button></div><div class="msg"></div></form>
  ${d.incoming.length?`<div class="lbl">${t('so_incoming_h')}</div>${d.incoming.map(r=>`<div class="frow"><span>👋 <b>${profLink(r.username)}</b></span><span class="row"><button class="pri sm" data-act="fr_accept" data-fid="${r.fid}">${t('so_accept')}</button><button class="sm" data-act="fr_decline" data-fid="${r.fid}">${t('so_decline')}</button></span></div>`).join('')}`:''}
  <div class="lbl">${t('so_friends_h')} (${fr.length})</div>
- ${fr.length?fr.map(f=>`<button class="frow fbtn ${Social.open===f.id?'on':''}" data-act="openchat" data-uid="${f.id}"><span>🦎 ${esc(f.username)}${Online.has(f.id)?`<span class="odot" title="online" aria-label="online"></span>`:''}</span>${f.unread?`<span class="cnt hot">${f.unread}</span>`:''}</button>`).join(''):`<p class="kbd">${t('so_nofriends')}</p>`}
+ ${fr.length?fr.map(f=>`<button class="frow fbtn ${Social.open===f.id?'on':''}" data-act="openchat" data-uid="${f.id}"><span>🦎 ${esc(f.username)}${Presence.has(f.id)?`<span class="odot" title="online" aria-label="online"></span>`:''}</span>${f.unread?`<span class="cnt hot">${f.unread}</span>`:''}</button>`).join(''):`<p class="kbd">${t('so_nofriends')}</p>`}
  ${d.outgoing.length?`<div class="lbl">${t('so_outgoing_h')}</div>${d.outgoing.map(r=>`<div class="frow"><span class="kbd">⏳ ${profLink(r.username)}</span><button class="sm ghost" data-act="fr_remove" data-uid="${r.id}" data-u="${esc(r.username)}" data-quiet="1">${t('so_cancel_req')}</button></div>`).join('')}`:''}
  </div><div class="col-right panel">`;
  if(!cur)h+=`<div class="empty" style="border:none">${t('so_chat_pick')}</div>`;
  else{
-  h+=`<div class="chathead"><b>🦎 ${esc(cur.username)}${Online.has(cur.id)?`<span class="odot" title="online" aria-label="online"></span>`:''}</b><span class="row"><button class="sm" data-act="profile" data-u="${esc(cur.username)}">👤 ${t('pf_view')}</button><button class="pri sm" data-act="tr_new" data-uid="${cur.id}">${t('so_trade_btn')}</button><button class="sm ghost" data-act="fr_remove" data-uid="${cur.id}" data-u="${esc(cur.username)}">${t('so_remove')}</button></span></div>
+  h+=`<div class="chathead"><b>🦎 ${esc(cur.username)}${Presence.has(cur.id)?`<span class="odot" title="online" aria-label="online"></span>`:''}</b><span class="row"><button class="sm" data-act="profile" data-u="${esc(cur.username)}">👤 ${t('pf_view')}</button><button class="pri sm" data-act="tr_new" data-uid="${cur.id}">${t('so_trade_btn')}</button><button class="sm ghost" data-act="fr_remove" data-uid="${cur.id}" data-u="${esc(cur.username)}">${t('so_remove')}</button></span></div>
   <div class="chatlog" id="chatlog">${Social.msgs.length?Social.msgs.map(m=>{const mine=m.sender===Cloud.user.id;return `<div class="bub ${mine?'me':''}" id="dm${m.id}">${rqHtml(m,'dm')}${attCard(m,'dm')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)} ${rpBtn('dm_reply',m.id)}</span></div>`}).join(''):`<p class="kbd" style="text-align:center;margin:30px 0">${t('so_chat_empty',{u:esc(cur.username)})}</p>`}</div>
   ${replyBar(Social.reply,'dm')}<form data-form="chat" class="row chatin" novalidate><input id="chatin" name="body" maxlength="1000" autocomplete="off" placeholder="${t('so_chat_ph')}" value="${esc(Social.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`}
  h+=`</div></div>`;
