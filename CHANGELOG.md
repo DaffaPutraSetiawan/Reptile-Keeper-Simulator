@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · warna Albino/Axanthic/Ivory/Ghost pada kombinasi Pewter
+- `appearance()`: blok warna kombinasi bernama (Pewter, Silver Bullet, Sterling, Black Pewter, Silver Bullet Black Pastel) dipindah ke **sebelum** Ghost/Albino/Axanthic/Ivory. Dulu blok itu berjalan sesudahnya dan menimpa hasil Albino, jadi Black Pewter Albino (dicek pemain) tetap abu-abu dengan pola abu tua, hanya matanya merah. Kini gen tanpa pigmen bekerja di atas warna kombinasinya: versi Albino jadi kuning pucat dengan pola putih (`pewterLike` menggeser dasar sedikit ke kuning krem), Axanthic jadi abu, Ivory putih gading dengan garis punggung kuning, Ghost lebih pudar. Black Pewter/Pewter biasa tidak berubah. Hanya tampilan web, server tidak berubah.
+
 ## v73 (web) (2026-12-20) · perbaikan tombol pemain online & nama di chat Global
 - Aturan umum `.linkbtn:hover:not(:disabled)` memberi `margin-left:auto`, jadi tombol "🟢 N pemain online", nama di daftar online, dan nama pengirim di chat Global melompat ke kanan saat disorot (berkedip, klik kadang tidak terhitung) dan nama pengirim tampil di tengah. Penggantinya kini juga berlaku untuk keadaan hover; nama pengirim rata kiri.
 - `Presence.paint` hanya menggambar ulang kalau daftar pemain online berubah (`sig`), dan `paintOnl` memperbarui teks/daftar di tempat tanpa mengganti tombolnya.

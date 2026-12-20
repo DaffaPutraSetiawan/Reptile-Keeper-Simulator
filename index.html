@@ -1574,17 +1574,19 @@ function appearance(tr,lb){
  if(s.has('clown'))g=lerp(g,[208,146,62],.4);
  if(s.has('fire')&&s.has('pastel')){g=[248,212,74];p=[40,30,24];st.reduce+=.06}          // Firefly: kuning neon, pola hitam pekat
  if(s.has('fire')&&s.has('superpastel')){g=[252,228,112];p=[122,104,76];st.reduce+=.16}   // Super Fly
- if(s.has('ghost')){g=lerp(g,[214,186,140],.42);p=lerp(p,[142,126,106],.66);eye=[74,62,50];st.ghost=1}   // Ghost: pigmen gelap memudar
- if(s.has('albino')){p=[250,246,234];g=lerp([Math.min(255,g[0]+45),Math.min(255,g[1]+40),Math.max(0,g[2]-25)],[250,204,72],.5);eye=[214,58,72];if(st.speckle)st.speckle=[232,170,160];belly=[252,248,236];st.solid=Math.min(st.solid,.2)}
- if(s.has('axanthic')){const ds=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*.97,l*.97,l*1.03],.88)};g=ds(g);p=ds(p);if(!s.has('albino'))p=lerp(p,[22,22,26],.3);belly=[226,226,228];if(st.speckle)st.speckle=ds(st.speckle)}
- if(s.has('albino')&&s.has('axanthic')){g=[244,238,222];p=[252,250,244];belly=[255,255,252]}
- if(s.has('ivory')){g=[238,230,206];p=[234,224,198];st.dorsal=[226,196,104];st.solid=1;st.speckle=null}
- // v57: kombinasi warna bernama punya tampilan sendiri (perak/abu, pola memudar)
+ // v57: kombinasi warna bernama punya tampilan sendiri (perak/abu, pola memudar).
+ // v73 (web): dipindah sebelum Albino/Axanthic, supaya Pewter/Black Pewter/Sterling/Silver Bullet Albino tetap tanpa pigmen gelap (pola putih, dasar kuning pucat)
  if(s.has('cinnamon')&&s.has('pastel')){g=[184,162,140];p=[112,92,82];st.reduce=Math.max(st.reduce,.28)}          // Pewter
  if(s.has('supercinnamon')&&s.has('pastel')){g=[168,164,166];p=[118,112,116];st.solid=.55}                         // Silver Bullet
  if(s.has('cinnamon')&&s.has('superpastel')){g=[204,192,172];p=[146,130,116];st.reduce=Math.max(st.reduce,.42)}  // Sterling
  if(s.has('blackpastel')&&s.has('pastel')){g=[164,156,148];p=[70,64,66];st.reduce=Math.max(st.reduce,.16)}   // Black Pewter
  if((s.has('superblackpastel')||s.has('eightball'))&&s.has('pastel')){g=[160,158,164];p=[104,100,108];st.solid=.5}   // Silver Bullet
+ const pewterLike=(s.has('pastel')||s.has('superpastel'))&&(s.has('cinnamon')||s.has('supercinnamon')||s.has('blackpastel')||s.has('superblackpastel')||s.has('eightball'));
+ if(s.has('ghost')){g=lerp(g,[214,186,140],.42);p=lerp(p,[142,126,106],.66);eye=[74,62,50];st.ghost=1}   // Ghost: pigmen gelap memudar
+ if(s.has('albino')){p=[250,246,234];g=lerp([Math.min(255,g[0]+45),Math.min(255,g[1]+40),Math.max(0,g[2]-25)],[250,204,72],.5);eye=[214,58,72];if(st.speckle)st.speckle=[232,170,160];belly=[252,248,236];st.solid=Math.min(st.solid,.2);if(pewterLike)g=lerp(g,[246,222,150],.22)}
+ if(s.has('axanthic')){const ds=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*.97,l*.97,l*1.03],.88)};g=ds(g);p=ds(p);if(!s.has('albino'))p=lerp(p,[22,22,26],.3);belly=[226,226,228];if(st.speckle)st.speckle=ds(st.speckle)}
+ if(s.has('albino')&&s.has('axanthic')){g=[244,238,222];p=[252,250,244];belly=[255,255,252]}
+ if(s.has('ivory')){g=[238,230,206];p=[234,224,198];st.dorsal=[226,196,104];st.solid=1;st.speckle=null}
  if(s.has('superfire')){g=[250,246,234];p=[250,246,234];eye=[12,10,12];st.solid=1;st.dorsal=null;st.speckle=null;st.outline=null;st.tailStripe=null;st.leo=0;st.blot=[250,228,150];belly=[253,251,246]}
  if(s.has('bel')){st.blot=null;g=[247,247,243];p=[247,247,243];eye=[86,148,222];st.solid=1;st.dorsal=null;st.speckle=null;st.outline=null;belly=[252,252,250]}
  // v57: label line-bred yang terlihat (BEL menutup semua, jadi tidak pernah sampai sini dengan label)
