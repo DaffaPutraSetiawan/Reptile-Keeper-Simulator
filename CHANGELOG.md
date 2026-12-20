@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · tanda "Berteman" di profil
+- Jendela profil pemain lain: tanda "✓ Berteman" kini `.tag.frok` (setinggi tombol Chat/Tutup, teks 14 px di tengah, latar hijau muda) menggantikan `.tag.g` kecil yang melar dengan teks menempel di atas.
+
 ## v73 (web) (2026-12-20) · warna Albino/Axanthic/Ivory/Ghost pada kombinasi Pewter
 - `appearance()`: blok warna kombinasi bernama (Pewter, Silver Bullet, Sterling, Black Pewter, Silver Bullet Black Pastel) dipindah ke **sebelum** Ghost/Albino/Axanthic/Ivory. Dulu blok itu berjalan sesudahnya dan menimpa hasil Albino, jadi Black Pewter Albino (dicek pemain) tetap abu-abu dengan pola abu tua, hanya matanya merah. Kini gen tanpa pigmen bekerja di atas warna kombinasinya: versi Albino jadi kuning pucat dengan pola putih (`pewterLike` menggeser dasar sedikit ke kuning krem), Axanthic jadi abu, Ivory putih gading dengan garis punggung kuning, Ghost lebih pudar. Black Pewter/Pewter biasa tidak berubah. Hanya tampilan web, server tidak berubah.
 

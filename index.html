@@ -130,7 +130,8 @@ body.tut-on #toast{top:16px;bottom:auto}
 .sx{font-weight:700}.sx.M{color:var(--blue)}.sx.F{color:var(--pink)}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .tag{font-size:11px;padding:2px 7px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
-.tag.g{color:var(--good);border-color:var(--tg)}.tag.b{color:var(--bad);border-color:var(--tb)}.tag.a{color:var(--acc);border-color:var(--ta)}.tag.p{color:var(--pink);border-color:var(--tp)}
+.tag.g{color:var(--good);border-color:var(--tg)}
+.tag.frok{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:7px 14px;border-radius:9px;color:var(--good);border-color:var(--tg);background:color-mix(in srgb,var(--good) 10%,var(--panel2))}.tag.frok svg{width:15px;height:15px}.tag.b{color:var(--bad);border-color:var(--tb)}.tag.a{color:var(--acc);border-color:var(--ta)}.tag.p{color:var(--pink);border-color:var(--tp)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start}
 @media(max-width:640px){.pair{grid-template-columns:1fr}.pair .x{display:none}}
@@ -4125,7 +4126,7 @@ function showProfile(p){Profile.cur=p;const self=p.relation==='self',st=p.stats;
  else if(p.relation==='none')btns=`<button class="pri" data-act="prof_add" data-u="${U}">➕ ${t('pf_add')}</button>`;
  else if(p.relation==='pending_out')btns=`<button disabled>⏳ ${t('pf_sent')}</button>`;
  else if(p.relation==='pending_in')btns=`<button class="pri" data-act="prof_add" data-u="${U}">👋 ${t('pf_accept')}</button>`;
- else btns=`<span class="tag g">✓ ${t('pf_isfriend')}</span><button class="pri" data-act="prof_chat" data-uid="${p.id}">💬 ${t('pf_chat')}</button>`;
+ else btns=`<span class="tag frok">✓ ${t('pf_isfriend')}</span><button class="pri" data-act="prof_chat" data-uid="${p.id}">💬 ${t('pf_chat')}</button>`;
  modal(`<div class="prof"><div class="profhead"><div class="avatar">${profAvatar(p)}</div><div><h2>${U}${self?` <span class="tag">${t('pf_you')}</span>`:''}</h2>${st.rep!=null?`<div class="profrep">⭐ ${t('pf_rep',{r:fmt(st.rep),l:repLevel(st.rep)})}</div>`:''}${st.medals?`<div class="profmed"><span class="kbd">${t('pf_medals')}</span> <span title="${t('ct_place',{r:1})}">🥇 ${fmt(st.medals.g)}</span> · <span title="${t('ct_place',{r:2})}">🥈 ${fmt(st.medals.s)}</span> · <span title="${t('ct_place',{r:3})}">🥉 ${fmt(st.medals.b)}</span></div>`:''}<div class="kbd">${t('pf_joined',{d:longDate(p.joined)})}</div></div></div>
  <p class="bio ${p.bio?'':'kbd'}">${p.bio?esc(p.bio):t(self?'pf_nobio_self':'pf_nobio')}</p>
  <div class="pstats">${tiles.map(([k,v])=>`<div><b>${fmt(v)}</b><span>${t(k)}</span></div>`).join('')}</div>
