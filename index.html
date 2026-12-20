@@ -294,7 +294,8 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .pick{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}.form label.pickrow{display:flex;gap:10px;color:var(--fg,inherit);font-size:13px}.pickrow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;cursor:pointer}.pickrow:hover{background:var(--hover)}.pickrow.on{background:var(--accbg)}.pickrow input{width:auto;margin:0}.pickrow .ord{width:16px;font-weight:800;color:var(--acc);text-align:center}.pickrow .pk{display:flex;flex-direction:column;font-size:13px}.pickrow .meta{font-size:11.5px}
 textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;background:var(--input);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 @media (max-width:640px){.pstats{grid-template-columns:repeat(3,1fr)}}
-.gear{display:inline-flex;align-items:center;gap:7px}.gear .gico{font-size:16px;line-height:1}.gear .gname{font-weight:600;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gear,.pbtn{display:inline-flex;align-items:center;gap:7px}#acct{display:inline-flex;gap:6px}.pbtn .gname{font-weight:600;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mecard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}.mecard b{font-size:15px}.mecard .kbd{margin-top:2px}.gear .gico{font-size:16px;line-height:1}.gear .gname{font-weight:600;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .settings section.set{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}.settings section.set:first-of-type{border-top:0;margin-top:0;padding-top:4px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}.opt{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:10px 12px}.opt.on{border-color:var(--acc);background:var(--accbg)}.opt .chk{margin-left:auto;color:var(--acc);font-weight:800}
 .opt.theme{flex-direction:column;align-items:flex-start;gap:4px}.opt.theme small{color:var(--mut);font-size:11.5px}.opt.theme .chk{position:absolute;top:8px;right:10px}.sw{display:flex;gap:4px}.sw i{width:22px;height:22px;border-radius:6px;border:1px solid var(--swline);display:block}
@@ -480,7 +481,7 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  header{position:sticky;top:0;flex-wrap:nowrap;gap:6px;padding:8px 10px}.brand img{height:30px}
  .st-turn,#hdr>button[data-act=advance]{display:none}
  #hdr .stat{padding:3px 9px;min-width:0;border-radius:8px}#hdr .stat span{font-size:9.5px;letter-spacing:.03em;white-space:nowrap}#hdr .stat b{font-size:13.5px}#hdr .stat small{display:none}
- #acct .gname{display:none}#acct .acct{padding:7px 9px}
+ #acct .gname{display:none}#acct .acct{padding:7px 9px}#acct{gap:4px}#acct .gear{position:relative}#acct .gear .dot{position:absolute;top:4px;right:4px;width:7px;height:7px}   /* v73 (web): HP: tombol profil + ⚙️ sama-sama ringkas, titik status di pojok ⚙️ */
  #tabs{display:none}
  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--hdr);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
  #bnav button{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:none;border-radius:0;background:none;color:var(--mut);font-size:11px}
@@ -862,7 +863,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  so_r_already_sent:'Permintaan sudah dikirim sebelumnya.',so_r_not_found:'Username tidak ditemukan.',so_r_self:'Itu username kamu sendiri 🙂',
  so_r_no_profile:'Pilih username dulu di menu akun.',so_r_too_many:'Terlalu banyak permintaan yang belum dijawab.',
  so_incoming_h:'Permintaan pertemanan',so_accept:'Terima',so_decline:'Tolak',
- so_friends_h:'Daftar teman',so_nofriends:'Belum ada teman. Tambahkan lewat username di atas.',
+ so_friends_h:'Daftar teman',me_friends:p=>`${p.n} teman`,so_nofriends:'Belum ada teman. Tambahkan lewat username di atas.',
  so_outgoing_h:'Menunggu jawaban',so_cancel_req:'Batalkan',
  so_chat_pick:'Pilih teman di sebelah kiri untuk mulai chat atau trading.',so_chat_empty:p=>`Belum ada pesan. Sapa ${p.u}!`,
  so_chat_ph:'Tulis pesan…',so_send:'Kirim',so_trade_btn:'🔁 Tawarkan trade',so_remove:'Hapus teman',
@@ -1278,7 +1279,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  so_r_already_sent:'You already sent a request.',so_r_not_found:'Username not found.',so_r_self:'That’s your own username 🙂',
  so_r_no_profile:'Choose a username in the account menu first.',so_r_too_many:'Too many unanswered requests.',
  so_incoming_h:'Friend requests',so_accept:'Accept',so_decline:'Decline',
- so_friends_h:'Friends',so_nofriends:'No friends yet. Add one by username above.',
+ so_friends_h:'Friends',me_friends:p=>`${p.n} friend${p.n===1?'':'s'}`,so_nofriends:'No friends yet. Add one by username above.',
  so_outgoing_h:'Waiting for reply',so_cancel_req:'Cancel',
  so_chat_pick:'Pick a friend on the left to chat or trade.',so_chat_empty:p=>`No messages yet. Say hi to ${p.u}!`,
  so_chat_ph:'Write a message…',so_send:'Send',so_trade_btn:'🔁 Offer a trade',so_remove:'Remove friend',
@@ -3892,7 +3893,9 @@ function renderAcct(){const el=$('acct');if(!el)return;const c=Cloud;let h='';
  if(c.status==='nolib')h=`<button class="acct warnb" data-act="acctinfo" title="${t('acct_nolib_t')}">${t('acct_nolib')}</button>`;
  else if(c.status==='guest')h=`<button class="acct" data-act="login">${t('acct_login')}</button>`;
  else if(c.user){const st={sync:t('st_sync'),saved:t('st_saved'),error:t('st_error'),conflict:t('st_conflict')}[c.status]||'';
-  h=`<button class="acct gear ${c.status==='error'?'warnb':''}" data-act="settings" title="${t('set_title')} · ${st}" aria-label="${t('set_title')}"><span class="gico" aria-hidden="true">${ic('gear').replace('class="ic"','class="ic solo"')}</span><span class="gname">${esc(c.profile?c.profile.username:(c.user.email||t('acct_default')))}</span><span class="dot ${c.status}" title="${st}"></span></button>`}
+  // v73 (web): nama = Profil saya (belum punya username: pilih username), ⚙️ terpisah = Pengaturan + titik status simpan
+  const nm=c.profile?c.profile.username:(c.user.email||t('acct_default')),pl=c.profile?t('pf_mine'):t('ac_pick');
+  h=`<button class="acct pbtn" data-act="${c.profile?'profile_me':'pickname'}" title="${pl}" aria-label="${pl}"><span class="gico" aria-hidden="true">${ic('user').replace('class="ic"','class="ic solo"')}</span><span class="gname">${esc(nm)}</span></button><button class="acct gear ${c.status==='error'?'warnb':''}" data-act="settings" title="${t('set_title')} · ${st}" aria-label="${t('set_title')}"><span class="gico" aria-hidden="true">${ic('gear').replace('class="ic"','class="ic solo"')}</span><span class="dot ${c.status}" title="${st}"></span></button>`}
  el.innerHTML=h}
 const EYE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 19C5.5 19 2 12 2 12a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M2 2l20 20"/></svg>';
@@ -4645,6 +4648,7 @@ function vTeman(){
  const d=Social.data;if(!d)return h+`${SKEL()}`;
  const fr=d.friends,cur=Social.open&&Social.friend(Social.open);
  h+=`<div class="social"><div class="col-left">
+ <div class="panel mecard"><div><b>🦎 ${esc(Cloud.profile.username)}</b><div class="kbd">⭐ Lv ${repLevel(S?S.rep:0)} · ${t('me_friends',{n:fr.length})}</div></div><button class="pri sm" data-act="profile_me">👤 ${t('pf_mine')}</button></div>
  <form data-form="addfriend" class="panel addf" novalidate><div class="lbl">${t('so_add_h')}</div><div class="row"><input name="username" maxlength="20" placeholder="${t('so_add_ph')}" autocomplete="off"><button class="pri" type="submit">${t('so_add_btn')}</button><button type="button" data-act="profile_lookup" title="${t('pf_view')}" aria-label="${t('pf_view')}">👤</button></div><div class="msg"></div></form>
  ${d.incoming.length?`<div class="lbl">${t('so_incoming_h')}</div>${d.incoming.map(r=>`<div class="frow"><span>👋 <b>${profLink(r.username)}</b></span><span class="row"><button class="pri sm" data-act="fr_accept" data-fid="${r.fid}">${t('so_accept')}</button><button class="sm" data-act="fr_decline" data-fid="${r.fid}">${t('so_decline')}</button></span></div>`).join('')}`:''}
  <div class="lbl">${t('so_friends_h')} (${fr.length})</div>

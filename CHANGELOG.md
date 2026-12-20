@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · tombol Profil saya di header & tab Teman
+- Header (`renderAcct`): tombol akun dipisah jadi dua. `.pbtn` (ikon `user` + username) → `profile_me` (belum punya username → `pickname`); `.gear` (ikon ⚙️ + titik status simpan) → `settings`. HP: nama disembunyikan seperti sebelumnya, kedua tombol ringkas (`#acct{gap:4px}`), titik status di pojok ⚙️ supaya kotak Saldo & Space tidak terdesak.
+- Tab Teman (`vTeman`): kartu `.mecard` di atas kolom kiri: nama, ⭐ level reputasi, jumlah teman (`me_friends`), tombol Profil saya. Tombol Profil saya di Pengaturan tetap ada.
+
 ## v73 (web) (2026-12-20) · gambar preview link baru
 - `assets/og-image.jpg` (1200×630) dibuat ulang: 6 spesies termasuk bearded dragon, memakai gambar foto berlapis dari game (Ball python Banana Piebald, Leopard gecko Sunglow, Axolotl GFP Leucistic, Corn snake Snow, Bearded dragon Blood Red Hypo, Kura-kura Snow); daftar spesies ditambah Bearded dragon. Tata letak tetap (logo & teks di kiri, hewan di kanan). `og:image` dinaikkan ke `?v=3` supaya WhatsApp/Facebook mengambil gambar baru.
 
