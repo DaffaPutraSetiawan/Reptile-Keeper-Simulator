@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0016,d:'2026-12-20',label:'v73 (web)',
+  id:['<b>Hapus pesan sendiri</b>: di chat Global dan chat teman, pesanmu bisa dihapus dalam 15 menit setelah dikirim (tombol 🗑️, klik lagi untuk yakin). Pesannya berganti jadi “Pesan dihapus” untuk semua orang.'],
+  en:['<b>Delete your own messages</b>: in Global and friend chat, you can delete a message within 15 minutes of sending it (🗑️ button, tap again to confirm). It turns into “Message deleted” for everyone.']},
  {v:73.0015,d:'2026-12-20',label:'v73 (web)',
   id:['<b>Nama panggilan di Kawinkan</b>: nama panggilan hewan kini tampil di daftar pilihan jantan/betina dan di kartu pasangan, bersama kode hewannya.'],
   en:['<b>Nicknames in Breeding</b>: animal nicknames now show in the male/female pickers and on the pair cards, together with the animal’s ID.']},
