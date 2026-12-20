@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · gambar preview link baru
+- `assets/og-image.jpg` (1200×630) dibuat ulang: 6 spesies termasuk bearded dragon, memakai gambar foto berlapis dari game (Ball python Banana Piebald, Leopard gecko Sunglow, Axolotl GFP Leucistic, Corn snake Snow, Bearded dragon Blood Red Hypo, Kura-kura Snow); daftar spesies ditambah Bearded dragon. Tata letak tetap (logo & teks di kiri, hewan di kanan). `og:image` dinaikkan ke `?v=3` supaya WhatsApp/Facebook mengambil gambar baru.
+
 ## v73 (web) (2026-12-20) · pesan batas email & cek salah ketik email
 - **Batas email konfirmasi** (Supabase `over_email_send_rate_limit`, 429): `AUTH_ERR(m,code)` kini membedakannya dari "terlalu banyak percobaan": `e_mail_busy` (batas kirim email project penuh → coba lagi ±1 jam) atau `e_mail_wait` ("request this after N seconds" → tunggu N detik). Dipakai di daftar & lupa password. Latar: 20 Des 2026 beberapa pendaftar baru tertahan karena layanan email bawaan Supabase hanya 2 email/jam untuk seluruh project; solusi permanennya SMTP sendiri (di Dashboard).
 - **Cek salah ketik domain email** (`emailFix`, `MAIL_DOM`, `lev`): daftar & lupa password menanyakan "Maksudmu …?" (jarak edit ≤1 untuk domain pendek, ≤2 untuk yang panjang, atau TLD .con/.cm/.cmo/… → .com) dengan tombol Ganti (`email_fix`, masuk `GATE_ACTS` & `FREE_ACTS`). Hanya sekali per alamat: tekan lagi = lanjut apa adanya.
