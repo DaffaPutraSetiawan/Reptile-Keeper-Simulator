@@ -80,7 +80,7 @@ function gfLook(tr,lb){const A=leoLook(tr,lb),s=new Set(tr),st=A.st,W=[255,252,2
  const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
  if(st.lav)A.tail=lerp(A.tail,[214,196,222],.5);
  const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
- st.halus=s.has('murphy');   // Murphy Patternless: bayangan di sela benjolan kulit diredam (di badan polos terlihat seperti flek hitam)
+ st.halus=s.has('murphy')||s.has('blizzard');   // Murphy Patternless & Blizzard (v73 web): bayangan di sela benjolan kulit diredam (di badan polos terlihat seperti flek hitam)
  A.lid=st.bn?(st.alb?[120,108,98]:[35,32,32]):bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);
  A.holeC=alb||bl?[176,100,96]:st.bn?[22,16,16]:[74,44,40];
  A.iris=st.eyeBn?[45,39,36]:st.solidEye?A.eye:alb||bl?A.eye:[150,138,116];return A}

@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0014,d:'2026-12-20',label:'v73 (web)',
+  id:['<b>Blizzard lebih bersih</b>: leopard gecko Blizzard dan kombinasinya (Blazing Blizzard, Diablo Blanco, dll.) tidak lagi menampilkan bercak gelap samar di badan samping.'],
+  en:['<b>Cleaner Blizzards</b>: Blizzard leopard geckos and their combos (Blazing Blizzard, Diablo Blanco, etc.) no longer show faint dark smudges on their sides.']},
  {v:73.0013,d:'2026-12-20',label:'v73 (web)',
   id:['<b>Warna Albino Pewter diperbaiki</b>: Black Pewter Albino, Pewter Albino, Sterling Albino dan Silver Bullet Albino kini kuning pucat dengan pola putih dan mata merah, seperti aslinya (sebelumnya masih abu-abu).','Pewter Axanthic kini abu-abu tanpa kuning, Pewter Ivory putih gading, dan Black Pewter Ghost lebih pudar.'],
   en:['<b>Albino Pewter colors fixed</b>: Black Pewter Albino, Pewter Albino, Sterling Albino and Silver Bullet Albino are now pale yellow with a white pattern and red eyes, like the real thing (they used to stay gray).','Pewter Axanthic is now gray with no yellow, Pewter Ivory is ivory white, and Black Pewter Ghost looks more faded.']},

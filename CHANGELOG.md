@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · Blizzard tanpa flek gelap
+- `gecko-foto.js`: `st.halus` kini juga untuk Blizzard (sebelumnya hanya Murphy Patternless). Bayangan foto di sela benjolan kulit badan samping tampak seperti bercak abu-abu/hitam di badan putih polos, terutama pada bayi; kini diredam seperti pada Murphy. Berlaku untuk semua kombinasi Blizzard (Blazing Blizzard, Diablo Blanco, dll.); Banana Blizzard sudah halus karena membawa Murphy.
+
 ## v73 (web) (2026-12-20) · tanda "Berteman" di profil
 - Jendela profil pemain lain: tanda "✓ Berteman" kini `.tag.frok` (setinggi tombol Chat/Tutup, teks 14 px di tengah, latar hijau muda) menggantikan `.tag.g` kecil yang melar dengan teks menempel di atas.
 
