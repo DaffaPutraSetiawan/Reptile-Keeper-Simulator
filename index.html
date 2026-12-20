@@ -263,7 +263,7 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .lp-steps b{display:block;color:var(--text);margin-bottom:2px}
 .lp-end{text-align:center;padding:24px}.lp-end .actions{justify-content:center}.lp-end p{margin:0 0 14px;color:var(--prose)}
 @media(max-width:760px){.lp-gal{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-feat,.lp-steps{grid-template-columns:minmax(0,1fr)}.lp-hero{padding:22px 16px}}
-.gchat .chatlog{max-height:460px;min-height:300px}.bub .gname{display:flex;align-items:center;gap:6px}.gacts{margin-left:auto;display:inline-flex;gap:2px}
+.gchat .chatlog{max-height:460px;min-height:300px}.bub .gname{display:flex;align-items:center;gap:6px}.bub .gname .linkbtn,.bub .gname .linkbtn:hover:not(:disabled){margin-left:0;text-align:left;overflow-wrap:anywhere}   /* v73 (web): nama pengirim tetap rata kiri (aturan .linkbtn umum memberi margin-left:auto) */.gacts{margin-left:auto;display:inline-flex;gap:2px}
 .gact{background:none;border:0;padding:0 4px;font-size:12px;line-height:1.4;color:var(--mut);cursor:pointer;opacity:.55;border-radius:6px}.gact:hover{opacity:1;background:var(--hover)}.gact.done{cursor:default;opacity:.7}
 .bub:hover .gact{opacity:.9}
 .rq{display:block;font-size:11.5px;line-height:1.35;border-left:3px solid var(--acc);background:var(--hover);padding:3px 8px;border-radius:6px;margin:2px 0 5px;cursor:pointer;color:var(--mut);white-space:normal;overflow:hidden;max-height:3.2em}.rq b{color:var(--text)}.rq.del{cursor:default;font-style:italic}
@@ -299,7 +299,7 @@ textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;backgroun
 .gpeek{padding:12px 14px;margin-bottom:14px}.gpeek .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.gpeek .gh b{font-size:14px}.gpeek .gh .kbd{font-size:12px}
 .gpeek .gl{font-size:13px;line-height:1.4;padding:4px 0;border-bottom:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpeek .gl b{color:var(--acc);font-weight:600}.gpeek .go{margin-top:8px;width:100%}
 #gstrip{display:none}
-.onl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:-4px 0 10px}.onl .linkbtn{margin:0}.onl .onlist{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;width:100%}.bub .attc span{display:inline;margin:0;font-size:inherit}.onl .onlist .linkbtn,.onl .onlist i{font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.onl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:-4px 0 10px}.onl .linkbtn,.onl .linkbtn:hover:not(:disabled){margin:0}.onl .onlist{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;width:100%}.bub .attc span{display:inline;margin:0;font-size:inherit}.onl .onlist .linkbtn,.onl .onlist .linkbtn:hover:not(:disabled),.onl .onlist i{font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .odot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 25%,transparent)}
 .attc{display:flex;gap:10px;align-items:center;margin:4px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel3,var(--panel2));cursor:pointer;text-align:left;width:100%;max-width:340px;color:inherit;font:inherit}
 .attc img{width:96px;height:auto;flex:none;border-radius:8px}.attc .an{font-weight:700;font-size:14px;line-height:1.25}.attc .am{font-size:12px;color:var(--mut);margin-top:2px}
@@ -3643,7 +3643,7 @@ function act(a,id,el){
    PM.load().then(()=>{if(PM.find(lid))pmBuyAsk(lid)});return}
   case 'gpeek_go':TAB='global';Global.view='chat';Global.unread=0;Global.focus=false;if(!Global.loaded)Global.load();break;
   case 'gpeek_x':Global.unread=0;Global.paintPeek();render();return;
-  case 'on_tog':Presence.open=!Presence.open;{const el2=$('onl');if(el2)el2.outerHTML=Presence.html()}return;
+  case 'on_tog':Presence.open=!Presence.open;Presence.paintOnl();return;
   case 'share_dl':Share.dl();return;
   case 'share_link':Share.link();return;
   case 'pm_sell_yes':pmSell(id);return;
@@ -4266,9 +4266,17 @@ var Presence={ch:null,users:new Map(),
   this.ch.on('presence',{event:'sync'},()=>{const st=this.ch.presenceState(),m=new Map();for(const k in st){const v=st[k]&&st[k][0];m.set(k,(v&&v.u)||'')}this.users=m;this.paint()})
    .subscribe(async st=>{if(st==='SUBSCRIBED')await this.track()})},
  async track(){if(this.ch&&Cloud.profile)try{await this.ch.track({u:Cloud.profile.username})}catch(e){}},
- stop(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;this.users=new Map()},
+ stop(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;this.users=new Map();this.sig=''},
  n(){return this.users.size},has(uid){return this.users.has(uid)},
- paint(){Global.paintPeek();if(TAB==='global'&&Global.view==='chat'){const el=$('onl');if(el)el.outerHTML=this.html()}
+ sig:'',
+ // v73 (web): hanya digambar ulang kalau daftar pemainnya berubah, dan tombolnya tidak diganti (supaya hover/klik tidak "berkedip")
+ paintOnl(){const el=$('onl');if(!el)return;const btn=el.querySelector('[data-act=on_tog]');
+  if(!btn||!this.ch||!this.n()){el.outerHTML=this.html();return}
+  const tmp=document.createElement('div');tmp.innerHTML=this.html();const nb=tmp.firstElementChild,nbtn=nb.querySelector('[data-act=on_tog]'),nl=nb.querySelector('.onlist'),ol=el.querySelector('.onlist');
+  if(btn.textContent!==nbtn.textContent)btn.textContent=nbtn.textContent;btn.setAttribute('aria-expanded',String(this.open));
+  if(!nl){if(ol)ol.remove()}else if(!ol)el.appendChild(nl);else if(ol.innerHTML!==nl.innerHTML)ol.innerHTML=nl.innerHTML},
+ paint(){const sig=[...this.users].map(([k,u])=>k+':'+u).sort().join('|');if(sig===this.sig)return;this.sig=sig;
+  Global.paintPeek();if(TAB==='global'&&Global.view==='chat')this.paintOnl()
   else if(TAB==='teman')document.querySelectorAll('.fbtn[data-uid]').forEach(b=>{const sp=b.querySelector('span'),d=sp&&sp.querySelector('.odot'),on=this.has(b.dataset.uid);if(on&&!d&&sp)sp.insertAdjacentHTML('beforeend','<span class="odot" title="online" aria-label="online"></span>');if(!on&&d)d.remove()})},   // diperbarui di tempat supaya ketikan chat tidak terganggu
  open:false,
  html(){if(!this.ch||!this.n())return '<div id="onl"></div>';const me=Cloud.user&&Cloud.user.id;

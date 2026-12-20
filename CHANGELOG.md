@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · perbaikan tombol pemain online & nama di chat Global
+- Aturan umum `.linkbtn:hover:not(:disabled)` memberi `margin-left:auto`, jadi tombol "🟢 N pemain online", nama di daftar online, dan nama pengirim di chat Global melompat ke kanan saat disorot (berkedip, klik kadang tidak terhitung) dan nama pengirim tampil di tengah. Penggantinya kini juga berlaku untuk keadaan hover; nama pengirim rata kiri.
+- `Presence.paint` hanya menggambar ulang kalau daftar pemain online berubah (`sig`), dan `paintOnl` memperbarui teks/daftar di tempat tanpa mengganti tombolnya.
+
 ## v73 (web) (2026-12-20) · pamer hewan di chat, pemain online, cuplikan chat Global, Global 200 pesan
 - **Database** (migrasi `v73_chat_kartu_hewan_global200`, `social.sql`, `moderation.sql`): kolom `att jsonb` di `messages` & `global_messages` (kartu hewan; pesan dengan kartu boleh tanpa teks, check constraint disesuaikan). Fungsi baru `share_snake_global(p_snake, p_body)` (maks. 1 kartu/2 menit, 10 pesan/menit, `_chat_guard` tetap jalan) dan `share_snake_dm(p_to, p_snake, p_body)` (harus berteman, 30 pesan/menit, 10 kartu/menit). `_share_att` mengambil hewan dari `saves` pengirim dan menyimpan `_public_snake` (het tersembunyi dibuang) sebagai snapshot. `_global_trim()`: Global menyimpan **200** pesan (sebelumnya 50). `get_global_messages` kini `security definer` (tetap butuh login), 200 pesan, dan menambah `sale = {id, price}` untuk kartu yang hewannya sedang aktif di Pasar Pemain (lewat `market_escrow`). `report_global_message` menyalin `[📷 kartu hewan] …` untuk pesan kartu.
 - **Web**: menu 📤 Bagikan → "Kirim ke chat Morph Lab" (komentar, Kirim ke Global, pilih teman + Kirim ke teman). `attCard`/`attView`: kartu di chat Global & teman (klik → detail hewan; Global: tombol Dijual → Pasar Pemain dengan pencarian kode lalu jendela beli; teman: "Ajak trade" membuka `openTradeBuilder(uid, sid)` dengan hewan itu terpilih). Balasan/notifikasi pesan kartu memakai "📷 kartu hewan".
