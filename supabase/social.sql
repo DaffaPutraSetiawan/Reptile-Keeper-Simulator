@@ -49,7 +49,10 @@ alter table public.messages add column if not exists reply_body text;
 -- v73 (web): kartu hewan di chat (pamer hewan). att = {k:'snake', s:<versi publik hewan saat dikirim>}. Pesan dengan kartu boleh tanpa teks.
 alter table public.messages add column if not exists att jsonb;
 alter table public.messages drop constraint if exists messages_body_check;
-alter table public.messages add constraint messages_body_check check (char_length(body) <= 1000 and (char_length(body) >= 1 or att is not null));
+-- v73 (web): pemain bisa menghapus pesannya sendiri dalam 15 menit (delete_my_message). Isinya dikosongkan dan deleted_at diisi,
+-- jadi di chat tampil "Pesan dihapus".
+alter table public.messages add column if not exists deleted_at timestamptz;
+alter table public.messages add constraint messages_body_check check (char_length(body) <= 1000 and (char_length(body) >= 1 or att is not null or deleted_at is not null));
 
 create table if not exists public.trades (
   id              bigint generated always as identity primary key,
@@ -544,7 +547,8 @@ alter table public.global_messages add column if not exists reply_body text;
 -- v73 (web): kartu hewan (lihat messages.att). Pesan dengan kartu boleh tanpa teks.
 alter table public.global_messages add column if not exists att jsonb;
 alter table public.global_messages drop constraint if exists global_messages_body_check;
-alter table public.global_messages add constraint global_messages_body_check check (char_length(body) <= 300 and (char_length(body) >= 1 or att is not null));
+alter table public.global_messages add column if not exists deleted_at timestamptz;   -- v73 (web): dihapus pengirimnya (delete_my_global_message)
+alter table public.global_messages add constraint global_messages_body_check check (char_length(body) <= 300 and (char_length(body) >= 1 or att is not null or deleted_at is not null));
 alter table public.global_messages enable row level security;
 drop policy if exists "global: pemain login boleh baca" on public.global_messages;
 create policy "global: pemain login boleh baca" on public.global_messages for select to authenticated using (true);
@@ -599,6 +603,40 @@ begin
                and (e.snake ->> 'id') = (g.att -> 's' ->> 'id') limit 1)) end order by g.id), '[]'::jsonb)
     from (select * from public.global_messages order by id desc limit 200) g
    where auth.uid() is not null);
+end $$;
+
+-- ---------------------------------------------------------------------
+-- v73 (web): HAPUS PESAN SENDIRI. Hanya pengirimnya, paling lambat 15 menit setelah dikirim. Pesannya tidak dibuang:
+-- isi, kartu hewan & kutipannya dikosongkan dan deleted_at diisi (di chat tampil "Pesan dihapus"); balasan yang mengutipnya
+-- jadi "pesan dihapus" (reply_body = null). Laporan yang sudah dibuat tetap menyimpan salinan isinya (chat_reports).
+-- Pesan yang sudah dihapus tidak bisa dilaporkan lagi.
+-- ---------------------------------------------------------------------
+create or replace function public.delete_my_message(p_id bigint)
+returns public.messages language plpgsql security definer set search_path = '' as $$
+declare me uuid := public._me(); m public.messages;
+begin
+  select * into m from public.messages where id = p_id and sender = me for update;
+  if not found then raise exception 'msg_not_found'; end if;
+  if m.deleted_at is not null then return m; end if;
+  if m.created_at < now() - interval '15 minutes' then raise exception 'delete_expired'; end if;
+  update public.messages set body = '', att = null, reply_to = null, reply_name = null, reply_body = null, deleted_at = now()
+   where id = m.id returning * into m;
+  update public.messages set reply_body = null where reply_to = m.id and reply_body is not null;
+  return m;
+end $$;
+
+create or replace function public.delete_my_global_message(p_id bigint)
+returns public.global_messages language plpgsql security definer set search_path = '' as $$
+declare me uuid := public._me(); m public.global_messages;
+begin
+  select * into m from public.global_messages where id = p_id and sender = me for update;
+  if not found then raise exception 'msg_not_found'; end if;
+  if m.deleted_at is not null then return m; end if;
+  if m.created_at < now() - interval '15 minutes' then raise exception 'delete_expired'; end if;
+  update public.global_messages set body = '', att = null, reply_to = null, reply_name = null, reply_body = null, deleted_at = now()
+   where id = m.id returning * into m;
+  update public.global_messages set reply_body = null where reply_to = m.id and reply_body is not null;
+  return m;
 end $$;
 
 -- ---------------------------------------------------------------------
@@ -943,7 +981,8 @@ begin
     'accept_trade(bigint, bigint)', 'decline_trade(bigint)', 'cancel_trade(bigint)', 'claim_deliveries(bigint)', 'delete_my_account(text)',
     'get_profile(text)', 'update_profile(text, integer[])',
     'send_global_message(text, bigint)', 'get_global_messages()',
-    'share_snake_global(integer, text)', 'share_snake_dm(uuid, integer, text)'] loop
+    'share_snake_global(integer, text)', 'share_snake_dm(uuid, integer, text)',
+    'delete_my_message(bigint)', 'delete_my_global_message(bigint)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

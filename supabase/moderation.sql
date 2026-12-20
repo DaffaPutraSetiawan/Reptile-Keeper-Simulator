@@ -169,6 +169,7 @@ begin
   select * into g from public.global_messages where id = p_id;
   if not found then raise exception 'msg_not_found'; end if;
   if g.sender = me then raise exception 'cannot_report_self'; end if;
+  if g.deleted_at is not null then raise exception 'msg_deleted'; end if;   -- v73 (web): sudah dihapus pengirimnya
   if p_reason not in ('spam', 'abusive', 'scam', 'other') then raise exception 'bad_reason'; end if;
   p_note := btrim(regexp_replace(coalesce(p_note, ''), '[\x01-\x1f\x7f]+', ' ', 'g'));
   if char_length(p_note) > 300 then raise exception 'note_too_long'; end if;

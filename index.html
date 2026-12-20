@@ -267,6 +267,7 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .gchat .chatlog{max-height:460px;min-height:300px}.bub .gname{display:flex;align-items:center;gap:6px}.bub .gname .linkbtn,.bub .gname .linkbtn:hover:not(:disabled){margin-left:0;text-align:left;overflow-wrap:anywhere}   /* v73 (web): nama pengirim tetap rata kiri (aturan .linkbtn umum memberi margin-left:auto) */.gacts{margin-left:auto;display:inline-flex;gap:2px}
 .gact{background:none;border:0;padding:0 4px;font-size:12px;line-height:1.4;color:var(--mut);cursor:pointer;opacity:.55;border-radius:6px}.gact:hover{opacity:1;background:var(--hover)}.gact.done{cursor:default;opacity:.7}
 .bub:hover .gact{opacity:.9}
+.gact.arm,.bub:hover .gact.arm{opacity:1;color:var(--bad);font-weight:700}@media (hover:none){.bub .mdb{opacity:.8}}.bub.del{opacity:.75}.bub .mdel{font-style:italic;color:var(--mut)}.bub span .mdb{margin-left:2px}
 .rq{display:block;font-size:11.5px;line-height:1.35;border-left:3px solid var(--acc);background:var(--hover);padding:3px 8px;border-radius:6px;margin:2px 0 5px;cursor:pointer;color:var(--mut);white-space:normal;overflow:hidden;max-height:3.2em}.rq b{color:var(--text)}.rq.del{cursor:default;font-style:italic}
 .replybar{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);border-left:3px solid var(--acc);background:var(--hover);padding:5px 8px;border-radius:6px;margin:6px 0 0}.replybar i{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.replybar b{color:var(--text)}
 .bub.flash{outline:2px solid var(--acc);outline-offset:2px}.bub .rpb{opacity:.55}.bub:hover .rpb{opacity:1}@media (hover:none){.bub .rpb{opacity:.8}}.bub.grq{max-width:100%;margin:8px 0;align-self:stretch}
@@ -869,7 +870,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  ml_delete_msg:'menghapus pesan milik',ml_mute:'membisukan',ml_unmute:'membuka bisu',ml_report_actioned:'menindak laporan terhadap',ml_report_dismissed:'menyatakan tidak melanggar: laporan terhadap',
  gr_btn:'Laporkan pesan ini',gr_done:'Sudah kamu laporkan',gr_h:'Laporkan pesan',gr_sub:'Laporan dikirim ke admin dan tidak terlihat oleh pemain lain. Isi pesan disimpan bersama laporan.',gr_note:'Catatan (opsional)',gr_note_ph:'Tambahkan keterangan untuk admin…',gr_send:'Kirim laporan',gr_pick:'Pilih alasannya dulu.',gr_sent:'Laporan terkirim. Terima kasih!',
  grr_spam:'Spam',grr_abusive:'Kasar / menghina',grr_scam:'Penipuan trade',grr_other:'Lainnya',gm_h:p=>`Kamu dibisukan di chat global ${p.w}.`,gm_reason:'Alasan',
- e_muted:'Kamu sedang dibisukan di chat global.',e_duplicate_message:'Pesan yang sama sudah dikirim 3 kali dalam 5 menit.',e_cannot_report_self:'Tidak bisa melaporkan pesan sendiri.',e_already_reported:'Kamu sudah melaporkan pesan ini.',e_msg_not_found:'Pesan sudah tidak ada di chat.',e_bad_reason:'Alasan tidak dikenal.',e_note_too_long:'Catatan maksimal 300 karakter.',e_report_limit:'Batas 10 laporan per 24 jam tercapai.',e_cannot_mute_admin:'Admin tidak bisa dibisukan.',e_bad_duration:'Lama bisu tidak dikenal.',e_reason_required:'Alasan wajib diisi (minimal 3 karakter).',e_not_muted:'Pemain ini tidak sedang dibisukan.',e_report_not_found:'Laporan sudah ditutup.',e_bad_status:'Status tidak dikenal.',
+ e_muted:'Kamu sedang dibisukan di chat global.',e_duplicate_message:'Pesan yang sama sudah dikirim 3 kali dalam 5 menit.',e_cannot_report_self:'Tidak bisa melaporkan pesan sendiri.',md_btn:'Hapus pesan (maks. 15 menit setelah dikirim)',md_gone:'Pesan dihapus',e_delete_expired:'Pesan hanya bisa dihapus dalam 15 menit setelah dikirim.',e_msg_deleted:'Pesan ini sudah dihapus pengirimnya.',e_already_reported:'Kamu sudah melaporkan pesan ini.',e_msg_not_found:'Pesan sudah tidak ada di chat.',e_bad_reason:'Alasan tidak dikenal.',e_note_too_long:'Catatan maksimal 300 karakter.',e_report_limit:'Batas 10 laporan per 24 jam tercapai.',e_cannot_mute_admin:'Admin tidak bisa dibisukan.',e_bad_duration:'Lama bisu tidak dikenal.',e_reason_required:'Alasan wajib diisi (minimal 3 karakter).',e_not_muted:'Pemain ini tidak sedang dibisukan.',e_report_not_found:'Laporan sudah ditutup.',e_bad_status:'Status tidak dikenal.',
  so_login:'Masuk ke akun untuk menambah teman, chat, dan trading.',so_login_btn:'☁️ Masuk / Daftar',
  so_offline:'Fitur teman butuh koneksi ke server. Periksa koneksi internet lalu muat ulang halaman.',
  so_needname:'Pilih username dulu supaya teman bisa menemukanmu.',
@@ -1285,7 +1286,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  ml_delete_msg:'deleted a message by',ml_mute:'muted',ml_unmute:'unmuted',ml_report_actioned:'actioned a report against',ml_report_dismissed:'dismissed a report against',
  gr_btn:'Report this message',gr_done:'You reported this',gr_h:'Report message',gr_sub:'Reports go to the admin and aren’t visible to other players. The message text is saved with the report.',gr_note:'Note (optional)',gr_note_ph:'Add details for the admin…',gr_send:'Send report',gr_pick:'Pick a reason first.',gr_sent:'Report sent. Thank you!',
  grr_spam:'Spam',grr_abusive:'Abusive / insulting',grr_scam:'Trade scam',grr_other:'Other',gm_h:p=>`You are muted in global chat ${p.w}.`,gm_reason:'Reason',
- e_muted:'You are muted in global chat.',e_duplicate_message:'You already sent the same message 3 times in 5 minutes.',e_cannot_report_self:'You can’t report your own message.',e_already_reported:'You already reported this message.',e_msg_not_found:'The message is no longer in the chat.',e_bad_reason:'Unknown reason.',e_note_too_long:'The note can be at most 300 characters.',e_report_limit:'You reached the limit of 10 reports per 24 hours.',e_cannot_mute_admin:'Admins can’t be muted.',e_bad_duration:'Unknown mute duration.',e_reason_required:'A reason is required (at least 3 characters).',e_not_muted:'This player isn’t muted.',e_report_not_found:'The report is already closed.',e_bad_status:'Unknown status.',
+ e_muted:'You are muted in global chat.',e_duplicate_message:'You already sent the same message 3 times in 5 minutes.',e_cannot_report_self:'You can’t report your own message.',md_btn:'Delete message (up to 15 minutes after sending)',md_gone:'Message deleted',e_delete_expired:'Messages can only be deleted within 15 minutes of sending.',e_msg_deleted:'This message was deleted by its sender.',e_already_reported:'You already reported this message.',e_msg_not_found:'The message is no longer in the chat.',e_bad_reason:'Unknown reason.',e_note_too_long:'The note can be at most 300 characters.',e_report_limit:'You reached the limit of 10 reports per 24 hours.',e_cannot_mute_admin:'Admins can’t be muted.',e_bad_duration:'Unknown mute duration.',e_reason_required:'A reason is required (at least 3 characters).',e_not_muted:'This player isn’t muted.',e_report_not_found:'The report is already closed.',e_bad_status:'Unknown status.',
  so_login:'Log in to add friends, chat and trade.',so_login_btn:'☁️ Log in / Sign up',
  so_offline:'Friends need a connection to the server. Check your internet connection and reload the page.',
  so_needname:'Choose a username first so friends can find you.',
@@ -3274,7 +3275,7 @@ function openSnake(id){const s=byId(id);if(!s)return;setTimeout(()=>{const im=do
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:s.gravid?`<p class="kbd">${t('gravid_nosale')}</p>`:pmBlocked(s)?`<p class="kbd">${t('pm_blocked')}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['email_fix','share_gc','share_dm','att_view','att_trade','att_sale','gpeek_go','gpeek_x','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','gpeek_go','gpeek_x','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
 
 /* ========= SUARA & MUSIK (v69 web) =========
@@ -3696,6 +3697,8 @@ function act(a,id,el){
   case 'dm_x':Social.reply=null;Social.chatFocus=true;render();return;
   case 'rq_jump':rqJump(el.dataset.k);return;
   case 'g_del':Mod.delMsg(id,true);return;
+  case 'g_mydel':Global.delMine(id);return;
+  case 'dm_del':Social.delMine(id);return;
   case 'g_mute':Mod.muteForm(el.dataset.u,el.dataset.n);return;
   case 'mod_del':Mod.delMsg(id,false);return;
   case 'mod_res':Mod.call('admin_resolve_chat_report',{p_message:id,p_status:el.dataset.v},'mod_resolved');return;
@@ -4288,6 +4291,10 @@ var Presence={ch:null,users:new Map(),
 function rqHtml(m,pre){if(!m||!m.reply_to)return'';if(m.reply_body==null)return `<div class="rq del">↩ ${t('rq_deleted')}</div>`;
  return `<div class="rq" data-act="rq_jump" data-k="${pre}${m.reply_to}" title="${t('rq_jump')}">↩ <b>${rqName(m.reply_name)}</b>: ${esc(rqSnip(m.reply_body))}</div>`}
 function replyBar(r,x){return r?`<div class="replybar" id="${x}bar">↩ ${t('rp_to',{u:`<b>${rqName(r.name)}</b>`})}<i>${esc(rqSnip(r.body))}</i><button type="button" class="gact" data-act="${x}_x" title="${t('btn_cancel')}">✖</button></div>`:''}
+// v73 (web): hapus pesan sendiri (maks. 15 menit, server memeriksa lagi). Klik 🗑️ sekali = "Yakin?", klik lagi = hapus.
+const MD_MS=15*60e3,mdCan=m=>!m.deleted_at&&Date.now()-Date.parse(m.created_at)<MD_MS,
+ mdBtn=(act,id,armed)=>`<button type="button" class="gact mdb${armed?' arm':''}" data-act="${act}" data-id="${id}" title="${t('md_btn')}">${armed?t('mod_sure'):'🗑️'}</button>`,
+ mdGone=()=>`<div class="mdel">🚫 ${t('md_gone')}</div>`;
 const rpBtn=(act,id)=>`<button type="button" class="gact rpb" data-act="${act}" data-id="${id}" title="${t('rp_btn')}">↩</button>`;
 function rqJump(k){const el=document.getElementById(k);if(!el){toast(t('rq_gone'));return}
  el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
@@ -4312,15 +4319,23 @@ var Global={msgs:[],unread:0,loaded:false,draft:'',focus:false,view:'chat',mute:
   // pesan yang dikutip ikut hilang: muat ulang sebentar lagi supaya kutipan yang dihapus admin jadi "pesan dihapus"
   if(this.msgs.some(x=>x.reply_to===id)){clearTimeout(this.relT);this.relT=setTimeout(()=>this.load(),1500)}
   if(!this.msgs.some(x=>x.id===id))return;this.msgs=this.msgs.filter(x=>x.id!==id);this.paint()},
+ // v73 (web): pesan diubah di server (dihapus pengirimnya / kutipannya jadi "pesan dihapus")
+ onUpd(m){if(!m)return;const i=this.msgs.findIndex(x=>x.id===m.id);if(i<0)return;const o=this.msgs[i];
+  if(o.deleted_at===m.deleted_at&&o.reply_body===m.reply_body)return;this.msgs[i]=Object.assign({},o,m,{sale:m.deleted_at?undefined:o.sale});
+  if(m.deleted_at&&this.reply&&this.reply.id===m.id){this.reply=null;if(TAB==='global'&&!MODAL_LOCK){render();return}}this.paint()},
+ async delMine(id){if(this.armed!=='m'+id){this.armed='m'+id;this.paint();return}this.armed=null;
+  const{data,error}=await Cloud.sb.rpc('delete_my_global_message',{p_id:id});
+  if(error){toast(errText(error));this.paint();return}this.onUpd(data)},
  html(){if(!this.loaded)return `${SKEL()}`;
   if(!this.msgs.length)return `<p class="kbd" style="text-align:center;margin:30px 0">${t('gc_empty')}</p>`;
   const me=Cloud.user&&Cloud.user.id,A=Bugs.admin,rp=Cloud.profile&&!this.muted();
   return this.msgs.map(m=>{const mine=m.sender===me;
-   const acts=(rp?rpBtn('g_reply',m.id):'')+(mine?'':A?`<button type="button" class="gact" data-act="g_del" data-id="${m.id}" title="${t('mod_del')}">${this.armed===m.id?t('mod_sure'):'🗑️'}</button><button type="button" class="gact" data-act="g_mute" data-u="${m.sender}" data-n="${esc(m.username)}" title="${t('mod_mute')}">🔇</button>`
+   if(m.deleted_at)return `<div class="bub del ${mine?'me':''}" id="gm${m.id}"><div class="gname">${mine?t('so_you'):profLink(m.username)}</div>${mdGone()}<span>${hm(m.created_at)}</span></div>`;
+   const acts=(rp?rpBtn('g_reply',m.id):'')+(mine?(mdCan(m)?mdBtn('g_mydel',m.id,this.armed==='m'+m.id):''):A?`<button type="button" class="gact" data-act="g_del" data-id="${m.id}" title="${t('mod_del')}">${this.armed===m.id?t('mod_sure'):'🗑️'}</button><button type="button" class="gact" data-act="g_mute" data-u="${m.sender}" data-n="${esc(m.username)}" title="${t('mod_mute')}">🔇</button>`
     :this.reported.has(m.id)?`<span class="gact done" title="${t('gr_done')}">⚑✓</span>`:`<button type="button" class="gact" data-act="g_rep" data-id="${m.id}" title="${t('gr_btn')}">⚑</button>`);
    return `<div class="bub ${mine?'me':''}" id="gm${m.id}"><div class="gname">${mine?t('so_you'):profLink(m.username)}${acts?`<span class="gacts">${acts}</span>`:''}</div>${rqHtml(m,'gm')}${attCard(m,'g')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${hm(m.created_at)}</span></div>`}).join('')},
  // v73 (web): cuplikan chat Global di tab lain. PC: kotak di panel kanan (3 pesan terakhir). HP: satu baris di atas Lanjut bulan, hanya kalau ada pesan baru.
- peekLine(m){const s=attSnake(m);return `<b>${esc(m.username)}</b>: ${s?esc(t('gp_card',{n:s.nick||dispName(s)}))+(m.body?' · ':''):''}${esc(m.body||'')}`},
+ peekLine(m){if(m.deleted_at)return `<b>${esc(m.username)}</b>: <i>${t('md_gone')}</i>`;const s=attSnake(m);return `<b>${esc(m.username)}</b>: ${s?esc(t('gp_card',{n:s.nick||dispName(s)}))+(m.body?' · ':''):''}${esc(m.body||'')}`},
  paintPeek(){const pk=$('gpeek'),gs=$('gstrip');if(!pk||!gs)return;
   const ok=!!(Cloud.user&&S&&this.loaded&&this.msgs.length&&TAB!=='global'),last=this.msgs.slice(-3);
   pk.innerHTML=ok?`<div class="panel gpeek"><div class="gh"><b>💬 ${t('tab_global')}</b><span class="kbd">${this.unread?t('gp_new',{n:this.unread}):Presence.n()?t('on_n',{n:Presence.n()}):''}</span></div>${last.map(m=>`<div class="gl">${this.peekLine(m)}</div>`).join('')}<button class="go sm" data-act="gpeek_go">${t('gp_open')}</button></div>`:'';
@@ -4632,11 +4647,14 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
   this.ch=sb.channel('social-'+uid)
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'recipient=eq.'+uid},p=>this.onMessage(p.new))
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'sender=eq.'+uid},p=>this.onMessage(p.new))
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'recipient=eq.'+uid},p=>this.onUpd(p.new))
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'sender=eq.'+uid},p=>this.onUpd(p.new))
    .on('postgres_changes',{event:'*',schema:'public',table:'friendships'},()=>this.refresh())
    .on('postgres_changes',{event:'*',schema:'public',table:'trades'},()=>this.refresh())
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'deliveries',filter:'user_id=eq.'+uid},()=>this.claim())
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'global_messages'},p=>Global.onNew(p.new))
    .on('postgres_changes',{event:'DELETE',schema:'public',table:'global_messages'},p=>Global.onDel(p.old&&p.old.id))
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'global_messages'},p=>Global.onUpd(p.new))
    .on('postgres_changes',{event:'*',schema:'public',table:'chat_mutes',filter:'user_id=eq.'+uid},()=>Global.loadMute())
    .subscribe();
   Global.load();Global.loadMute();Bugs.init();Presence.start();
@@ -4671,6 +4689,13 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
   if(!error&&this.open===id){this.msgs=data||[];this.markRead(id);this.chatFocus=true;this.paint()}
  },
  async markRead(id){const f=this.friend(id);if(f)f.unread=0;await Cloud.sb.rpc('mark_read',{p_friend:id});renderTabs()},
+ onUpd(m){if(!m||!Cloud.user)return;const i=this.msgs.findIndex(x=>x.id===m.id);if(i<0)return;const o=this.msgs[i];
+  if(o.deleted_at===m.deleted_at&&o.reply_body===m.reply_body)return;this.msgs[i]=Object.assign({},o,m);
+  if(m.deleted_at&&this.reply&&this.reply.id===m.id)this.reply=null;this.paint()},
+ armed:null,
+ async delMine(id){if(this.armed!==id){this.armed=id;this.paint();return}this.armed=null;
+  const{data,error}=await Cloud.sb.rpc('delete_my_message',{p_id:id});
+  if(error){toast(errText(error));this.paint();return}this.onUpd(data)},
  onMessage(m){
   if(!m||!Cloud.user)return;const me=Cloud.user.id,other=m.sender===me?m.recipient:m.sender;
   if(this.open===other){if(!this.msgs.some(x=>x.id===m.id)){this.msgs.push(m);this.msgs.sort((a,b)=>a.id-b.id)}
@@ -4741,7 +4766,9 @@ function vTeman(){
  if(!cur)h+=`<div class="empty" style="border:none">${t('so_chat_pick')}</div>`;
  else{
   h+=`<div class="chathead"><b>🦎 ${esc(cur.username)}${Presence.has(cur.id)?`<span class="odot" title="online" aria-label="online"></span>`:''}</b><span class="row"><button class="sm" data-act="profile" data-u="${esc(cur.username)}">👤 ${t('pf_view')}</button><button class="pri sm" data-act="tr_new" data-uid="${cur.id}">${t('so_trade_btn')}</button><button class="sm ghost" data-act="fr_remove" data-uid="${cur.id}" data-u="${esc(cur.username)}">${t('so_remove')}</button></span></div>
-  <div class="chatlog" id="chatlog">${Social.msgs.length?Social.msgs.map(m=>{const mine=m.sender===Cloud.user.id;return `<div class="bub ${mine?'me':''}" id="dm${m.id}">${rqHtml(m,'dm')}${attCard(m,'dm')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)} ${rpBtn('dm_reply',m.id)}</span></div>`}).join(''):`<p class="kbd" style="text-align:center;margin:30px 0">${t('so_chat_empty',{u:esc(cur.username)})}</p>`}</div>
+  <div class="chatlog" id="chatlog">${Social.msgs.length?Social.msgs.map(m=>{const mine=m.sender===Cloud.user.id;
+   if(m.deleted_at)return `<div class="bub del ${mine?'me':''}" id="dm${m.id}">${mdGone()}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)}</span></div>`;
+   return `<div class="bub ${mine?'me':''}" id="dm${m.id}">${rqHtml(m,'dm')}${attCard(m,'dm')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)} ${rpBtn('dm_reply',m.id)}${mine&&mdCan(m)?mdBtn('dm_del',m.id,Social.armed===m.id):''}</span></div>`}).join(''):`<p class="kbd" style="text-align:center;margin:30px 0">${t('so_chat_empty',{u:esc(cur.username)})}</p>`}</div>
   ${replyBar(Social.reply,'dm')}<form data-form="chat" class="row chatin" novalidate><input id="chatin" name="body" maxlength="1000" autocomplete="off" placeholder="${t('so_chat_ph')}" value="${esc(Social.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`}
  h+=`</div></div>`;
  const tin=d.trades.filter(x=>x.dir==='in'&&x.status==='pending'),tout=d.trades.filter(x=>x.dir==='out'&&x.status==='pending'),hist=d.trades.filter(x=>x.status!=='pending').slice(0,10);
