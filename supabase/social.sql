@@ -46,6 +46,10 @@ create index if not exists messages_sender_time_idx on public.messages (sender, 
 alter table public.messages add column if not exists reply_to bigint;
 alter table public.messages add column if not exists reply_name text;
 alter table public.messages add column if not exists reply_body text;
+-- v73 (web): kartu hewan di chat (pamer hewan). att = {k:'snake', s:<versi publik hewan saat dikirim>}. Pesan dengan kartu boleh tanpa teks.
+alter table public.messages add column if not exists att jsonb;
+alter table public.messages drop constraint if exists messages_body_check;
+alter table public.messages add constraint messages_body_check check (char_length(body) <= 1000 and (char_length(body) >= 1 or att is not null));
 
 create table if not exists public.trades (
   id              bigint generated always as identity primary key,
@@ -523,7 +527,7 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- GLOBAL CHAT: semua pemain yang login bisa membaca & menulis; hanya 50 pesan terakhir disimpan
+-- GLOBAL CHAT: semua pemain yang login bisa membaca & menulis; hanya 200 pesan terakhir disimpan (v73: sebelumnya 50)
 -- ---------------------------------------------------------------------
 create table if not exists public.global_messages (
   id         bigint generated always as identity primary key,
@@ -537,6 +541,10 @@ create index if not exists global_messages_sender_idx on public.global_messages 
 alter table public.global_messages add column if not exists reply_to bigint;
 alter table public.global_messages add column if not exists reply_name text;
 alter table public.global_messages add column if not exists reply_body text;
+-- v73 (web): kartu hewan (lihat messages.att). Pesan dengan kartu boleh tanpa teks.
+alter table public.global_messages add column if not exists att jsonb;
+alter table public.global_messages drop constraint if exists global_messages_body_check;
+alter table public.global_messages add constraint global_messages_body_check check (char_length(body) <= 300 and (char_length(body) >= 1 or att is not null));
 alter table public.global_messages enable row level security;
 drop policy if exists "global: pemain login boleh baca" on public.global_messages;
 create policy "global: pemain login boleh baca" on public.global_messages for select to authenticated using (true);
@@ -565,18 +573,90 @@ begin
   end if;
   insert into public.global_messages (sender, username, body, reply_to, reply_name, reply_body)
   values (me, v_name, p_body, q.id, q.username, left(q.body, 120)) returning * into m;
-  -- simpan hanya 50 pesan terakhir: yang lebih lama dihapus
-  select id into v_cut from public.global_messages order by id desc offset 50 limit 1;
-  if v_cut is not null then delete from public.global_messages where id <= v_cut; end if;
+  perform public._global_trim();
   return m;
 end $$;
 
--- 50 pesan terakhir, urut dari yang paling lama
+-- v73: simpan hanya 200 pesan terakhir (sebelumnya 50); yang lebih lama dihapus
+create or replace function public._global_trim()
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_cut bigint;
+begin
+  select id into v_cut from public.global_messages order by id desc offset 200 limit 1;
+  if v_cut is not null then delete from public.global_messages where id <= v_cut; end if;
+end $$;
+
+-- 200 pesan terakhir, urut dari yang paling lama. v73: kartu hewan yang sekarang sedang dijual pemiliknya
+-- di Pasar Pemain mendapat sale = {id, price} (dicari lewat market_escrow, jadi fungsi ini security definer).
+-- (plpgsql, bukan sql: market.sql dimuat setelah file ini, jadi tabel pasar belum ada saat fungsi dibuat)
 create or replace function public.get_global_messages()
-returns jsonb language sql stable security invoker set search_path = '' as $$
-  select coalesce(jsonb_agg(to_jsonb(g) order by g.id), '[]'::jsonb)
-    from (select * from public.global_messages order by id desc limit 50) g;
-$$;
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  return (select coalesce(jsonb_agg(to_jsonb(g) || case when g.att is null then '{}'::jsonb else jsonb_build_object('sale',
+           (select jsonb_build_object('id', l.id, 'price', l.price)
+              from public.market_listings l join public.market_escrow e on e.listing_id = l.id
+             where l.seller = g.sender and l.status = 'active' and l.expires_at > now()
+               and (e.snake ->> 'id') = (g.att -> 's' ->> 'id') limit 1)) end order by g.id), '[]'::jsonb)
+    from (select * from public.global_messages order by id desc limit 200) g
+   where auth.uid() is not null);
+end $$;
+
+-- ---------------------------------------------------------------------
+-- v73 (web): PAMER HEWAN di chat Global & chat teman. Server mengambil hewan dari save pengirim sendiri
+-- (tidak bisa memalsukan), menyimpan versi publiknya (het tersembunyi dibuang) sebagai kartu yang tidak berubah lagi.
+-- ---------------------------------------------------------------------
+create or replace function public._share_att(p_user uuid, p_snake integer)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare e jsonb;
+begin
+  select x into e from public.saves s, jsonb_array_elements(coalesce(s.data -> 'snakes', '[]'::jsonb)) x
+   where s.user_id = p_user and (x ->> 'id')::int = p_snake limit 1;
+  if e is null then raise exception 'snake_not_found'; end if;
+  return jsonb_build_object('k', 'snake', 's', public._public_snake(e));
+end $$;
+
+-- Kartu ke chat Global: maks. 1 kartu per 2 menit (pesan biasa tetap 10/menit). Bisu, sensor & pesan berulang tetap berlaku.
+create or replace function public.share_snake_global(p_snake integer, p_body text default '')
+returns public.global_messages language plpgsql security definer set search_path = '' as $$
+declare me uuid := public._me(); v_name text; m public.global_messages; v_att jsonb;
+begin
+  select username into v_name from public.profiles where id = me;
+  if v_name is null then raise exception 'no_profile'; end if;
+  p_body := btrim(regexp_replace(coalesce(p_body, ''), '[\x01-\x1f\x7f]+', ' ', 'g'));
+  if char_length(p_body) > 300 then raise exception 'message_too_long'; end if;
+  if (select count(*) from public.global_messages where sender = me and created_at > now() - interval '1 minute') >= 10 then
+    raise exception 'rate_limited';
+  end if;
+  if exists (select 1 from public.global_messages where sender = me and att is not null and created_at > now() - interval '2 minutes') then
+    raise exception 'share_cooldown';
+  end if;
+  v_att := public._share_att(me, p_snake);
+  if to_regprocedure('public._chat_guard(uuid,text)') is not null then
+    execute 'select public._chat_guard($1, $2)' into p_body using me, p_body;
+  end if;
+  insert into public.global_messages (sender, username, body, att) values (me, v_name, p_body, v_att) returning * into m;
+  perform public._global_trim();
+  return m;
+end $$;
+
+-- Kartu ke chat teman: maks. 10 kartu per menit (dan tetap 30 pesan/menit seperti chat biasa).
+create or replace function public.share_snake_dm(p_to uuid, p_snake integer, p_body text default '')
+returns public.messages language plpgsql security definer set search_path = '' as $$
+declare me uuid := public._me(); m public.messages; v_att jsonb;
+begin
+  p_body := trim(coalesce(p_body, ''));
+  if char_length(p_body) > 1000 then raise exception 'message_too_long'; end if;
+  if not public._are_friends(me, p_to) then raise exception 'not_friends'; end if;
+  if (select count(*) from public.messages where sender = me and created_at > now() - interval '1 minute') >= 30 then
+    raise exception 'rate_limited';
+  end if;
+  if (select count(*) from public.messages where sender = me and att is not null and created_at > now() - interval '1 minute') >= 10 then
+    raise exception 'share_cooldown';
+  end if;
+  v_att := public._share_att(me, p_snake);
+  insert into public.messages (sender, recipient, body, att) values (me, p_to, p_body, v_att) returning * into m;
+  return m;
+end $$;
 
 -- ---------------------------------------------------------------------
 -- PROFIL: lihat profil sendiri / orang lain, edit bio & showcase
@@ -862,9 +942,14 @@ begin
     'create_trade(uuid, integer[], integer, integer[], integer, text, bigint)',
     'accept_trade(bigint, bigint)', 'decline_trade(bigint)', 'cancel_trade(bigint)', 'claim_deliveries(bigint)', 'delete_my_account(text)',
     'get_profile(text)', 'update_profile(text, integer[])',
-    'send_global_message(text, bigint)', 'get_global_messages()'] loop
+    'send_global_message(text, bigint)', 'get_global_messages()',
+    'share_snake_global(integer, text)', 'share_snake_dm(uuid, integer, text)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+  -- fungsi bantu: hanya dipanggil fungsi lain
+  foreach f in array array['_global_trim()', '_share_att(uuid, integer)'] loop
+    execute format('revoke all on function public.%s from public, anon, authenticated', f);
   end loop;
 end $$;
 

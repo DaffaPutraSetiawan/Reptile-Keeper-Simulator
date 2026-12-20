@@ -179,7 +179,9 @@ begin
     raise exception 'report_limit';
   end if;
   insert into public.chat_reports (message_id, reporter, sender, sender_name, body, msg_at, reason, note)
-  values (g.id, me, g.sender, g.username, g.body, g.created_at, p_reason, p_note) returning id into v_id;
+  values (g.id, me, g.sender, g.username,
+          case when g.att is null then g.body else btrim('[📷 kartu hewan] ' || g.body) end,   -- v73: pesan kartu hewan boleh tanpa teks
+          g.created_at, p_reason, p_note) returning id into v_id;
   return v_id;
 end $$;
 
