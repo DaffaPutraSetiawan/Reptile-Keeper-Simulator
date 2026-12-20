@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.001,d:'2026-12-20',label:'v73 (web)',
+  id:['<b>Daftar lebih jelas</b>: kalau email konfirmasi sedang tidak bisa dikirim karena banyak yang mendaftar, pesannya kini memberi tahu untuk mencoba lagi sekitar 1 jam lagi (sebelumnya hanya "Terlalu banyak percobaan").','<b>Cek salah ketik email</b>: saat daftar atau lupa password, alamat seperti gmail.con atau gmial.com kini ditanya "Maksudmu …@gmail.com?" dengan tombol Ganti.'],
+  en:['<b>Clearer sign-up errors</b>: when confirmation emails can’t be sent because many people are signing up, the message now says to try again in about an hour (it used to just say "Too many attempts").','<b>Email typo check</b>: when signing up or resetting a password, addresses like gmail.con or gmial.com now ask "Did you mean …@gmail.com?" with a Use it button.']},
  {v:73.0009,d:'2026-12-20',label:'v73 (web)',
   id:['<b>Pose corn snake lebih rapi</b>: badannya kini melengkung halus di belakang kepala, dan ularnya tampil sedikit lebih besar di kartu. Letak bercak di bagian belakang badan sedikit bergeser; gen, warna, dan harga tidak berubah.','<b>Murphy Patternless kini benar-benar polos</b>: bayangan gelap yang terlihat seperti flek di badannya sudah dihaluskan, termasuk di Ember, Cyclone, dan Banana Blizzard.'],
   en:['<b>Tidier corn snake pose</b>: the body now curves smoothly behind the head, and the snake appears slightly larger on cards. Markings on the rear half of the body shift a little; genes, colours and prices are unchanged.','<b>Murphy Patternless is now truly patternless</b>: the dark shading that looked like flecks on the body has been smoothed out, including on Ember, Cyclone and Banana Blizzard.']},

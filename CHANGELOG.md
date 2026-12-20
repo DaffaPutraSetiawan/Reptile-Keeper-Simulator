@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · pesan batas email & cek salah ketik email
+- **Batas email konfirmasi** (Supabase `over_email_send_rate_limit`, 429): `AUTH_ERR(m,code)` kini membedakannya dari "terlalu banyak percobaan": `e_mail_busy` (batas kirim email project penuh → coba lagi ±1 jam) atau `e_mail_wait` ("request this after N seconds" → tunggu N detik). Dipakai di daftar & lupa password. Latar: 20 Des 2026 beberapa pendaftar baru tertahan karena layanan email bawaan Supabase hanya 2 email/jam untuk seluruh project; solusi permanennya SMTP sendiri (di Dashboard).
+- **Cek salah ketik domain email** (`emailFix`, `MAIL_DOM`, `lev`): daftar & lupa password menanyakan "Maksudmu …?" (jarak edit ≤1 untuk domain pendek, ≤2 untuk yang panjang, atau TLD .con/.cm/.cmo/… → .com) dengan tombol Ganti (`email_fix`, masuk `GATE_ACTS` & `FREE_ACTS`). Hanya sekali per alamat: tekan lagi = lanjut apa adanya.
+
 ## v73 (web) (2026-12-20) · badan corn snake & Murphy Patternless
 - **Corn snake:** lengkungan tinggi di atas badan dihapus. Badan sekarang melengkung landai dari lilitan kiri, lewat di belakang lilitan tengah & kepala, menyambung jadi satu lengkungan ke belokan kanan. Titik 88–114 di `PQ` (`scripts/corn-lapisan.py`) tidak lagi dari foto; `CF_META` & semua lapisan `assets/corn/` dibuat ulang. Badan sedikit lebih pendek, jadi letak bercak dari bagian itu sampai ekor bergeser. Ular sedikit lebih besar di kartu.
 - **Murphy Patternless** (termasuk Ember, Cyclone, Banana Blizzard): bayangan di sela benjolan kulit diredam di badan (`st.halus` di `gecko-foto.js`), karena di badan polos terlihat seperti flek hitam. Morph lain tidak berubah.
