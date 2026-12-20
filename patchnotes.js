@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0015,d:'2026-12-20',label:'v73 (web)',
+  id:['<b>Nama panggilan di Kawinkan</b>: nama panggilan hewan kini tampil di daftar pilihan jantan/betina dan di kartu pasangan, bersama kode hewannya.'],
+  en:['<b>Nicknames in Breeding</b>: animal nicknames now show in the male/female pickers and on the pair cards, together with the animal’s ID.']},
  {v:73.0014,d:'2026-12-20',label:'v73 (web)',
   id:['<b>Blizzard lebih bersih</b>: leopard gecko Blizzard dan kombinasinya (Blazing Blizzard, Diablo Blanco, dll.) tidak lagi menampilkan bercak gelap samar di badan samping.'],
   en:['<b>Cleaner Blizzards</b>: Blizzard leopard geckos and their combos (Blazing Blizzard, Diablo Blanco, etc.) no longer show faint dark smudges on their sides.']},

@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-20) · nama panggilan di tab Kawinkan
+- `snakeOpt`: pilihan jantan/betina menampilkan nama panggilan setelah kode (`BP-0001 “Si Kuning” — …`). Kartu pasangan (`vBreeding`): baris meta kini `nama panggilan (tebal) · kode · umur · berat`, sama seperti kartu Koleksi.
+
 ## v73 (web) (2026-12-20) · Blizzard tanpa flek gelap
 - `gecko-foto.js`: `st.halus` kini juga untuk Blizzard (sebelumnya hanya Murphy Patternless). Bayangan foto di sela benjolan kulit badan samping tampak seperti bercak abu-abu/hitam di badan putih polos, terutama pada bayi; kini diredam seperti pada Murphy. Berlaku untuk semua kombinasi Blizzard (Blazing Blizzard, Diablo Blanco, dll.); Banana Blizzard sudah halus karena membawa Murphy.
 

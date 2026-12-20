@@ -2518,7 +2518,7 @@ function advFlow(fromPreview){const B=S.broods||[];
  modal(`<h2>${over?'⚠️':'🐣'} ${t('adv_q')}</h2>${capH}${mateH}
  <div class="actions"><button class="pri" data-act="advyes">${t('adv_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 function breedableFemales(){return S.snakes.filter(f=>f.sex==='F'&&!femaleReady(f)&&!f.pairedWith&&S.snakes.some(m=>m.sex==='M'&&spOf(m)===spOf(f)&&!maleReady(m)))}
-function snakeOpt(s,other){const r=readyMsg(s)||(s.pairedWith?'r_paired':''),rel=other&&relation(s.sex==='M'?s:other,s.sex==='M'?other:s);return `<option value="${s.id}" ${(SEL.m===s.id||SEL.f===s.id)?'selected':''}>${code(s)} — ${esc(dispName(s))}${hetText(s)?' ('+esc(hetText(s))+')':''}${r?' ⏳':' ✓'}${rel?' ⚠️ '+t('inb_opt',{f:pct(rel.F)}):''}${(p=>p.length?' · 🏷️ '+p.map(x=>esc(x.n)).join(', '):'')((s.pj||[]).map(projOf).filter(Boolean))}</option>`}
+function snakeOpt(s,other){const r=readyMsg(s)||(s.pairedWith?'r_paired':''),rel=other&&relation(s.sex==='M'?s:other,s.sex==='M'?other:s);return `<option value="${s.id}" ${(SEL.m===s.id||SEL.f===s.id)?'selected':''}>${code(s)}${s.nick?' “'+esc(s.nick)+'”':''} — ${esc(dispName(s))}${hetText(s)?' ('+esc(hetText(s))+')':''}${r?' ⏳':' ✓'}${rel?' ⚠️ '+t('inb_opt',{f:pct(rel.F)}):''}${(p=>p.length?' · 🏷️ '+p.map(x=>esc(x.n)).join(', '):'')((s.pj||[]).map(projOf).filter(Boolean))}</option>`}
 // v64 (web): dropdown Kawinkan dikelompokkan: siap kawin di atas, lalu yang belum siap
 function snakeOpts(list,other){const ok=list.filter(x=>!readyMsg(x)&&!x.pairedWith),no=list.filter(x=>readyMsg(x)||x.pairedWith);
  return [[ok,'opt_ready'],[no,'opt_notready']].filter(g=>g[0].length).map(([g,k])=>`<optgroup label="${t(k,{n:g.length})}">${g.map(x=>snakeOpt(x,other)).join('')}</optgroup>`).join('')}
@@ -2596,7 +2596,7 @@ function vBreeding(){
  if(!m||!f)return html+`<div class="empty">${brPj()?t('br_pj_need',{n:esc(brPj().n),sp:t('sp_'+BRSP)}):t('br_need')}</div>`;
  const rm=maleReady(m),rf=femaleReady(f);
  const can=!rm&&!rf&&!f.pairedWith;
- const box=(s,list,id,r,o)=>`<div class="panel"><select id="${id}">${snakeOpts(list,o)}</select><img class="snk" style="${ltv(spOfG(s.g),s.seed,true)};margin-top:10px" src="${sThumb(s,true)}"><div class="nm">${sexIcon(s.sex)} ${esc(dispName(s))}</div><div class="het">${esc(hetText(s))}</div><div class="meta">${ageTxt(s.age)} · ${fmt(s.w)} g</div>${r?`<div class="warn">⏳ ${t(r)}</div>`:`<div class="ok">${t('ready_ok')}</div>`}</div>`;
+ const box=(s,list,id,r,o)=>`<div class="panel"><select id="${id}">${snakeOpts(list,o)}</select><img class="snk" style="${ltv(spOfG(s.g),s.seed,true)};margin-top:10px" src="${sThumb(s,true)}"><div class="nm">${sexIcon(s.sex)} ${esc(dispName(s))}</div><div class="het">${esc(hetText(s))}</div><div class="meta">${s.nick?`<b>${esc(s.nick)}</b> · `:''}${code(s)} · ${ageTxt(s.age)} · ${fmt(s.w)} g</div>${r?`<div class="warn">⏳ ${t(r)}</div>`:`<div class="ok">${t('ready_ok')}</div>`}</div>`;
  const rel=relation(m,f);
  html+=`<div class="pair">${box(m,M,'selM',rm,f)}<div class="x">×</div>${box(f,F,'selF',rf||(f.pairedWith?'r_paired':''),m)}</div>
  ${rel?`<div class="inbwarn" id="inbwarn">⚠️ <b>${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</b><div>${inbEff(rel.F)}</div></div>`:''}
