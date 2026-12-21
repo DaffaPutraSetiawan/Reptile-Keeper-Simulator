@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:79.0003,d:'2026-12-22',label:'v79 (web)',
+  id:['Misi mingguan kini diurutkan dari yang termudah: Tetaskan 30 clutch → Kawinkan 30 pasangan → Penuhi 6 pesanan.','Warna mata <b>Bell Albino</b> sedikit dilembutkan (merah muda kemerahan), dan mata <b>Bell Blizzard</b> tidak lagi merah menyala.'],
+  en:['Weekly missions are now listed from easiest: Hatch 30 clutches → Pair 30 couples → Fill 6 orders.','<b>Bell Albino</b> eyes are slightly softer (reddish pink), and <b>Bell Blizzard</b> eyes are no longer glowing red.']},
  {v:79.0002,d:'2026-12-22',label:'v79 (web)',
   id:['Status permintaan teman & tawaran trade yang <b>kamu kirim</b> (diterima / ditolak), status bisu chat, dan kabar baru di Laporan & Saran kini juga langsung muncul. Kalau koneksi sempat putus, atau kamu kembali ke tab game, data yang terlewat dimuat otomatis.'],
   en:['Updates on friend requests & trade offers <b>you sent</b> (accepted / declined), chat mute status, and news on your Bugs & Ideas now appear instantly too. If the connection drops or you come back to the game tab, anything missed is reloaded automatically.']},

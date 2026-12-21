@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v79 (web) — 22 Des 2026 · urutan misi mingguan & mata Bell
+- Panel misi mingguan diurutkan menurut hadiah (`Core.WQ` diurut `m` naik): clutch → kawin → pesanan. Server tidak berubah.
+- `leoLook`: mata Bell Albino `[214,92,104]` → `[208,112,124]`; Bell Blizzard `[176,28,52]` → `[200,84,104]` (dulu jauh lebih pekat dari Bell biasa padahal gen albinonya sama). RADAR tidak berubah.
+
 ## v79 (web) — 22 Des 2026 · polling tinggal cadangan
 - `supabase/realtime.sql` tahap 2: `_rt_friend` & `_rt_trade` mengabari kedua pihak; trigger baru `_rt_mute` (`chat_mutes` → `u:<id>` event `mute`), `_rt_bug` (`bug_reports.admin_at` berubah → pelapor + pendukung saran, event `fb`), `_rt_bug_comment` (komentar orang lain → pelapor, `fb`), `_rt_chat_report` (`chat_reports` baru / status berubah → topik `admin`, event `rep`). Kebijakan `morph_rt_read`: topik `admin` hanya untuk `is_admin()`.
 - `index.html` `Social`: event `mute` → `Global.loadMute`, `fb` → `Bugs.count`, channel `admin` (`subAdmin`, dipanggil juga dari `Bugs.init`) → `Mod.count`. Polling 45/90 dtk → 2,5/5 menit (`catchUp(true)`; chat Global hanya dimuat saat tab Global terbuka). `catchUp()` (maks. sekali per menit) saat channel tersambung lagi setelah error/timeout/tertutup dan saat tab dibuka lagi.
