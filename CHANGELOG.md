@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v79 (web) — 22 Des 2026 · bilah chat Global (usulan pemain)
+- `GDock` + `#gdock` / `#gsheet`: HP (≤640 px) bilah 38 px di atas navigasi bawah (tombol Lanjut bulan naik), lembar chat naik dari bawah (top 20vh), tutup dengan bilah / ✕ / geser ke bawah / Back (`history.pushState`); keyboard: `visualViewport` → `--kb`/`--vvt`, `body.kb-on`. PC: kotak 360 px di pojok kanan bawah, tinggi ≤560 px, Esc menutup. Tidak tampil di tab Global & halaman login; ⤢ Buka penuh → tab Global.
+- Panel chat Global dipisah jadi `gChatPanel()` (tab Global & lembar chat; id `glog`/`gchatin` sama karena hanya satu yang tampil). `Global.viewing()`, hitungan pesan baru, mute, balasan dihapus, daftar online & muat ulang chat ikut memperhitungkan lembar chat.
+- Dihapus: ringkasan chat di panel samping (`#gpeek`) & strip mengambang HP (`#gstrip`, aksi `gpeek_go`/`gpeek_x`); `Global.paintPeek()` kini hanya memanggil `GDock.paint()`.
+
 ## v79 (web) — 22 Des 2026 · urutan misi mingguan & mata Bell
 - Panel misi mingguan diurutkan menurut hadiah (`Core.WQ` diurut `m` naik): clutch → kawin → pesanan. Server tidak berubah.
 - `leoLook`: mata Bell Albino `[214,92,104]` → `[208,112,124]`; Bell Blizzard `[176,28,52]` → `[200,84,104]` (dulu jauh lebih pekat dari Bell biasa padahal gen albinonya sama). RADAR tidak berubah.

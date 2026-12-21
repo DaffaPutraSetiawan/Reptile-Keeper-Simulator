@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:79.0004,d:'2026-12-22',label:'v79 (web)',
+  id:['<b>Bilah chat Global</b> (usulan pemain): chat Global kini selalu ada di bagian bawah layar. Di HP berupa satu baris di atas menu bawah, di PC kotak kecil di pojok kanan bawah. Isinya pesan terakhir, jumlah pesan baru, dan tanda @ kalau namamu disebut. Ketuk untuk membuka chat; tutup dengan mengetuknya lagi, ✕, geser ke bawah, tombol Back (HP) atau Esc (PC). Menggantikan strip chat yang tiba-tiba muncul dan ringkasan chat di panel samping.'],
+  en:['<b>Global chat bar</b> (player suggestion): Global chat now always sits at the bottom of the screen: one line above the bottom menu on phones, a small box in the bottom-right corner on PC. It shows the latest message, the number of new messages and an @ when someone mentions you. Tap to open the chat; close it by tapping again, ✕, swiping down, the Back button (phone) or Esc (PC). Replaces the pop-up chat strip and the chat summary in the side panel.']},
  {v:79.0003,d:'2026-12-22',label:'v79 (web)',
   id:['Misi mingguan kini diurutkan dari yang termudah: Tetaskan 30 clutch → Kawinkan 30 pasangan → Penuhi 6 pesanan.','Warna mata <b>Bell Albino</b> sedikit dilembutkan (merah muda kemerahan), dan mata <b>Bell Blizzard</b> tidak lagi merah menyala.'],
   en:['Weekly missions are now listed from easiest: Hatch 30 clutches → Pair 30 couples → Fill 6 orders.','<b>Bell Albino</b> eyes are slightly softer (reddish pink), and <b>Bell Blizzard</b> eyes are no longer glowing red.']},

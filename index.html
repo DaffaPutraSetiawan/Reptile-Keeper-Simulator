@@ -298,9 +298,6 @@ textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;backgroun
 @media (max-width:640px){.pstats{grid-template-columns:repeat(3,1fr)}}
 .gear,.pbtn{display:inline-flex;align-items:center;gap:7px}
 /* v73 (web): cuplikan chat Global, pemain online, kartu hewan di chat */
-.gpeek{padding:12px 14px;margin-bottom:14px}.gpeek .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.gpeek .gh b{font-size:14px}.gpeek .gh .kbd{font-size:12px}
-.gpeek .gl{font-size:13px;line-height:1.4;padding:4px 0;border-bottom:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpeek .gl b{color:var(--acc);font-weight:600}.gpeek .go{margin-top:8px;width:100%}
-#gstrip{display:none}
 /* v77 (web): header HP tidak melebihi kotak (Saldo & Space). Layar sempit: label "Space" saja, logo & jarak lebih kecil */
 .stat span i{font-style:normal}.stat span .ls{display:none}.stat b{white-space:nowrap}
 @media (max-width:440px){header{gap:5px;padding:8px 8px}header .brand img{height:26px}#hdr .stat{padding:3px 8px}.stat span .lf{display:none}.stat span .ls{display:inline}}
@@ -320,7 +317,7 @@ textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;backgroun
 .bub.flash{animation:menfl 1.8s ease-out}@keyframes menfl{0%,45%{box-shadow:0 0 0 3px #f2c94c}100%{box-shadow:0 0 0 0 transparent}}
 .chatin{position:relative}.mensug{position:absolute;left:0;bottom:100%;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.3);min-width:190px;max-width:min(300px,90%);z-index:20;padding:4px;display:flex;flex-direction:column}
 .mensug button{display:flex;align-items:center;gap:6px;text-align:left;background:none;border:0;border-radius:7px;padding:8px 10px;color:var(--text);font:inherit;font-size:14px;cursor:pointer}.mensug button.on,.mensug button:hover{background:var(--panel2)}.mensug .odot{margin-left:auto}
-.gpeek .menb,#gstrip .menb{color:#e0b43a;font-weight:700}.cnt.menc{background:#e0b43a;color:#1d1b16}
+.menb{color:#e0b43a;font-weight:700}.cnt.menc{background:#e0b43a;color:#1d1b16}
 .onl{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:-4px 0 10px}.onl .linkbtn,.onl .linkbtn:hover:not(:disabled){margin:0}.onl .onlist{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;width:100%}.bub .attc span{display:inline;margin:0;font-size:inherit}.onl .onlist .linkbtn,.onl .onlist .linkbtn:hover:not(:disabled),.onl .onlist i{font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .odot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-left:6px;vertical-align:middle;box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 25%,transparent)}
 .attc{display:flex;gap:10px;align-items:center;margin:4px 0;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel3,var(--panel2));cursor:pointer;text-align:left;width:100%;max-width:340px;color:inherit;font:inherit}
@@ -515,9 +512,6 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  header{position:sticky;top:0;flex-wrap:nowrap;gap:6px;padding:8px 10px}.brand img{height:30px}
  .st-turn,#hdr>button[data-act=advance]{display:none}
  #hdr .stat{padding:3px 9px;min-width:0;border-radius:8px}#hdr .stat span{font-size:9.5px;letter-spacing:.03em;white-space:nowrap}#hdr .stat b{font-size:13.5px}#hdr .stat small{display:none}
- body.gstrip-on main{padding-bottom:58px}
- #gstrip.on{display:flex;position:fixed;left:8px;right:8px;bottom:calc(58px + 52px + env(safe-area-inset-bottom));z-index:7;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
- #gstrip .gs{flex:1;min-width:0;display:flex;gap:8px;align-items:center;background:none;border:none;padding:4px 0;color:inherit;font:inherit;text-align:left}#gstrip .gs .gt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gstrip b{color:var(--acc)}#gstrip .gx{border:none;background:none;padding:6px 8px;color:var(--mut)}#gstrip .gbadge{flex:none;background:var(--acc);color:var(--onacc,#1c1608);border-radius:999px;font-size:11px;font-weight:700;line-height:18px;min-width:18px;text-align:center;padding:0 6px}
  #acct .gname{display:none}#acct .acct{padding:7px 9px}#acct{gap:4px}#acct .gear{position:relative}#acct .gear .dot{position:absolute;top:4px;right:4px;width:7px;height:7px}   /* v73 (web): HP: tombol profil + ⚙️ sama-sama ringkas, titik status di pojok ⚙️ */
  #tabs{display:none}
  #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--hdr);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
@@ -537,12 +531,45 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  .colfbtn{display:inline-flex}.colbar #colq{flex:1 1 auto;min-width:0}.colbar:not(.open) .colx{display:none}
  .colbar.open .colx{display:flex;flex-wrap:wrap;gap:8px;width:100%}.colbar:not(.open)+.coltb{display:none}
 }
+/* v79 (web): bilah chat (usulan pemain). HP: satu baris tetap di atas navigasi bawah; diketuk → chat Global naik dari bawah.
+   PC: kotak chat kecil di pojok kanan bawah */
+#gdock,#gsheet{display:none}
+@media (min-width:641px){
+ #gdock.on{display:flex;position:fixed;right:18px;bottom:0;width:360px;z-index:9;height:42px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -6px 22px rgba(0,0,0,.35)}
+ body.gsheet-on #gdock.on{border-radius:0;box-shadow:none}
+ #gdock .gd{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 14px;background:none;border:none;border-radius:inherit;color:inherit;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+ #gdock .gd:hover{background:var(--panel2)}
+ #gdock .gt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gdock .gt .dim,#gdock .dim{color:var(--mut)}#gdock b{color:var(--acc)}#gdock .menb{color:#e0b43a;font-weight:700}
+ #gdock .gbadge{flex:none;background:var(--acc);color:var(--onacc,#1c1608);border-radius:999px;font-size:11px;font-weight:700;line-height:18px;min-width:18px;text-align:center;padding:0 6px}
+ #gdock .gdc{flex:none;color:var(--mut);font-size:12px}
+ body.gdock-on main{padding-bottom:60px}
+ #gsheet.on{display:flex;flex-direction:column;position:fixed;right:18px;bottom:42px;width:360px;height:min(560px,calc(100vh - 120px));z-index:9;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45);padding:0 10px 6px;animation:gsUp .18s ease-out}
+ #gsheet .gsh{display:none}#gsheet .gshr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 8px}#gsheet .gshr b{font-size:15px}#gsheet .gshr .row{gap:6px}
+ #gsheet .onl{margin:0 0 6px}#gsheet .gchat{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;padding:6px 10px}#gsheet .gchat .chatlog{flex:1;min-height:0;max-height:none}
+ @keyframes gsUp{from{transform:translateY(24px);opacity:.5}to{transform:none;opacity:1}}
+}
+@media (max-width:640px){
+ #gdock.on{display:flex;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:9;height:38px;background:var(--panel);border-top:1px solid var(--line)}
+ #gdock .gd{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:none;border:none;border-radius:0;color:inherit;font:inherit;font-size:13px;text-align:left}
+ #gdock .gt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gdock .gt.dim{color:var(--mut)}#gdock b{color:var(--acc)}#gdock .menb{color:#e0b43a;font-weight:700}
+ #gdock .gbadge{flex:none;background:var(--acc);color:var(--onacc,#1c1608);border-radius:999px;font-size:11px;font-weight:700;line-height:18px;min-width:18px;text-align:center;padding:0 6px}
+ #gdock .gdc{flex:none;color:var(--mut);font-size:12px}
+ body.gdock-on #fab{bottom:calc(96px + env(safe-area-inset-bottom))}body.gdock-on main{padding-bottom:168px}
+ body.gdock-on:not(.gated) #toast{bottom:calc(160px + env(safe-area-inset-bottom))}body.gdock-on #recap{bottom:calc(164px + env(safe-area-inset-bottom))}
+ body.gsheet-on #fab{display:none}
+ #gsheet.on{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:20vh;bottom:calc(96px + env(safe-area-inset-bottom));z-index:8;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.45);padding:0 10px 6px;animation:gsUp .2s ease-out}
+ #gsheet .gsh{display:flex;justify-content:center;padding:7px 0 2px;cursor:pointer}#gsheet .gsh i{width:42px;height:4px;border-radius:4px;background:var(--line)}
+ #gsheet .gshr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 8px}#gsheet .gshr b{font-size:15px}#gsheet .gshr .row{gap:6px}
+ #gsheet .onl{margin:0 0 6px}#gsheet .gchat{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;padding:6px 10px}#gsheet .gchat .chatlog{flex:1;min-height:0;max-height:none}
+ body.kb-on #gsheet.on{top:calc(var(--vvt,0px) + 6px);bottom:var(--kb,0px);border-radius:0;animation:none}
+ @keyframes gsUp{from{transform:translateY(36px);opacity:.5}to{transform:none;opacity:1}}
+}
 </style>
 </head>
 <body>
 <header><h1 class="brand"><img src="assets/logo.png" alt="Morph Lab — Exotic Breeder Sim" width="243" height="56"></h1><div id="hdr"></div></header>
-<nav id="tabs"></nav><nav id="bnav"></nav><div id="gstrip"></div><button id="fab" class="pri"></button>
-<main><section id="view"></section><aside><div id="gpeek"></div><div class="panel"><div id="wqp"></div><div id="questp"></div><div class="logh"><h3 id="logh"></h3><button class="ghost sm" id="logclr" data-act="clearlog"></button></div><ul class="log" id="log"></ul></div></aside></main>
+<nav id="tabs"></nav><nav id="bnav"></nav><div id="gdock"></div><div id="gsheet" aria-label="Chat Global"></div><button id="fab" class="pri"></button>
+<main><section id="view"></section><aside><div class="panel"><div id="wqp"></div><div id="questp"></div><div class="logh"><h3 id="logh"></h3><button class="ghost sm" id="logclr" data-act="clearlog"></button></div><ul class="log" id="log"></ul></div></aside></main>
 <div id="modal" class="hidden"></div>
 <div id="toast"></div>
 <script src="config.js"></script>
@@ -1478,6 +1505,7 @@ Object.assign(I18N.en,{
 });
 // v67: kontes & nilai kualitas
 Object.assign(I18N.id,{
+ gd_empty:'Chat Global, ketuk untuk membuka',gd_close:'Tutup chat',gd_full:'Buka penuh',
  tab_more:'Lainnya',tab_misi:'Misi & catatan',tab_misi_s:'Misi',bv_tip:'Lihat bayi lebih besar',dexv_tip:'Lihat morph ini lebih besar',dexv_val:'nilai dasar',dexv_note:'Contoh hewan dewasa dengan morph ini. Hewanmu sendiri bisa berbeda corak.',bv_back:'Kembali ke pilihan bayi',bv_sub:p=>`Baru menetas dari ${p.d} × ${p.s}. Pilih yang disimpan di Inkubator.`,st_span:p=>`dari ${p.a} sampai ${p.b}`,dex_ring:p=>`${p.f} dari ${p.n} morph ditemukan`,dex_all:'Semua spesies',snd_clk:'Suara klik',snd_amb:'Suara lingkungan',snd_vib:'Getar (HP)',fx_shipped:'Dikirim ✓',set_anim:'Animasi',anim_full:'Penuh',anim_lite:'Sedikit',anim_off:'Mati',anim_full_d:'Semua efek: ringkasan bulan, telur retak, konfeti',anim_lite_d:'Efek kecil saja, tanpa jendela & konfeti',anim_off_d:'Tanpa animasi',rc_month:'Bulan berlalu',rc_more:p=>`+${p.n} kejadian lain (lihat Catatan breeder)`,rc_lb:p=>`${p.c} ternyata ${p.l}!`,rc_lb_more:p=>`+${p.n} lainnya juga berlabel, lihat Catatan breeder`,bn_morph:'Morph baru ditemukan!',bn_dex:p=>`Morph Dex ${p.s} lengkap!`,bn_dex_s:p=>`Semua ${p.n} morph sudah ditemukan`,t_dex_done:p=>`🏆 Morph Dex ${p.s} lengkap! Semua ${p.n} morph sudah ditemukan.`,dex_done:'Lengkap!',rr_top:p=>`Termahal #${p.n} di koleksimu`,rr_q5:'Kualitas sempurna: Corak, Warna & Bentuk ★5',rr_q5_b:'★5 Sempurna',bn_level:p=>`Reputasi level ${p.l}!`,set_sound:'Suara',snd_sfx:'Efek suara',snd_mus:'Musik',snd_on:'Nyala',snd_off:'Mati',snd_note:'Semua suara & musik dibuat langsung oleh game. Pilihan ini disimpan di perangkat ini.',snd_reset:'Kembalikan ke bawaan',snd_reset_ok:'Pengaturan suara dikembalikan ke bawaan.',snd_mute_t:'Bisukan suara',snd_unmute:'Nyalakan suara',au_hi_login:'Selamat datang kembali',au_hi_signup:'Mulai jadi breeder',au_sub_s:'Progres disimpan di server, bisa lanjut dari perangkat mana pun.',au_un_hint:'Nama publikmu di game. Tidak bisa diganti.',ck_ulen:'3–20 karakter',ck_uchr:'Hanya huruf, angka, dan _',ck_pw:'Minimal 6 karakter',au_cap:'Verifikasi keamanan',inc_sum_clutch:p=>`${p.n} clutch · ${p.e} telur`,inc_sum_gravid:p=>`${p.n} betina bunting`,inc_sum_soon:p=>`${p.e} telur menetas bulan depan`,inc_sum_brood:p=>`${p.n} kelompok bayi menunggu dipilih`,inc_info:'Cara kerja inkubator',info_how:'Cara kerja',ct_rule_h:'Aturan pendaftaran',br_short:'Pilih jantan dan betina yang siap kawin, lihat peluang keturunannya, lalu pasangkan.',mk_short:'Beli hewan sebagai bayi (10× harga dasar) atau siap kawin (20×).',ord_short:'Kirim hewan yang punya semua gen yang diminta. Kamu dibayar hadiah pesanan atau 200% nilai hewan, mana yang lebih tinggi.',inc_soon:'Menetas bulan depan',inc_left:p=>`${p.n} bln lagi`,inc_prog:p=>`Inkubasi bulan ${p.a} dari ${p.b}`,inc_eggs:p=>`${p.f} subur · ${p.s} slug`,inc_none_h:'Inkubator masih kosong',inc_none:'Kawinkan jantan & betina yang siap. Setelah ovulasi, betina bertelur dan telurnya masuk ke sini.',inc_go_breed:'Ke Kawinkan',brood_best:'⭐ Nilai tertinggi',col_filter:'Filter',tab_kontes:'Kontes',ct_you:'Kamu',q_plan_h:'Kualitas induk',q_plan_hint:'Nilai kualitas anak kira-kira rata-rata kedua induk, ditambah sedikit acak. Pasangkan induk berbintang tinggi untuk menaikkan bintang dari generasi ke generasi.',col_qm:'Kualitas',col_qm_any:'🏅 Kualitas: semua',col_qm_n:p=>`🏅 Ada ★${p.n}${p.n<5?'+':''}`,sort_qual:'Kualitas (bintang)',ctr_h:p=>`Hasil kontes Minggu ${p.w}`,ctr_sub:'Kontes minggu lalu sudah ditutup. Hadiah reputasinya sudah dikirim ke save-mu.',ctr_sub_win:'Selamat! Kontes minggu lalu sudah ditutup dan hadiahnya sudah dikirim ke save-mu.',ctr_go:'Buka tab Kontes',tag_ct:'Ikut kontes',tb_r_ct:'ikut kontes',ct_cancel:'Batalkan pendaftaran',ct_cancel_h:'Batalkan pendaftaran?',ct_cancel_b:p=>`${p.c} dikeluarkan dari Kontes ${p.n} dan bisa dijual atau di-trade lagi. Kamu masih bisa mendaftar lagi selama kontes berjalan.`,ct_cancel_yes:'Ya, batalkan',t_ct_cancel:'Pendaftaran dibatalkan.',ct_locked_note:p=>`Ikut kontes: tidak bisa dijual, diiklankan, atau di-trade sampai ${p.e}, kecuali pendaftarannya dibatalkan atau diganti hewan lain di tab Kontes.`,ct_lock_note:'Hewan yang didaftarkan tidak bisa dijual, diiklankan, atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti). Kalau hewannya mati, pendaftarannya gugur.',ct_old_warn:p=>`sisa umur ${p.a}: gugur kalau mati sebelum kontes berakhir`,e_ct_locked:'Hewan ini sedang ikut kontes, jadi tidak bisa dijual, diiklankan, di-trade, atau dikirim ke pesanan sampai kontes berakhir. Batalkan pendaftarannya dulu di tab Kontes.',e_ct_dup_animal:'Hewan ini sudah didaftarkan pemain lain di kontes ini.',e_ct_not_entered:'Kamu belum mendaftar di kontes ini.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Kura-kura',ctsp_cs:'Corn snake',ctsp_bd:'Bearded dragon',
  ct_kind_morph:'Kontes Morph',ct_kind_lb:'Kontes Line-bred',
  ct_sub:p=>`Minggu ${p.w} · berakhir <b>${p.e}</b> (${p.l}). Ada ${p.n} kontes minggu ini.`,ct_rule:`Kamu boleh ikut semuanya, masing-masing dengan 1 hewan. Hewan yang didaftarkan tetap bisa dikawinkan, tapi tidak bisa dijual atau di-trade sampai kontes berakhir (kecuali pendaftarannya dibatalkan atau diganti).`,
@@ -1517,6 +1545,7 @@ Object.assign(I18N.id,{
  t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.',t_cta_added:'Tema ditambahkan.'
 });
 Object.assign(I18N.en,{
+ gd_empty:'Global chat, tap to open',gd_close:'Close chat',gd_full:'Full view',
  tab_more:'More',tab_misi:'Missions & log',tab_misi_s:'Missions',bv_tip:'See this baby bigger',dexv_tip:'See this morph bigger',dexv_val:'base value',dexv_note:'An example adult with this morph. Your own animals may differ in pattern.',bv_back:'Back to choosing babies',bv_sub:p=>`Just hatched from ${p.d} × ${p.s}. Choose which to keep in the Incubator.`,st_span:p=>`from ${p.a} to ${p.b}`,dex_ring:p=>`${p.f} of ${p.n} morphs found`,dex_all:'All species',snd_clk:'Click sounds',snd_amb:'Ambience',snd_vib:'Vibration (phone)',fx_shipped:'Shipped ✓',set_anim:'Animation',anim_full:'Full',anim_lite:'Reduced',anim_off:'Off',anim_full_d:'Every effect: monthly recap, cracking eggs, confetti',anim_lite_d:'Small effects only, no pop-ups or confetti',anim_off_d:'No animation',rc_month:'A month passed',rc_more:p=>`+${p.n} more (see the breeder log)`,rc_lb:p=>`${p.c} turns out to be ${p.l}!`,rc_lb_more:p=>`+${p.n} more also have labels, see the breeder log`,bn_morph:'New morph discovered!',bn_dex:p=>`${p.s} Morph Dex complete!`,bn_dex_s:p=>`All ${p.n} morphs found`,t_dex_done:p=>`🏆 ${p.s} Morph Dex complete! All ${p.n} morphs found.`,dex_done:'Complete!',rr_top:p=>`#${p.n} most valuable in your collection`,rr_q5:'Perfect quality: Pattern, Colour & Shape ★5',rr_q5_b:'★5 Perfect',bn_level:p=>`Reputation level ${p.l}!`,set_sound:'Sound',snd_sfx:'Sound effects',snd_mus:'Music',snd_on:'On',snd_off:'Off',snd_note:'All sounds & music are generated by the game. These settings are saved on this device.',snd_reset:'Restore defaults',snd_reset_ok:'Sound settings restored to defaults.',snd_mute_t:'Mute sound',snd_unmute:'Unmute sound',au_hi_login:'Welcome back',au_hi_signup:'Become a breeder',au_sub_s:'Your progress is saved on the server, so you can continue on any device.',au_un_hint:'Your public name in the game. It can’t be changed.',ck_ulen:'3–20 characters',ck_uchr:'Only letters, numbers and _',ck_pw:'At least 6 characters',au_cap:'Security check',inc_sum_clutch:p=>`${p.n} ${p.n===1?'clutch':'clutches'} · ${p.e} eggs`,inc_sum_gravid:p=>`${p.n} gravid ${p.n===1?'female':'females'}`,inc_sum_soon:p=>`${p.e} ${p.e===1?'egg hatches':'eggs hatch'} next month`,inc_sum_brood:p=>`${p.n} baby ${p.n===1?'group':'groups'} waiting to be picked`,inc_info:'How the incubator works',info_how:'How it works',ct_rule_h:'Entry rules',br_short:'Pick a breeding-ready male and female, check the offspring odds, then pair them.',mk_short:'Buy animals as babies (10× base price) or breeding-ready (20×).',ord_short:'Ship an animal that shows every requested gene. You get the order reward or 200% of the animal’s value, whichever is higher.',inc_soon:'Hatches next month',inc_left:p=>`in ${p.n} mo`,inc_prog:p=>`Incubation month ${p.a} of ${p.b}`,inc_eggs:p=>`${p.f} fertile · ${p.s} ${p.s===1?'slug':'slugs'}`,inc_none_h:'The incubator is empty',inc_none:'Pair a ready male and female. After ovulating, the female lays eggs and they come here.',inc_go_breed:'Go to Breeding',brood_best:'⭐ Highest value',col_filter:'Filters',tab_kontes:'Contests',ct_you:'You',q_plan_h:'Parent quality',q_plan_hint:'A baby’s quality is roughly the average of both parents, plus a little randomness. Pair high-star parents to raise the stars generation after generation.',col_qm:'Quality',col_qm_any:'🏅 Quality: any',col_qm_n:p=>`🏅 Has ★${p.n}${p.n<5?'+':''}`,sort_qual:'Quality (stars)',ctr_h:p=>`Contest results · Week ${p.w}`,ctr_sub:'Last week’s contests have closed. Your reputation prize has been sent to your save.',ctr_sub_win:'Congratulations! Last week’s contests have closed and your prizes have been sent to your save.',ctr_go:'Open the Contests tab',tag_ct:'In a contest',tb_r_ct:'in a contest',ct_cancel:'Withdraw entry',ct_cancel_h:'Withdraw this entry?',ct_cancel_b:p=>`${p.c} is withdrawn from the ${p.n} contest and can be sold or traded again. You can still enter again while the contest runs.`,ct_cancel_yes:'Yes, withdraw',t_ct_cancel:'Entry withdrawn.',ct_locked_note:p=>`In a contest: can’t be sold, listed or traded until ${p.e}, unless the entry is withdrawn or swapped for another animal in the Contests tab.`,ct_lock_note:'An entered animal can’t be sold, listed or traded until the contest ends (unless the entry is withdrawn or swapped). If the animal dies, its entry is dropped.',ct_old_warn:p=>`${p.a} of life left: dropped if it dies before the contest ends`,e_ct_locked:'This animal is in a contest, so it can’t be sold, listed, traded or sent to an order until the contest ends. Withdraw its entry first in the Contests tab.',e_ct_dup_animal:'Another player has already entered this animal in this contest.',e_ct_not_entered:'You haven’t entered this contest.',ctsp_ball:'Ball python',ctsp_leo:'Gecko',ctsp_axo:'Axolotl',ctsp_rs:'Slider',ctsp_cs:'Corn snake',ctsp_bd:'Bearded dragon',
  ct_kind_morph:'Morph Contest',ct_kind_lb:'Line-bred Contest',
  ct_sub:p=>`Week ${p.w} · ends <b>${p.e}</b> (${p.l}). There are ${p.n} contests this week.`,ct_rule:`You can enter all of them, with 1 animal each. An entered animal can still be bred, but can’t be sold or traded until the contest ends (unless you withdraw or swap the entry).`,
@@ -2404,6 +2433,7 @@ function render(){
  $('logclr').textContent=t('log_clear');FX.icon($('logclr'));$('logclr').style.display=S.log.length?'':'none';
  $('log').innerHTML=S.log.length?S.log.slice(0,Core.LOG_MAX||100).map(logLine).join(''):`<li class="info" style="border:0">${esc(t('log_empty'))}</li>`;
  afterRender();
+ if(GDock.open){if(TAB==='global')GDock.close();else GDock.render()}GDock.paint();
  Tut.init();Tut.paint();requestAnimationFrame(()=>Tut.paint());setTimeout(()=>Tut.paint(),200);
 }
 /* ========= PRATINJAU SALDO BULAN DEPAN ========= */
@@ -2453,7 +2483,7 @@ function vLanding(){
 function renderSndBtn(){const el=$('sndb');if(!el)return;const off=Snd.cfg.mute||(!Snd.cfg.sfx&&!Snd.cfg.mus&&!Snd.cfg.amb);
  el.innerHTML=`<button class="ghost sndbtn" data-act="snd_mute" aria-pressed="${!!Snd.cfg.mute}" title="${t(Snd.cfg.mute?'snd_unmute':'snd_mute_t')}" aria-label="${t(Snd.cfg.mute?'snd_unmute':'snd_mute_t')}">${ic(off?'mute':'vol').replace('class="ic"','class="ic solo"')}</button>`}
 function renderGate(){FX.reset();Snd.setMood('intro');Snd.gated=true;
- document.body.classList.add('gated');
+ document.body.classList.add('gated');GDock.close();GDock.paint();
  $('hdr').innerHTML=`<div class="langsw" role="group" aria-label="${t('lang_label')}">${['id','en'].map(l=>`<button data-act="lang" data-v="${l}" class="${LANG===l?'on':''}" aria-pressed="${LANG===l}" lang="${l}" title="${l==='id'?'Bahasa Indonesia':'English'}">${l.toUpperCase()}</button>`).join('')}</div><span id="sndb"></span><span id="acct"></span>`;
  renderAcct();renderSndBtn();$('tabs').innerHTML='';$('bnav').innerHTML='';$('fab').removeAttribute('data-act');$('fab').innerHTML='';$('view').innerHTML=vGate();
 }
@@ -3313,7 +3343,7 @@ function openSnake(id){const s=byId(id);if(!s)return;setTimeout(()=>{const im=do
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:s.gravid?`<p class="kbd">${t('gravid_nosale')}</p>`:pmBlocked(s)?`<p class="kbd">${t('pm_blocked')}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['uv_tog','men_pick','g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','gpeek_go','gpeek_x','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['gdock','gdock_full','uv_tog','men_pick','g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
 
 /* ========= SUARA & MUSIK (v69 web) =========
@@ -3684,8 +3714,8 @@ function act(a,id,el){
   case 'att_trade':closeModal();TAB='teman';render();openTradeBuilder(el.dataset.uid,+el.dataset.sid);return;
   case 'att_sale':{closeModal();const lid=+el.dataset.lid;TAB='pasar';PM.view='pm';PM.f.sp='all';PM.q=el.dataset.c||'';render();
    PM.load().then(()=>{if(PM.find(lid))pmBuyAsk(lid)});return}
-  case 'gpeek_go':TAB='global';Global.view='chat';Global.unread=0;Global.focus=false;if(!Global.loaded)Global.load();break;
-  case 'gpeek_x':Global.unread=0;Global.ackMen();Global.paintPeek();render();return;
+  case 'gdock':GDock.toggle();return;
+  case 'gdock_full':GDock.close();TAB='global';Global.view='chat';Global.unread=0;Global.focus=false;break;
   case 'on_tog':Presence.open=!Presence.open;Presence.paintOnl();return;
   case 'share_dl':Share.dl();return;
   case 'share_link':Share.link();return;
@@ -4324,7 +4354,7 @@ var Presence={ch:null,users:new Map(),
   if(btn.textContent!==nbtn.textContent)btn.textContent=nbtn.textContent;btn.setAttribute('aria-expanded',String(this.open));
   if(!nl){if(ol)ol.remove()}else if(!ol)el.appendChild(nl);else if(ol.innerHTML!==nl.innerHTML)ol.innerHTML=nl.innerHTML},
  paint(){const sig=[...this.users].map(([k,u])=>k+':'+u).sort().join('|');if(sig===this.sig)return;this.sig=sig;
-  Global.paintPeek();if(TAB==='global'&&Global.view==='chat')this.paintOnl()
+  Global.paintPeek();if(TAB==='global'&&Global.view==='chat'||GDock.open)this.paintOnl()
   else if(TAB==='teman')document.querySelectorAll('.fbtn[data-uid]').forEach(b=>{const sp=b.querySelector('span'),d=sp&&sp.querySelector('.odot'),on=this.has(b.dataset.uid);if(on&&!d&&sp)sp.insertAdjacentHTML('beforeend','<span class="odot" title="online" aria-label="online"></span>');if(!on&&d)d.remove()})},   // diperbarui di tempat supaya ketikan chat tidak terganggu
  open:false,
  html(){if(!this.ch||!this.n())return '<div id="onl"></div>';const me=Cloud.user&&Cloud.user.id;
@@ -4387,7 +4417,7 @@ var Global={msgs:[],unread:0,loaded:false,men:new Set(),draft:'',focus:false,vie
  async loadMute(){if(!Cloud.user||!Cloud.sb)return;const{data,error}=await Cloud.sb.rpc('get_chat_mute');if(error)return;
   const was=JSON.stringify(this.mute);this.mute=data||null;clearTimeout(this.muteT);
   if(this.mute&&this.mute.until){const ms=Date.parse(this.mute.until)-Date.now();if(ms>0&&ms<2e9)this.muteT=setTimeout(()=>this.loadMute(),ms+1500)}
-  if(was!==JSON.stringify(this.mute)&&TAB==='global'&&this.view==='chat'&&!MODAL_LOCK)render()},
+  if(was!==JSON.stringify(this.mute)){if(GDock.open)GDock.render();else if(TAB==='global'&&this.view==='chat'&&!MODAL_LOCK)render()}},
  muted(){const m=this.mute;return !!m&&(!m.until||Date.parse(m.until)>Date.now())},
  menKey(){return 'ml_gmen_'+((Cloud.user&&Cloud.user.id)||'')},
  menSeen(){try{return +localStorage.getItem(this.menKey())||0}catch(e){return 0}},
@@ -4395,22 +4425,22 @@ var Global={msgs:[],unread:0,loaded:false,men:new Set(),draft:'',focus:false,vie
  scanMen(){let raw=null;try{raw=localStorage.getItem(this.menKey())}catch(e){}
   if(raw==null){this.ackMen();return}   // pertama kali (fitur baru): sebutan lama tidak ditandai
   const seen=+raw||0;for(const m of this.msgs)if(m.id>seen&&Men.hits(m))this.men.add(m.id)},
- viewing(){return TAB==='global'&&this.view==='chat'&&!document.hidden},
+ viewing(){return (TAB==='global'&&this.view==='chat'||GDock.open)&&!document.hidden},
  // chat Global sedang dibuka: semua sebutan dianggap dilihat; balikan id sebutan pertama (untuk digulir & disorot)
  ackMen(){const first=this.men.size?Math.min(...this.men):0,top=this.msgs.length?this.msgs[this.msgs.length-1].id:0;
   if(top>this.menSeen())try{localStorage.setItem(this.menKey(),String(top))}catch(e){}this.men.clear();return first},
  trim(){this.msgs.sort((a,b)=>a.id-b.id);if(this.msgs.length>GLOBAL_MAX)this.msgs=this.msgs.slice(-GLOBAL_MAX)},
  onNew(m){if(!m||this.msgs.some(x=>x.id===m.id))return;this.msgs.push(m);this.trim();
-  if((TAB!=='global'||this.view!=='chat')&&this.loaded&&Cloud.user&&m.sender!==Cloud.user.id)this.unread++;
+  if(!(TAB==='global'&&this.view==='chat')&&!GDock.open&&this.loaded&&Cloud.user&&m.sender!==Cloud.user.id)this.unread++;
   if(this.loaded&&Men.hits(m)){if(this.viewing())this.ackMen();else{this.men.add(m.id);Snd.play('msg')}}this.paint()},
- onDel(id){if(!id)return;this.men.delete(id);if(this.reply&&this.reply.id===id){this.reply=null;if(TAB==='global'&&!MODAL_LOCK)render()}
+ onDel(id){if(!id)return;this.men.delete(id);if(this.reply&&this.reply.id===id){this.reply=null;if(GDock.open)GDock.render();else if(TAB==='global'&&!MODAL_LOCK)render()}
   // pesan yang dikutip ikut hilang: muat ulang sebentar lagi supaya kutipan yang dihapus admin jadi "pesan dihapus"
   if(this.msgs.some(x=>x.reply_to===id)){clearTimeout(this.relT);this.relT=setTimeout(()=>this.load(),1500)}
   if(!this.msgs.some(x=>x.id===id))return;this.msgs=this.msgs.filter(x=>x.id!==id);this.paint()},
  // v73 (web): pesan diubah di server (dihapus pengirimnya / kutipannya jadi "pesan dihapus")
  onUpd(m){if(!m)return;if(m.deleted_at)this.men.delete(m.id);const i=this.msgs.findIndex(x=>x.id===m.id);if(i<0)return;const o=this.msgs[i];
   if(o.deleted_at===m.deleted_at&&o.reply_body===m.reply_body)return;this.msgs[i]=Object.assign({},o,m,{sale:m.deleted_at?undefined:o.sale});
-  if(m.deleted_at&&this.reply&&this.reply.id===m.id){this.reply=null;if(TAB==='global'&&!MODAL_LOCK){render();return}}this.paint()},
+  if(m.deleted_at&&this.reply&&this.reply.id===m.id){this.reply=null;if(GDock.open){GDock.render();return}if(TAB==='global'&&!MODAL_LOCK){render();return}}this.paint()},
  async delMine(id){if(this.armed!=='m'+id){this.armed='m'+id;this.paint();return}this.armed=null;
   const{data,error}=await Cloud.sb.rpc('delete_my_global_message',{p_id:id});
   if(error){toast(errText(error));this.paint();return}this.onUpd(data)},
@@ -4424,12 +4454,8 @@ var Global={msgs:[],unread:0,loaded:false,men:new Set(),draft:'',focus:false,vie
    return `<div class="bub ${mine?'me':''}${Men.hits(m)?' menhit':''}" id="gm${m.id}"><div class="gname">${mine?t('so_you'):profLink(m.username)}${acts?`<span class="gacts">${acts}</span>`:''}</div>${rqHtml(m,'gm')}${attCard(m,'g')}${m.body?`<div>${Men.body(m,K)}</div>`:''}<span>${hm(m.created_at)}</span></div>`}).join('')},
  // v73 (web): cuplikan chat Global di tab lain. PC: kotak di panel kanan (3 pesan terakhir). HP: satu baris di atas Lanjut bulan, hanya kalau ada pesan baru.
  peekLine(m){if(m.deleted_at)return `<b>${esc(m.username)}</b>: <i>${t('md_gone')}</i>`;const s=attSnake(m);return `<b>${esc(m.username)}</b>: ${s?esc(t('gp_card',{n:s.nick||dispName(s)}))+(m.body?' · ':''):''}${esc(m.body||'')}`},
- paintPeek(){const pk=$('gpeek'),gs=$('gstrip');if(!pk||!gs)return;
-  const ok=!!(Cloud.user&&S&&this.loaded&&this.msgs.length&&TAB!=='global'),last=this.msgs.slice(-3);
-  pk.innerHTML=ok?`<div class="panel gpeek"><div class="gh"><b>💬 ${t('tab_global')}</b><span class="kbd">${this.men.size?`<span class="menb" title="${t('men_tip')}">${t('men_you',{n:this.men.size})}</span>`:this.unread?t('gp_new',{n:this.unread}):Presence.n()?t('on_n',{n:Presence.n()}):''}</span></div>${last.map(m=>`<div class="gl">${this.peekLine(m)}</div>`).join('')}<button class="go sm" data-act="gpeek_go">${t('gp_open')}</button></div>`:'';
-  const mn=this.men.size,on=ok&&(this.unread>0||mn>0),lm=mn?this.msgs.find(m=>m.id===Math.max(...this.men)):null;gs.classList.toggle('on',on);document.body.classList.toggle('gstrip-on',on);
-  gs.innerHTML=on?`<button type="button" class="gs" data-act="gpeek_go">${mn?'<span class="menb">@</span>':'💬'}<span class="gt">${this.peekLine(lm||this.msgs[this.msgs.length-1])}</span><span class="gbadge">${mn?'@'+mn:this.unread}</span>›</button><button type="button" class="gx" data-act="gpeek_x" aria-label="${t('gp_close')}" title="${t('gp_close')}">✕</button>`:''},
- paint(){this.paintPeek();const el=$('glog');if(TAB==='global'&&el){const near=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=this.html();if(near||this.focus)el.scrollTop=el.scrollHeight}else if(TAB==='global'&&!MODAL_LOCK)render();else renderTabs()},
+ paintPeek(){GDock.paint()},   // v79 (web): ringkasan panel samping & strip mengambang diganti bilah chat (GDock)
+ paint(){this.paintPeek();const el=$('glog');if((TAB==='global'||GDock.open)&&el){const near=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=this.html();if(near||this.focus)el.scrollTop=el.scrollHeight}else if(TAB==='global'&&!MODAL_LOCK)render();else renderTabs()},
  async send(f){const i=f.querySelector('[name=body]'),body=i.value.trim();if(!body)return;
   if(!Cloud.profile){toast(t('e_no_profile'));return}
   i.value='';this.draft='';this.focus=true;Men.close();const r=this.reply;
@@ -4722,10 +4748,50 @@ function vGlobal(){
  const sub=`<div class="toolbar gsub"><button class="chip ${Global.view==='chat'?'on':''}" data-act="gview" data-v="chat">💬 ${t('gv_chat')}${Global.unread&&Global.view!=='chat'?` <span class="cnt hot">${Global.unread}</span>`:''}</button><button class="chip ${Global.view==='rank'?'on':''}" data-act="gview" data-v="rank">🏆 ${t('gv_rank')}</button></div>`;
  if(Global.view==='rank')return `<h2>🌐 ${t('tab_global')}</h2>${sub}<p class="sub">${t('rk_sub')}</p>${Rank.html()}`;
  let h=`<h2>🌐 ${t('tab_global')}</h2>${sub}<p class="sub">${t('gc_sub',{n:GLOBAL_MAX})}</p>${Presence.html()}`;
- return h+`<div class="panel gchat"><div class="chatlog" id="glog">${Global.html()}</div>
+ return h+gChatPanel()}
+// panel chat Global (tab Global & lembar chat HP; hanya satu yang tampil, jadi id-nya sama)
+function gChatPanel(){
+ return `<div class="panel gchat"><div class="chatlog" id="glog">${Global.html()}</div>
  ${Cloud.profile&&Global.muted()?`<div class="gmuted">🔇 <b>${t('gm_h',{w:Mod.untilTxt(Global.mute.until)})}</b><div>${t('gm_reason')}: “${esc(Global.mute.reason)}”</div></div>`
   :Cloud.profile?`${replyBar(Global.reply,'g')}<form data-form="gchat" class="row chatin" novalidate><input id="gchatin" name="body" maxlength="${GMSG_MAX}" autocomplete="off" placeholder="${t('gc_ph')}" value="${esc(Global.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`
   :`<div class="empty" style="border:none">${t('so_needname')}<div class="actions" style="justify-content:center"><button class="pri" data-act="pickname">${t('ac_pick')}</button></div></div>`}</div>`}
+
+// v79 (web): bilah chat (usulan pemain). HP: satu baris tetap di atas navigasi bawah berisi pesan terakhir; diketuk → lembar chat
+// Global naik dari bawah (ketuk bilahnya / ✕ / geser ke bawah / tombol Back untuk menutup). PC: kotak chat kecil di pojok kanan
+// bawah yang bisa dibuka-tutup (Esc menutup). Menggantikan ringkasan chat di panel samping & strip mengambang lama.
+// Tidak tampil di tab Global dan di halaman login.
+var GDock={open:false,hist:false,ty:null,
+ on(){return !!(Cloud.user&&S)&&!document.body.classList.contains('gated')},
+ mob(){return innerWidth<=640},
+ show(){return this.on()&&TAB!=='global'},
+ paint(){const d=$('gdock');if(!d)return;const sh=this.show();d.classList.toggle('on',sh);document.body.classList.toggle('gdock-on',sh);
+  if(!sh){d.innerHTML='';if(this.open)this.close();return}
+  const G=Global,mn=G.men.size,lm=mn?G.msgs.find(m=>m.id===Math.max(...G.men)):G.msgs[G.msgs.length-1];
+  const txt=this.open?`<span class="dim">${t('gd_close')}</span>`:lm?(mn?'<span class="menb">@</span> ':'')+G.peekLine(lm):`<span class="dim">${t('gd_empty')}</span>`;
+  d.innerHTML=`<button type="button" class="gd" data-act="gdock" aria-expanded="${this.open}">💬<span class="gt">${txt}</span>${!this.open&&(mn||G.unread)?`<span class="gbadge">${mn?'@'+mn:G.unread}</span>`:''}<span class="gdc">${this.open?'▼':'▲'}</span></button>`},
+ toggle(){if(this.open)this.close();else this.show_()},
+ show_(){if(this.open||!this.show())return;this.open=true;Global.unread=0;Global.focus=false;if(!Global.loaded)Global.load();
+  if(this.mob())try{history.pushState({gdock:1},'');this.hist=true}catch(e){}
+  document.body.classList.add('gsheet-on');this.render(true);this.paint();Global.paintPeek();renderTabs()},
+ close(fromPop){if(!this.open)return;this.open=false;Global.focus=false;try{Men.close()}catch(e){}
+  const sh=$('gsheet');if(sh){sh.classList.remove('on');sh.innerHTML=''}document.body.classList.remove('gsheet-on');
+  if(this.hist){this.hist=false;if(!fromPop)try{history.back()}catch(e){}}
+  this.paint();Global.paintPeek()},
+ render(first){const sh=$('gsheet');if(!sh||!this.open)return;const old=$('glog'),near=!old||old.scrollHeight-old.scrollTop-old.clientHeight<80,top=old?old.scrollTop:0;
+  sh.innerHTML=`<div class="gsh" data-act="gdock" aria-label="${t('close')}"><i></i></div><div class="gshr"><b>💬 ${t('tab_global')}</b><span class="row"><button class="sm ghost" data-act="gdock_full">⤢ ${t('gd_full')}</button><button class="sm ghost" data-act="gdock" aria-label="${t('close')}">✕</button></span></div>${Presence.html()}${gChatPanel()}`;
+  sh.classList.add('on');
+  const g=$('glog');if(g){g.scrollTop=first||near||Global.focus?g.scrollHeight:top;
+   if(first){const j=Global.ackMen();if(j){const b=$('gm'+j);if(b){b.scrollIntoView({block:'center'});b.classList.add('flash')}}}}
+  const gi=$('gchatin');if(gi&&Global.focus){gi.focus();gi.setSelectionRange(gi.value.length,gi.value.length)}}
+};
+addEventListener('popstate',()=>{if(GDock.open){GDock.hist=false;GDock.close(true)}});
+addEventListener('resize',()=>GDock.paint());
+// geser ke bawah di kepala lembar chat untuk menutup
+document.addEventListener('touchstart',e=>{GDock.ty=e.target.closest&&e.target.closest('#gsheet .gsh,#gsheet .gshr')?e.touches[0].clientY:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(GDock.ty!=null&&e.touches[0].clientY-GDock.ty>70){GDock.ty=null;GDock.close()}},{passive:true});
+// keyboard HP: lembar chat mengikuti area yang masih terlihat supaya kolom ketik tidak tertutup keyboard
+if(window.visualViewport){const vv=visualViewport,kb=()=>{const h=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)),r=document.documentElement.style;
+  r.setProperty('--kb',h+'px');r.setProperty('--vvt',Math.round(vv.offsetTop)+'px');document.body.classList.toggle('kb-on',h>80)};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 
 // v74 (web): hemat beban Realtime/disk database. Tab tersembunyi > 2 menit: pendengar & polling dijeda (Presence tetap),
 // tersambung lagi saat tab dibuka. Mute chat cukup lewat polling.
@@ -4743,7 +4809,7 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  // muat ulang semua yang bisa ketinggalan: saat polling, saat realtime tersambung lagi, dan saat tab dibuka lagi (maks. sekali per menit)
  lastCU:0,
  catchUp(poll){const now=Date.now();if(!poll&&now-this.lastCU<60000)return;this.lastCU=now;
-  this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global'||(!poll&&Global.loaded))Global.load();
+  this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global'||GDock.open||(!poll&&Global.loaded))Global.load();
   if(!poll&&this.open){const id=this.open;Cloud.sb.rpc('get_messages',{p_friend:id,p_before:null,p_limit:80}).then(({data,error})=>{if(!error&&this.open===id){this.msgs=data||[];if(TAB==='teman')this.markRead(id);this.paint()}})}},
  // status channel: setelah putus (error / timeout / tertutup) lalu tersambung lagi, muat ulang yang mungkin terlewat
  rtSt(st,c){if(st==='SUBSCRIBED'){if(c.lost){c.lost=false;this.catchUp()}}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')c.lost=true},
@@ -5023,7 +5089,7 @@ function boot(){
   else if(el.id==='colst'||el.id==='colsrc'||el.id==='colgene'||el.id==='colgm'||el.id==='colpj'||el.id==='colqm'){COL[el.id.slice(3)]=el.value;colSave();render()}
   else if(el.dataset&&el.dataset.colsel){const id=+el.dataset.colsel;el.checked?COL.sel.add(id):COL.sel.delete(id);paintCol()}
   else if(el.dataset&&el.dataset.colall){const L=colList().filter(s=>!s.gravid);if(el.checked)L.forEach(s=>COL.sel.add(s.id));else L.forEach(s=>COL.sel.delete(s.id));paintCol()}});
- document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gchatin'&&Men.key(e,e.target)){e.preventDefault();return}if(e.key==='Escape')closeModal()});
+ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gchatin'&&Men.key(e,e.target)){e.preventDefault();return}if(e.key==='Escape'){if(GDock.open&&$('modal').classList.contains('hidden'))GDock.close();else closeModal()}});
  document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.mensug'))e.preventDefault()});   // pilih saran @nama tanpa melepas fokus kolom chat
  document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
   const k=f.dataset.form;if(k==='gchat'){Global.send(f);return}if(k==='greport'){Global.report(f);return}if(k==='gmute'){Mod.mute(f);return}if(k==='mktdown'){Mod.mktDown(f);return}if(k==='bug'){Bugs.submit(f);return}if(k==='bugc'){Bugs.comment(f);return}if(k==='bugadm'){Bugs.adminSave(f);return}if(k==='addfriend'||k==='chat')guarded(()=>socialForm(k,f));else if(k.startsWith('dz_'))dangerGo(k.slice(3),f);else if(k==='profile')saveProfile(f);else handleForm(k,f)});
