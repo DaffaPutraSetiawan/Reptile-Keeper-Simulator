@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v79 (web) — 22 Des 2026 · polling tinggal cadangan
+- `supabase/realtime.sql` tahap 2: `_rt_friend` & `_rt_trade` mengabari kedua pihak; trigger baru `_rt_mute` (`chat_mutes` → `u:<id>` event `mute`), `_rt_bug` (`bug_reports.admin_at` berubah → pelapor + pendukung saran, event `fb`), `_rt_bug_comment` (komentar orang lain → pelapor, `fb`), `_rt_chat_report` (`chat_reports` baru / status berubah → topik `admin`, event `rep`). Kebijakan `morph_rt_read`: topik `admin` hanya untuk `is_admin()`.
+- `index.html` `Social`: event `mute` → `Global.loadMute`, `fb` → `Bugs.count`, channel `admin` (`subAdmin`, dipanggil juga dari `Bugs.init`) → `Mod.count`. Polling 45/90 dtk → 2,5/5 menit (`catchUp(true)`; chat Global hanya dimuat saat tab Global terbuka). `catchUp()` (maks. sekali per menit) saat channel tersambung lagi setelah error/timeout/tertutup dan saat tab dibuka lagi.
+
 ## v79 (web) — 22 Des 2026 · Realtime lewat Broadcast dari database
 - Insiden 22 Des 00.20–00.57 WIB: memori database penuh (memory commitment 1,52 GB, swap ±470 MB di RAM ±0,5 GB), semua login/REST 504. Pulih setelah restart project.
 - `supabase/realtime.sql`: trigger `_rt_messages`, `_rt_global`, `_rt_friend`, `_rt_trade`, `_rt_delivery` memanggil `realtime.send` (lewat `_rt_send`, gagal kirim tidak membatalkan transaksi) ke topik private `u:<id>` (event `msg`, `soc`, `claim`) dan `global` (event `g`). Pesan yang hanya ditandai dibaca tidak dikirim. Kebijakan `morph_rt_read` di `realtime.messages`: pemain login hanya bisa mendengar topiknya sendiri + `global`; tanpa kebijakan insert, jadi browser tidak bisa mengirim broadcast.

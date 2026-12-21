@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:79.0002,d:'2026-12-22',label:'v79 (web)',
+  id:['Status permintaan teman & tawaran trade yang <b>kamu kirim</b> (diterima / ditolak), status bisu chat, dan kabar baru di Laporan & Saran kini juga langsung muncul. Kalau koneksi sempat putus, atau kamu kembali ke tab game, data yang terlewat dimuat otomatis.'],
+  en:['Updates on friend requests & trade offers <b>you sent</b> (accepted / declined), chat mute status, and news on your Bugs & Ideas now appear instantly too. If the connection drops or you come back to the game tab, anything missed is reloaded automatically.']},
  {v:79.0001,d:'2026-12-22',label:'v79 (web)',
   id:['<b>Server lebih ringan</b>: pesan, chat Global, permintaan teman, tawaran trade & kiriman hewan kini dikabarkan lewat jalur realtime yang jauh lebih hemat. Malam ini (00.20 WIB) server sempat macet karena memorinya penuh; perubahan ini mencegahnya terulang. Kalau chat terasa tidak langsung muncul, muat ulang halaman sekali.'],
   en:['<b>Lighter server</b>: messages, Global chat, friend requests, trade offers and animal deliveries now arrive through a much cheaper realtime path. Tonight (00:20 WIB) the server stalled because its memory filled up; this change keeps it from happening again. If chat doesn’t update instantly, reload the page once.']},

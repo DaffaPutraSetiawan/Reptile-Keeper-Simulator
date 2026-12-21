@@ -4565,7 +4565,7 @@ const dtm=iso=>{try{return new Date(iso).toLocaleString(LANG==='id'?'id-ID':'en-
 var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,kind:'',sort:'new',st:'',cat:'',unread:0,um:0,uv:0,admin:false,files:[],cur:null,armed:null,cleaned:false,sim:[],simT:null,simQ:'',
  reset(){this.list=[];this.loaded=false;this.unread=0;this.um=0;this.uv=0;this.admin=false;this.files=[];this.cur=null;this.armed=null;this.cleaned=false;this.sim=[]},
  sb(){return Cloud.sb},
- async init(){const{data}=await this.sb().rpc('is_admin');this.admin=!!data;this.count();if(this.admin){renderTabs();Mod.count();Global.paint()}},
+ async init(){const{data}=await this.sb().rpc('is_admin');this.admin=!!data;this.count();if(this.admin){renderTabs();Mod.count();Global.paint();Social.subAdmin()}},
  async count(){if(!Cloud.user)return;const{data,error}=await this.sb().rpc('feedback_unread');
   if(!error&&data){this.um=data.mine||0;this.uv=data.voted||0;this.unread=this.um+this.uv;renderTabs();if(TAB==='bugs'&&this.loaded)render()}},
  cats(k){return k==='idea'?IDEA_CATS:k==='bug'?BUG_CATS:[...new Set(BUG_CATS.concat(IDEA_CATS))]},
@@ -4732,26 +4732,39 @@ function vGlobal(){
 // v79 (web): Postgres Changes diganti Broadcast dari database (supabase/realtime.sql). Postgres Changes membuat database terus
 // memeriksa perubahan untuk setiap pemain online sampai memorinya penuh (22 Des 2026). Sekarang trigger mengirim kabar sekali per
 // perubahan ke 2 topik private: 'u:<id saya>' (msg = pesan pribadi baru/berubah, soc = pertemanan/trade untuk saya, claim = kiriman
-// baru) dan 'global' (g = chat Global). Kabar tentang permintaan/tawaran yang saya kirim tetap muncul lewat polling.
-var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,gch:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
+// baru, mute = status bisu chat, fb = kabar masukan) dan 'global' (g = chat Global); admin juga 'admin' (rep = laporan chat).
+// Polling tinggal cadangan (2,5–5 menit) + muat ulang saat realtime tersambung lagi / tab dibuka lagi.
+var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,gch:null,ach:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
  started(){return this.on},
  sub(){
   this.subRt();
-  // polling cadangan: tiap 45 dtk saat membuka Teman/Global, selain itu tiap 90 dtk
-  this.tick=0;this.timer=setInterval(()=>{this.tick++;const busy=TAB==='teman'||TAB==='global';if(!busy&&this.tick%2)return;
-   this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global')Global.load()},45000)},
+  // polling cadangan (v79 web: semua kabar sudah lewat broadcast): tiap 2,5 menit saat membuka Teman/Global, selain itu tiap 5 menit
+  this.tick=0;this.timer=setInterval(()=>{this.tick++;const busy=TAB==='teman'||TAB==='global';if(!busy&&this.tick%2)return;this.catchUp(true)},150000)},
+ // muat ulang semua yang bisa ketinggalan: saat polling, saat realtime tersambung lagi, dan saat tab dibuka lagi (maks. sekali per menit)
+ lastCU:0,
+ catchUp(poll){const now=Date.now();if(!poll&&now-this.lastCU<60000)return;this.lastCU=now;
+  this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global'||(!poll&&Global.loaded))Global.load();
+  if(!poll&&this.open){const id=this.open;Cloud.sb.rpc('get_messages',{p_friend:id,p_before:null,p_limit:80}).then(({data,error})=>{if(!error&&this.open===id){this.msgs=data||[];if(TAB==='teman')this.markRead(id);this.paint()}})}},
+ // status channel: setelah putus (error / timeout / tertutup) lalu tersambung lagi, muat ulang yang mungkin terlewat
+ rtSt(st,c){if(st==='SUBSCRIBED'){if(c.lost){c.lost=false;this.catchUp()}}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')c.lost=true},
  async subRt(){const sb=Cloud.sb,uid=Cloud.user&&Cloud.user.id;if(!uid)return;
   try{await sb.realtime.setAuth()}catch(e){}   // topik private butuh token login
   if(!this.on||this.paused||this.ch||!Cloud.user||Cloud.user.id!==uid)return;   // sudah dihentikan / dijeda selama menunggu
-  this.ch=sb.channel('u:'+uid,{config:{private:true}})
+  const u=this.ch=sb.channel('u:'+uid,{config:{private:true}})
    .on('broadcast',{event:'msg'},({payload:p})=>this.onRt(p))
    .on('broadcast',{event:'soc'},()=>this.refresh())
    .on('broadcast',{event:'claim'},()=>this.claim())
-   .subscribe();
-  this.gch=sb.channel('global',{config:{private:true}})
-   .on('broadcast',{event:'g'},({payload:p})=>{if(!p)return;if(p.op==='INSERT')Global.onNew(p.row);else if(p.op==='DELETE')Global.onDel(p.id);else Global.onUpd(p.row)})
-   .subscribe()},
- unsub(){for(const c of [this.ch,this.gch])if(c&&Cloud.sb)try{Cloud.sb.removeChannel(c)}catch(e){}this.ch=this.gch=null;clearInterval(this.timer);this.timer=null},
+   .on('broadcast',{event:'mute'},()=>Global.loadMute())
+   .on('broadcast',{event:'fb'},()=>Bugs.count());
+  u.subscribe(st=>this.rtSt(st,u));
+  const g=this.gch=sb.channel('global',{config:{private:true}})
+   .on('broadcast',{event:'g'},({payload:p})=>{if(!p)return;if(p.op==='INSERT')Global.onNew(p.row);else if(p.op==='DELETE')Global.onDel(p.id);else Global.onUpd(p.row)});
+  g.subscribe(st=>this.rtSt(st,g));
+  this.subAdmin()},
+ // laporan chat baru untuk admin (topik 'admin', hanya admin yang diizinkan database). Dipanggil lagi oleh Bugs.init setelah status admin diketahui.
+ subAdmin(){if(!this.on||this.paused||!this.ch||this.ach||!Bugs.admin||!Cloud.sb)return;
+  const a=this.ach=Cloud.sb.channel('admin',{config:{private:true}}).on('broadcast',{event:'rep'},()=>Mod.count());a.subscribe(st=>this.rtSt(st,a))},
+ unsub(){for(const c of [this.ch,this.gch,this.ach])if(c&&Cloud.sb)try{Cloud.sb.removeChannel(c)}catch(e){}this.ch=this.gch=this.ach=null;clearInterval(this.timer);this.timer=null},
  onRt(p){if(!p)return;if(p.op==='INSERT')this.onMessage(p.row);else if(p.op==='UPDATE')this.onUpd(p.row)},
  start(){
   if(this.on||!Cloud.user||!Cloud.sb)return;
@@ -4760,10 +4773,8 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
   this.refresh();
  },
  pause(){if(!this.on||this.paused)return;this.paused=true;this.unsub()},
- resume(){if(!this.on||!this.paused||!Cloud.user||!Cloud.sb)return;this.paused=false;this.sub();
-  this.refresh();Global.load();Global.loadMute();Bugs.count();Mod.count();
-  if(this.open){const id=this.open;Cloud.sb.rpc('get_messages',{p_friend:id,p_before:null,p_limit:80}).then(({data,error})=>{if(!error&&this.open===id){this.msgs=data||[];if(TAB==='teman')this.markRead(id);this.paint()}})}},
- vis(){clearTimeout(this.hideT);if(document.hidden)this.hideT=setTimeout(()=>{if(document.hidden)this.pause()},120000);else this.resume()},
+ resume(){if(!this.on||!this.paused||!Cloud.user||!Cloud.sb)return;this.paused=false;this.sub();this.lastCU=0;this.catchUp()},
+ vis(){clearTimeout(this.hideT);if(document.hidden)this.hideT=setTimeout(()=>{if(document.hidden)this.pause()},120000);else if(this.paused)this.resume();else if(this.on)this.catchUp()},
  stop(){clearTimeout(this.hideT);this.unsub();this.on=false;this.paused=false;Presence.stop();Global.reset();Bugs.reset();Mod.reset();this.data=null;this.open=null;this.msgs=[];this.seen=null},
  badge(){const d=this.data;if(!d)return 0;return d.friends.reduce((a,f)=>a+(f.unread||0),0)+d.incoming.length+d.trades.filter(x=>x.dir==='in'&&x.status==='pending').length},
  friend(id){return this.data&&this.data.friends.find(f=>f.id===id)},

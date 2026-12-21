@@ -40,19 +40,24 @@ begin
   return null;
 end $$;
 
+-- v79 (web, tahap 2): kedua pihak dikabari, jadi status permintaan/tawaran yang saya kirim juga langsung berubah
 create or replace function public._rt_friend() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare r record;
 begin
-  if tg_op = 'DELETE' then perform public._rt_send('{}'::jsonb, 'soc', 'u:' || old.addressee::text);
-  else perform public._rt_send('{}'::jsonb, 'soc', 'u:' || new.addressee::text); end if;
+  if tg_op = 'DELETE' then r := old; else r := new; end if;
+  perform public._rt_send('{}'::jsonb, 'soc', 'u:' || r.addressee::text);
+  perform public._rt_send('{}'::jsonb, 'soc', 'u:' || r.requester::text);
   return null;
 end $$;
 
 create or replace function public._rt_trade() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare r record;
 begin
-  if tg_op = 'DELETE' then perform public._rt_send('{}'::jsonb, 'soc', 'u:' || old.to_user::text);
-  else perform public._rt_send('{}'::jsonb, 'soc', 'u:' || new.to_user::text); end if;
+  if tg_op = 'DELETE' then r := old; else r := new; end if;
+  perform public._rt_send('{}'::jsonb, 'soc', 'u:' || r.to_user::text);
+  perform public._rt_send('{}'::jsonb, 'soc', 'u:' || r.from_user::text);
   return null;
 end $$;
 
@@ -89,12 +94,71 @@ create trigger rt_trades after insert or update or delete on public.trades for e
 drop trigger if exists rt_deliveries on public.deliveries;
 create trigger rt_deliveries after insert on public.deliveries for each row execute function public._rt_delivery();
 
--- siapa boleh mendengar topik private: pemain yang login, hanya topiknya sendiri dan 'global'
+-- v79 (web, tahap 2): mute chat, kabar masukan (feedback) & laporan chat untuk admin juga lewat broadcast
+--   'u:<id>' event 'mute' = status bisu saya berubah (browser memuat ulang get_chat_mute)
+--            event 'fb'   = laporan/saran saya dibalas atau dikomentari, atau saran yang saya dukung berubah status
+--   'admin'  event 'rep'  = laporan chat baru / diselesaikan (hanya admin yang boleh mendengar)
+create or replace function public._rt_mute() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'DELETE' then perform public._rt_send('{}'::jsonb, 'mute', 'u:' || old.user_id::text);
+  else perform public._rt_send('{}'::jsonb, 'mute', 'u:' || new.user_id::text); end if;
+  return null;
+end $$;
+
+create or replace function public._rt_bug() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare v uuid;
+begin
+  if new.user_id is not null then perform public._rt_send('{}'::jsonb, 'fb', 'u:' || new.user_id::text); end if;
+  if new.kind = 'idea' then
+    for v in select user_id from public.idea_votes where report_id = new.id loop
+      perform public._rt_send('{}'::jsonb, 'fb', 'u:' || v::text);
+    end loop;
+  end if;
+  return null;
+end $$;
+
+create or replace function public._rt_bug_comment() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare o uuid;
+begin
+  select user_id into o from public.bug_reports where id = new.report_id;
+  if o is not null and o is distinct from new.user_id then perform public._rt_send('{}'::jsonb, 'fb', 'u:' || o::text); end if;
+  return null;
+end $$;
+
+create or replace function public._rt_chat_report() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public._rt_send('{}'::jsonb, 'rep', 'admin');
+  return null;
+end $$;
+
+revoke all on function public._rt_mute(), public._rt_bug(), public._rt_bug_comment(), public._rt_chat_report() from public, anon, authenticated;
+
+drop trigger if exists rt_mutes on public.chat_mutes;
+create trigger rt_mutes after insert or update or delete on public.chat_mutes for each row execute function public._rt_mute();
+drop trigger if exists rt_bugs on public.bug_reports;
+create trigger rt_bugs after update on public.bug_reports for each row
+  when (old.admin_at is distinct from new.admin_at) execute function public._rt_bug();
+drop trigger if exists rt_bug_comments on public.bug_comments;
+create trigger rt_bug_comments after insert on public.bug_comments for each row execute function public._rt_bug_comment();
+drop trigger if exists rt_chat_reports on public.chat_reports;
+create trigger rt_chat_reports after insert or update of status on public.chat_reports for each row execute function public._rt_chat_report();
+
+-- siapa boleh mendengar topik private: pemain yang login, hanya topiknya sendiri dan 'global'; 'admin' khusus admin
 drop policy if exists morph_rt_read on realtime.messages;
 create policy morph_rt_read on realtime.messages for select to authenticated
   using (realtime.messages.extension = 'broadcast'
-         and (realtime.topic() = 'u:' || (select auth.uid())::text or realtime.topic() = 'global'));
+         and (realtime.topic() = 'u:' || (select auth.uid())::text or realtime.topic() = 'global'
+              or (realtime.topic() = 'admin' and (select public.is_admin()))));
 
--- Langkah terakhir (dijalankan setelah web baru tayang): tabel dikeluarkan dari publikasi Postgres Changes.
--- alter publication supabase_realtime drop table public.messages, public.global_messages, public.friendships,
---   public.trades, public.deliveries, public.chat_mutes;
+-- Dijalankan 22 Des 2026 setelah web baru tayang: tabel dikeluarkan dari publikasi Postgres Changes.
+do $$ declare tb text; begin
+  foreach tb in array array['messages','global_messages','friendships','trades','deliveries','chat_mutes'] loop
+    if exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = tb) then
+      execute format('alter publication supabase_realtime drop table public.%I', tb);
+    end if;
+  end loop;
+end $$;
