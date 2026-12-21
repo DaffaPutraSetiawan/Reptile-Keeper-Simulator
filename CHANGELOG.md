@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v76 (web) (2026-12-21) · Toko NPC: dua spesies berdampingan
+- Tiap spesies dibungkus `section.mksp` di dalam grid `.mkspg` (`auto-fit, minmax(min(100%,430px),1fr)`): layar lebar 2 spesies per baris, HP tetap 1 kolom.
+
 ## v76 — 21 Des 2026 · toko NPC 2 hewan per spesies
 - `MARKET_SIZE` 3 → 2. Save lama: `ensureMarket` mempertahankan 2 listing pertama yang masih sah per spesies (tidak diundi ulang). Teks Pasar & Panduan ikut diubah.
 

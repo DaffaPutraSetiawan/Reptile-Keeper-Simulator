@@ -301,6 +301,8 @@ textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;backgroun
 .gpeek{padding:12px 14px;margin-bottom:14px}.gpeek .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.gpeek .gh b{font-size:14px}.gpeek .gh .kbd{font-size:12px}
 .gpeek .gl{font-size:13px;line-height:1.4;padding:4px 0;border-bottom:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpeek .gl b{color:var(--acc);font-weight:600}.gpeek .go{margin-top:8px;width:100%}
 #gstrip{display:none}
+/* v76 (web): toko NPC 2 hewan per spesies, jadi beberapa spesies tampil berdampingan */
+.mkspg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:4px 22px}.mksp .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .bvm{display:none;margin-top:4px;font-weight:700;font-size:14px}.bvm .kbd{font-weight:400}   /* v74 (web): nilai/ekor di bawah nama, hanya layar sempit */
 .uvrow{display:flex;justify-content:flex-end;margin-top:8px}.uvrow .on{border-color:#7d6bff;color:#c9c2ff;background:color-mix(in srgb,#5b48ff 18%,transparent)}
 .mbox img.big.uvon,.attview img.big.uvon,.idlew.uvon{background:radial-gradient(120% 90% at 50% 40%,#1e1a4a 0,#07061b 75%)!important}
@@ -2713,13 +2715,13 @@ function vPasarNpc(sub){
  let h=`<h2>${t('tab_pasar')}</h2>${sub}<p class="sub subs">${t('mk_short')}${S.event?' <b>📢 '+esc(eventText(S.event))+'</b>':''}</p>${howTo(t('mk_sub2'))}
  <div class="toolbar"><span class="tag a">🔄 ${t('mk_reset',{n:marketLeft()})}</span><button data-act="rack" ${S.money<rackPrice()?'disabled':''}>${t('rack_btn',{v:money(rackPrice())})}</button>${S.racks>START_RACKS?`<button class="ghost" data-act="rack_sell">${t('racks_btn',{v:money(rackRefund())})}</button>`:''}<span class="kbd">${t('rack_note',{n:cap()})}</span></div><div class="grid">`;
  if(!marketOk())return h+`</div>${SKEL()}`;
- h+='</div>'+SPECIES_LIST.map(sp=>`<h3>${SP_ICON[sp]} ${t('sp_'+sp)}</h3><div class="grid">`+S.market.filter(L=>spOf(L)===sp).map(L=>{const tr=listingTraits(L),sx=MKSEX[L.lid]||'F',base=marketBase(L),pb=marketPrice(L,'baby'),pa=marketPrice(L,'adult');
+ h+='</div><div class="mkspg">'+SPECIES_LIST.map(sp=>`<section class="mksp"><h3>${SP_ICON[sp]} ${t('sp_'+sp)}</h3><div class="grid">`+S.market.filter(L=>spOf(L)===sp).map(L=>{const tr=listingTraits(L),sx=MKSEX[L.lid]||'F',base=marketBase(L),pb=marketPrice(L,'baby'),pa=marketPrice(L,'adult');
   const rec=tr.length&&isRec(tr[0]);
   return `<div class="card mk"><img class="snk"${ltA(spOf(L),L.lid)} src="${thumb(tr,L.lid,false,spOf(L),null,0,false)}"><div class="nm">${esc(nameOf(tr,null,spOf(L)))}</div>
   <div class="meta">${t(tr.length?(rec?'mk_kind_rec':'mk_kind_one'):'mk_kind_normal')} · ${t('mk_base',{v:money(base)})}</div>
   <div class="sexsw" role="group">${['F','M'].map(x=>`<button class="${sx===x?'on':''}" data-act="mk_sex" data-id="${L.lid}" data-v="${x}" aria-pressed="${sx===x}">${x==='F'?'♀ '+t('mk_f'):'♂ '+t('mk_m')}</button>`).join('')}</div>
   <div class="buyopt"><div><b>🐣 ${t('mk_baby')}</b><span class="kbd">${mkRange(spOf(L),'baby')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="baby" ${S.money<pb?'disabled':''}>${money(pb)}</button></div>
-  <div class="buyopt"><div><b>${SP_ICON[spOf(L)]} ${t('mk_adult')}</b><span class="kbd">${mkRange(spOf(L),sx)} · ${t('mk_pairnow')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="adult" ${S.money<pa?'disabled':''}>${money(pa)}</button></div></div>`}).join('')+'</div>').join('');
+  <div class="buyopt"><div><b>${SP_ICON[spOf(L)]} ${t('mk_adult')}</b><span class="kbd">${mkRange(spOf(L),sx)} · ${t('mk_pairnow')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="adult" ${S.money<pa?'disabled':''}>${money(pa)}</button></div></div>`}).join('')+'</div></section>').join('')+'</div>';
  return h}
 /* ========= PASAR PEMAIN (jual-beli antarpemain) ========= */
 const PM_KEY='ml_pm_v1',PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
