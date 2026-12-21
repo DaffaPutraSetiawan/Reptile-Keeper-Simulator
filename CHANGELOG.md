@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v74 (web) (2026-12-21) · tag @nama di chat Global
+- **Saran nama**: mengetik `@` di kolom chat Global memunculkan maks. 6 nama (online → yang baru chat → teman, tanpa diri sendiri), tersaring sesuai huruf; pilih dengan ketuk, ↑↓ + Enter/Tab, Esc menutup (Enter tidak mengirim saat daftar terbuka). Objek `Men`.
+- **Tampilan**: `@nama` di pesan ditebalkan & bisa diklik ke profil (kalau namanya dikenal); pesan yang menyebut kamu atau membalas pesanmu berlatar kuning (`.bub.menhit`).
+- **Pemberitahuan**: sebutan yang belum dilihat dicatat di `Global.men` (dicek di browser dari pesan realtime / `get_global_messages`; batas "sudah dilihat" per akun di localStorage `ml_gmen_<uid>`, jadi sebutan saat offline tetap muncul; pertama kali dipakai, sebutan lama tidak ditandai). Tab Global dapat tanda `@`, cuplikan PC "@ kamu disebut (n)", strip HP badge `@n`, bunyi + getar `msg`. Membuka chat Global menggulir & menyorot sebutan pertama lalu menghapus tandanya; ✕ di strip juga menghapusnya.
+- Tanpa perubahan database / server.
+
 ## v74 — 21 Des 2026 · inbreeding versi realistis + umur maksimal
 - **Server** (Edge Function `game` v74, `core.js` VERSION 74): `INB_SLUG` & `INB_DEAD` 0,4 → **0,6** (telur tidak subur & gagal menetas +0,6 × F; ±median data *lethal equivalents* mamalia kebun binatang). Clutch yang sudah ada ikut angka baru saat bertelur/menetas.
 - **Umur maksimal hewan inbred**: `childAnc` memberi tanda `la` pada anak ber-F > 0 (dari telur yang dikeluarkan sejak v74); `maxAgeB(b,s)` = batas spesies × (1 − F/2) untuk hewan bertanda `la`. Hewan lama tidak berubah (tidak ada yang tiba-tiba mati). `ctAgeF` (poin umur Kontes Morph, 24 bulan terakhir sebelum batas umur) & label umur kontes memakai batas baru.
