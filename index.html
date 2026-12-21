@@ -315,6 +315,7 @@ textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;backgroun
 @media (max-width:640px){.gear .gname{display:none}}
 .tcell select{width:auto;min-width:210px;padding:5px 8px}.tcell .odds{color:var(--mut);font-size:12.5px;margin-left:4px}.tcell .kbd{font-size:11.5px;margin-top:3px}
 .card.mk .meta{margin-bottom:8px}.sexsw{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-bottom:8px}.sexsw button{flex:1;border:0;border-radius:0;background:none;color:var(--mut);padding:6px}.sexsw button.on{background:var(--accbg);color:var(--text);font-weight:700}
+.card.pm{display:flex;flex-direction:column}.card.pm>.lbv{align-self:flex-start}.card.pm .pmfoot{margin-top:auto}   /* v73 (web): harga + tombol selalu di dasar kartu, sejajar antar kartu */
 .card.pm .meta{margin-bottom:4px}.card.pm .val{margin:6px 0 8px}.card.pm.mine{border-color:var(--acc)}.pmhist .mini-row{border-bottom:1px solid var(--line);padding:6px 0}.pmhist .mini-row:last-child{border-bottom:0}
 .buyopt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}.buyopt>div{display:flex;flex-direction:column}.buyopt .kbd{font-size:11.5px}.buyopt button{white-space:nowrap;min-width:84px}
 .dzone{margin-top:18px;padding-top:12px;border-top:1px solid var(--dzline)}.dzone .lbl{color:var(--bad)}.dzrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.dzrow p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}.dzrow button{flex:none}
@@ -2728,8 +2729,8 @@ function pmCard(L){const s=L.snake,tr=traitsOf(s.g),sp=spOfG(s.g),ph=PM.price(L.
   <div class="meta"><span class="tbid">${esc(L.code)}</span> · ${ageTxt(s.age)} · ${fmt(s.w)} g${s.nick?' · '+esc(s.nick):''}</div>
   <div class="meta">${t('pm_seller')}: ${L.mine?t('og_you'):profLink(L.seller_name)} · ⭐ Lv ${repLevel(L.rep||0)}</div>
   <div class="meta">⏳ ${pmLeft(L.expires_at)} · ${t('pm_val',{v:money(value(s))})}</div>${ph&&L.mine?`<div class="meta">${pmHist(ph)}</div>`:''}
-  <div class="val">${money(L.price)}</div>
-  ${L.mine?`<button class="ghost" style="width:100%" data-act="pm_cancel" data-id="${L.id}">✖ ${t('pm_cancel')}</button>`:`<button class="pri" style="width:100%" data-act="pm_buy" data-id="${L.id}" ${S.money<L.price?'disabled':''}>${t('pm_buy')} · ${money(L.price)}</button>`}</div>`}
+  <div class="pmfoot"><div class="val">${money(L.price)}</div>
+  ${L.mine?`<button class="ghost" style="width:100%" data-act="pm_cancel" data-id="${L.id}">✖ ${t('pm_cancel')}</button>`:`<button class="pri" style="width:100%" data-act="pm_buy" data-id="${L.id}" ${S.money<L.price?'disabled':''}>${t('pm_buy')} · ${money(L.price)}</button>`}</div></div>`}
 function pmBody(){if(PM.list===null)return `${SKEL()}`;const L=pmList();
  return `${PM.err?`<div class="warn">${t('pm_err')}</div>`:''}<div class="row colcount"><span class="kbd">${t('pm_count',{n:L.length,t:PM.list.length})}</span></div>`+
   (L.length?`<div class="grid">${L.map(pmCard).join('')}</div>`:`<div class="empty">${t(PM.list.length?'pm_none_f':'pm_none')}</div>`)}

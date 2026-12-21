@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-21) · tombol Beli sejajar di Pasar Pemain
+- `.card.pm` kini flex kolom; harga + tombol Beli/Batalkan dibungkus `.pmfoot` (`margin-top:auto`) sehingga selalu di dasar kartu dan sejajar antar kartu dalam satu baris, walau nama morph 2 baris / ada het / tombol "Lihat sifat" (`.lbv` tetap selebar isinya).
+
 ## v73 (web) (2026-12-21) · riwayat harga tidak terlihat pembeli
 - `pmCard`: baris 📊 riwayat harga (median, rentang, termahal, jumlah terjual) kini hanya tampil di kartu jualan sendiri; pembeli tidak melihatnya. Form "Jual di Pasar Pemain" tetap menampilkannya untuk penjual.
 
