@@ -1837,8 +1837,11 @@ function axoLook(tr,lb){const s=new Set(tr);
  if(L.has('High Iridophore')||L.has('Sunburst')||L.has('Moonburst')){st.fleck=Math.max(st.fleck,.6)*3.4;
   fleck=L.has('Sunburst')?[255,252,214]:L.has('Moonburst')?[255,206,150]:s.has('axleu')?[255,240,205]:[236,210,120]}
  if(L.has('Sunburst')){st.fleck*=1.8;g=lerp(g,[255,190,40],.35)}   // Sunburst: emas lebih pekat & sangat berkilau
- if(s.has('gfp'))st.glow=[120,255,120];if(s.has('rfp'))st.glow=[255,96,140];
- if(st.glow){g=lerp(g,st.glow,.22);gill=lerp(gill,st.glow,.3)}
+ // v74 (web): kuat pendar GFP/RFP mengikuti pigmen morph dasar (st.gk): Leucistic & albino 1, Copper .75, Axanthic .5, Wild Type .4,
+ // Melanoid .18 (pigmen gelap menutupi pendar). Insang (kulit paling tipis) tetap minimal .5. GFP + RFP: badan hijau, insang pink (st.glow2).
+ {const gf=s.has('gfp'),rf=s.has('rfp');if(gf||rf){st.glow=gf?[120,255,120]:[255,96,140];if(gf&&rf)st.glow2=[255,96,140];
+  st.gk=s.has('axleu')||s.has('axalb')?1:s.has('axmel')?.18:s.has('axaxa')?.5:s.has('axcop')?.75:.4}}
+ if(st.glow){g=lerp(g,st.glow,.22*st.gk);gill=lerp(gill,st.glow2||st.glow,.3*Math.max(.5,st.gk))}
  return{g,sp,fleck,gill,eye,ring,belly,st}}
 const AXO_W=[[0,.3],[.015,.62],[.035,.83],[.065,.98],[.1,1.04],[.135,.97],[.17,.76],[.21,.63],[.25,.6],[.42,.68],[.55,.58],[.68,.42],[.84,.28],[.99,.04]];   // v69 (web): kepala lebar membulat (moncong setengah lingkaran), bukan kotak
 function axoRad(t){for(let i=1;i<AXO_W.length;i++){const[a,ra]=AXO_W[i-1],[b,rb]=AXO_W[i];if(t<=b){const f=(t-a)/(b-a),e=f*f*(3-2*f);return ra+(rb-ra)*e}}return .04}

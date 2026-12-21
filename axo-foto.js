@@ -51,7 +51,7 @@ function xfRender(pw,tr,seed,lb,alas){const L=xfLayers(pw,alas),M=XF.M,A=xfLook(
   if(tg>.02)mix(A.tangkai,tg*.92);
   if(bl>.02){const G=A.gill;mix([G[0]*(1+.22*w3),G[1]*(1+.3*w3),G[2]*(1+.25*w3)],bl*.97)}
   const m=1+.05*w2+.04*w3;r*=m;g*=m;b*=m;
-  const gw=st.glow;if(gw){mix(gw,(A.terang?.30:.40)*(1-.35*t)+.22*bl+.16*fin+.12*uj);const sc=1.06;r*=sc;g*=sc;b*=sc}
+  const gw=st.glow;if(gw){const K=st.gk==null?1:st.gk,G2=st.glow2;mix(gw,((A.terang?.30:.40)*(1-.35*t)+.16*fin+.12*uj)*K+(G2?0:.22*bl*Math.max(.5,K)));if(G2)mix(G2,.30*bl);const sc=1+.06*K;r*=sc;g*=sc;b*=sc}   // v74 (web): kuat pendar st.gk, GFP + RFP = insang pink
   const C=(r*.3+g*.59+b*.11)/255,dk=1-ss(.10,.55,C),sh=clamp(S*1.03,.06,1.10),l=Math.log(sh)*(bl>.4?1.25:1),hl=5*clamp((S-.84)/.2,0,1)*kul+kg*A.kil*(7+63*dk)+fl*kg*46*A.kil,hg=A.terang?1.10:1.04;
   o[q]=r*Math.exp(l)+hl;o[q+1]=g*Math.exp(l*hg)+hl*.98;o[q+2]=b*Math.exp(l*(hg+.04))+hl*.94;o[q+3]=al}
  xfEye(o,L,A);return{img:out,L,A}}
@@ -65,6 +65,6 @@ function drawAxoFoto(cv,tr,seed,lb,o){o=o||{};const W=cv.width,H=cv.height,x=cv.
  const M=XF.M,B=M.kotak,fit=Math.min(W/(B[2]-B[0])*.89,H/(B[3]-B[1])*.92),pw=Math.round(M.W*fit),k=pw<620?1.5:1,r=xfRender(Math.round(pw*k),tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
  const s=pw/M.W,h=Math.round(M.H*s),ox=Math.round(W/2-(B[0]+B[2])/2*s),oy=Math.round(H/2-(B[1]+B[3])/2*s),g=r.A.st.glow;x.imageSmoothingQuality='high';if(o.shadow!==false){x.globalAlpha=.8;x.drawImage(XF.im.bayang,ox,oy,pw,h);x.globalAlpha=1}
  // pendar GFP / RFP: halo lembut mengikuti siluet (dibuat dari gambar kecil supaya ringan)
- if(g){const q=document.createElement('canvas'),f=Math.max(1,pw/160);q.width=Math.round(W/f);q.height=Math.round(H/f);const y=q.getContext('2d');y.drawImage(c,ox/f,oy/f,pw/f,h/f);y.globalCompositeOperation='source-in';y.fillStyle=`rgb(${g})`;y.fillRect(0,0,q.width,q.height);const z=document.createElement('canvas');z.width=q.width;z.height=q.height;const v=z.getContext('2d');v.globalCompositeOperation='lighter';for(let i=0;i<60;i++){const rad=7.5*Math.sqrt((i+.5)/60),th=i*2.39996;v.globalAlpha=.026*(1.25-rad/9);v.drawImage(q,Math.cos(th)*rad,Math.sin(th)*rad)}x.drawImage(z,0,0,W,H)}
+ if(g){const q=document.createElement('canvas'),f=Math.max(1,pw/160);q.width=Math.round(W/f);q.height=Math.round(H/f);const y=q.getContext('2d');y.drawImage(c,ox/f,oy/f,pw/f,h/f);y.globalCompositeOperation='source-in';y.fillStyle=`rgb(${g})`;y.fillRect(0,0,q.width,q.height);const z=document.createElement('canvas');z.width=q.width;z.height=q.height;const v=z.getContext('2d');v.globalCompositeOperation='lighter';for(let i=0;i<60;i++){const rad=7.5*Math.sqrt((i+.5)/60),th=i*2.39996;v.globalAlpha=.026*(1.25-rad/9)*Math.max(.2,r.A.st.gk==null?1:r.A.st.gk);v.drawImage(q,Math.cos(th)*rad,Math.sin(th)*rad)}x.drawImage(z,0,0,W,H)}
  if(o.alas){const a=xfRender(c.width,tr,seed,lb,true);c.getContext('2d').putImageData(a.img,0,0)}
  x.drawImage(c,ox,oy,pw,h);if(o.anim)cv._fx=gerakInsang(pw,ox,oy,a=>drawAxoFoto(a,tr,seed,lb,{alas:true}))}

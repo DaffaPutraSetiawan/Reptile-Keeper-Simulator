@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v74 (web) (2026-12-21) · pendar GFP/RFP axolotl mengikuti pigmen
+- `axoLook`: `st.gk` = kuat pendar menurut morph dasar (Leucistic & albino 1, Copper .75, Axanthic .5, Wild Type .4, Melanoid .18; insang minimal .5). GFP + RFP: badan hijau, insang pink (`st.glow2`); dulu RFP menimpa GFP. `axo-foto.js`: campuran warna badan, kilau & halo memakai `st.gk`. Hanya gambar.
+
 ## v74 (web) (2026-12-21) · tag @nama di chat Global
 - **Saran nama**: mengetik `@` di kolom chat Global memunculkan maks. 6 nama (online → yang baru chat → teman, tanpa diri sendiri), tersaring sesuai huruf; pilih dengan ketuk, ↑↓ + Enter/Tab, Esc menutup (Enter tidak mengirim saat daftar terbuka). Objek `Men`.
 - **Tampilan**: `@nama` di pesan ditebalkan & bisa diklik ke profil (kalau namanya dikenal); pesan yang menyebut kamu atau membalas pesanmu berlatar kuning (`.bub.menhit`).

@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:74.0002,d:'2026-12-21',label:'v74 (web)',
+  id:['<b>Axolotl GFP & RFP</b>: kuat pendarnya kini mengikuti warna dasarnya seperti di dunia nyata, terang pada Leucistic & albino, samar pada Wild Type, paling tipis pada Melanoid. GFP + RFP kini tampil badan hijau dan insang pink.'],
+  en:['<b>GFP & RFP axolotls</b>: the glow now depends on the base morph like in real life: bright on Leucistic & albino, faint on Wild Type, faintest on Melanoid. GFP + RFP now shows a green body with pink gills.']},
  {v:74.0001,d:'2026-12-21',label:'v74 (web)',
   id:['<b>Tag @nama di chat Global</b>: ketik @ untuk memilih nama pemain. Kalau ada yang menyebut namamu atau membalas pesanmu, tab Global dan cuplikan chat menampilkan tanda @, lalu chat langsung menggulir ke pesannya saat dibuka.'],
   en:['<b>@mentions in Global chat</b>: type @ to pick a player’s name. When someone mentions you or replies to your message, the Global tab and the chat preview show an @ mark, and the chat scrolls straight to that message when you open it.']},
