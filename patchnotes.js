@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:82.0001,d:'2026-12-22',label:'v82 (web)',
+  id:['HP: bilah chat kini menempel rapat di atas menu bawah (dulu di beberapa HP ada celah tipis).'],
+  en:['Phone: the chat bar now sits flush on top of the bottom menu (some phones showed a thin gap).']},
  {v:82,d:'2026-12-22',
   id:['Papan peringkat <b>Breeder produktif</b> kini menghitung <b>perkawinan yang berhasil membuahi</b> (betina ovulasi, termasuk dengan pejantan sewaan), bukan jumlah bayi menetas, supaya adil untuk semua spesies. Dihitung mulai 22 Desember 2026, jadi semua pemain mulai dari 0.'],
   en:['The <b>Most productive</b> leaderboard now counts <b>successful pairings</b> (the female ovulated, including with rented studs) instead of babies hatched, so it’s fair across species. Counting starts on 22 December 2026, so everyone starts at 0.']},

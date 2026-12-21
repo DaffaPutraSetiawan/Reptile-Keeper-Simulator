@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v82 (web) — 22 Des 2026 · bilah chat menempel di menu bawah
+- HP: tinggi `#bnav` diukur langsung (ResizeObserver → `--bnh`), dipakai `#fab`, `#gdock`, `#gsheet`, toast & recap. Dulu angka tetap 58px, jadi di HP dengan font/tinggi menu berbeda ada celah tipis antara bilah chat dan menu bawah.
+
 ## v82 — 22 Des 2026 · Breeder produktif = perkawinan berhasil
 - core: `S.stats.fert` bertambah 1 setiap betina ovulasi setelah dikawinkan (termasuk pejantan sewaan); `rankStats` menyimpan `fert`. Dicatat sejak v82, semua pemain mulai dari 0.
 - `get_leaderboard`: kategori baru `fert` (nilai 0 tidak masuk papan); `hatched` tetap diterima untuk tab lama.

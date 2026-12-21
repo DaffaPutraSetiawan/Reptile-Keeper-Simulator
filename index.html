@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#13120e;--panel:#1d1b16;--panel2:#26231c;--line:#39342a;--text:#efe8d6;--mut:#a59d88;--acc:#e3a63b;--good:#8cc06a;--bad:#e0675a;--blue:#7fb2e5;--pink:#e58fb0;
+:root{--bnh:calc(58px + env(safe-area-inset-bottom));--bg:#13120e;--panel:#1d1b16;--panel2:#26231c;--line:#39342a;--text:#efe8d6;--mut:#a59d88;--acc:#e3a63b;--good:#8cc06a;--bad:#e0675a;--blue:#7fb2e5;--pink:#e58fb0;
  --glow:#2b2619;--hover:#2e2a21;--lineh:#6a604a;--line2:#5d5541;--onacc:#1b1407;--acc2:#f0b54a;--img1:#3a3324;--img2:#211e17;--panel3:#221f19;--toast:#2a271f;--accbg:#2c261a;--me:#3a2f17;--meline:#6b5426;--input:#15130f;--hdr:rgba(19,18,14,.94);
  --prose:#dcd4c0;--logg:#cfe6bd;--logb:#f0b3ab;--logs:#f5d38c;--tg:#4f6b3a;--tb:#7a3a33;--ta:#7a5b22;--tp:#7a4a5c;--neg:#e9a397;--origin:#c9b98f;
  --warnline:#7a3d34;--warnbg:#2a1714;--dzline:#4a2b26;--swline:rgba(255,255,255,.15);--ondanger:#1b0a07;--dangerh:#ec7d71;--overlay:rgba(8,7,5,.7)}
@@ -479,7 +479,7 @@ html.anim-off *,html.anim-off *::before,html.anim-off *::after{animation:none!im
 .p1 .pblk{height:92px;color:var(--acc);border-color:var(--acc);background:linear-gradient(var(--accbg),var(--panel))}.p2 .pblk{height:66px}.p3 .pblk{height:46px}
 @keyframes podup{0%{opacity:0;transform:translateY(40px)}}@keyframes mdrop{0%{opacity:0;transform:translateY(-60px) rotate(-25deg)}}
 html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
-@media (max-width:640px){#recap{top:auto;bottom:calc(126px + env(safe-area-inset-bottom))}#fxban img{width:84px}}
+@media (max-width:640px){#recap{top:auto;bottom:calc(var(--bnh) + 68px)}#fxban img{width:84px}}
 /* v69 web: panel samping ringkas & bar kualitas */
 .qtog{all:unset;box-sizing:border-box;width:100%;cursor:pointer}.qtog:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}.qtog .car{color:var(--mut);margin-left:4px}.qtog:hover b{color:var(--acc)}.quest .qtog,.quest .qtog:hover:not(:disabled){background:none;border:0;padding:0;border-radius:0;color:inherit}
 .wq:not(.open) .wqrw,.wq:not(.open) .wqb{display:none}.wq:not(.open) .wql{gap:7px}.qshut .qbar{margin-top:6px}
@@ -521,10 +521,10 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  #bnav .bcnt{position:absolute;top:4px;left:calc(50% + 6px);font-style:normal;font-size:10px;line-height:15px;min-width:15px;padding:0 4px;border-radius:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
  #bnav .bcnt.hot{background:var(--bad);color:#fff;border-color:transparent}
  /* v69 (web): tombol Lanjut bulan jadi bar selebar layar tepat di atas navigasi bawah, supaya tidak menutupi isi */
- #fab{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:10px;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:7;padding:11px 16px;border:none;border-top:1px solid rgba(0,0,0,.2);border-radius:0;box-shadow:none}
+ #fab{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:10px;position:fixed;left:0;right:0;bottom:var(--bnh);z-index:7;padding:11px 16px;border:none;border-top:1px solid rgba(0,0,0,.2);border-radius:0;box-shadow:none}
  #fab b{font-size:14px}#fab small{font-size:10.5px;font-weight:600;opacity:.8}#fab small.bad{color:var(--bad);opacity:1}
  body.gated #bnav,body.gated #fab{display:none}
- body:not(.gated) #toast{bottom:calc(122px + env(safe-area-inset-bottom))}
+ body:not(.gated) #toast{bottom:calc(var(--bnh) + 64px)}
  main{padding-bottom:130px}
  body:not(.tab-misi) aside{display:none}body.tab-misi aside .panel{max-height:none}
  .colgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.colgrid .qbars{gap:2px 5px}.colgrid .qbars .pips{gap:1px}.colgrid .qbars .pips i{width:5px;height:5px}.colgrid .tags{min-height:18px}.colgrid .card{padding:7px;border-radius:12px}.colgrid .snk{border-radius:8px}.colgrid .nm{font-size:13.5px;margin-top:5px}.colgrid .het{font-size:11px}.colgrid .meta{font-size:10.5px;margin-bottom:3px}.colgrid .tag{font-size:10.5px;padding:1px 6px}.colgrid .val{font-size:14px;margin:4px 0 2px}
@@ -549,15 +549,15 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  @keyframes gsUp{from{transform:translateY(24px);opacity:.5}to{transform:none;opacity:1}}
 }
 @media (max-width:640px){
- #gdock.on{display:flex;position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:9;height:38px;background:var(--panel);border-top:1px solid var(--line)}
+ #gdock.on{display:flex;position:fixed;left:0;right:0;bottom:var(--bnh);z-index:9;height:38px;background:var(--panel);border-top:1px solid var(--line)}
  #gdock .gd{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:none;border:none;border-radius:0;color:inherit;font:inherit;font-size:13px;text-align:left}
  #gdock .gt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#gdock .gt.dim{color:var(--mut)}#gdock b{color:var(--acc)}#gdock .menb{color:#e0b43a;font-weight:700}
  #gdock .gbadge{flex:none;background:var(--acc);color:var(--onacc,#1c1608);border-radius:999px;font-size:11px;font-weight:700;line-height:18px;min-width:18px;text-align:center;padding:0 6px}
  #gdock .gdc{flex:none;color:var(--mut);font-size:12px}
- body.gdock-on #fab{bottom:calc(96px + env(safe-area-inset-bottom))}body.gdock-on main{padding-bottom:168px}
- body.gdock-on:not(.gated) #toast{bottom:calc(160px + env(safe-area-inset-bottom))}body.gdock-on #recap{bottom:calc(164px + env(safe-area-inset-bottom))}
+ body.gdock-on #fab{bottom:calc(var(--bnh) + 38px)}body.gdock-on main{padding-bottom:168px}
+ body.gdock-on:not(.gated) #toast{bottom:calc(var(--bnh) + 102px)}body.gdock-on #recap{bottom:calc(var(--bnh) + 106px)}
  body.gsheet-on #fab{display:none}
- #gsheet.on{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:20vh;bottom:calc(96px + env(safe-area-inset-bottom));z-index:8;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.45);padding:0 10px 6px;animation:gsUp .2s ease-out}
+ #gsheet.on{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:20vh;bottom:calc(var(--bnh) + 38px);z-index:8;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.45);padding:0 10px 6px;animation:gsUp .2s ease-out}
  #gsheet .gsh{display:flex;justify-content:center;padding:7px 0 2px;cursor:pointer}#gsheet .gsh i{width:42px;height:4px;border-radius:4px;background:var(--line)}
  #gsheet .gshr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 8px}#gsheet .gshr b{font-size:15px}#gsheet .gshr .row{gap:6px}
  #gsheet .onl{margin:0 0 6px}#gsheet .gchat{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;padding:6px 10px}#gsheet .gchat .chatlog{flex:1;min-height:0;max-height:none}
@@ -4795,6 +4795,11 @@ var GDock={open:false,hist:false,ty:null,
 };
 addEventListener('popstate',()=>{if(GDock.open){GDock.hist=false;GDock.close(true)}});
 addEventListener('resize',()=>GDock.paint());
+// v82 (web): tinggi bilah menu bawah HP diukur langsung (font & tombol navigasi HP bisa beda), jadi tombol Lanjut bulan,
+// bilah chat & lembar chat menempel tepat di atasnya tanpa celah. Dibulatkan ke bawah supaya menutup garis subpiksel.
+{const bn=$('bnav'),put=()=>{const h=bn.offsetHeight?Math.floor(bn.getBoundingClientRect().height):0;
+  if(h)document.documentElement.style.setProperty('--bnh',h+'px');else document.documentElement.style.removeProperty('--bnh')};
+ if(window.ResizeObserver)new ResizeObserver(put).observe(bn);addEventListener('resize',put);put()}
 // geser ke bawah di kepala lembar chat untuk menutup
 document.addEventListener('touchstart',e=>{GDock.ty=e.target.closest&&e.target.closest('#gsheet .gsh,#gsheet .gshr')?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchmove',e=>{if(GDock.ty!=null&&e.touches[0].clientY-GDock.ty>70){GDock.ty=null;GDock.close()}},{passive:true});
