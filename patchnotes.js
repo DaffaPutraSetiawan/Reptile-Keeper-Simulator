@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:74,d:'2026-12-21',
+  id:['<b>Kawin sedarah lebih realistis</b>: telur tidak subur dan gagal menetas kini naik 0,6 × F (sebelumnya 0,4 × F), mendekati data penelitian hewan sungguhan. Contoh: kawin saudara kandung (F 25%) kini kehilangan sekitar sepertiga bayi.','<b>Umur maksimal hewan inbred</b>: hewan hasil kawin sedarah yang menetas dari telur baru hidup lebih pendek, (1 − F/2) × batas umur spesiesnya (mis. ball python F 25% maks. 26 th 3 bln). Hewan yang sudah ada tidak berubah.'],
+  en:['<b>More realistic inbreeding</b>: infertile eggs and failed hatches now rise by 0.6 × F (was 0.4 × F), closer to research on real animals. Example: a full-sibling pairing (F 25%) now loses about a third of the babies.','<b>Lifespan of inbred animals</b>: inbred animals hatched from new eggs live shorter, (1 − F/2) × their species’ lifespan (e.g. a ball python with F 25% lives up to 26 yrs 3 mo). Animals you already have don’t change.']},
  {v:73.0018,d:'2026-12-21',label:'v73 (web)',
   id:['<b>Profil</b>: kotak "Morph Dex" di profil kini sama dengan angka di leaderboard Morph Dex (sebelumnya menghitung semua kombinasi yang pernah menetas).'],
   en:['<b>Profiles</b>: the "Morph Dex" box on profiles now matches the Morph Dex leaderboard (it used to count every combination ever hatched).']},

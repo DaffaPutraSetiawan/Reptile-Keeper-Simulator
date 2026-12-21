@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:73,date:'2026-12-18'};
+const VERSION={v:74,date:'2026-12-21'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -692,7 +692,7 @@ function contestCheck(s,th){if(!s||!s.g||!th||spOfG(s.g)!==th.sp)return 'ct_spec
  return ''}
 const r1=x=>Math.round(x*10)/10;
 // umur: 1 = penuh
-function ctAgeF(s){const P=SPECIES[spOfG(s.g)],mat=s.sex==='F'?P.fAge:P.mAge,left=P.maxAge-s.age;
+function ctAgeF(s){const P=SPECIES[spOfG(s.g)],mat=s.sex==='F'?P.fAge:P.mAge,left=maxAgeB(P.maxAge,s)-s.age;
  if(s.age<mat)return clamp(s.age/mat,0,1);if(left<CT_OLD)return clamp(left/CT_OLD,0,1);return 1}
 // skor: {main (dipakai mengurutkan), tot (kartu Kontes Morph), pts: rincian poin, tier (Kontes Line-bred: tingkat sifat)}
 function contestScore(s,th){const q=qOf(s)||[0,0,0],F=inbOf(s),P=CT_PTS;
@@ -726,7 +726,9 @@ function addSnake(s){s.id=S.nextId++;S.snakes.push(s);return s}
 const byId=id=>S.snakes.find(s=>s.id===id);
 // Batas umur per spesies (SPECIES[sp].maxAge, dalam bulan). Ular mati karena tua begitu umurnya mencapai batas ini.
 const OLD_WARN=12;                   // label "Tua" muncul saat sisa umur <= 12 bulan
-const maxAge=s=>SPECIES[spOf(s)].maxAge;
+// v73 (web): hewan inbred yang menetas dari telur sejak v73 (s.la) hidup (1−F/2)× batas spesies; hewan lama tidak berubah.
+const maxAgeB=(b,s)=>s&&s.la&&s.inb>0?Math.round(b*(1-s.inb/2)):b;
+const maxAge=s=>maxAgeB(SPECIES[spOf(s)].maxAge,s);
 const lifeLeft=s=>Math.max(0,maxAge(s)-s.age);
 // Syarat kawin: cukup umur (tidak ada musim kawin & syarat berat).
 function femaleReady(s){const sp=spOf(s),P=SPECIES[sp];if(s.gravid)return 'r_gravid';if(s.age<P.fAge)return sp==='ball'?'r_fage':'r_fage_'+sp;if(S.turn-s.lastLaid<P.recover)return 'r_recover';if(s.listed)return 'r_listed';return ''}
@@ -768,10 +770,11 @@ function pedNode(s){const o={k:s.seed,c:code(s),n:displayName(s),x:s.sex},h=hetT
 // 2 = induk jantan, 3 = induk betina, 4–7 = kakek-nenek, ... sampai 63), nilai inbreeding-nya sendiri di s.inb,
 // dan s.af = {seed: F} untuk leluhur yang inbred. Dari situ dihitung koefisien inbreeding (F) calon anak dengan
 // rumus kekerabatan (kinship) standar, jadi kawin sedarah berulang ikut menumpuk: 25% → 37,5% → 50% → 59%.
-// Efek (versi ringan + efek tambahan): telur tidak subur +0,4×F, gagal menetas +0,4×F; hewan yang inbred tumbuh (1−F/2)× lebih cepat
-// dan betina inbred berovulasi (1−F)× peluang biasanya.
+// Efek (v73 web: versi realistis, ±median data lethal equivalents mamalia): telur tidak subur +0,6×F, gagal menetas +0,6×F;
+// hewan yang inbred tumbuh (1−F/2)× lebih cepat, betina inbred berovulasi (1−F)× peluang biasanya, dan (hewan yang menetas dari
+// telur yang dikeluarkan sejak v73 web, tanda s.la) umur maksimalnya (1−F/2)× batas spesies.
 const ANC_MAX=64;                         // posisi < 64 = 5 generasi leluhur
-const INB_SLUG=.4,INB_DEAD=.4,HATCH_DEAD=.04;
+const INB_SLUG=.6,INB_DEAD=.6,HATCH_DEAD=.04;   // v73 (web): .4 → .6
 // Peta posisi → seed untuk hewan (atau snapshot induk). Hewan v24 tanpa s.anc: dibaca dari s.ped.
 function ancMap(x){const A={1:x.seed};
  if(Array.isArray(x.anc)){x.anc.forEach((k,i)=>{if(i>=2&&i<ANC_MAX&&k)A[i]=k});return A}
@@ -807,7 +810,7 @@ function childAnc(mr,fr,F){const arr=[];
  put(mr,2);put(fr,3);
  const keep=new Set(arr.filter(Boolean)),af={};
  for(const R of [mr,fr]){for(const k in R.af||{})if(keep.has(+k)&&R.af[k]>0)af[k]=R.af[k];if(R.inb>0)af[R.k]=R.inb}
- const o={anc:arr.map(x=>x||0)};if(F>0)o.inb=F;if(Object.keys(af).length)o.af=af;return o}
+ const o={anc:arr.map(x=>x||0)};if(F>0){o.inb=F;o.la=1}if(Object.keys(af).length)o.af=af;return o}   // v73 (web): la = umur maksimal ikut dipotong inbreeding
 // Hubungan keluarga yang paling dekat antara dua hewan (untuk peringatan); null kalau tidak berkerabat.
 function relation(m,f){const F=kinship(ancRec(m),ancRec(f));if(F<=0)return null;
  const A=ancMap(m),B=ancMap(f),inR=(M,k,a,b)=>{for(let i=a;i<=b;i++)if(M[i]&&M[i]===k)return true;return false};
@@ -1367,7 +1370,7 @@ root.MorphCore={
  use(s){S=s},state(){return S},
  mi,yr,cap,log,LOG_MAX,rackPrice,RACK_STEP,rackRefund,RACK_REFUND,START_RACKS,
  emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,raHid,raPass,raPairs,settleHp,raProve,CS_LOCI,nameCorn,isRec1,ALL_LOCI,
- OLD_WARN,maxAge,lifeLeft,sizeMult,kOf,growW,
+ OLD_WARN,maxAge,maxAgeB,lifeLeft,sizeMult,kOf,growW,
  pedNode,pedParents,labelNode,ancRec,kinship,relation,inbOf,inbFromAnc,repairInb,INB_SLUG,INB_DEAD,HATCH_DEAD,
  mm,baseValue,value,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,STUD_MAX,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
  monthlyCosts,previewNext,

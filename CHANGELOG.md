@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v74 — 21 Des 2026 · inbreeding versi realistis + umur maksimal
+- **Server** (Edge Function `game` v74, `core.js` VERSION 74): `INB_SLUG` & `INB_DEAD` 0,4 → **0,6** (telur tidak subur & gagal menetas +0,6 × F; ±median data *lethal equivalents* mamalia kebun binatang). Clutch yang sudah ada ikut angka baru saat bertelur/menetas.
+- **Umur maksimal hewan inbred**: `childAnc` memberi tanda `la` pada anak ber-F > 0 (dari telur yang dikeluarkan sejak v74); `maxAgeB(b,s)` = batas spesies × (1 − F/2) untuk hewan bertanda `la`. Hewan lama tidak berubah (tidak ada yang tiba-tiba mati). `ctAgeF` (poin umur Kontes Morph, 24 bulan terakhir sebelum batas umur) & label umur kontes memakai batas baru.
+- **Web**: peringatan kawin sedarah, kotak 🧬 di detail hewan (menyebut umur maksimal kalau berlaku), dan panduan memakai angka baru.
+
 ## v73 (web) (2026-12-21) · profil memakai angka Morph Dex
 - `get_profile` (migrasi `v73_profil_morph_dex`): statistik `morphs` kini dari `saves.rank->dex` (jumlah target Morph Dex, sama dengan leaderboard Morph Dex), bukan jumlah semua kunci `dex` (semua kombinasi yang pernah menetas, mis. 153 vs 31). Label kotak profil "Morph ditemukan"/"Morphs found" → "Morph Dex".
 
