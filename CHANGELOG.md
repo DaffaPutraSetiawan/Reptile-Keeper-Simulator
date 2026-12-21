@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v76 (web) (2026-12-21) · papan peringkat HP & teks "+{n}"
+- Papan peringkat kategori `top` di layar ≤640px: kolom Turn (`.rkturn`) disembunyikan, `.rkan` jadi kolom (gambar di atas nama), nama pemain `overflow-wrap:anywhere`. Sebelumnya tabel ±420px di layar 360px.
+- `pn_more` (id & en) jadi fungsi; dulu string biasa berisi `{n}` sehingga tampil apa adanya di jendela "Yang baru".
+
 ## v76 (web) (2026-12-21) · Toko NPC: dua spesies berdampingan
 - Tiap spesies dibungkus `section.mksp` di dalam grid `.mkspg` (`auto-fit, minmax(min(100%,430px),1fr)`): layar lebar 2 spesies per baris, HP tetap 1 kolom.
 
