@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v79 — 22 Des 2026 · hadiah misi mingguan kawin & clutch ditukar
+- `WQ`: `pair` $1,000 + 1 → $2,000 + 2 reputasi, `clutch` $2,000 + 2 → $1,000 + 1 (keputusan pemilik game). Satu perkawinan leopard gecko (4–6 clutch), bearded dragon (3–4) & kura-kura (2–4) menghasilkan beberapa clutch, jadi 30 clutch lebih cepat dari 30 kawin untuk banyak pemain. Target tetap 30/30/6. Hadiah yang sudah diterima minggu ini tidak berubah.
+- `scripts/test-weekly.cjs` disesuaikan (13 PASS).
+
 ## v78 — 22 Des 2026 · sifat line-bred dari tengah lebih pelan
 - `lbChild`: sifat dengan nilai awal 44–55 (`spots`, `tone`, `btone`, `bord`, `bpat`) memakai simpangan baku 3 (`LB_SD_MID`), sifat lain tetap 6. Simulasi (pilih 2 bayi terbaik): Hypo/Okeetee 2 → 3 generasi, muncul di clutch pertama ±40% → ±5%; Light/Dark & Genetic Stripe/Tiger 2–4 → 3–7 generasi; Super Hypo, Bold, Sunglow, Extreme Reverse Okeetee ±2× lebih lama. Batas label tidak berubah.
 

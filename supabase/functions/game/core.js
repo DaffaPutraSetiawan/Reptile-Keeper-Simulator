@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:78,date:'2026-12-22'};
+const VERSION={v:79,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -1031,14 +1031,16 @@ function checkQuests(){if(!S.quest||!Array.isArray(S.quest.d))S.quest={d:[]};con
 /* ========= MISI MINGGUAN (v69) =========
    3 misi tetap, sama untuk semua pemain, direset tiap minggu waktu nyata (Senin 00.00 WIB, sama seperti kontes):
     pair   = 30 perkawinan yang bertahan sampai "Lanjut bulan" (dihitung saat ovulasi dicek, termasuk pejantan sewaan;
-             pasangkan lalu batalkan tidak dihitung) — mudah
-    clutch = 30 clutch yang menetas dengan minimal 1 bayi hidup (semua spesies sama, jadi axolotl tidak lebih mudah) — sedang
+             pasangkan lalu batalkan tidak dihitung) — sedang (v79; dulu mudah)
+    clutch = 30 clutch yang menetas dengan minimal 1 bayi hidup (semua spesies sama, jadi axolotl tidak lebih mudah) — mudah (v79; dulu sedang)
     order  = 6 pesanan dipenuhi (pesanan pembeli besar dihitung 2) — sulit
    Target dari simulasi bot (60 game × 600 bulan): breeder kecil butuh ±50 bulan game untuk 30 kawin, ±90 untuk 30 clutch,
    ±90–100 untuk 6 pesanan; pesanan paling lambat untuk semua gaya bermain (±6–7 per 100 bulan).
    Hadiah masuk otomatis sekali per minggu saat target tercapai; bonus reputasi kalau ketiganya selesai.
    Minggu dihitung dari jam server (Edge Function). S.wq = {w: nomor minggu, p: {order, pair, clutch}, d: [misi selesai, 'all']} */
-const WQ=[{k:'pair',n:30,m:1000,r:1},{k:'clutch',n:30,m:2000,r:2},{k:'order',n:6,m:3000,r:3}],WQ_BONUS=2;
+// v79: hadiah kawin & clutch ditukar (keputusan pemilik game): satu perkawinan gecko/bearded dragon/kura-kura menghasilkan
+// beberapa clutch, jadi 30 clutch ternyata lebih cepat dari 30 perkawinan untuk banyak pemain.
+const WQ=[{k:'pair',n:30,m:2000,r:2},{k:'clutch',n:30,m:1000,r:1},{k:'order',n:6,m:3000,r:3}],WQ_BONUS=2;
 const WQ_DAY=864e5,WQ_TZ=7*36e5;
 const wqWeek=ms=>Math.floor((Math.floor(((ms==null?Date.now():ms)+WQ_TZ)/WQ_DAY)-4)/7);   // minggu ke-0 mulai Senin 5 Jan 1970 00.00 WIB
 const wqEnds=w=>((w+1)*7+4)*WQ_DAY-WQ_TZ;                                                   // ms saat minggu w berakhir

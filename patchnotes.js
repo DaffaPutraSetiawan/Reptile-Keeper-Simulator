@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:79,d:'2026-12-22',
+  id:['<b>Hadiah misi mingguan ditukar</b>: "Kawinkan 30 pasangan" kini $2,000 + 2 reputasi, "Tetaskan 30 clutch" kini $1,000 + 1 reputasi. Sekali kawin, leopard gecko, bearded dragon & kura-kura bisa bertelur beberapa clutch, jadi menetaskan 30 clutch ternyata lebih cepat daripada 30 perkawinan. Hadiah yang sudah diterima minggu ini tidak berubah.'],
+  en:['<b>Weekly mission rewards swapped</b>: "Pair 30 couples" now gives $2,000 + 2 reputation and "Hatch 30 clutches" $1,000 + 1 reputation. One pairing of leopard geckos, bearded dragons or turtles can produce several clutches, so hatching 30 clutches turned out faster than 30 pairings. Rewards already received this week are unchanged.']},
  {v:78,d:'2026-12-22',
   id:['<b>Sifat line-bred yang mulai dari tengah kini berubah lebih pelan</b>: bintik leopard gecko (Hypo, Super Hypo, Bold), nada warna axolotl & ball python (Light/Dark), batas sadel corn snake (Okeetee, Reverse Okeetee, Sunglow), dan pola bearded dragon (Genetic Stripe, Tiger). Anak kini lebih mirip induknya, jadi labelnya perlu diseleksi beberapa generasi dan tidak lagi sering muncul begitu saja di clutch pertama. Label yang sudah dimiliki tidak berubah.'],
   en:['<b>Line-bred traits that start in the middle now change more slowly</b>: leopard gecko spots (Hypo, Super Hypo, Bold), axolotl & ball python tone (Light/Dark), corn snake saddle border (Okeetee, Reverse Okeetee, Sunglow) and bearded dragon pattern (Genetic Stripe, Tiger). Babies now resemble their parents more, so these labels take a few generations of selection and rarely pop up in the very first clutch. Labels you already have stay the same.']},
