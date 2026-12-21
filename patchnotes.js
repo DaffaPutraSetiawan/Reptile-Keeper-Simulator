@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:79.0001,d:'2026-12-22',label:'v79 (web)',
+  id:['<b>Server lebih ringan</b>: pesan, chat Global, permintaan teman, tawaran trade & kiriman hewan kini dikabarkan lewat jalur realtime yang jauh lebih hemat. Malam ini (00.20 WIB) server sempat macet karena memorinya penuh; perubahan ini mencegahnya terulang. Kalau chat terasa tidak langsung muncul, muat ulang halaman sekali.'],
+  en:['<b>Lighter server</b>: messages, Global chat, friend requests, trade offers and animal deliveries now arrive through a much cheaper realtime path. Tonight (00:20 WIB) the server stalled because its memory filled up; this change keeps it from happening again. If chat doesn’t update instantly, reload the page once.']},
  {v:79,d:'2026-12-22',
   id:['<b>Hadiah misi mingguan ditukar</b>: "Kawinkan 30 pasangan" kini $2,000 + 2 reputasi, "Tetaskan 30 clutch" kini $1,000 + 1 reputasi. Sekali kawin, leopard gecko, bearded dragon & kura-kura bisa bertelur beberapa clutch, jadi menetaskan 30 clutch ternyata lebih cepat daripada 30 perkawinan. Hadiah yang sudah diterima minggu ini tidak berubah.'],
   en:['<b>Weekly mission rewards swapped</b>: "Pair 30 couples" now gives $2,000 + 2 reputation and "Hatch 30 clutches" $1,000 + 1 reputation. One pairing of leopard geckos, bearded dragons or turtles can produce several clutches, so hatching 30 clutches turned out faster than 30 pairings. Rewards already received this week are unchanged.']},

@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v79 (web) — 22 Des 2026 · Realtime lewat Broadcast dari database
+- Insiden 22 Des 00.20–00.57 WIB: memori database penuh (memory commitment 1,52 GB, swap ±470 MB di RAM ±0,5 GB), semua login/REST 504. Pulih setelah restart project.
+- `supabase/realtime.sql`: trigger `_rt_messages`, `_rt_global`, `_rt_friend`, `_rt_trade`, `_rt_delivery` memanggil `realtime.send` (lewat `_rt_send`, gagal kirim tidak membatalkan transaksi) ke topik private `u:<id>` (event `msg`, `soc`, `claim`) dan `global` (event `g`). Pesan yang hanya ditandai dibaca tidak dikirim. Kebijakan `morph_rt_read` di `realtime.messages`: pemain login hanya bisa mendengar topiknya sendiri + `global`; tanpa kebijakan insert, jadi browser tidak bisa mengirim broadcast.
+- `index.html` `Social.subRt`: 2 channel private (`u:<id>`, `global`) menggantikan 6 pendengar Postgres Changes; `sb.realtime.setAuth()` sebelum berlangganan.
+- Tabel `messages`, `global_messages`, `friendships`, `trades`, `deliveries`, `chat_mutes` dikeluarkan dari publikasi `supabase_realtime`, jadi `realtime.list_changes` berhenti. Browser lama (belum dimuat ulang) tetap jalan lewat polling.
+
 ## v79 — 22 Des 2026 · hadiah misi mingguan kawin & clutch ditukar
 - `WQ`: `pair` $1,000 + 1 → $2,000 + 2 reputasi, `clutch` $2,000 + 2 → $1,000 + 1 (keputusan pemilik game). Satu perkawinan leopard gecko (4–6 clutch), bearded dragon (3–4) & kura-kura (2–4) menghasilkan beberapa clutch, jadi 30 clutch lebih cepat dari 30 kawin untuk banyak pemain. Target tetap 30/30/6. Hadiah yang sudah diterima minggu ini tidak berubah.
 - `scripts/test-weekly.cjs` disesuaikan (13 PASS).

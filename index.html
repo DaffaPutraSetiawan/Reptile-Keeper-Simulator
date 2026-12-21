@@ -4727,26 +4727,32 @@ function vGlobal(){
   :Cloud.profile?`${replyBar(Global.reply,'g')}<form data-form="gchat" class="row chatin" novalidate><input id="gchatin" name="body" maxlength="${GMSG_MAX}" autocomplete="off" placeholder="${t('gc_ph')}" value="${esc(Global.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`
   :`<div class="empty" style="border:none">${t('so_needname')}<div class="actions" style="justify-content:center"><button class="pri" data-act="pickname">${t('ac_pick')}</button></div></div>`}</div>`}
 
-// v74 (web): hemat beban Realtime/disk database. 6 pendengar (dulu 11): pesan masuk & keluar (baru+diubah digabung), chat Global (1),
-// pertemanan & trade hanya yang ditujukan ke saya (kabar tentang permintaan/tawaran yang saya kirim muncul lewat polling), pengiriman hewan.
-// Mute chat cukup lewat polling. Tab tersembunyi > 2 menit: pendengar & polling dijeda (Presence tetap), tersambung lagi saat tab dibuka.
-var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
+// v74 (web): hemat beban Realtime/disk database. Tab tersembunyi > 2 menit: pendengar & polling dijeda (Presence tetap),
+// tersambung lagi saat tab dibuka. Mute chat cukup lewat polling.
+// v79 (web): Postgres Changes diganti Broadcast dari database (supabase/realtime.sql). Postgres Changes membuat database terus
+// memeriksa perubahan untuk setiap pemain online sampai memorinya penuh (22 Des 2026). Sekarang trigger mengirim kabar sekali per
+// perubahan ke 2 topik private: 'u:<id saya>' (msg = pesan pribadi baru/berubah, soc = pertemanan/trade untuk saya, claim = kiriman
+// baru) dan 'global' (g = chat Global). Kabar tentang permintaan/tawaran yang saya kirim tetap muncul lewat polling.
+var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,gch:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
  started(){return this.on},
  sub(){
-  const uid=Cloud.user.id,sb=Cloud.sb;
-  this.ch=sb.channel('social-'+uid)
-   .on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'recipient=eq.'+uid},p=>this.onRt(p))
-   .on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'sender=eq.'+uid},p=>this.onRt(p))
-   .on('postgres_changes',{event:'*',schema:'public',table:'friendships',filter:'addressee=eq.'+uid},()=>this.refresh())
-   .on('postgres_changes',{event:'*',schema:'public',table:'trades',filter:'to_user=eq.'+uid},()=>this.refresh())
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'deliveries',filter:'user_id=eq.'+uid},()=>this.claim())
-   .on('postgres_changes',{event:'*',schema:'public',table:'global_messages'},p=>p.eventType==='INSERT'?Global.onNew(p.new):p.eventType==='DELETE'?Global.onDel(p.old&&p.old.id):Global.onUpd(p.new))
-   .subscribe();
+  this.subRt();
   // polling cadangan: tiap 45 dtk saat membuka Teman/Global, selain itu tiap 90 dtk
   this.tick=0;this.timer=setInterval(()=>{this.tick++;const busy=TAB==='teman'||TAB==='global';if(!busy&&this.tick%2)return;
    this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global')Global.load()},45000)},
- unsub(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;clearInterval(this.timer);this.timer=null},
- onRt(p){if(p.eventType==='INSERT')this.onMessage(p.new);else if(p.eventType==='UPDATE')this.onUpd(p.new)},
+ async subRt(){const sb=Cloud.sb,uid=Cloud.user&&Cloud.user.id;if(!uid)return;
+  try{await sb.realtime.setAuth()}catch(e){}   // topik private butuh token login
+  if(!this.on||this.paused||this.ch||!Cloud.user||Cloud.user.id!==uid)return;   // sudah dihentikan / dijeda selama menunggu
+  this.ch=sb.channel('u:'+uid,{config:{private:true}})
+   .on('broadcast',{event:'msg'},({payload:p})=>this.onRt(p))
+   .on('broadcast',{event:'soc'},()=>this.refresh())
+   .on('broadcast',{event:'claim'},()=>this.claim())
+   .subscribe();
+  this.gch=sb.channel('global',{config:{private:true}})
+   .on('broadcast',{event:'g'},({payload:p})=>{if(!p)return;if(p.op==='INSERT')Global.onNew(p.row);else if(p.op==='DELETE')Global.onDel(p.id);else Global.onUpd(p.row)})
+   .subscribe()},
+ unsub(){for(const c of [this.ch,this.gch])if(c&&Cloud.sb)try{Cloud.sb.removeChannel(c)}catch(e){}this.ch=this.gch=null;clearInterval(this.timer);this.timer=null},
+ onRt(p){if(!p)return;if(p.op==='INSERT')this.onMessage(p.row);else if(p.op==='UPDATE')this.onUpd(p.row)},
  start(){
   if(this.on||!Cloud.user||!Cloud.sb)return;
   this.on=true;this.paused=false;this.sub();
