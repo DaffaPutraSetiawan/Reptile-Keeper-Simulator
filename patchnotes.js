@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:76,d:'2026-12-21',
+  id:['<b>Toko NPC kini menjual 2 hewan per spesies</b> (sebelumnya 3). Gen yang diincar jadi lebih jarang muncul, jadi breeding sendiri dan Pasar Pemain makin penting. Stok yang sedang tampil langsung disesuaikan (2 hewan pertama tetap).'],
+  en:['<b>The NPC shop now sells 2 animals per species</b> (previously 3). The genes you want show up less often, so your own breeding and the Player Market matter more. The current stock is adjusted right away (the first 2 animals stay).']},
  {v:75,d:'2026-12-21',
   id:['<b>Harga & kelangkaan gen disesuaikan dengan dunia nyata</b>.',
    'Leopard gecko: <b>Lemon Frost</b> kini jauh lebih mahal (bayi ±$1.450 → ±$2.500), <b>Marble Eye</b> setara Eclipse (±$1.100), <b>Murphy Patternless</b> lebih murah (±$900) dan lebih sering muncul di toko.',

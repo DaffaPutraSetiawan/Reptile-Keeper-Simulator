@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v76 — 21 Des 2026 · toko NPC 2 hewan per spesies
+- `MARKET_SIZE` 3 → 2. Save lama: `ensureMarket` mempertahankan 2 listing pertama yang masih sah per spesies (tidak diundi ulang). Teks Pasar & Panduan ikut diubah.
+
 ## v75 — 21 Des 2026 · harga & tiket toko mengikuti dunia nyata
 - `TV` (nilai dasar): leopard gecko `lemonfrost` 110→215, `superlemonfrost` 190→330, `marble` 110→75, `murphy` 85→55; corn snake `cslava` 40→20, `csdilute` 28→15; axolotl `axleu` 6→4, `axmel` 6→4, `axalb` 9→5, `gfp` 10→5, `axcop` 13→8, `rfp` 15→8, `axaxa` 18→10.
 - Harga bayi di toko (sebelum harga pasar): Lemon Frost $1.450→$2.500, Marble Eye $1.450→$1.100, Murphy $1.200→$900, Lava $500→$300, Dilute $400→$250, axolotl $50/$100–250 → $50/$100–150.
