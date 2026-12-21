@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v74 (web) (2026-12-21) · Realtime lebih hemat (peringatan Disk IO Supabase)
+- Pendengar `postgres_changes` per pemain 11 → 6: `messages` 2 (recipient/sender, event `*` = INSERT+UPDATE), `global_messages` 1 (event `*`), `friendships` hanya `addressee=eq.uid`, `trades` hanya `to_user=eq.uid` (dulu tanpa filter → dicek untuk semua pemain online), `deliveries` 1, `chat_mutes` dihapus (cukup polling).
+- Polling cadangan: tiap 45 dtk hanya saat tab Teman/Global terbuka, selain itu 90 dtk.
+- Tab tersembunyi > 2 menit: channel social & polling dijeda (`Social.pause`); saat terlihat lagi `Social.resume` berlangganan ulang dan memuat get_social, chat Global, mute, feedback, laporan, & chat DM yang sedang dibuka. Presence tetap jalan.
+- Penyebab: statistik DB menunjukkan `realtime.list_changes` ±1,76 jt panggilan & ±4,7 jt penulisan WAL sejak 18 Nov.
+
 ## v74 (web) (2026-12-21) · panel Pilih bayi di HP tidak melebihi layar
 - Layar ≤640px: kolom Nilai/ekor disembunyikan dan nilainya tampil di bawah nama (`.bvm`, "$25 / ekor"); `.qbars` C/W/B boleh turun baris; kolom Simpan selebar isinya. Sebelumnya tabel bayi axolotl ±411px di layar 360px sehingga kolom Simpan terpotong dan halaman ikut melebar.
 

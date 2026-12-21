@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:74.0005,d:'2026-12-21',label:'v74 (web)',
+  id:['<b>Server lebih ringan saat ramai</b>: koneksi chat & notifikasi kini lebih hemat. Kalau tab game disembunyikan lebih dari 2 menit, koneksi dijeda dan langsung tersambung lagi (memuat pesan terbaru) begitu tab dibuka. Kabar permintaan teman/tawaran trade yang <i>kamu kirim</i> kini muncul dalam ±90 detik; hewan dari trade tetap masuk langsung.'],
+  en:['<b>Lighter server load at busy times</b>: chat & notification connections are now leaner. If the game tab is hidden for more than 2 minutes, the connection pauses and reconnects (loading the latest messages) as soon as you return. Updates on friend requests/trade offers <i>you sent</i> now appear within ~90 seconds; animals from trades still arrive instantly.']},
  {v:74.0004,d:'2026-12-21',label:'v74 (web)',
   id:['<b>Panel Pilih bayi di HP</b>: baris bayi axolotl tidak lagi melebihi layar. Nilai/ekor kini tampil di bawah nama, nilai C/W/B boleh turun baris, dan tombol Simpan tidak terpotong.'],
   en:['<b>Pick babies panel on phones</b>: axolotl baby rows no longer overflow the screen. Value per baby now shows under the name, C/W/B can wrap, and the Keep buttons are no longer cut off.']},

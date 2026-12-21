@@ -3500,6 +3500,7 @@ const Snd={DEF:SND_DEF,cfg:Object.assign({},SND_DEF,(()=>{try{return JSON.parse(
     g.gain.setValueAtTime(b%2?.05:.03,tt);g.gain.exponentialRampToValueAtTime(.0001,tt+.05);src.connect(f);f.connect(g);g.connect(this.mg);src.start(tt);src.stop(tt+.06)}
    this.mNext+=BAR;this.mBar++}}};
 ['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>Snd.unlock(),{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{try{Social.vis()}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(!Snd.ctx)return;if(document.hidden)Snd.ctx.suspend();else Snd.ctx.resume()});
 // bunyi klik yang sangat pelan untuk tombol & tab (aksi yang punya suara sendiri tidak ikut)
 document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('#modal img.big[data-sp]')){Snd.last.spx=0;Snd.spec(e.target.dataset.sp);return}const b=e.target.closest('button,[data-act],[data-tab]');if(!b||b.disabled)return;const a=b.dataset.act;if(['advance','snd_tog','snd_mute'].includes(a))return;Snd.play('tick')},true);
@@ -3626,7 +3627,7 @@ function act(a,id,el){
  if(a.startsWith('pj_')){pjAct(a,el);return}   // v64 project
  if(SOCIAL_ACTS.has(a)){guarded(()=>socialAct(a,el));return}
  if(cloudAct(a,el))return;
- if(a==='tab'&&el.dataset.tab==='teman'&&Social.ch)Social.refresh();
+ if(a==='tab'&&el.dataset.tab==='teman'&&Social.on)Social.refresh();
  switch(a){
   case 'bnav_more':modal(`<h2>${t('tab_more')}</h2><div class="bmore">${BNAV_REST.map(([k,c,hot])=>`<button class="${TAB===k?'on':''}" data-act="tab" data-tab="${k}">${t('tab_'+k)}${c!=null?`<span class="cnt${hot?' hot':''}">${c}</span>`:''}</button>`).join('')}</div><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return;
   case 'temp_step':{const c=S.clutches.find(x=>x.cid===+el.dataset.id);if(!c)return;const sp=spOf(c),T=tempRange(sp);if(!T)return;
@@ -4059,7 +4060,7 @@ function dangerStep2(k){const d=DZ[k];modal(`<h2>${t(d.p+'_h')}</h2><p class="su
  const i=document.querySelector('#modal [name=confirm]');if(i)i.focus()}
 async function dangerGo(k,f){const d=DZ[k];const v=f.querySelector('[name=confirm]').value.trim();const m=f.querySelector('.msg');const btn=f.querySelector('button[type=submit]');
  if(v!==d.w){m.innerHTML=`<span class="warn">${t('dz_mismatch',{w:d.w})}</span>`;return}
- if(k==='reset'){closeModal(true);TAB='koleksi';const r=await game({type:'reset',confirm:'RESET'});if(r&&Social.ch)Social.refresh();return}
+ if(k==='reset'){closeModal(true);TAB='koleksi';const r=await game({type:'reset',confirm:'RESET'});if(r&&Social.on)Social.refresh();return}
  btn.disabled=true;m.innerHTML=`<span class="kbd">${t('dzd_working')}</span>`;
  const{error}=await Cloud.sb.rpc('delete_my_account',{p_confirm:'DELETE'});
  if(error){btn.disabled=false;m.innerHTML=`<span class="warn">${errText(error)}</span>`;return}
@@ -4716,29 +4717,38 @@ function vGlobal(){
   :Cloud.profile?`${replyBar(Global.reply,'g')}<form data-form="gchat" class="row chatin" novalidate><input id="gchatin" name="body" maxlength="${GMSG_MAX}" autocomplete="off" placeholder="${t('gc_ph')}" value="${esc(Global.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`
   :`<div class="empty" style="border:none">${t('so_needname')}<div class="actions" style="justify-content:center"><button class="pri" data-act="pickname">${t('ac_pick')}</button></div></div>`}</div>`}
 
-var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,timer:null,claiming:false,seen:null,
- started(){return !!this.ch},
- start(){
-  if(this.ch||!Cloud.user||!Cloud.sb)return;
+// v74 (web): hemat beban Realtime/disk database. 6 pendengar (dulu 11): pesan masuk & keluar (baru+diubah digabung), chat Global (1),
+// pertemanan & trade hanya yang ditujukan ke saya (kabar tentang permintaan/tawaran yang saya kirim muncul lewat polling), pengiriman hewan.
+// Mute chat cukup lewat polling. Tab tersembunyi > 2 menit: pendengar & polling dijeda (Presence tetap), tersambung lagi saat tab dibuka.
+var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
+ started(){return this.on},
+ sub(){
   const uid=Cloud.user.id,sb=Cloud.sb;
   this.ch=sb.channel('social-'+uid)
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'recipient=eq.'+uid},p=>this.onMessage(p.new))
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'sender=eq.'+uid},p=>this.onMessage(p.new))
-   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'recipient=eq.'+uid},p=>this.onUpd(p.new))
-   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'sender=eq.'+uid},p=>this.onUpd(p.new))
-   .on('postgres_changes',{event:'*',schema:'public',table:'friendships'},()=>this.refresh())
-   .on('postgres_changes',{event:'*',schema:'public',table:'trades'},()=>this.refresh())
+   .on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'recipient=eq.'+uid},p=>this.onRt(p))
+   .on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'sender=eq.'+uid},p=>this.onRt(p))
+   .on('postgres_changes',{event:'*',schema:'public',table:'friendships',filter:'addressee=eq.'+uid},()=>this.refresh())
+   .on('postgres_changes',{event:'*',schema:'public',table:'trades',filter:'to_user=eq.'+uid},()=>this.refresh())
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'deliveries',filter:'user_id=eq.'+uid},()=>this.claim())
-   .on('postgres_changes',{event:'INSERT',schema:'public',table:'global_messages'},p=>Global.onNew(p.new))
-   .on('postgres_changes',{event:'DELETE',schema:'public',table:'global_messages'},p=>Global.onDel(p.old&&p.old.id))
-   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'global_messages'},p=>Global.onUpd(p.new))
-   .on('postgres_changes',{event:'*',schema:'public',table:'chat_mutes',filter:'user_id=eq.'+uid},()=>Global.loadMute())
+   .on('postgres_changes',{event:'*',schema:'public',table:'global_messages'},p=>p.eventType==='INSERT'?Global.onNew(p.new):p.eventType==='DELETE'?Global.onDel(p.old&&p.old.id):Global.onUpd(p.new))
    .subscribe();
+  // polling cadangan: tiap 45 dtk saat membuka Teman/Global, selain itu tiap 90 dtk
+  this.tick=0;this.timer=setInterval(()=>{this.tick++;const busy=TAB==='teman'||TAB==='global';if(!busy&&this.tick%2)return;
+   this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global')Global.load()},45000)},
+ unsub(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;clearInterval(this.timer);this.timer=null},
+ onRt(p){if(p.eventType==='INSERT')this.onMessage(p.new);else if(p.eventType==='UPDATE')this.onUpd(p.new)},
+ start(){
+  if(this.on||!Cloud.user||!Cloud.sb)return;
+  this.on=true;this.paused=false;this.sub();
   Global.load();Global.loadMute();Bugs.init();Presence.start();
-  this.timer=setInterval(()=>{this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global')Global.load()},45000);   // cadangan kalau realtime terputus
   this.refresh();
  },
- stop(){if(this.ch&&Cloud.sb)try{Cloud.sb.removeChannel(this.ch)}catch(e){}this.ch=null;Presence.stop();Global.reset();Bugs.reset();Mod.reset();clearInterval(this.timer);this.data=null;this.open=null;this.msgs=[];this.seen=null},
+ pause(){if(!this.on||this.paused)return;this.paused=true;this.unsub()},
+ resume(){if(!this.on||!this.paused||!Cloud.user||!Cloud.sb)return;this.paused=false;this.sub();
+  this.refresh();Global.load();Global.loadMute();Bugs.count();Mod.count();
+  if(this.open){const id=this.open;Cloud.sb.rpc('get_messages',{p_friend:id,p_before:null,p_limit:80}).then(({data,error})=>{if(!error&&this.open===id){this.msgs=data||[];if(TAB==='teman')this.markRead(id);this.paint()}})}},
+ vis(){clearTimeout(this.hideT);if(document.hidden)this.hideT=setTimeout(()=>{if(document.hidden)this.pause()},120000);else this.resume()},
+ stop(){clearTimeout(this.hideT);this.unsub();this.on=false;this.paused=false;Presence.stop();Global.reset();Bugs.reset();Mod.reset();this.data=null;this.open=null;this.msgs=[];this.seen=null},
  badge(){const d=this.data;if(!d)return 0;return d.friends.reduce((a,f)=>a+(f.unread||0),0)+d.incoming.length+d.trades.filter(x=>x.dir==='in'&&x.status==='pending').length},
  friend(id){return this.data&&this.data.friends.find(f=>f.id===id)},
  async refresh(){
