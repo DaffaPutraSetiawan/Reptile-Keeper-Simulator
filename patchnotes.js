@@ -2,6 +2,17 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:75,d:'2026-12-21',
+  id:['<b>Harga & kelangkaan gen disesuaikan dengan dunia nyata</b>.',
+   'Leopard gecko: <b>Lemon Frost</b> kini jauh lebih mahal (bayi ±$1.450 → ±$2.500), <b>Marble Eye</b> setara Eclipse (±$1.100), <b>Murphy Patternless</b> lebih murah (±$900) dan lebih sering muncul di toko.',
+   'Corn snake: <b>Lava</b> (±$300) dan <b>Dilute</b> (±$250) lebih murah dan lebih sering muncul di toko; <b>Tessera</b> sedikit lebih sering muncul.',
+   'Axolotl: selisih harga antar morph dirapatkan (bayi $100–150). <b>GFP</b> lebih sering muncul di toko, <b>Copper</b> sedikit lebih jarang.',
+   'Nilai hewan yang sudah kamu miliki ikut menyesuaikan.'],
+  en:['<b>Gene prices & rarity adjusted to match the real world</b>.',
+   'Leopard gecko: <b>Lemon Frost</b> is now much pricier (babies ~$1,450 → ~$2,500), <b>Marble Eye</b> is on par with Eclipse (~$1,100), <b>Murphy Patternless</b> is cheaper (~$900) and shows up in the shop more often.',
+   'Corn snake: <b>Lava</b> (~$300) and <b>Dilute</b> (~$250) are cheaper and appear in the shop more often; <b>Tessera</b> appears slightly more often.',
+   'Axolotl: the price gap between morphs is narrower (babies $100–150). <b>GFP</b> appears in the shop more often, <b>Copper</b> slightly less.',
+   'The value of animals you already own is updated too.']},
  {v:74.0005,d:'2026-12-21',label:'v74 (web)',
   id:['<b>Server lebih ringan saat ramai</b>: koneksi chat & notifikasi kini lebih hemat. Kalau tab game disembunyikan lebih dari 2 menit, koneksi dijeda dan langsung tersambung lagi (memuat pesan terbaru) begitu tab dibuka. Kabar permintaan teman/tawaran trade yang <i>kamu kirim</i> kini muncul dalam ±90 detik; hewan dari trade tetap masuk langsung.'],
   en:['<b>Lighter server load at busy times</b>: chat & notification connections are now leaner. If the game tab is hidden for more than 2 minutes, the connection pauses and reconnects (loading the latest messages) as soon as you return. Updates on friend requests/trade offers <i>you sent</i> now appear within ~90 seconds; animals from trades still arrive instantly.']},

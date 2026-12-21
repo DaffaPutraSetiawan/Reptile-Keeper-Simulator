@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:74,date:'2026-12-21'};
+const VERSION={v:75,date:'2026-12-21'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -112,13 +112,16 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
  bdhypo:'Hypo',bdtrans:'Translucent',bdwit:'Witblits',bdzero:'Zero',bdleather:'Leatherback',bdsilk:'Silkback',bdsmooth:'American Smoothie',bddunner:'Dunner'};
 // v59: penyeimbangan mengikuti kelangkaan dunia nyata — ball python Banana 140→80, Clown 520→420, Axanthic 300→360, BEL 600→450;
 // axolotl Axanthic 12→18 (gen alami termahal), Copper 15→13. Tiket toko: Banana 4→7, Albino 5→6, axolotl Axanthic 5→3, Copper 4→5.
+// v75: harga & tiket toko disesuaikan lagi dengan dunia nyata — leopard gecko Lemon Frost 110→215 (super 190→330, hampir tidak dijual lagi),
+// Marble Eye 110→75 (setara Eclipse), Murphy Patternless 85→55 (umum); corn snake Lava 40→20 & Dilute 28→15 (hampir semurah Normal);
+// axolotl dirapatkan. Tiket: Murphy 4→6, Lava 3→5, Tessera 3→4, Dilute 3→6, axolotl GFP 5→7, Copper 5→4.
 const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:450,enchi:60,superenchi:260,yb:40,ivory:280,cinnamon:50,supercinnamon:260,banana:80,superbanana:500,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
  blackpastel:55,superblackpastel:260,eightball:260,fire:60,superfire:400,orangedream:75,superorangedream:320,leopard:65,ghost:220,
- tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:85,marble:110,macksnow:45,supersnow:140,giant:55,supergiant:150,lemonfrost:110,superlemonfrost:190,enigma:50,wy:55,
- axleu:6,axalb:9,axmel:6,axaxa:18,axcop:13,gfp:10,rfp:15,
+ tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:140,giant:55,supergiant:150,lemonfrost:215,superlemonfrost:330,enigma:50,wy:55,
+ axleu:4,axalb:5,axmel:4,axaxa:10,axcop:8,gfp:5,rfp:8,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
  realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,
- csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:40,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45,   // v65: corn snake (spesies murah)
- cshetpalm:60,cspalm:180,cscinder:26,cssunk:24,csdilute:28,   // v72 (Palmetto = gen corn termahal)
+ csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:20,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45,   // v65: corn snake (spesies murah)
+ cshetpalm:60,cspalm:180,cscinder:26,cssunk:24,csdilute:15,   // v72 (Palmetto = gen corn termahal)
  bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:35};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
  blackpastel:'cinnamon',superblackpastel:'cinnamon',eightball:'cinnamon',fire:'fire',superfire:'fire',orangedream:'orangedream',superorangedream:'orangedream',leopard:'leopard',ghost:'ghost',
@@ -152,14 +155,14 @@ const SPECIES={
   eggs:()=>R()<.1?1:2,
   mk:{baby:{a:[1,3],w:[6,15]},F:{a:[10,14],w:[50,62]},M:{a:[9,13],w:[55,70]}},
   // tiket undian toko (v39): Normal 8 · umum 10 · sedang 5–6 · agak langka 4 · langka 2 (3 slot, semua lewat undian)
-  pool:[['normal',8],['tremper',10],['macksnow',10],['bell',6],['eclipse',6],['giant',6],['enigma',6],['blizzard',5],['wy',5],['rainwater',4],['murphy',4],['marble',2],['lemonfrost',2]],
+  pool:[['normal',8],['tremper',10],['macksnow',10],['bell',6],['eclipse',6],['giant',6],['enigma',6],['blizzard',5],['wy',5],['rainwater',4],['murphy',6],['marble',2],['lemonfrost',2]],
   orderBase:['macksnow','tremper','eclipse','giant'],orderSkip:['superlemonfrost','supergiant']},
  axo:{name:'axolotl',orderBonus:10,code:'AX',loci:AXO_LOCI,maxAge:180,base:5,fAge:18,mAge:12,recover:4,ovul:.6,layIn:1,slug:.15,layLoss:.9,gravidLoss:1,clutches:[1,1],minLayW:0,slugStep:0,
   K:{F:110,M:95,H:100},r:{F:.5,M:.5,H:.5},hatchW:[2,3],wBonus:[2,60],foodBase:1,inc:1,
   temp:null,brood:3,
   eggs:f=>clamp(Math.round(50+(f.w-70)*1.2+R()*20-10),30,100),
   mk:{baby:{a:[2,4],w:[6,15]},F:{a:[18,24],w:[85,110]},M:{a:[12,18],w:[70,95]}},
-  pool:[['normal',8],['axleu',10],['axalb',8],['axmel',7],['axaxa',3],['axcop',5],['gfp',5],['rfp',3]],
+  pool:[['normal',8],['axleu',10],['axalb',8],['axmel',7],['axaxa',3],['axcop',4],['gfp',7],['rfp',3]],
   orderBase:['axleu','axalb','axmel','gfp'],orderSkip:[]},
  // v60: kura-kura brazil. Betina jauh lebih besar dari jantan; suhu inkubasi kebalikan ball python (dingin = jantan, panas = betina).
  rs:{name:'red-eared slider',orderBonus:15,code:'RS',loci:RS_LOCI,maxAge:360,base:10,fAge:36,mAge:24,recover:6,ovul:.65,layIn:1,slug:.15,layLoss:.92,gravidLoss:1,clutches:[2,4],minLayW:900,slugStep:.04,
@@ -176,7 +179,7 @@ const SPECIES={
   temp:null,brood:2,   // v66: simpan maks. 2 bayi per clutch (keputusan pemilik game; v65: 3)
   eggs:f=>clamp(Math.round(8+(f.w-400)/40+R()*6-3),6,24),
   mk:{baby:{a:[1,3],w:[9,20]},F:{a:[24,30],w:[400,520]},M:{a:[18,24],w:[380,500]}},
-  pool:[['normal',8],['csamel',10],['csanery',9],['cshypo',8],['cscar',6],['cschar',6],['csdif',5],['csmotley',7],['csstripe',6],['cslav',4],['cslava',3],['cstess',3],['csultra',4],['cssunk',5],['cscinder',4],['csdilute',3],['cshetpalm',2]],
+  pool:[['normal',8],['csamel',10],['csanery',9],['cshypo',8],['cscar',6],['cschar',6],['csdif',5],['csmotley',7],['csstripe',6],['cslav',4],['cslava',5],['cstess',4],['csultra',4],['cssunk',5],['cscinder',4],['csdilute',6],['cshetpalm',2]],
   orderBase:['csamel','csanery','cshypo','csmotley'],orderSkip:['cspalm']},
  // v70: bearded dragon. Dewasa ±8–18 bulan (breeder menyarankan 18 untuk betina), 11–30 telur per clutch, 3–4 clutch dari sekali
  // kawin (selang 3–4 minggu), inkubasi 55–75 hari, berat dewasa ±300–550 g, menetas ±4 g, umur ±8–15 tahun.

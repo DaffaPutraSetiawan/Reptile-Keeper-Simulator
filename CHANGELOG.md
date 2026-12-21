@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v75 — 21 Des 2026 · harga & tiket toko mengikuti dunia nyata
+- `TV` (nilai dasar): leopard gecko `lemonfrost` 110→215, `superlemonfrost` 190→330, `marble` 110→75, `murphy` 85→55; corn snake `cslava` 40→20, `csdilute` 28→15; axolotl `axleu` 6→4, `axmel` 6→4, `axalb` 9→5, `gfp` 10→5, `axcop` 13→8, `rfp` 15→8, `axaxa` 18→10.
+- Harga bayi di toko (sebelum harga pasar): Lemon Frost $1.450→$2.500, Marble Eye $1.450→$1.100, Murphy $1.200→$900, Lava $500→$300, Dilute $400→$250, axolotl $50/$100–250 → $50/$100–150.
+- Tiket undian toko: Murphy 4→6, corn Lava 3→5, Tessera 3→4, Dilute 3→6, axolotl GFP 5→7, Copper 5→4. Stok toko yang sedang berjalan tidak diundi ulang.
+- Nilai hewan yang sudah dimiliki ikut berubah (dihitung dari `TV`).
+
 ## v74 (web) (2026-12-21) · Realtime lebih hemat (peringatan Disk IO Supabase)
 - Pendengar `postgres_changes` per pemain 11 → 6: `messages` 2 (recipient/sender, event `*` = INSERT+UPDATE), `global_messages` 1 (event `*`), `friendships` hanya `addressee=eq.uid`, `trades` hanya `to_user=eq.uid` (dulu tanpa filter → dicek untuk semua pemain online), `deliveries` 1, `chat_mutes` dihapus (cukup polling).
 - Polling cadangan: tiap 45 dtk hanya saat tab Teman/Global terbuka, selain itu 90 dtk.
