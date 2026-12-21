@@ -6,6 +6,14 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v81 — 22 Des 2026 · kontes tiap 2 hari
+- **Kontes berganti tiap 2 hari** mulai Senin 28 Des 2026 00.00 WIB (`_ct_anchor()`); kontes mingguan 21–28 Des selesai seperti biasa. `_ct_week(ts)`: sebelum anchor = Senin 00.00 WIB, sesudahnya anchor + kelipatan 2 hari. `_ct_end(start)` baru: 7 hari (lama) / 2 hari. `_ct_new` & `get_contests`/`admin_contests` memakai `_ct_end`.
+- **Hadiah baru** (putaran 2 hari): juara 1 $2,000 +4 reputasi, juara 2 $1,200 +3, juara 3 $500 +2, peserta lain +1. `_ct_close` memakai hadiah lama ($5,000/$3,000/$1,000, +5/+3/+2) untuk putaran lebih dari 3 hari. core `CT_PRIZE=[[2000,4],[1200,3],[500,2]]`, `CT_PRIZE_WEEK` (lama) baru; web `ctPrize(c)` memilih sesuai panjang putaran.
+- `_ct_draw`: tema "segar" = tidak dipakai 12 hari terakhir (6 putaran; dulu 42 hari), bobot per putaran.
+- pg_cron `morphlab-contest-tick`: `*/5 17 * * *` (tiap hari 00.00–00.55 WIB; dulu hanya Minggu).
+- `get_contests`: `past[].ends_at`; `admin_contests`: `ends_at`, `next` (8 putaran berikutnya) & `queue[].ends_at`.
+- *(web)* Label "Minggu 51" diganti rentang tanggal ("Putaran 28–29 Des"); teks "minggu ini/lalu" → "putaran"; panduan, landing, & tabel hadiah diperbarui. Pilihan antrean admin memakai `next` dari server. `ctIsoWk` dihapus.
+
 ## v80 (web) — 22 Des 2026 · foto profil utuh
 - `.avatar img`: `object-fit:contain` 100% (dulu `cover` 150%, memotong kepala & badan).
 

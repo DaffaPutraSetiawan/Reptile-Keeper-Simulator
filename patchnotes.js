@@ -2,6 +2,13 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:81,d:'2026-12-22',
+  id:['<b>Kontes kini berganti tiap 2 hari</b>, mulai Senin 28 Desember 2026 pukul 00.00 WIB (putaran 28–29 Des, 30–31 Des, dan seterusnya). Kontes mingguan yang sedang berjalan selesai seperti biasa dengan hadiah lama.',
+      'Hadiah tiap putaran: juara 1 $2,000 + 4 reputasi, juara 2 $1,200 + 3, juara 3 $500 + 2, peserta lain + 1 reputasi.',
+      'Tab Kontes menampilkan tanggal putaran (mis. "Putaran 28–29 Des") sebagai ganti nomor minggu.'],
+  en:['<b>Contests now change every 2 days</b>, starting Monday 28 December 2026 at 00:00 WIB (rounds 28–29 Dec, 30–31 Dec, and so on). The weekly contests already running finish as usual with the old prizes.',
+      'Prizes each round: 1st place $2,000 + 4 reputation, 2nd $1,200 + 3, 3rd $500 + 2, everyone else + 1 reputation.',
+      'The Contests tab shows each round’s dates (e.g. "Round 28–29 Dec") instead of a week number.']},
  {v:80.0001,d:'2026-12-22',label:'v80 (web)',
   id:['Foto profil kini menampilkan hewan showcase pertama secara utuh (dulu diperbesar dan terpotong, sehingga kepala sering tidak terlihat).'],
   en:['The profile picture now shows the first showcase animal in full (it used to be zoomed in and cropped, often cutting off the head).']},

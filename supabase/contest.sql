@@ -1,8 +1,10 @@
 -- =====================================================================
--- Morph Lab — KONTES MINGGUAN (v67)
--- * Tiap minggu waktu nyata ada 4 kontes bersamaan: 2 Kontes Morph + 2 Kontes Line-bred, keempatnya beda spesies.
---   Minggu kontes mulai Senin 00.00 WIB (Asia/Jakarta) dan berakhir Senin berikutnya 00.00 WIB.
--- * Pergantian minggu dijalankan oleh _ct_tick(): terjadwal lewat pg_cron (Senin 00.00–00.55 WIB tiap 5 menit, v67) dan
+-- Morph Lab — KONTES (v67; putaran 2 hari sejak v81)
+-- * Tiap putaran ada 4 kontes bersamaan: 2 Kontes Morph + 2 Kontes Line-bred, keempatnya beda spesies.
+--   v81 (keputusan pemilik game): sejak Senin 28 Des 2026 00.00 WIB satu putaran = 2 hari (00.00 WIB ke 00.00 WIB, terus
+--   bergulir tanpa ikut hari dalam minggu). Sebelumnya satu putaran = 1 minggu (Senin 00.00 WIB ke Senin berikutnya).
+--   Kolom week_start tetap bernama begitu (= awal putaran), supaya data & fungsi lama tidak perlu diubah.
+-- * Pergantian putaran dijalankan oleh _ct_tick(): terjadwal lewat pg_cron (tiap hari 00.00–00.55 WIB tiap 5 menit, v81) dan
 --   juga dipanggil setiap kali pemain membuka tab Kontes, mendaftar, atau membuka game (contest_tick). Saat itu kontes yang sudah lewat waktunya ditutup: peserta diurutkan, hadiah
 --   dikirim ke save lewat deliveries (uang + reputasi), lalu 4 tema minggu ini dipilih.
 -- * Pemilihan tema: antrean admin untuk minggu itu lebih dulu, sisa slot diundi (Line-bred dulu, karena kura-kura tidak
@@ -16,8 +18,8 @@
 --   (mati karena tua, dsb.) gugur: dihapus oleh _ct_sweep setiap kali daftar dibuka dan sebelum peringkat dihitung.
 --   Satu hewan (seed) hanya bisa terdaftar sekali per kontes.
 -- * Urutan: nilai utama (Kontes Morph = total kartu; Line-bred = nilai sifat) ↓, total kartu Kontes Morph ↓, waktu daftar ↑.
--- * Hadiah (sama dengan CT_PRIZE di core.js): juara 1 $5,000 +5 reputasi · juara 2 $3,000 +3 · juara 3 $1,000 +2 ·
---   peserta lain +1 reputasi.
+-- * Hadiah (sama dengan CT_PRIZE di core.js), v81 putaran 2 hari: juara 1 $2,000 +4 reputasi · juara 2 $1,200 +3 ·
+--   juara 3 $500 +2 · peserta lain +1 reputasi. Putaran mingguan lama (sebelum 28 Des 2026): $5,000 +5 · $3,000 +3 · $1,000 +2.
 -- Jalankan SETELAH schema.sql, social.sql dan bugs.sql (is_admin). Aman dijalankan ulang.
 -- =====================================================================
 
@@ -205,10 +207,22 @@ on conflict (kind, sp, name) do nothing;
 -- ---------------------------------------------------------------------
 -- FUNGSI BANTU
 -- ---------------------------------------------------------------------
--- Awal minggu kontes (Senin 00.00 WIB) yang memuat p_ts.
+-- v81: awal putaran 2 hari pertama (Senin 28 Des 2026 00.00 WIB). Sebelum ini putarannya mingguan.
+create or replace function public._ct_anchor()
+returns timestamptz language sql immutable set search_path = '' as $$
+  select timestamptz '2026-12-28 00:00:00+07';
+$$;
+-- Awal putaran kontes yang memuat p_ts: sebelum _ct_anchor = Senin 00.00 WIB minggu itu; sesudahnya tiap 2 hari dari _ct_anchor.
 create or replace function public._ct_week(p_ts timestamptz default now())
 returns timestamptz language sql stable set search_path = '' as $$
-  select (date_trunc('week', p_ts at time zone 'Asia/Jakarta') at time zone 'Asia/Jakarta');
+  select case when p_ts < public._ct_anchor()
+    then (date_trunc('week', p_ts at time zone 'Asia/Jakarta') at time zone 'Asia/Jakarta')
+    else public._ct_anchor() + floor(extract(epoch from p_ts - public._ct_anchor()) / 172800) * interval '2 days' end;
+$$;
+-- Akhir putaran yang mulai p_start (v81): 7 hari untuk putaran mingguan lama, 2 hari sesudahnya.
+create or replace function public._ct_end(p_start timestamptz)
+returns timestamptz language sql stable set search_path = '' as $$
+  select p_start + case when p_start < public._ct_anchor() then interval '7 days' else interval '2 days' end;
 $$;
 -- Nomor minggu ISO (dipakai untuk "Minggu 49").
 create or replace function public._ct_wk(p_week timestamptz)
@@ -219,11 +233,12 @@ $$;
 create or replace function public._ct_new(p_week timestamptz, t public.contest_themes)
 returns void language sql security definer set search_path = '' as $$
   insert into public.contests (week_start, ends_at, theme_id, kind, sp, spec, name)
-  values (p_week, p_week + interval '7 days', t.id, t.kind, t.sp, t.spec, t.name)
+  values (p_week, public._ct_end(p_week), t.id, t.kind, t.sp, t.spec, t.name)
   on conflict (week_start, sp) do nothing;
 $$;
 
--- Undi satu tema: jenis p_kind, spesies belum dipakai minggu itu. p_fresh = lewati tema 6 minggu terakhir.
+-- Undi satu tema: jenis p_kind, spesies belum dipakai putaran itu. p_fresh = lewati tema 6 putaran terakhir
+-- (putaran 2 hari: 12 hari; mingguan lama: 42 hari). Bobot = jumlah putaran sejak terakhir dipakai, maks. 20.
 create or replace function public._ct_draw(p_week timestamptz, p_kind text, p_fresh boolean)
 returns public.contest_themes language plpgsql security definer set search_path = '' as $$
 declare t public.contest_themes;
@@ -232,13 +247,14 @@ begin
     left join lateral (select max(c.week_start) as last from public.contests c where c.theme_id = th.id and c.week_start < p_week) u on true
    where th.active and th.kind = p_kind
      and th.sp not in (select c.sp from public.contests c where c.week_start = p_week)
-     and (not p_fresh or u.last is null or u.last <= p_week - interval '42 days')
-   order by -ln(1 - random()) / least(20, greatest(1, coalesce(extract(epoch from p_week - u.last) / 604800, 20)))
+     and (not p_fresh or u.last is null or u.last <= p_week - case when p_week >= public._ct_anchor() then interval '12 days' else interval '42 days' end)
+   order by -ln(1 - random()) / least(20, greatest(1, coalesce(extract(epoch from p_week - u.last)
+                                      / case when p_week >= public._ct_anchor() then 172800 else 604800 end, 20)))
    limit 1;
   return t;
 end $$;
 
--- Pilih 4 tema untuk minggu p_week (dipanggil sekali per minggu oleh _ct_tick).
+-- Pilih 4 tema untuk putaran p_week (dipanggil sekali per putaran oleh _ct_tick).
 create or replace function public._ct_pick(p_week timestamptz)
 returns void language plpgsql security definer set search_path = '' as $$
 declare t public.contest_themes; k text; n int;
@@ -264,17 +280,19 @@ end $$;
 -- Tutup satu kontes: peringkat, hadiah ke save (deliveries), status closed.
 create or replace function public._ct_close(p_contest bigint)
 returns void language plpgsql security definer set search_path = '' as $$
-declare c public.contests; e record; n int;
+declare c public.contests; e record; n int; v_old boolean;
 begin
   select * into c from public.contests where id = p_contest for update;
   if not found or c.status <> 'open' then return; end if;
   perform public._ct_sweep(c.id);
   select count(*) into n from public.contest_entries where contest_id = c.id;
+  v_old := c.ends_at - c.week_start > interval '3 days';   -- v81: putaran mingguan lama memakai hadiah lama
   with r as (select user_id, row_number() over (order by main desc, tot desc, entered_at asc) as rk
                from public.contest_entries where contest_id = c.id)
   update public.contest_entries x set rank = r.rk,
-         prize = case r.rk when 1 then 5000 when 2 then 3000 when 3 then 1000 else 0 end,
-         rep   = case r.rk when 1 then 5 when 2 then 3 when 3 then 2 else 1 end
+         prize = case r.rk when 1 then (case when v_old then 5000 else 2000 end) when 2 then (case when v_old then 3000 else 1200 end)
+                           when 3 then (case when v_old then 1000 else 500 end) else 0 end,
+         rep   = case r.rk when 1 then (case when v_old then 5 else 4 end) when 2 then 3 when 3 then 2 else 1 end
     from r where x.contest_id = c.id and x.user_id = r.user_id;
   for e in select * from public.contest_entries where contest_id = c.id loop
     insert into public.deliveries (user_id, snakes, money, rep, log)
@@ -285,7 +303,7 @@ begin
   update public.contests set status = 'closed', closed_at = now() where id = c.id;
 end $$;
 
--- Pergantian minggu (malas). Cepat kalau tidak ada yang perlu dikerjakan.
+-- Pergantian putaran (malas). Cepat kalau tidak ada yang perlu dikerjakan.
 create or replace function public._ct_tick()
 returns void language plpgsql security definer set search_path = '' as $$
 declare v_week timestamptz := public._ct_week(); c record;
@@ -405,7 +423,7 @@ create or replace function public.contest_tick()
 returns void language plpgsql security definer set search_path = '' as $$
 begin perform public._ct_tick(); end $$;
 
--- Tab Kontes: kontes minggu ini (+ 3 pendaftar terbaru & pendaftaran sendiri) dan pemenang 3 minggu terakhir.
+-- Tab Kontes: kontes putaran ini (+ 3 pendaftar terbaru & pendaftaran sendiri) dan pemenang 3 putaran terakhir.
 create or replace function public.get_contests()
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := public._me(); v_week timestamptz;
@@ -413,14 +431,14 @@ begin
   perform public._ct_tick();
   v_week := public._ct_week();
   perform public._ct_sweep(c.id) from public.contests c where c.week_start = v_week and c.status = 'open';
-  return jsonb_build_object('now', now(), 'week_start', v_week, 'wk', public._ct_wk(v_week), 'ends_at', v_week + interval '7 days',
+  return jsonb_build_object('now', now(), 'week_start', v_week, 'wk', public._ct_wk(v_week), 'ends_at', public._ct_end(v_week),
     'current', coalesce((select jsonb_agg(public._ct_row(c) || jsonb_build_object(
         'recent', coalesce((select jsonb_agg(public._ct_entry(e, me, false) order by e.entered_at desc)
                      from (select * from public.contest_entries x where x.contest_id = c.id order by x.entered_at desc limit 3) e), '[]'::jsonb),
         'mine', (select public._ct_entry(e, me, true) from public.contest_entries e where e.contest_id = c.id and e.user_id = me))
       order by case c.kind when 'morph' then 0 else 1 end, c.id)
       from public.contests c where c.week_start = v_week), '[]'::jsonb),
-    'past', coalesce((select jsonb_agg(jsonb_build_object('week_start', w.week_start, 'wk', public._ct_wk(w.week_start),
+    'past', coalesce((select jsonb_agg(jsonb_build_object('week_start', w.week_start, 'wk', public._ct_wk(w.week_start), 'ends_at', public._ct_end(w.week_start),
         'contests', (select jsonb_agg(public._ct_row(c) || jsonb_build_object(
             'top', coalesce((select jsonb_agg(public._ct_entry(e, me, true) order by e.rank)
                        from public.contest_entries e where e.contest_id = c.id and e.rank <= 3), '[]'::jsonb),
@@ -460,10 +478,14 @@ begin
   perform public._ct_admin();
   perform public._ct_tick();
   v_week := public._ct_week();
-  return jsonb_build_object('week_start', v_week, 'wk', public._ct_wk(v_week),
+  return jsonb_build_object('week_start', v_week, 'wk', public._ct_wk(v_week), 'ends_at', public._ct_end(v_week),
+    -- v81: 8 putaran berikutnya (pilihan antrean tema)
+    'next', (select jsonb_agg(jsonb_build_object('start', x.s, 'end', public._ct_end(x.s)) order by x.s)
+               from (with recursive r(s, i) as (select public._ct_end(v_week), 1 union all select public._ct_end(r.s), r.i + 1 from r where r.i < 8)
+                     select s from r) x),
     'current', coalesce((select jsonb_agg(public._ct_row(c) || jsonb_build_object('theme_id', c.theme_id)
         order by case c.kind when 'morph' then 0 else 1 end, c.id) from public.contests c where c.week_start = v_week), '[]'::jsonb),
-    'queue', coalesce((select jsonb_agg(jsonb_build_object('id', q.id, 'week_start', q.week_start, 'wk', public._ct_wk(q.week_start),
+    'queue', coalesce((select jsonb_agg(jsonb_build_object('id', q.id, 'week_start', q.week_start, 'wk', public._ct_wk(q.week_start), 'ends_at', public._ct_end(q.week_start),
         'theme_id', t.id, 'kind', t.kind, 'sp', t.sp, 'spec', t.spec, 'name', t.name, 'active', t.active) order by q.week_start, q.id)
       from public.contest_queue q join public.contest_themes t on t.id = q.theme_id where q.week_start > v_week), '[]'::jsonb),
     'themes', coalesce((select jsonb_agg(jsonb_build_object('id', t.id, 'kind', t.kind, 'sp', t.sp, 'spec', t.spec, 'name', t.name,
@@ -502,7 +524,7 @@ begin
   if not found then raise exception 'ct_not_found'; end if;
 end $$;
 
--- Antrekan tema untuk minggu p_week (minggu depan atau sesudahnya). Satu spesies & maks. 2 tema sejenis per minggu.
+-- Antrekan tema untuk putaran p_week (putaran berikutnya atau sesudahnya). Satu spesies & maks. 2 tema sejenis per putaran.
 create or replace function public.admin_ct_queue_add(p_theme bigint, p_week timestamptz)
 returns bigint language plpgsql security definer set search_path = '' as $$
 declare t public.contest_themes; v_week timestamptz := public._ct_week(p_week); v_id bigint;
@@ -528,7 +550,7 @@ begin
   delete from public.contest_queue where id = p_queue;
 end $$;
 
--- Ganti tema kontes minggu ini: hanya kalau belum ada peserta; jenisnya sama dan spesiesnya belum dipakai kontes lain.
+-- Ganti tema kontes putaran ini: hanya kalau belum ada peserta; jenisnya sama dan spesiesnya belum dipakai kontes lain.
 create or replace function public.admin_ct_replace(p_contest bigint, p_theme bigint)
 returns void language plpgsql security definer set search_path = '' as $$
 declare c public.contests; t public.contest_themes;
@@ -547,8 +569,9 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
--- JADWAL (pg_cron): pergantian minggu tepat Senin 00.00 WIB (= Minggu 17.00 UTC), diulang tiap 5 menit sampai 00.55
--- supaya hadiah keluar walaupun tidak ada pemain online. Dilewati kalau pg_cron tidak tersedia (mis. Postgres lokal).
+-- JADWAL (pg_cron): pergantian putaran tepat 00.00 WIB (= 17.00 UTC). v81: dicek tiap hari (dulu hanya Minggu 17.00 UTC),
+-- diulang tiap 5 menit sampai 00.55 supaya hadiah keluar walaupun tidak ada pemain online. Di hari tanpa pergantian, _ct_tick
+-- langsung selesai. Dilewati kalau pg_cron tidak tersedia (mis. Postgres lokal).
 -- Menjalankan ulang file ini memperbarui jadwal yang sama (nama job tetap).
 -- ---------------------------------------------------------------------
 do $$
@@ -557,7 +580,7 @@ begin
     create extension if not exists pg_cron with schema pg_catalog;
     execute 'grant usage on schema cron to postgres';
     execute 'grant all privileges on all tables in schema cron to postgres';
-    execute $q$select cron.schedule('morphlab-contest-tick', '*/5 17 * * 0', 'select public._ct_tick()')$q$;
+    execute $q$select cron.schedule('morphlab-contest-tick', '*/5 17 * * *', 'select public._ct_tick()')$q$;
   end if;
 end $$;
 
@@ -567,7 +590,7 @@ end $$;
 do $$
 declare f text;
 begin
-  foreach f in array array['_ct_week(timestamptz)', '_ct_wk(timestamptz)', '_ct_new(timestamptz, public.contest_themes)',
+  foreach f in array array['_ct_anchor()', '_ct_end(timestamptz)', '_ct_week(timestamptz)', '_ct_wk(timestamptz)', '_ct_new(timestamptz, public.contest_themes)',
                            '_ct_draw(timestamptz, text, boolean)', '_ct_pick(timestamptz)', '_ct_close(bigint)', '_ct_tick()',
                            '_contest_reset(uuid)', '_ct_row(public.contests)', '_ct_entry(public.contest_entries, uuid, boolean)',
                            '_contest_peek(uuid, bigint)', '_contest_enter(uuid, jsonb, bigint, jsonb, jsonb)', '_ct_admin()',
