@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v74 (web) (2026-12-21) · Lampu UV untuk axolotl GFP/RFP
+- Cahaya biasa: GFP/RFP tampil seperti morph dasar + semburat tipis, dengan lencana **GFP**/**RFP** di pojok kiri atas gambar (koleksi, pasar, chat, penetasan, Dex, profil).
+- Tombol **💡 Lampu UV** di detail hewan & kartu hewan di chat: latar gelap, pendar penuh (mengikuti pigmen). Hanya tampilan, tidak disimpan.
+- Galeri halaman depan tetap menampilkan versi UV.
+
 ## v74 (web) (2026-12-21) · pendar GFP/RFP axolotl mengikuti pigmen
 - `axoLook`: `st.gk` = kuat pendar menurut morph dasar (Leucistic & albino 1, Copper .75, Axanthic .5, Wild Type .4, Melanoid .18; insang minimal .5). GFP + RFP: badan hijau, insang pink (`st.glow2`); dulu RFP menimpa GFP. `axo-foto.js`: campuran warna badan, kilau & halo memakai `st.gk`. Hanya gambar.
 

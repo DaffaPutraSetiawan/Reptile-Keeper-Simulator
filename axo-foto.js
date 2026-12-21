@@ -51,7 +51,7 @@ function xfRender(pw,tr,seed,lb,alas){const L=xfLayers(pw,alas),M=XF.M,A=xfLook(
   if(tg>.02)mix(A.tangkai,tg*.92);
   if(bl>.02){const G=A.gill;mix([G[0]*(1+.22*w3),G[1]*(1+.3*w3),G[2]*(1+.25*w3)],bl*.97)}
   const m=1+.05*w2+.04*w3;r*=m;g*=m;b*=m;
-  const gw=st.glow;if(gw){const K=st.gk==null?1:st.gk,G2=st.glow2;mix(gw,((A.terang?.30:.40)*(1-.35*t)+.16*fin+.12*uj)*K+(G2?0:.22*bl*Math.max(.5,K)));if(G2)mix(G2,.30*bl);const sc=1+.06*K;r*=sc;g*=sc;b*=sc}   // v74 (web): kuat pendar st.gk, GFP + RFP = insang pink
+  const gw=st.glow;if(gw){const K=st.gk==null?1:st.gk,G2=st.glow2;mix(gw,((A.terang?.30:.40)*(1-.35*t)+.16*fin+.12*uj)*K+(G2?0:.22*bl*Math.max(.5,K)));if(G2)mix(G2,.62*bl);const sc=1+.06*K;r*=sc;g*=sc;b*=sc}   // v74 (web): kuat pendar st.gk, GFP + RFP = insang pink
   const C=(r*.3+g*.59+b*.11)/255,dk=1-ss(.10,.55,C),sh=clamp(S*1.03,.06,1.10),l=Math.log(sh)*(bl>.4?1.25:1),hl=5*clamp((S-.84)/.2,0,1)*kul+kg*A.kil*(7+63*dk)+fl*kg*46*A.kil,hg=A.terang?1.10:1.04;
   o[q]=r*Math.exp(l)+hl;o[q+1]=g*Math.exp(l*hg)+hl*.98;o[q+2]=b*Math.exp(l*(hg+.04))+hl*.94;o[q+3]=al}
  xfEye(o,L,A);return{img:out,L,A}}

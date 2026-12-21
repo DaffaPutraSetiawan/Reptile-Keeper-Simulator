@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:74.0003,d:'2026-12-21',label:'v74 (web)',
+  id:['<b>Lampu UV untuk axolotl GFP & RFP</b>: seperti di dunia nyata, GFP/RFP baru berpendar di bawah sinar UV. Dalam cahaya biasa mereka kini tampil seperti morph dasarnya dengan lencana kecil <b>GFP</b>/<b>RFP</b> di pojok gambar. Buka detail hewan lalu tekan <b>💡 Lampu UV</b> untuk melihat pendarnya.'],
+  en:['<b>UV light for GFP & RFP axolotls</b>: like in real life, GFP/RFP only glow under UV light. In normal light they now look like their base morph with a small <b>GFP</b>/<b>RFP</b> badge in the corner of the image. Open the animal details and tap <b>💡 UV light</b> to see the glow.']},
  {v:74.0002,d:'2026-12-21',label:'v74 (web)',
   id:['<b>Axolotl GFP & RFP</b>: kuat pendarnya kini mengikuti warna dasarnya seperti di dunia nyata, terang pada Leucistic & albino, samar pada Wild Type, paling tipis pada Melanoid. GFP + RFP kini tampil badan hijau dan insang pink.'],
   en:['<b>GFP & RFP axolotls</b>: the glow now depends on the base morph like in real life: bright on Leucistic & albino, faint on Wild Type, faintest on Melanoid. GFP + RFP now shows a green body with pink gills.']},
