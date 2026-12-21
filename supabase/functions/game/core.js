@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:79,date:'2026-12-22'};
+const VERSION={v:80,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -428,7 +428,7 @@ function odds(m,f){
     nilai anak = rata-rata nilai kedua induk + acak normal (simpangan baku LB_SD = 6), dibulatkan, dibatasi 0–100.
    Warna (5 nilai): yellow = High Yellow · orange = Tangerine (dianggap sudah termasuk Carrot Tail) · lav = Lavender ·
      emer = Emerine · dark = Black Night. Label di 60+ (LB_LABEL), tingkat tertinggi di 85+ (LB_SUPER).
-     Black Night 60+ menutupi warna lain: labelnya tidak tampil & tidak menambah harga (nilainya tetap diwariskan).
+     Black Night 60+ menutupi semua sifat lain (v80; dulu hanya warna): labelnya tidak tampil & tidak menambah harga (nilainya tetap diwariskan).
    Gen penutup (v49, LB_MASK): Blizzard menutup ke-7 sifat, Murphy Patternless bintik & pola, Super Snow 5 warna,
      Enigma pola. Sifat yang tertutup tampil "Tidak terlihat", tanpa label & bonus harga, tapi tetap diwariskan.
    Bintik (1 sumbu): rendah = Bold (0–19), 40–59 normal, Hypo 60+, Super Hypo 85+. Nilai awal 44–55 (normal).
@@ -450,7 +450,7 @@ const LB_SD=6,LB_LABEL=60,LB_SUPER=85,LB_REVERSE=95,LB_BOLD=19,LB_REVEAL=6;
 const LB_INIT={spots:[44,55]},LB_INIT_DEF=[0,15];
 // batas tingkat perkiraan per sifat (jumlah batas yang dilewati = nomor tingkat)
 const LB_TIERS={def:[20,40,60,85],spots:[20,40,60,85],bord:[20,40,60,85],pattern:[20,40,60,85,95],tone:[15,30,70,85],btone:[15,30,70,85],bpat:[15,30,70,85]};
-const LB_PRICE={mid:40,midMax:20,label:50,sup:110,reverse:160,sunglow:110,stripe:50,step:.1,maxSteps:5};
+const LB_PRICE={mid:40,midMax:20,label:50,sup:110,reverse:160,sunglow:110,stripe:50,bnLabel:150,bnSup:300,step:.1,maxSteps:5};   // v80: Black Night $150 / 85+ $300 (menutup semua sifat lain, line-bred termahal di dunia nyata)
 const LB_NAME={yellow:'High Yellow',orange:'Tangerine',lav:'Lavender',emer:'Emerine',dark:'Black Night'};
 /* ---- Axolotl (v56): 3 nilai, langsung terlihat sejak menetas (tanpa masa "belum jelas") ----
    iri = Kilau (iridophore): High Iridophore 60+ (85+ tingkat tertinggi). Ditutup Melanoid (melanoid tidak punya kilau).
@@ -557,7 +557,7 @@ const lbDark=v=>v[LBI('dark')]>=LB_LABEL;
 const LB_MASK={blizzard:LB_KEYS,murphy:['spots','pattern'],supersnow:['yellow','orange','lav','emer','dark'],enigma:['pattern']};
 // gen visual yang menutup sifat k ('' kalau tidak ada)
 function lbMaskGene(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);for(const g in LB_MASK)if(tr.includes(g)&&LB_MASK[g].includes(k))return g;return''}
-// penutup sifat k: kunci gen, 'dark' (Black Night menutup 4 warna lain), atau ''
+// penutup sifat k: kunci gen, 'dark' (Black Night menutup semua sifat lain, v80; dulu hanya 4 warna), atau ''
 // penutup sifat axolotl: 'axmel' (kilau), 'axalb' / 'noleu' (bintik gelap: albino / bukan Leucistic), gen warna (nada warna)
 function axCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);
  if(k==='iri')return tr.includes('axmel')?'axmel':'';
@@ -577,7 +577,7 @@ function ballLabels(s){const v=lbOf(s);if(!v)return[];const o=[],cv=k=>!!ballCov
 function ballBonus(s){const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const P=BALL_PRICE;let sum=0,n=0;   // bayi: belum dihitung
  BALL_KEYS.forEach((k,i)=>{if(ballCover(s,k))return;const g=lbGrade(k,v[i]);if(g){sum+=g>=2?P.sup:P.label;n++}});
  return sum*(1+P.step*Math.min(P.maxSteps,Math.max(0,n-1)))}
-function lbCover(s,k){const lsp=lbSpOf(s);if(lsp==='axo')return axCover(s,k);if(lsp==='ball')return ballCover(s,k);if(lsp==='cs')return csCover(s,k);if(lsp==='bd')return bdCover(s,k);const m=lbMaskGene(s,k);if(m)return m;const v=lbOf(s);return v&&lbDark(v)&&LB_COLORS.includes(k)?'dark':''}
+function lbCover(s,k){const lsp=lbSpOf(s);if(lsp==='axo')return axCover(s,k);if(lsp==='ball')return ballCover(s,k);if(lsp==='cs')return csCover(s,k);if(lsp==='bd')return bdCover(s,k);const m=lbMaskGene(s,k);if(m)return m;const v=lbOf(s);return v&&lbDark(v)&&k!=='dark'?'dark':''}   // v80: Black Night menutup semua sifat lain (warna, bintik & pola tidak terlihat di badan hitam pekat)
 // penutup yang terlihat oleh pemain: gen penutup selalu terlihat; Black Night baru terlihat setelah umur LB_REVEAL
 function lbShownCover(s,k){const c=lbCover(s,k);return c==='dark'&&!lbRevealed(s)?'':c}
 // Sunglow = SHTCT (Super Hypo + Tangerine yang terlihat) pada gecko albino; nama mengikuti strain albinonya
@@ -608,7 +608,7 @@ function lbLabels(s){const lsp=lbSpOf(s);if(lsp==='axo')return axLabels(s);if(ls
  return o}
 function lbBonus(s){const lsp=lbSpOf(s);if(lsp==='axo')return axBonus(s);if(lsp==='ball')return ballBonus(s);if(lsp==='cs')return csBonus(s);if(lsp==='bd')return bdBonus(s);const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const P=LB_PRICE;let sum=0,n=0;   // bayi: belum dihitung
  LB_KEYS.forEach((k,i)=>{if(lbCover(s,k))return;const x=v[i],g=lbGrade(k,x);
-  if(g){sum+=g===3?P.reverse:g===2?P.sup:P.label;n++}
+  if(g){sum+=k==='dark'?(g===2?P.bnSup:P.bnLabel):g===3?P.reverse:g===2?P.sup:P.label;n++}
   else if(k!=='spots'&&x>=P.mid)sum+=P.midMax*(x-P.mid)/(LB_LABEL-P.mid)});
  return sum*(1+P.step*Math.min(P.maxSteps,Math.max(0,n-1)))+(lbSunglow(s)?P.sunglow:0)+(lbStripe(s)?P.stripe:0)}
 // label yang boleh dilihat pemain: bayi belum punya label
@@ -623,6 +623,8 @@ const lbKey=s=>hasLb(spOfG(s.g))?lbVisibleLabels(s).join(' · '):'';
 function displayName(s){const n=fullName(s),sp=spOfG(s.g);if(!hasLb(sp))return n;const L=lbVisibleLabels(s);if(!L.length)return n;
  let g=n==='Normal'||n==='Wild Type'?'':n;if(sp==='axo'&&L.some(x=>x.includes('Leucistic')))g=g.replace(/\bLeucistic\b/,'').replace(/\s+/g,' ').trim();
  if(sp==='cs'&&L.some(x=>CS_AMEL_LB.includes(x)))g=g.replace(/\bAmel\b/,'').replace(/\s+/g,' ').trim();   // v65: "Reverse Okeetee", bukan "Reverse Okeetee Amel"
+ // v80: Sunglow sudah berarti albino strain itu: "Sunglow", bukan "Sunglow Tremper Albino" (juga Bell / Rainwater Sunglow)
+ if(sp==='leo'){const sg={'Sunglow':'Tremper Albino','Bell Sunglow':'Bell Albino','Rainwater Sunglow':'Rainwater Albino'};for(const x of L)if(sg[x])g=g.replace(sg[x],'').replace(/\s+/g,' ').trim()}
  return L.join(' ')+(g?' '+g:'')}
 // Gecko tanpa nilai (save sebelum v42, termasuk susunan lama v41): beri nilai awal acak.
 const lbOk=()=>S.snakes.every(s=>!hasLb(spOf(s))||lbOf(s));

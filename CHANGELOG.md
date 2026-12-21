@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v80 — 22 Des 2026 · Black Night menutup semua sifat, nama Sunglow, warna Lavender/Emerine
+- `lbCover` (leopard gecko): Black Night 60+ menutup semua sifat lain (dulu hanya 4 warna) → bintik & pola tidak berlabel, tidak menambah harga, kontes sifat itu `ct_cover`; tetap diwariskan. `LB_PRICE.bnLabel` 150 / `bnSup` 300 (dulu 50 / 110). Saat rilis belum ada gecko Black Night di database.
+- `displayName`: label Sunglow / Bell Sunglow / Rainwater Sunglow menghapus "Tremper/Bell/Rainwater Albino" dari nama gen (kombinasi seperti RAPTOR tetap).
+- Web: `leoLook` / `gfLook` / `gfRender`: Lavender + Tangerine (`st.lav=2`) tidak mencuci badan ungu, ungu muda di sisi badan; hijau Emerine 0,4 → 0,58 kalau ada Tangerine; mata Bell Sunglow `[200,84,104]`. Panduan & README: Black Night menutup semua sifat lain.
+
 ## v79 (web) — 22 Des 2026 · bilah chat Global (usulan pemain)
 - `GDock` + `#gdock` / `#gsheet`: HP (≤640 px) bilah 38 px di atas navigasi bawah (tombol Lanjut bulan naik), lembar chat naik dari bawah (top 20vh), tutup dengan bilah / ✕ / geser ke bawah / Back (`history.pushState`); keyboard: `visualViewport` → `--kb`/`--vvt`, `body.kb-on`. PC: kotak 360 px di pojok kanan bawah, tinggi ≤560 px, Esc menutup. Tidak tampil di tab Global & halaman login; ⤢ Buka penuh → tab Global.
 - Panel chat Global dipisah jadi `gChatPanel()` (tab Global & lembar chat; id `glog`/`gchatin` sama karena hanya satu yang tampil). `Global.viewing()`, hitungan pesan baru, mute, balasan dihapus, daftar online & muat ulang chat ikut memperhitungkan lembar chat.
