@@ -301,6 +301,10 @@ textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;backgroun
 .gpeek{padding:12px 14px;margin-bottom:14px}.gpeek .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.gpeek .gh b{font-size:14px}.gpeek .gh .kbd{font-size:12px}
 .gpeek .gl{font-size:13px;line-height:1.4;padding:4px 0;border-bottom:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpeek .gl b{color:var(--acc);font-weight:600}.gpeek .go{margin-top:8px;width:100%}
 #gstrip{display:none}
+/* v77 (web): header HP tidak melebihi kotak (Saldo & Space). Layar sempit: label "Space" saja, logo & jarak lebih kecil */
+.stat span i{font-style:normal}.stat span .ls{display:none}.stat b{white-space:nowrap}
+@media (max-width:440px){header{gap:5px;padding:8px 8px}header .brand img{height:26px}#hdr .stat{padding:3px 8px}.stat span .lf{display:none}.stat span .ls{display:inline}}
+@media (max-width:370px){header .brand img{height:21px}#hdr .stat b{font-size:12.5px}#hdr .stat{padding:3px 6px}}
 /* v76 (web): papan peringkat di HP tidak melebihi layar (nama panjang turun baris, kolom Turn disembunyikan di kategori hewan termahal) */
 .rank td a,.rank td b{overflow-wrap:anywhere}.rank td.rkval{white-space:nowrap}
 @media (max-width:640px){.rank td,.rank th{padding-left:5px;padding-right:5px}.rank td.pos{width:34px}.rank.rktop .rkturn{display:none}
@@ -606,7 +610,7 @@ id:{
  // ringkasan bulan (toast)
  h_born:p=>`${p.n} bayi menetas`,h_new:p=>'Morph baru: '+p.n,h_laid:p=>`${p.c} bertelur ${p.n} telur subur`,h_gravid:p=>`${p.c} bunting`,h_sold:p=>`${p.c} laku ${p.v}`,h_oldage:p=>`${p.c} mati karena tua`,h_quiet:' — bulan tenang.',
  // header & tab
- hdr_date:'Turn dimainkan',hdr_bal:'Saldo',hdr_tubs:'Space terpakai',advance:'Lanjut bulan ▶',
+ hdr_date:'Turn dimainkan',hdr_bal:'Saldo',hdr_tubs:'Space terpakai',hdr_tubs_s:'Space',advance:'Lanjut bulan ▶',
  tab_koleksi:'Koleksi',tab_breeding:'Kawinkan',tab_inkubator:'Inkubator',tab_pasar:'Pasar',tab_pesanan:'Pesanan',tab_dex:'Morph Dex',tab_panduan:'Panduan spesies',gd_h:'Panduan spesies',gd_sub:'Pilih spesies untuk melihat genetika, siklus breeding, suhu inkubasi, dan angka-angka pentingnya di game ini.',gd_facts:'Sekilas',gd_size:'Berat dewasa',gd_size_v:p=>`♀ ±${p.f} · ♂ ±${p.m}`,gd_giant:p=>` (Giant ±${p.g}, Super Giant ±${p.s})`,gd_life:'Batas umur',gd_mature:'Siap kawin',gd_mature_v:p=>`♂ ${p.m} · ♀ ${p.f}`,gd_ovul:'Peluang ovulasi',gd_lay:'Bertelur',gd_lay_v:p=>`${p.n} bulan setelah ovulasi`+(p.more?', lalu 1 clutch tiap bulan':''),gd_eggs:'Telur per clutch',gd_eggs_ball:'2–9, tergantung berat betina',gd_eggs_leo:'1–2 per clutch, 4–6 clutch dari sekali kawin',gd_recover:'Jeda kawin lagi',gd_recover_v:p=>`${p.n} bulan setelah clutch terakhir`,gd_inc:'Inkubasi',gd_inc_v:p=>`±${p.n} bulan`,gd_temp:'Suhu inkubator',gd_temp_v:p=>`${p.a}–${p.b} (50:50 di ${p.m})`,gd_food:'Pakan',gd_food_v:p=>`$${p.b} + $1 per 250 g per bulan`,
  og_got:'Didapat dari',og_origin:'Origin keeper',og_chain:'Riwayat keeper',og_you:'kamu',
  og_got_market:'Dibeli dari pasar',og_got_bred:'Hasil breeding-mu',og_got_trade:p=>`Trade dengan ${p.u}`,og_got_unknown:'Tidak tercatat (ular lama)',
@@ -1030,7 +1034,7 @@ en:{
  ev_trend:p=>`${p.g} is trending on the forums; prices are up 25%.`,
  ev_food:'Feeder prices are up this month (+50% feeding costs).',
  h_born:p=>`${p.n} hatched`,h_new:p=>'New morph: '+p.n,h_laid:p=>`${p.c} laid ${p.n} fertile eggs`,h_gravid:p=>`${p.c} is gravid`,h_sold:p=>`${p.c} sold for ${p.v}`,h_oldage:p=>`${p.c} died of old age`,h_quiet:' — a quiet month.',
- hdr_date:'Turns played',hdr_bal:'Balance',hdr_tubs:'Space used',advance:'Next month ▶',
+ hdr_date:'Turns played',hdr_bal:'Balance',hdr_tubs:'Space used',hdr_tubs_s:'Space',advance:'Next month ▶',
  tab_koleksi:'Collection',tab_breeding:'Breeding',tab_inkubator:'Incubator',tab_pasar:'Market',tab_pesanan:'Orders',tab_dex:'Morph Dex',tab_panduan:'Species guide',gd_h:'Species guide',gd_sub:'Pick a species to see its genetics, breeding cycle, incubation temperatures and key numbers in this game.',gd_facts:'At a glance',gd_size:'Adult weight',gd_size_v:p=>`♀ ~${p.f} · ♂ ~${p.m}`,gd_giant:p=>` (Giant ~${p.g}, Super Giant ~${p.s})`,gd_life:'Lifespan',gd_mature:'Breeding age',gd_mature_v:p=>`♂ ${p.m} · ♀ ${p.f}`,gd_ovul:'Ovulation chance',gd_lay:'Laying',gd_lay_v:p=>`${p.n} ${p.n===1?'month':'months'} after ovulation`+(p.more?', then 1 clutch every month':''),gd_eggs:'Eggs per clutch',gd_eggs_ball:'2–9, depending on the female’s weight',gd_eggs_leo:'1–2 per clutch, 4–6 clutches from one pairing',gd_recover:'Next pairing',gd_recover_v:p=>`${p.n} months after the last clutch`,gd_inc:'Incubation',gd_inc_v:p=>`~${p.n} months`,gd_temp:'Incubator temperature',gd_temp_v:p=>`${p.a}–${p.b} (50:50 at ${p.m})`,gd_food:'Feeding',gd_food_v:p=>`$${p.b} + $1 per 250 g per month`,
  og_got:'Acquired',og_origin:'Origin keeper',og_chain:'Keeper history',og_you:'you',
  og_got_market:'Bought from the market',og_got_bred:'Bred by you',og_got_trade:p=>`Traded with ${p.u}`,og_got_unknown:'Not recorded (older snake)',
@@ -2387,7 +2391,7 @@ function render(){
  if(TAB==='misi'&&innerWidth>640)TAB='koleksi';document.body.classList.toggle('tab-misi',TAB==='misi');
  $('hdr').innerHTML=` <div class="stat st-turn"><span>${t('hdr_date')}</span><b>${S.turn}</b></div>
  ${(()=>{const pv=previewNext();return `<button class="stat statbtn ${S.money<0?'neg':''}" data-act="preview" title="${t('pv_open')}"><span>${t('hdr_bal')}</span><b>${money(S.money)}</b><small class="${pv.after<0?'bad':''}">→ ${money(pv.after)}</small></button>`})()}
- <div class="stat st-space"><span>${t('hdr_tubs')}</span><b style="color:${S.snakes.length>cap()?'var(--bad)':'inherit'}">${S.snakes.length}/${cap()}</b></div>
+ <div class="stat st-space"><span><i class="lf">${t('hdr_tubs')}</i><i class="ls">${t('hdr_tubs_s')}</i></span><b style="color:${S.snakes.length>cap()?'var(--bad)':'inherit'}">${S.snakes.length}/${cap()}</b></div>
  <span id="sndb"></span><span id="acct"></span><button class="pri" data-act="advance">${t('advance')}</button>`;renderSndBtn();
  renderAcct();FX.init();FX.bal();FX.dexCheck();Global.paintPeek();
  {const pv=previewNext();$('fab').dataset.act='advance';$('fab').innerHTML=`<b>${t('advance')}</b><small class="${pv.after<0?'bad':''}">→ ${money(pv.after)}</small>`}

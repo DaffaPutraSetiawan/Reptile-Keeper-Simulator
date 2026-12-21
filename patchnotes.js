@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:77.0001,d:'2026-12-21',label:'v77 (web)',
+  id:['<b>Header di HP</b>: kotak Saldo dan Space tidak lagi terpotong. Di layar sempit labelnya disingkat jadi "Space" dan logo sedikit lebih kecil.'],
+  en:['<b>Phone header</b>: the Balance and Space boxes no longer overflow. On narrow screens the label is shortened to "Space" and the logo is slightly smaller.']},
  {v:77,d:'2026-12-21',
   id:['<b>Harga bentuk super ball python disesuaikan</b> agar sebanding dengan dunia nyata (±3–4× gen tunggalnya): BEL, Super Banana, Super Fire, Ivory, Super Cinnamon, Super Black Pastel, 8-Ball, Super Enchi, dan Super Orange Dream lebih murah. Nilai hewan yang sudah kamu miliki ikut menyesuaikan.'],
   en:['<b>Ball python super form prices adjusted</b> to match the real world (about 3–4× the single gene): BEL, Super Banana, Super Fire, Ivory, Super Cinnamon, Super Black Pastel, 8-Ball, Super Enchi and Super Orange Dream are cheaper. The value of animals you already own is updated too.']},
