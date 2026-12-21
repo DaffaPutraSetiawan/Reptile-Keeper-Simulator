@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v82 — 22 Des 2026 · Breeder produktif = perkawinan berhasil
+- core: `S.stats.fert` bertambah 1 setiap betina ovulasi setelah dikawinkan (termasuk pejantan sewaan); `rankStats` menyimpan `fert`. Dicatat sejak v82, semua pemain mulai dari 0.
+- `get_leaderboard`: kategori baru `fert` (nilai 0 tidak masuk papan); `hatched` tetap diterima untuk tab lama.
+- *(web)* Papan "Breeder produktif" memakai `fert` (kolom "Perkawinan berhasil", mis. "14 perkawinan"), menggantikan bayi menetas yang didominasi axolotl (puluhan telur per clutch). Statistik pribadi menampilkan "Perkawinan berhasil membuahi".
+
 ## v81 — 22 Des 2026 · kontes tiap 2 hari
 - **Kontes berganti tiap 2 hari** mulai Senin 28 Des 2026 00.00 WIB (`_ct_anchor()`); kontes mingguan 21–28 Des selesai seperti biasa. `_ct_week(ts)`: sebelum anchor = Senin 00.00 WIB, sesudahnya anchor + kelipatan 2 hari. `_ct_end(start)` baru: 7 hari (lama) / 2 hari. `_ct_new` & `get_contests`/`admin_contests` memakai `_ct_end`.
 - **Hadiah baru** (putaran 2 hari): juara 1 $2,000 +4 reputasi, juara 2 $1,200 +3, juara 3 $500 +2, peserta lain +1. `_ct_close` memakai hadiah lama ($5,000/$3,000/$1,000, +5/+3/+2) untuk putaran lebih dari 3 hari. core `CT_PRIZE=[[2000,4],[1200,3],[500,2]]`, `CT_PRIZE_WEEK` (lama) baru; web `ctPrize(c)` memilih sesuai panjang putaran.

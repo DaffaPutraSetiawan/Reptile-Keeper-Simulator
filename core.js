@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:81,date:'2026-12-22'};
+const VERSION={v:82,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -1059,13 +1059,14 @@ function checkWeekly(){const q=wqSync(),done=[];
 /* ========= PAPAN PERINGKAT ========= */
 // Angka peringkat pemain, dihitung server setiap kali save disimpan (tidak bisa dipalsukan dari browser).
 //  nw = kekayaan (uang + nilai semua hewan) · dex = jumlah morph di Morph Dex · hatched = total bayi menetas
+//  fert (v82) = perkawinan yang berhasil membuahi (betina ovulasi, termasuk pejantan sewaan; S.stats.fert, dicatat sejak v82)
 //  orders = pesanan dipenuhi · top = hewan termahal per spesies (untuk ditampilkan, tanpa het tersembunyi;
 //  l = label line-bred yang terlihat untuk gambarnya, v55)
 function rankStats(st){const prev=S;S=st;try{
  let nw=st.money;const top={};
  for(const s of st.snakes){const v=value(s),sp=spOf(s);nw+=v;
   if(!top[sp]||v>top[sp].v){top[sp]={v,n:displayName(s),c:code(s),x:s.sex,tr:traitsOf(s.g),k:s.seed,nick:s.nick||''};const L=hasLb(sp)?lbVisibleLabels(s):[];if(L.length)top[sp].l=L}}
- return{turn:st.turn,nw:Math.round(nw),dex:dexCount(st),hatched:(st.stats&&st.stats.hatched)||0,orders:(st.stats&&st.stats.orders)||0,rep:typeof st.rep==='number'?st.rep:((st.stats&&st.stats.orders)||0),top}
+ return{turn:st.turn,nw:Math.round(nw),dex:dexCount(st),hatched:(st.stats&&st.stats.hatched)||0,fert:(st.stats&&st.stats.fert)||0,orders:(st.stats&&st.stats.orders)||0,rep:typeof st.rep==='number'?st.rep:((st.stats&&st.stats.orders)||0),top}
 }finally{S=prev}}
 
 /* ========= GAME BARU ========= */
@@ -1206,11 +1207,11 @@ function advance(){
  for(const f of S.snakes){if(!f.pairedWith)continue;const P=SPECIES[spOf(f)];wqAdd('pair',1);   // v69: misi mingguan
   if(f.stud){   // v58: pejantan sewaan milik pemain lain (salinan datanya disimpan saat menyewa)
    const sm=f.stud.sire,mc=f.stud.c+' ('+f.stud.o+')';
-   if(sm&&R()<P.ovul*(1-inbOf(f))){f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};log('l_ovul',{f:code(f),m:mc,n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
+   if(sm&&R()<P.ovul*(1-inbOf(f))){f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};S.stats.fert=(S.stats.fert||0)+1;log('l_ovul',{f:code(f),m:mc,n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
    else log('l_stud_noovul',{f:code(f),m:mc},'info');
    f.stud=null;f.pairedWith=null;continue}
   const m=byId(f.pairedWith);
-  if(m&&R()<P.ovul*(1-inbOf(f))){const sm=snap(m);f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};log('l_ovul',{f:code(f),m:code(m),n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
+  if(m&&R()<P.ovul*(1-inbOf(f))){const sm=snap(m);f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};S.stats.fert=(S.stats.fert||0)+1;log('l_ovul',{f:code(f),m:code(m),n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
   else log('l_noovul',{f:code(f)},'info');
   f.pairedWith=null}
  S.snakes.forEach(s=>{if(s.sex==='M'&&s.pairs){s.w=Math.round(s.w*(1-.015*s.pairs));s.pairs=0}});

@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:82,d:'2026-12-22',
+  id:['Papan peringkat <b>Breeder produktif</b> kini menghitung <b>perkawinan yang berhasil membuahi</b> (betina ovulasi, termasuk dengan pejantan sewaan), bukan jumlah bayi menetas, supaya adil untuk semua spesies. Dihitung mulai 22 Desember 2026, jadi semua pemain mulai dari 0.'],
+  en:['The <b>Most productive</b> leaderboard now counts <b>successful pairings</b> (the female ovulated, including with rented studs) instead of babies hatched, so it’s fair across species. Counting starts on 22 December 2026, so everyone starts at 0.']},
  {v:81,d:'2026-12-22',
   id:['<b>Kontes kini berganti tiap 2 hari</b>, mulai Senin 28 Desember 2026 pukul 00.00 WIB (putaran 28–29 Des, 30–31 Des, dan seterusnya). Kontes mingguan yang sedang berjalan selesai seperti biasa dengan hadiah lama.',
       'Hadiah tiap putaran: juara 1 $2,000 + 4 reputasi, juara 2 $1,200 + 3, juara 3 $500 + 2, peserta lain + 1 reputasi.',
