@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:74.0004,d:'2026-12-21',label:'v74 (web)',
+  id:['<b>Panel Pilih bayi di HP</b>: baris bayi axolotl tidak lagi melebihi layar. Nilai/ekor kini tampil di bawah nama, nilai C/W/B boleh turun baris, dan tombol Simpan tidak terpotong.'],
+  en:['<b>Pick babies panel on phones</b>: axolotl baby rows no longer overflow the screen. Value per baby now shows under the name, C/W/B can wrap, and the Keep buttons are no longer cut off.']},
  {v:74.0003,d:'2026-12-21',label:'v74 (web)',
   id:['<b>Lampu UV untuk axolotl GFP & RFP</b>: seperti di dunia nyata, GFP/RFP baru berpendar di bawah sinar UV. Dalam cahaya biasa mereka kini tampil seperti morph dasarnya dengan lencana kecil <b>GFP</b>/<b>RFP</b> di pojok gambar. Buka detail hewan lalu tekan <b>💡 Lampu UV</b> untuk melihat pendarnya.'],
   en:['<b>UV light for GFP & RFP axolotls</b>: like in real life, GFP/RFP only glow under UV light. In normal light they now look like their base morph with a small <b>GFP</b>/<b>RFP</b> badge in the corner of the image. Open the animal details and tap <b>💡 UV light</b> to see the glow.']},

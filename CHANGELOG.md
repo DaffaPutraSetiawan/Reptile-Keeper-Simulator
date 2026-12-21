@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v74 (web) (2026-12-21) · panel Pilih bayi di HP tidak melebihi layar
+- Layar ≤640px: kolom Nilai/ekor disembunyikan dan nilainya tampil di bawah nama (`.bvm`, "$25 / ekor"); `.qbars` C/W/B boleh turun baris; kolom Simpan selebar isinya. Sebelumnya tabel bayi axolotl ±411px di layar 360px sehingga kolom Simpan terpotong dan halaman ikut melebar.
+
 ## v74 (web) (2026-12-21) · Lampu UV untuk axolotl GFP/RFP
 - Cahaya biasa: GFP/RFP tampil seperti morph dasar + semburat tipis, dengan lencana **GFP**/**RFP** di pojok kiri atas gambar (koleksi, pasar, chat, penetasan, Dex, profil).
 - Tombol **💡 Lampu UV** di detail hewan & kartu hewan di chat: latar gelap, pendar penuh (mengikuti pigmen). Hanya tampilan, tidak disimpan.
