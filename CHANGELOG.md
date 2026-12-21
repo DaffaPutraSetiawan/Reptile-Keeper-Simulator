@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v80 (web) — 22 Des 2026 · foto profil utuh
+- `.avatar img`: `object-fit:contain` 100% (dulu `cover` 150%, memotong kepala & badan).
+
 ## v80 — 22 Des 2026 · Black Night menutup semua sifat, nama Sunglow, warna Lavender/Emerine
 - `lbCover` (leopard gecko): Black Night 60+ menutup semua sifat lain (dulu hanya 4 warna) → bintik & pola tidak berlabel, tidak menambah harga, kontes sifat itu `ct_cover`; tetap diwariskan. `LB_PRICE.bnLabel` 150 / `bnSup` 300 (dulu 50 / 110). Saat rilis belum ada gecko Black Night di database.
 - `displayName`: label Sunglow / Bell Sunglow / Rainwater Sunglow menghapus "Tremper/Bell/Rainwater Albino" dari nama gen (kombinasi seperti RAPTOR tetap).
