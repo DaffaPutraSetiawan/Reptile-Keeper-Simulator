@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:76,date:'2026-12-21'};
+const VERSION={v:77,date:'2026-12-21'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -115,8 +115,11 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
 // v75: harga & tiket toko disesuaikan lagi dengan dunia nyata — leopard gecko Lemon Frost 110→215 (super 190→330, hampir tidak dijual lagi),
 // Marble Eye 110→75 (setara Eclipse), Murphy Patternless 85→55 (umum); corn snake Lava 40→20 & Dilute 28→15 (hampir semurah Normal);
 // axolotl dirapatkan. Tiket: Murphy 4→6, Lava 3→5, Tessera 3→4, Dilute 3→6, axolotl GFP 5→7, Copper 5→4.
-const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:450,enchi:60,superenchi:260,yb:40,ivory:280,cinnamon:50,supercinnamon:260,banana:80,superbanana:500,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
- blackpastel:55,superblackpastel:260,eightball:260,fire:60,superfire:400,orangedream:75,superorangedream:320,leopard:65,ghost:220,
+// v77: bentuk super ball python dari gen co-dominan diturunkan ke ±3–4× gen tunggalnya (dunia nyata ±2–4×; sebelumnya 4–8×,
+// sehingga sepasang co-dominan dari toko jauh lebih untung daripada gen resesif): BEL 450→220, Super Banana 500→250,
+// Super Fire 400→200, Ivory 280→150, Super Cinnamon / Super Black Pastel / 8-Ball 260→170, Super Enchi 260→200, Super Orange Dream 320→230.
+const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:220,enchi:60,superenchi:200,yb:40,ivory:150,cinnamon:50,supercinnamon:170,banana:80,superbanana:250,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
+ blackpastel:55,superblackpastel:170,eightball:170,fire:60,superfire:200,orangedream:75,superorangedream:230,leopard:65,ghost:220,
  tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:140,giant:55,supergiant:150,lemonfrost:215,superlemonfrost:330,enigma:50,wy:55,
  axleu:4,axalb:5,axmel:4,axaxa:10,axcop:8,gfp:5,rfp:8,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
  realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,

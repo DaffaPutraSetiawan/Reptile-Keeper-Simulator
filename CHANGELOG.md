@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v77 — 21 Des 2026 · harga bentuk super ball python
+- `TV`: BEL 450→220, Super Banana 500→250, Super Fire 400→200, Ivory 280→150, Super Cinnamon / Super Black Pastel / 8-Ball 260→170, Super Enchi 260→200, Super Orange Dream 320→230 (±3–4× gen tunggal). Nilai rata-rata bayi per $1.000 untuk sepasang co-dominan dari toko turun dari 42–47 ke 30–32 (gen resesif 25).
+
 ## v76 (web) (2026-12-21) · papan peringkat HP & teks "+{n}"
 - Papan peringkat kategori `top` di layar ≤640px: kolom Turn (`.rkturn`) disembunyikan, `.rkan` jadi kolom (gambar di atas nama), nama pemain `overflow-wrap:anywhere`. Sebelumnya tabel ±420px di layar 360px.
 - `pn_more` (id & en) jadi fungsi; dulu string biasa berisi `{n}` sehingga tampil apa adanya di jendela "Yang baru".

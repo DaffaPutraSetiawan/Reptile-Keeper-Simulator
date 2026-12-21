@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:77,d:'2026-12-21',
+  id:['<b>Harga bentuk super ball python disesuaikan</b> agar sebanding dengan dunia nyata (±3–4× gen tunggalnya): BEL, Super Banana, Super Fire, Ivory, Super Cinnamon, Super Black Pastel, 8-Ball, Super Enchi, dan Super Orange Dream lebih murah. Nilai hewan yang sudah kamu miliki ikut menyesuaikan.'],
+  en:['<b>Ball python super form prices adjusted</b> to match the real world (about 3–4× the single gene): BEL, Super Banana, Super Fire, Ivory, Super Cinnamon, Super Black Pastel, 8-Ball, Super Enchi and Super Orange Dream are cheaper. The value of animals you already own is updated too.']},
  {v:76.0002,d:'2026-12-21',label:'v76 (web)',
   id:['<b>Papan peringkat di HP</b>: kategori hewan termahal tidak lagi melebihi layar (nama hewan di bawah gambar, kolom Turn disembunyikan, nama pemain panjang turun baris).','Jendela "Yang baru" kini menulis jumlah versi lainnya dengan benar (dulu tampil "+{n}").'],
   en:['<b>Leaderboard on phones</b>: the most valuable animal category no longer overflows the screen (animal name under the picture, Turn column hidden, long player names wrap).','The "What\'s new" window now shows the number of other versions correctly (it used to show "+{n}").']},
