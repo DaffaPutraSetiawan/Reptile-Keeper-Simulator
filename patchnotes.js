@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:78,d:'2026-12-22',
+  id:['<b>Sifat line-bred yang mulai dari tengah kini berubah lebih pelan</b>: bintik leopard gecko (Hypo, Super Hypo, Bold), nada warna axolotl & ball python (Light/Dark), batas sadel corn snake (Okeetee, Reverse Okeetee, Sunglow), dan pola bearded dragon (Genetic Stripe, Tiger). Anak kini lebih mirip induknya, jadi labelnya perlu diseleksi beberapa generasi dan tidak lagi sering muncul begitu saja di clutch pertama. Label yang sudah dimiliki tidak berubah.'],
+  en:['<b>Line-bred traits that start in the middle now change more slowly</b>: leopard gecko spots (Hypo, Super Hypo, Bold), axolotl & ball python tone (Light/Dark), corn snake saddle border (Okeetee, Reverse Okeetee, Sunglow) and bearded dragon pattern (Genetic Stripe, Tiger). Babies now resemble their parents more, so these labels take a few generations of selection and rarely pop up in the very first clutch. Labels you already have stay the same.']},
  {v:77.0001,d:'2026-12-21',label:'v77 (web)',
   id:['<b>Header di HP</b>: kotak Saldo dan Space tidak lagi terpotong. Di layar sempit labelnya disingkat jadi "Space" dan logo sedikit lebih kecil.'],
   en:['<b>Phone header</b>: the Balance and Space boxes no longer overflow. On narrow screens the label is shortened to "Space" and the logo is slightly smaller.']},

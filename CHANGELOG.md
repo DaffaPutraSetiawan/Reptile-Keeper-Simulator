@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v78 — 22 Des 2026 · sifat line-bred dari tengah lebih pelan
+- `lbChild`: sifat dengan nilai awal 44–55 (`spots`, `tone`, `btone`, `bord`, `bpat`) memakai simpangan baku 3 (`LB_SD_MID`), sifat lain tetap 6. Simulasi (pilih 2 bayi terbaik): Hypo/Okeetee 2 → 3 generasi, muncul di clutch pertama ±40% → ±5%; Light/Dark & Genetic Stripe/Tiger 2–4 → 3–7 generasi; Super Hypo, Bold, Sunglow, Extreme Reverse Okeetee ±2× lebih lama. Batas label tidak berubah.
+
 ## v77 (web) (2026-12-21) · header HP tidak melebihi kotak
 - Layar ≤440px: label Space memakai `hdr_tubs_s` ("Space"), logo 26px, padding kotak lebih kecil; ≤370px logo 21px & angka 12,5px. `.stat b` tidak turun baris. Dites 360/393/412px, saldo sampai $1.234.567.
 
