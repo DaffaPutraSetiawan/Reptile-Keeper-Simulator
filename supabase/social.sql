@@ -703,11 +703,11 @@ end $$;
 -- (gen het yang belum terbukti tidak dibocorkan) dan hanya ular yang masih dimiliki.
 create or replace function public.get_profile(p_username text)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare me uuid := public._me(); p public.profiles; v_data jsonb; v_rel text; v_fid bigint; f public.friendships;
+declare me uuid := public._me(); p public.profiles; v_data jsonb; v_rank jsonb; v_rel text; v_fid bigint; f public.friendships;
 begin
   select * into p from public.profiles where lower(username) = lower(btrim(coalesce(p_username, '')));
   if not found then raise exception 'not_found'; end if;
-  select data into v_data from public.saves where user_id = p.id;
+  select data, rank into v_data, v_rank from public.saves where user_id = p.id;
   v_data := coalesce(v_data, '{}'::jsonb);
   if p.id = me then v_rel := 'self';
   else
@@ -724,7 +724,8 @@ begin
     'stats', jsonb_build_object(
       'turn', coalesce((v_data ->> 'turn')::int, 0),
       'snakes', jsonb_array_length(coalesce(v_data -> 'snakes', '[]'::jsonb)),
-      'morphs', (select count(*) from jsonb_object_keys(coalesce(v_data -> 'dex', '{}'::jsonb))),
+      -- v73 (web): jumlah target Morph Dex (sama dengan leaderboard Morph Dex), bukan semua kombinasi yang pernah menetas
+      'morphs', coalesce((v_rank ->> 'dex')::int, 0),
       'hatched', coalesce((v_data -> 'stats' ->> 'hatched')::int, 0),
       -- reputasi breeder (save lama tanpa 'rep': sama dengan jumlah pesanan yang dipenuhi)
       'rep', coalesce((v_data ->> 'rep')::int, (v_data -> 'stats' ->> 'orders')::int, 0),

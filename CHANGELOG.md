@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v73 (web) (2026-12-21) · profil memakai angka Morph Dex
+- `get_profile` (migrasi `v73_profil_morph_dex`): statistik `morphs` kini dari `saves.rank->dex` (jumlah target Morph Dex, sama dengan leaderboard Morph Dex), bukan jumlah semua kunci `dex` (semua kombinasi yang pernah menetas, mis. 153 vs 31). Label kotak profil "Morph ditemukan"/"Morphs found" → "Morph Dex".
+
 ## v73 (web) (2026-12-21) · tombol Beli sejajar di Pasar Pemain
 - `.card.pm` kini flex kolom; harga + tombol Beli/Batalkan dibungkus `.pmfoot` (`margin-top:auto`) sehingga selalu di dasar kartu dan sejajar antar kartu dalam satu baris, walau nama morph 2 baris / ada het / tombol "Lihat sifat" (`.lbv` tetap selebar isinya).
 

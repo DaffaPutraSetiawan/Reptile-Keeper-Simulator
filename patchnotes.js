@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:73.0018,d:'2026-12-21',label:'v73 (web)',
+  id:['<b>Profil</b>: kotak "Morph Dex" di profil kini sama dengan angka di leaderboard Morph Dex (sebelumnya menghitung semua kombinasi yang pernah menetas).'],
+  en:['<b>Profiles</b>: the "Morph Dex" box on profiles now matches the Morph Dex leaderboard (it used to count every combination ever hatched).']},
  {v:73.0017,d:'2026-12-21',label:'v73 (web)',
   id:['<b>Pasar Pemain</b>: riwayat harga (median, termahal) kini hanya terlihat oleh penjual, di kartu jualannya sendiri dan saat mengisi form jual.'],
   en:['<b>Player market</b>: price history (median, highest) is now only shown to sellers, on their own listings and in the sell form.']},
