@@ -5190,37 +5190,70 @@ const Lab={sp:'ball',g:{},lb:{},sex:'F',adult:1,seed:12345,
  snake(){const sp=this.sp,g=this.geno(),P=Core.SPECIES[sp],K=Core.lbKeysOf(sp),s={id:1,sex:this.sex,age:this.adult?Math.max(P.fAge,P.mAge)+6:2,w:100,g,hp:{},seed:this.seed};
   if(sp!=='ball')s.sp=sp;if(K)s.lb=K.map(k=>{const v=this.lb[sp+':'+k];return v==null?(['spots','tone','btone','bord','bpat'].includes(k)?50:0):+v});
   for(const l of P.loci)if(l.t==='rec'&&+(this.g[sp+':'+l.k]||0)===1)s.hp[l.k]=1;return s},
- view(){const sp=this.sp,P=Core.SPECIES[sp],K=Core.lbKeysOf(sp),ID=this.id();
-  const sel=(id,opts,cur,lab)=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0"><span>${esc(lab)}</span><select id="${id}" data-lab="1" style="width:56%;flex:none">${opts.map((o,i)=>`<option value="${i}" ${i==cur?'selected':''}>${esc(o[0])}</option>`).join('')}</select></label>`;
-  let h=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🧪 ${ID?'Simulator visual':'Visual simulator'}</h2><button class="ghost" data-labx="close">✕</button></div>
-  <p class="sub">${ID?'Pilih gen & sifat, lalu lihat gambarnya persis seperti di game. Tidak mengubah save.':'Pick genes & traits to see the animal exactly as the game draws it. Does not touch your save.'}</p>
-  <div class="panel" style="padding:8px 12px">${sel('lab_sp',Core.SPECIES_LIST.map(x=>[t('sp_'+x)]),Core.SPECIES_LIST.indexOf(sp),ID?'Spesies':'Species')}</div>
-  <div class="panel" style="padding:10px;text-align:center;position:sticky;top:-16px;z-index:2;background:var(--panel)"><canvas id="lab_cv" width="640" height="296" style="width:100%;max-width:640px;height:auto"></canvas>
-  <div id="lab_info" style="margin-top:6px"></div><div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="ghost" data-labx="seed">🔀 ${ID?'Pola lain':'Another pattern'}</button><button class="ghost" data-labx="clear">${ID?'Kosongkan':'Clear'}</button></div></div>
-  <h3>${ID?'Gen':'Genes'}</h3><div class="panel" style="padding:8px 12px">${P.loci.map(l=>sel('lab_g_'+l.k,this.opts(l),this.g[sp+':'+l.k]||0,l.a||TL[l.k])).join('')}</div>`;
-  if(K)h+=`<h3>${ID?'Sifat line-bred':'Line-bred traits'}</h3><div class="panel" style="padding:8px 12px">${K.map(k=>{const v=this.lb[sp+':'+k]!=null?this.lb[sp+':'+k]:(['spots','tone','btone','bord','bpat'].includes(k)?50:0);
-   return `<label style="display:block;margin:6px 0"><span style="display:flex;justify-content:space-between"><span>${esc(t('lb_'+k))}</span><b id="lab_lv_${k}">${v}</b></span><input type="range" min="0" max="100" step="1" value="${v}" id="lab_lb_${k}" data-lab="1" style="width:100%"></label>`}).join('')}</div>`;
-  h+=`<h3>${ID?'Hewan':'Animal'}</h3><div class="panel" style="padding:8px 12px">${sel('lab_sex',[[ID?'Betina':'Female'],[ID?'Jantan':'Male']],this.sex==='F'?0:1,ID?'Kelamin':'Sex')}${sel('lab_age',[[ID?'Bayi':'Baby'],[ID?'Dewasa (siap kawin)':'Adult (breeding age)']],this.adult,ID?'Umur':'Age')}</div>`;
-  return h},
- open(){if(!Bugs.admin){toast(t('e_not_admin'));return}let el=$('lab');if(!el){el=document.createElement('div');el.id='lab';el.style.cssText='position:fixed;inset:0;z-index:9000;overflow:auto;background:var(--bg,#14120e);padding:16px;max-width:720px;margin:0 auto';document.body.appendChild(el);
+ view(){const sp=this.sp,P=Core.SPECIES[sp],K=Core.lbKeysOf(sp),ID=this.id(),mid=k=>['spots','tone','btone','bord','bpat'].includes(k)?50:0;
+  // v87 (web): tata letak rapi: header & gambar menempel, spesies & kelamin/umur berupa tombol, gen dikelompokkan dalam grid 2 kolom
+  const seg=(x,items,cur)=>`<div class="lab-seg">${items.map((o,i)=>`<button type="button" class="${i==cur?'on':''}" data-labx="${x}" data-v="${i}">${o}</button>`).join('')}</div>`;
+  const cell=l=>{const o=this.opts(l),c=+(this.g[sp+':'+l.k]||0);return `<label class="lab-cell${c?' on':''}"><span>${esc(l.a||TL[l.k])}</span><select id="lab_g_${l.k}" data-lab="1">${o.map((x,i)=>`<option value="${i}" ${i==c?'selected':''}>${esc(x[0]==='-'?(ID?'Normal':'Normal'):x[0])}</option>`).join('')}</select></label>`};
+  const D=P.loci.filter(l=>!['rec','ra'].includes(l.t)),R=P.loci.filter(l=>['rec','ra'].includes(l.t));
+  const nOn=P.loci.filter(l=>+(this.g[sp+':'+l.k]||0)).length;
+  const grp=(ttl,L)=>L.length?`<div class="lab-h">${ttl}</div><div class="lab-grid">${L.map(cell).join('')}</div>`:'';
+  let h=`<div class="lab-top"><div class="lab-bar"><b>🧪 ${ID?'Simulator visual':'Visual simulator'}</b><span class="lab-adm">Admin</span><button class="ghost" data-labx="close" aria-label="${ID?'Tutup':'Close'}">✕</button></div>
+  <div class="lab-sps">${seg('sp',Core.SPECIES_LIST.map(x=>esc(t('sp_'+x))),Core.SPECIES_LIST.indexOf(sp))}</div>
+  <div class="lab-stage"><canvas id="lab_cv" width="640" height="296"></canvas><div id="lab_info"></div>
+   <div class="lab-acts"><button class="ghost" data-labx="seed">🔀 ${ID?'Pola lain':'Another pattern'}</button><button class="ghost" data-labx="clear">↺ ${ID?'Reset':'Reset'}</button></div></div></div>
+  <div class="lab-sec"><div class="lab-st">${ID?'Hewan':'Animal'}</div><div class="lab-two">${seg('sex',[ID?'♀ Betina':'♀ Female',ID?'♂ Jantan':'♂ Male'],this.sex==='F'?0:1)}${seg('age',[ID?'Bayi':'Baby',ID?'Dewasa':'Adult'],this.adult)}</div></div>
+  <div class="lab-sec"><div class="lab-st">${ID?'Gen':'Genes'}<span class="lab-n">${nOn?nOn+(ID?' aktif':' active'):''}</span></div>${grp(ID?'Dominan & ko-dominan':'Dominant & co-dominant',D)}${grp(ID?'Resesif':'Recessive',R)}</div>`;
+  if(K)h+=`<div class="lab-sec"><div class="lab-st">${ID?'Sifat line-bred':'Line-bred traits'}</div><div class="lab-grid lab-lbg">${K.map(k=>{const v=this.lb[sp+':'+k]!=null?this.lb[sp+':'+k]:mid(k);
+   return `<label class="lab-sl"><span><span>${esc(t('lb_'+k))}</span><b id="lab_lv_${k}">${v}</b></span><input type="range" min="0" max="100" step="1" value="${v}" id="lab_lb_${k}" data-lab="1"></label>`}).join('')}</div></div>`;
+  return h+`<p class="lab-foot">${ID?'Hanya tampilan: tidak mengubah save atau data server.':'Preview only: does not change your save or server data.'}</p>`},
+ css(){if($('lab_css'))return;const st=document.createElement('style');st.id='lab_css';st.textContent=`
+#lab{position:fixed;inset:0;z-index:9000;overflow:auto;background:var(--bg);overscroll-behavior:contain}
+#lab .lab-in{max-width:760px;margin:0 auto;padding:0 14px calc(18px + env(safe-area-inset-bottom))}
+#lab .lab-top{position:sticky;top:0;z-index:4;background:var(--bg);padding-bottom:6px;box-shadow:0 10px 12px -10px var(--bg)}
+#lab .lab-bar{display:flex;align-items:center;gap:8px;padding:12px 0 8px}#lab .lab-bar b{font-size:17px}#lab .lab-bar .ghost{margin-left:auto;min-width:40px}
+#lab .lab-adm{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accbg);color:var(--acc);border:1px solid var(--line)}
+#lab .lab-sps{overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}#lab .lab-sps::-webkit-scrollbar{display:none}
+#lab .lab-seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--panel);border:1px solid var(--line);width:max-content;min-width:100%}
+#lab .lab-seg button{flex:1;white-space:nowrap;border:0;background:none;color:var(--mut);padding:7px 12px;border-radius:9px;font:inherit;font-size:14px;cursor:pointer}
+#lab .lab-seg button.on{background:var(--acc);color:var(--onacc);font-weight:600}
+#lab .lab-stage{margin:8px 0 0;padding:8px 10px 10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 18px -12px #000;text-align:center}
+#lab canvas{display:block;width:100%;max-height:26vh;object-fit:contain;margin:0 auto}
+#lab #lab_info{line-height:1.35}#lab #lab_info .nm{font-size:17px;font-weight:700}#lab #lab_info .ln{font-size:13px;color:var(--mut)}#lab #lab_info .val{font-size:14px;margin-top:2px}
+#lab .lab-acts{display:flex;justify-content:center;gap:8px;margin-top:8px}#lab .lab-acts .ghost{padding:6px 12px;font-size:13px}
+#lab .lab-sec{margin-top:16px}#lab .lab-st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:8px}
+#lab .lab-n{font-size:12px;font-weight:500;color:var(--acc)}
+#lab .lab-h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 6px}
+#lab .lab-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lab .lab-two .lab-seg{min-width:0;width:auto}
+#lab .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lab .lab-grid.lab-lbg{grid-template-columns:1fr}
+@media(min-width:620px){#lab .lab-grid{grid-template-columns:repeat(3,1fr)}#lab .lab-grid.lab-lbg{grid-template-columns:1fr 1fr}}
+#lab .lab-cell{display:flex;flex-direction:column;gap:3px;padding:7px 8px;border-radius:12px;background:var(--panel);border:1px solid var(--line);min-width:0}
+#lab .lab-cell>span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lab .lab-cell select{width:100%;min-width:0;font-size:14px;padding:6px 8px}
+#lab .lab-cell.on{border-color:var(--acc);background:var(--accbg)}#lab .lab-cell.on>span{color:var(--acc)}
+#lab .lab-sl{display:block;padding:8px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+#lab .lab-sl>span{display:flex;justify-content:space-between;gap:6px;font-size:13px;margin-bottom:4px}#lab .lab-sl>span>span{color:var(--mut)}
+#lab .lab-sl input{width:100%;accent-color:var(--acc);margin:0}
+#lab .lab-foot{font-size:12px;color:var(--mut);text-align:center;margin:18px 0 0}`;document.head.appendChild(st)},
+ open(){if(!Bugs.admin){toast(t('e_not_admin'));return}let el=$('lab');if(!el){this.css();el=document.createElement('div');el.id='lab';document.body.appendChild(el);
    el.addEventListener('input',e=>this.on(e.target));el.addEventListener('change',e=>this.on(e.target));
    el.addEventListener('click',e=>{const b=e.target.closest('[data-labx]');if(!b)return;const a=b.dataset.labx;
     if(a==='close'){el.remove();return}
+    if(a==='sp'){this.sp=Core.SPECIES_LIST[+b.dataset.v];this.open();return}
+    if(a==='sex'||a==='age'){if(a==='sex')this.sex=+b.dataset.v?'M':'F';else this.adult=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));this.draw();return}
     if(a==='seed'){this.seed=1+Math.floor(Math.random()*1e9);this.draw();return}
     if(a==='clear'){for(const k in this.g)if(k.startsWith(this.sp+':'))delete this.g[k];for(const k in this.lb)if(k.startsWith(this.sp+':'))delete this.lb[k];this.paint()}})}
   this.paint();const FT=FOTO[this.sp];if(FT){FT.init();const w=()=>{if(FT.st==='wait')setTimeout(w,200);else this.draw()};w()}},
- paint(){const el=$('lab');if(!el)return;el.innerHTML=this.view();this.draw()},
+ paint(){const el=$('lab');if(!el)return;const y=el.scrollTop;el.innerHTML=`<div class="lab-in">${this.view()}</div>`;el.scrollTop=y;this.draw()},
  on(x){if(!x.id||!x.id.startsWith('lab_'))return;const sp=this.sp;
-  if(x.id==='lab_sp'){this.sp=Core.SPECIES_LIST[+x.value];this.open();return}
-  if(x.id==='lab_sex'){this.sex=+x.value?'M':'F'}else if(x.id==='lab_age'){this.adult=+x.value}
-  else if(x.id.startsWith('lab_g_'))this.g[sp+':'+x.id.slice(6)]=+x.value;
+  if(x.id.startsWith('lab_g_')){this.g[sp+':'+x.id.slice(6)]=+x.value;x.parentNode.classList.toggle('on',+x.value>0);const n=Core.SPECIES[sp].loci.filter(l=>+(this.g[sp+':'+l.k]||0)).length,o=document.querySelector('#lab .lab-n');if(o)o.textContent=n?n+(this.id()?' aktif':' active'):''}
   else if(x.id.startsWith('lab_lb_')){const k=x.id.slice(7);this.lb[sp+':'+k]=+x.value;const o=$('lab_lv_'+k);if(o)o.textContent=x.value}
   if(!this.q)this.q=requestAnimationFrame(()=>{this.q=0;this.draw()})},   // gambar foto berat: digambar sekali per frame saat slider digeser
  draw(){const cv=$('lab_cv');if(!cv)return;const s=this.snake(),sp=this.sp,tr=Core.traitsOf(s.g),L=Core.hasLb(sp)&&!(s.age<Core.lbRevealAge(sp))?Core.lbLabels(s):[];
   const FT=FOTO[sp];cv.getContext('2d').clearRect(0,0,cv.width,cv.height);(FT?FT.draw.bind(FT):drawTurtle)(cv,tr,this.seed,L.length?L:null,{});
   const prev=Core.state();Core.use(S||{mm:{}});let v=0,nm='';try{v=Core.value(s);nm=Core.displayName(s)}catch(e){nm=Core.nameOf(tr,s.g,sp)}finally{if(prev)Core.use(prev)}
   const het=Core.hetText(s),ID=this.id();
-  $('lab_info').innerHTML=`<b style="font-size:17px">${esc(nm)}</b>${het?`<div class="kbd">${esc(het)}</div>`:''}${L.length?`<div class="kbd">✨ ${esc(L.join(' · '))}</div>`:''}<div class="kbd">${ID?'Perkiraan nilai':'Estimated value'}: <b>${money(v)}</b>${S?'':' '+(ID?'(harga pasar normal)':'(normal market)')}</div>`}
+  $('lab_info').innerHTML=`<div class="nm">${esc(nm)}</div>${het?`<div class="ln">${esc(het)}</div>`:''}${L.length?`<div class="ln">✨ ${esc(L.join(' · '))}</div>`:''}<div class="val">${ID?'Perkiraan nilai':'Estimated value'} <b>${money(v)}</b></div>`}
 };
 if(typeof window!=='undefined'&&window.document&&!window.__TEST__)boot();
 </script>

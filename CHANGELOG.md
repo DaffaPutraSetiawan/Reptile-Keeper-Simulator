@@ -8,6 +8,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ## v87 (web) — 2026-12-23 · simulator visual (khusus admin)
 - Tab Admin → tombol 🧪 **Simulator visual**: pilih spesies, genotipe per lokus (het, satu salinan, super/visual), geser sifat line-bred 0–100, kelamin & umur, lalu lihat gambar foto yang sama persis dengan di game, plus nama morph, het, label line-bred, dan perkiraan nilai. Tombol 🔀 Pola lain mengganti seed pola. Hanya tampilan: tidak menyentuh save atau server. Pemain non-admin tidak bisa membukanya.
+- Tata letak dirapikan: judul + gambar menempel di atas saat digulir, spesies & kelamin/umur berupa tombol pilihan, gen dikelompokkan (Dominan & ko-dominan / Resesif) dalam grid 2–3 kolom dengan penanda gen aktif, slider line-bred satu kolom di HP.
 
 ## v87 — 2026-12-22 · aksi berkelompok (beban database turun)
 - Latar: 22 Des malam database Nano macet (jatah Disk IO habis). Pengukuran 4,5 jam: 6.245 kali simpan save dari 23 pemain, hanya 23% dari "Lanjut bulan"; 77% dari aksi kecil (kawinkan, pilih bayi, suhu, dll.), dan setiap aksi menulis ulang seluruh save (±290 MB terkompres).
