@@ -967,7 +967,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  l_trade_sent:p=>`🔁 Tawaran trade dikirim ke ${p.u}: ${p.n} hewan${p.mo?` + ${money(p.mo)}`:''} dititipkan (escrow).`,
  l_trade_done:p=>`🤝 Trade dengan ${p.u} selesai! Kamu menerima ${p.n} hewan${p.mo?` dan ${money(p.mo)}`:''}.`,
  l_trade_back:p=>`↩️ Tawaranmu ke ${p.u} ${p.why==='declined'?'ditolak':p.why==='deleted'?`dibatalkan karena akun ${p.u} dihapus`:p.why==='reset'?`dibatalkan karena ${p.u} me-reset akunnya`:'dibatalkan'}; ${p.n} hewan${p.mo?` dan ${money(p.mo)}`:''} kembali ke koleksimu.`,
- e_busy:'Tunggu sebentar, sedang memproses…',
+ e_busy:'Tunggu sebentar, sedang memproses…',e_batch:p=>`${p.n} aksi terakhir ditolak server dan dibatalkan: ${p.e}`,
  t_online:'🌐 Game dimuat. Semua aksi dihitung dan disimpan di server.',t_reset:'Game online dimulai ulang dari awal.',t_reloaded:'Save dimuat ulang dari server.',
  mode_online_t:'Online · dihitung server',ac_mode:'Mode',
  pj_btn:'Project',pj_h:'Project',pj_sub:'Tandai hewan dengan project buatanmu. Satu hewan boleh masuk beberapa project, dan bayinya otomatis masuk semua project milik kedua induknya. Project bersifat pribadi: tandanya hilang kalau hewan dipasang di Pasar Pemain atau di-trade.',pj_new_h:'Project baru',pj_name_ph:'Nama project (maks. 24 huruf)',pj_create:'Buat project',pj_none:'Belum ada project.',pj_count:p=>`${p.n} hewan`,pj_edit:'Ubah',pj_save:'Simpan',pj_del:'Hapus',pj_del_q:p=>`Hapus project “${p.n}”?`,pj_del_sub:p=>`Tanda project ini dilepas dari ${p.k} hewan. Hewannya tidak ikut terhapus, dan bayi berikutnya tidak lagi mewarisi project ini.`,pj_del_yes:'Ya, hapus project',pj_max:p=>`Maksimal ${p.n} project.`,pj_color:'Warna',pj_d_none:'Belum masuk project.',pj_manage:'Kelola project',pj_bulk:'Project',pj_bulk_h:p=>`Project untuk ${p.n} hewan terpilih`,pj_bulk_in:p=>`${p.k} dari ${p.n} sudah masuk`,pj_add:'Tambahkan',pj_rem:'Lepaskan',pj_bulk_new:'Atau buat project baru berisi hewan terpilih:',pj_kids:'Bayinya masuk project',opt_ready:p=>`✓ Siap kawin (${p.n})`,tut_step:p=>`Langkah ${p.i} dari ${p.n}`,tut_skip:'Lewati tutorial',tut_start:'Mulai tutorial',tut_next:'Lanjut',tut_close:'Selesai',tut_again:'🎓 Tampilkan tutorial lagi',
@@ -1383,7 +1383,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  l_trade_sent:p=>`🔁 Trade offer sent to ${p.u}: ${p.n} ${p.n===1?'animal':'animals'}${p.mo?` + ${money(p.mo)}`:''} held in escrow.`,
  l_trade_done:p=>`🤝 Trade with ${p.u} complete! You received ${p.n} ${p.n===1?'animal':'animals'}${p.mo?` and ${money(p.mo)}`:''}.`,
  l_trade_back:p=>`↩️ Your offer to ${p.u} was ${p.why==='declined'?'declined':p.why==='deleted'?`cancelled because ${p.u}’s account was deleted`:p.why==='reset'?`cancelled because ${p.u} reset their account`:'cancelled'}; ${p.n} ${p.n===1?'animal':'animals'}${p.mo?` and ${money(p.mo)}`:''} returned to your collection.`,
- e_busy:'One moment, still working…',
+ e_busy:'One moment, still working…',e_batch:p=>`${p.n} recent ${p.n===1?'action was':'actions were'} rejected by the server and undone: ${p.e}`,
  t_online:'🌐 Game loaded. Every action is calculated and saved on the server.',t_reset:'Your online game was restarted from scratch.',t_reloaded:'Save reloaded from the server.',
  mode_online_t:'Online · server-calculated',ac_mode:'Mode',
  pj_btn:'Projects',pj_h:'Projects',pj_sub:'Tag animals with your own projects. An animal can be in several projects, and its babies automatically join every project of both parents. Projects are private: the tag is removed when the animal is listed on the Player Market or traded.',pj_new_h:'New project',pj_name_ph:'Project name (max. 24 characters)',pj_create:'Create project',pj_none:'No projects yet.',pj_count:p=>`${p.n} animal${p.n===1?'':'s'}`,pj_edit:'Edit',pj_save:'Save',pj_del:'Delete',pj_del_q:p=>`Delete project “${p.n}”?`,pj_del_sub:p=>`This tag is removed from ${p.k} animal${p.k===1?'':'s'}. The animals stay, and future babies won’t inherit this project.`,pj_del_yes:'Yes, delete project',pj_max:p=>`Up to ${p.n} projects.`,pj_color:'Color',pj_d_none:'Not in a project.',pj_manage:'Manage projects',pj_bulk:'Project',pj_bulk_h:p=>`Projects for ${p.n} selected animal${p.n===1?'':'s'}`,pj_bulk_in:p=>`${p.k} of ${p.n} already in`,pj_add:'Add',pj_rem:'Remove',pj_bulk_new:'Or create a new project with the selected animals:',pj_kids:'Babies join project',opt_ready:p=>`✓ Ready to breed (${p.n})`,tut_step:p=>`Step ${p.i} of ${p.n}`,tut_skip:'Skip tutorial',tut_start:'Start tutorial',tut_next:'Next',tut_close:'Done',tut_again:'🎓 Show the tutorial again',
@@ -3553,7 +3553,12 @@ async function game(a){
  if(!Cloud.user||!S)return null;
  const rep0=typeof S.rep==='number'?S.rep:null,dex0=new Set(Object.keys(S.dex||{}));
  const gone=FX.full()?FX.grab(a):null;
- let r;try{r=await Online.act(a)}catch(e){toast(errText(e));Snd.play('err');
+ let r;
+ // v87 (web): aksi tanpa angka acak dijalankan langsung di browser (logika sama dengan server), lalu dikirim berkelompok
+ if(BATCH_T.has(a.type)){const c=JSON.parse(JSON.stringify(a));
+  try{Core.use(S);r=Core.applyAction(S,JSON.parse(JSON.stringify(a)))}catch(e){toast(errText(e));Snd.play('err');render();return null}
+  Online.queue(c)}
+ else try{r=await Online.act(a)}catch(e){toast(errText(e));Snd.play('err');
   // aksi ditolak: tampilkan lagi data asli dari server (buang perubahan di layar yang tidak sah)
   if(e.message==='no_save'){try{await Online.act({type:'init'});toast(t('t_reset'));render();return null}catch(_){}}
   if(e.message!=='busy')try{await Cloud.reload()}catch(_){}
@@ -3667,7 +3672,7 @@ function act(a,id,el){
  if(!S&&!GATE_ACTS.has(a))return;
  if(a==='gate_reload'){location.reload();return}
  if(a==='gate_retry'){Cloud.onLogin();return}
- if((Cloud.rpcBusy||Online.busy)&&!FREE_ACTS.has(a)){toast(t('busy'));return}
+ if((Cloud.rpcBusy||(Online.busy&&!Online.bg))&&!FREE_ACTS.has(a)){toast(t('busy'));return}   // v87: kiriman antrean di latar tidak memblokir
  if(PROFILE_ACTS.has(a)){profileAct(a,el);return}
  if(a.startsWith('pj_')){pjAct(a,el);return}   // v64 project
  if(SOCIAL_ACTS.has(a)){guarded(()=>socialAct(a,el));return}
@@ -3827,22 +3832,66 @@ function act(a,id,el){
  }
  render()}
 
-/* ========= MODE ONLINE: semua aksi dihitung server ========= */
-var Online={busy:false,server:null,
+/* ========= MODE ONLINE: semua aksi dihitung server =========
+   v87 (web): aksi berkelompok. Aksi di BATCH_T tidak memakai angka acak & tidak melibatkan pemain lain: dijalankan langsung di
+   browser dengan logika yang sama (core.js), dicatat di antrean (Online.q), lalu dikirim sekaligus ke server — setelah
+   Q_IDLE ms tanpa aksi baru (paling lambat Q_MAX ms), bersama aksi server berikutnya (mis. Lanjut bulan), sebelum fungsi server
+   yang membaca save (trade, klaim kiriman, bagikan hewan), atau saat halaman disembunyikan. Server menjalankan ulang semuanya
+   (tetap anti-curang) dan menyimpan save sekali. Kelompok yang sedang/gagal dikirim ada di Online.out dengan id (bid) tetap,
+   jadi kalau dikirim ulang (balasan hilang) server tidak menjalankannya dua kali. Daftar ini harus sama dengan BATCH di handler.js. */
+const BATCH_T=new Set(['pair','unpair','incubate','brood','list','quicksell','bulk','nick','project_edit','project_del','project_tag','quest_hide','clearlog','fulfill','rack','rack_sell']);
+const Q_IDLE=10000,Q_MAX=30000,Q_N=60;
+var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,
+ qid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)},
+ pending(){return this.q.length+(this.out?this.out.q.length:0)},
+ queue(a){if(!this.q.length)this.t0=Date.now();this.q.push(a);this.arm();if(!this.busy){Cloud.status='sync';renderAcct()}},
+ arm(ms){clearTimeout(this.tq);this.tq=null;if(!this.pending())return;
+  const w=ms!=null?ms:Math.max(0,Math.min(Q_IDLE,this.t0+Q_MAX-Date.now()));this.tq=setTimeout(()=>{this.flush().catch(()=>{})},w)},
+ idle(){return new Promise(r=>{const f=()=>this.busy?setTimeout(f,50):r();f()})},
+ // kirim antrean tanpa aksi lain (dipanggil timer, sebelum fungsi server yang membaca save, dll.)
+ async flush(){if(this.busy)await this.idle();if(!this.pending())return null;this.bg=true;try{return await this.send(null)}finally{this.bg=false}},
  async act(action){
-  if(this.busy)throw new Error('busy');
-  this.busy=true;Cloud.status='sync';renderAcct();
+  if(this.busy&&!this.bg)throw new Error('busy');
+  if(this.busy)await this.idle();
+  if(action.type==='init'||action.type==='reset'){if(action.type==='reset'){this.q=[];this.out=null}else if(this.pending())await this.flush()}
+  return this.send(action)},
+ async send(action){
+  this.busy=true;clearTimeout(this.tq);this.tq=null;
+  const reset=action&&(action.type==='init'||action.type==='reset');
+  if(!reset&&!this.out&&this.q.length){this.out={q:this.q.splice(0,Q_N),bid:this.qid()};this.t0=Date.now()}
+  const o=reset?null:this.out;
+  Cloud.status='sync';renderAcct();
   try{
-   const{data,error}=await Cloud.sb.functions.invoke('game',{body:{action}});
+   const body={};if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}
+   const{data,error}=await Cloud.sb.functions.invoke('game',{body});
    if(error||!data)throw new Error('network');
-   if(data.error){if(data.error==='not_authenticated')Cloud.expired();throw new Error(data.error)}   // v68: rate_limited = terlalu banyak aksi (60/menit, 1.000/jam, 5.000/hari)
    if(data.server)Online.server=data.server;
-   Cloud.adopt({data:data.state,rev:data.rev});
+   if(data.state){if(o&&this.out===o)this.out=null;this.retry=0;Cloud.adopt({data:data.state,rev:data.rev})}
+   if(data.batch&&data.batch.errs&&data.batch.errs.length)toast(t('e_batch',{n:data.batch.errs.length,e:errText(new Error(data.batch.errs[0][1]))}));
+   if(data.error){if(data.error==='not_authenticated')Cloud.expired();
+    // kelompok ditolak seluruhnya (mis. format salah): buang supaya tidak dikirim terus
+    if(!data.state&&o&&data.error==='bad_action'&&this.out===o)this.out=null;
+    const e=new Error(data.error);if(data.wait)e.wait=data.wait;throw e}   // v68: rate_limited = terlalu banyak aksi (60/menit, 1.000/jam, 5.000/hari)
+   if(this.pending())this.arm();
    return data;
-  }catch(e){Cloud.status=e.message==='network'?'error':'saved';Cloud.err=e.message;renderAcct();throw e}
+  }catch(e){Cloud.status=e.message==='network'?'error':'saved';Cloud.err=e.message;renderAcct();
+   // kelompok yang belum pasti tersimpan dicoba lagi nanti (id kelompok sama, jadi tidak dobel)
+   if(this.pending()){this.retry=Math.min(this.retry+1,6);this.arm(e.wait?e.wait*1000:Math.min(60000,3000*2**this.retry))}
+   throw e}
   finally{this.busy=false}
- }
+ },
+ // halaman ditutup/disembunyikan: kirim antrean dengan fetch keepalive (tetap terkirim walau halaman sudah ditutup)
+ beacon(ev){try{const C=window.MORPHLAB_CONFIG||{},tok=Cloud.tok;if(!tok||!C.supabaseUrl||!this.pending()||this.busy)return;
+  if(!this.out&&this.q.length)this.out={q:this.q.splice(0,Q_N),bid:this.qid()};
+  const go=x=>fetch(C.supabaseUrl+'/functions/v1/game',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:C.supabasePublishableKey},
+   body:JSON.stringify({actions:x.q,bid:x.bid})}).catch(()=>{});
+  go(this.out);if(this.q.length&&!(ev&&ev.persisted))go({q:this.q.slice(0,Q_N),bid:this.qid()})}catch(e){}},   // halaman masuk cache (persisted): sisa antrean dikirim normal saat kembali
+ // state baru dari server (mis. trade, muat ulang) belum berisi aksi yang masih antre: jalankan lagi di browser
+ replay(){const L=(this.out?this.out.q:[]).concat(this.q);if(!L.length||!S)return;Core.use(S);
+  for(const a of L)try{Core.applyAction(S,JSON.parse(JSON.stringify(a)))}catch(e){}}
 };
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&Online.pending()){if(Online.busy)return;Online.flush().catch(()=>{})}});
+window.addEventListener('pagehide',ev=>Online.beacon(ev));
 
 /* ========= KARTU BAGIKAN HEWAN (v68 web) =========
    Gambar 1080×1080 dibuat di browser (canvas) dari hewan milikmu: gambar hewan, nama, kelamin, spesies & kode, het, label
@@ -3903,6 +3952,7 @@ const Share={id:null,blob:null,url:null,med:null,
  async toChat(where){const id=this.id,body=(($('shcm')||{}).value||'').trim(),msg=$('shmsg');if(!id||this.busy)return;
   let to=null;if(where==='dm'){to=($('shfr')||{}).value;if(!to){if(msg)msg.innerHTML=`<span class="warn">${t('sh_pick_fr')}</span>`;return}}
   this.busy=true;try{
+   if(Online.pending())await Online.flush();   // v87: hewan dibaca dari save di server
    const{data,error}=where==='g'?await Cloud.sb.rpc('share_snake_global',{p_snake:id,p_body:body}):await Cloud.sb.rpc('share_snake_dm',{p_to:to,p_snake:id,p_body:body});
    if(error){if(msg)msg.innerHTML=`<span class="warn">${errText(error)}</span>`;return}
    if(where==='g'){if(data)Global.onNew(data);closeModal();toast(t('sh_sent_g'))}
@@ -3946,7 +3996,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
   // Jangan panggil Supabase langsung di dalam callback ini (bisa deadlock) — tunda dengan setTimeout.
   this.sb.auth.onAuthStateChange((ev,session)=>{
    if(ev==='PASSWORD_RECOVERY')setTimeout(showSetPassword,0);
-   const u=session&&session.user;
+   const u=session&&session.user;this.tok=session&&session.access_token||null;   // v87: untuk Online.beacon
    if(!u&&this.status==='checking'){this.status='guest';setTimeout(render,0)}
    if(u&&(!this.user||this.user.id!==u.id)){this.user=u;setTimeout(()=>this.onLogin(),0)}
    else if(!u&&this.user)setTimeout(()=>this.toGate(),0);
@@ -3991,6 +4041,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
  },
  // Fungsi server yang mengubah save sendiri (trade, klaim kiriman) memakai versi save terakhir dari server.
  async rpcSave(fn,args){
+  if(Online.pending())await Online.flush();   // v87: fungsi server membaca save dari database, jadi antrean aksi dikirim dulu
   if(this.rpcBusy||Online.busy)throw new Error('busy');this.rpcBusy=true;
   try{for(let i=0;i<2;i++){
     const{data,error}=await this.sb.rpc(fn,{...args,p_expected_rev:S.rev});
@@ -3999,8 +4050,8 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
     return data}}
   finally{this.rpcBusy=false}},
  adopt(r){
-  setS(r.data);S.rev=r.rev;S.snakes.forEach(s=>{s.hp=s.hp||{};dexAdd(traitsOf(s.g),spOf(s))});
-  this.status='saved';this.err='';this.lastSaved=Date.now();render()},
+  setS(r.data);S.rev=r.rev;Online.replay();S.snakes.forEach(s=>{s.hp=s.hp||{};dexAdd(traitsOf(s.g),spOf(s))});
+  this.status=Online.pending()?'sync':'saved';this.err='';this.lastSaved=Date.now();render()},
  fail(e){console.warn('Cloud:',e);this.status='error';this.err=(e&&e.message)||String(e);renderAcct()},
  async logout(){Social.stop();try{await this.sb.auth.signOut()}catch(e){}this.toGate();toast(t('t_logout'))}
 };

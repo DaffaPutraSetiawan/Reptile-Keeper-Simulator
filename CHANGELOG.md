@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v87 — 2026-12-22 · aksi berkelompok (beban database turun)
+- Latar: 22 Des malam database Nano macet (jatah Disk IO habis). Pengukuran 4,5 jam: 6.245 kali simpan save dari 23 pemain, hanya 23% dari "Lanjut bulan"; 77% dari aksi kecil (kawinkan, pilih bayi, suhu, dll.), dan setiap aksi menulis ulang seluruh save (±290 MB terkompres).
+- Server (`handler.js`): body `{actions:[...], bid}` (maks. 60, hanya tipe `BATCH`) dijalankan berurutan lalu disimpan sekali, sendirian atau bersama `action`. `state.bid` mencegah kelompok yang dikirim ulang dijalankan dua kali. Aksi yang ditolak dilewati (`batch.errs`); kalau aksi utama ditolak, kelompoknya tetap disimpan dan balasannya berisi `state` + `error`. Format lama (`{action}`) tetap diterima.
+- Web: aksi `BATCH_T` dijalankan langsung di browser (core.js yang sama) lalu antre (`Online.q`); dikirim setelah 10 detik tanpa aksi (maks. 30 detik), bersama aksi server berikutnya, sebelum `rpcSave` (trade, klaim kiriman) & bagikan hewan, saat halaman disembunyikan, atau lewat `fetch keepalive` saat halaman ditutup. Kiriman gagal dicoba ulang dengan id yang sama. State baru dari server menjalankan ulang aksi yang masih antre (`Online.replay`). Kiriman di latar tidak memblokir tombol.
+- Dites: handler dengan database tiruan (17 PASS: 1x simpan, kirim ulang tidak dobel, error di tengah, aksi utama ditolak, whitelist, bentrok rev, 60 putaran acak hasil browser == server) dan Playwright memakai handler asli (antrean, jaringan putus, balasan hilang, muat ulang, aksi ditolak).
+
 ## v86 (web) — 2026-12-22 · dropdown suhu inkubator
 - Saran pemain #5 (hansbrq): tombol − / + suhu inkubator diganti dropdown berisi semua suhu (min–maks, langkah 0,5 °C) beserta peluang ♀/♂ dan tanda "(bawaan)". Handler `temp_step` & CSS `.tstep` dihapus; dropdown memakai handler `data-temp` yang sudah ada.
 - Perbaikan: toast suhu memakai `sexOdds(temp, sp)` sesuai spesies clutch (sebelumnya selalu ball python).

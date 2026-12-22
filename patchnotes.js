@@ -4,6 +4,9 @@
    v86 (web): catatan sebelum v75 dipindah ke patchnotes-arsip.js (window.PATCH_NOTES_OLD), yang baru diunduh saat
    pemain membuka "Semua catatan", supaya game lebih cepat terbuka. */
 window.PATCH_NOTES=[
+ {v:87,d:'2026-12-22',
+  id:['Server lebih ringan: aksi kecil seperti kawinkan, pilih bayi, atur suhu, iklankan, jual cepat, dan beri nama kini langsung tampil, lalu dikirim ke server bersama-sama (setelah beberapa detik, atau saat kamu menekan Lanjut bulan). Hasilnya tetap dihitung ulang oleh server.','Kalau sebuah aksi ternyata ditolak server (mis. hewannya baru saja terkirim lewat trade), aksi itu dibatalkan dan muncul pemberitahuan.'],
+  en:['Lighter server load: small actions like pairing, picking babies, setting the temperature, listing, quick selling and naming now show instantly and are sent to the server together (after a few seconds, or when you press Next month). The server still re-checks every result.','If an action turns out to be rejected by the server (e.g. the animal was just sent away in a trade), it is undone and you get a notice.']},
  {v:86.0002,d:'2026-12-22',label:'v86 (web)',
   id:['<b>Suhu inkubator kini dipilih dari daftar</b> (saran pemain #5): semua pilihan suhu langsung terlihat beserta peluang ♀/♂-nya, jadi tidak perlu menekan − / + berkali-kali.','Notifikasi suhu kini menampilkan peluang jenis kelamin sesuai spesies clutch-nya (sebelumnya selalu memakai hitungan ball python).'],
   en:['<b>Incubator temperature is now picked from a list</b> (player suggestion #5): every temperature is shown with its ♀/♂ odds, so no more pressing − / + repeatedly.','The temperature notice now shows the sex odds for the clutch\'s own species (it always used ball python odds before).']},
