@@ -2,6 +2,13 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:85,d:'2026-12-22',
+  id:['<b>Bonus kombinasi gen dihapus.</b> Dulu setiap gen tambahan dalam satu hewan menaikkan harga +35%. Sekarang harga hewan = harga dasar spesies + jumlah harga gen-gennya.',
+   'Sebagai gantinya, <b>harga semua gen naik +30%</b>. Contoh: Pastel $45 → $59, Albino $280 → $364, Clown $420 → $546, Tremper Albino $55 → $72, Amel $15 → $20. Harga di toko ikut naik.',
+   'Hewan 1 gen jadi lebih mahal, hewan 2 gen kira-kira sama, hewan dengan banyak gen turun. Nilai hewan yang sudah kamu punya ikut menyesuaikan.'],
+  en:['<b>Gene combination bonus removed.</b> Each extra gene in one animal used to raise its price by +35%. Now an animal\u2019s price = the species base price + the sum of its genes\u2019 prices.',
+   'To make up for it, <b>every gene price is up +30%</b>. For example: Pastel $45 → $59, Albino $280 → $364, Clown $420 → $546, Tremper Albino $55 → $72, Amel $15 → $20. Shop prices go up too.',
+   'Single-gene animals are now worth more, two-gene animals about the same, and animals with many genes less. The value of animals you already own adjusts too.']},
  {v:84,d:'2026-12-22',
   id:['<b>Berat tidak lagi memengaruhi harga.</b> Gantinya, hewan yang sudah cukup umur kawin bernilai ×1,3, dan betina yang siap kawin ×1,35 lagi. Betina yang belum siap kawin kini sama harganya dengan jantan. Akibatnya nilai hewan dewasa turun cukup banyak (dulu berat bisa menaikkan harga sampai ×2,6).',
    'Bentuk super (dua salinan gen co-dominan, termasuk BEL) kini juga lebih murah daripada gen <b>resesif</b> termurah di spesiesnya, tapi tetap sedikit di atas gen tunggalnya.',

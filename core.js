@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:84,date:'2026-12-22'};
+const VERSION={v:85,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -128,14 +128,16 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
 // Super Orange Dream 230→210, BEL 220→205. Leopard gecko (Tremper/Murphy $55): Super Lemon Frost 150→54, Super Giant 145→53,
 // Super Snow 140→52. Corn snake (Hypo $14): Het Palmetto 13→11, Palmetto 39→13. Kura-kura (Hypo $35): Super Golden Flame 90→34.
 // Bearded dragon (Hypo $30): Silkback 70→29.
-const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:205,enchi:60,superenchi:200,yb:40,ivory:150,cinnamon:50,supercinnamon:170,banana:80,superbanana:215,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
- blackpastel:55,superblackpastel:170,eightball:170,fire:60,superfire:200,orangedream:75,superorangedream:210,leopard:65,ghost:220,
- tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:52,giant:48,supergiant:53,lemonfrost:50,superlemonfrost:54,enigma:45,wy:48,
- axleu:4,axalb:5,axmel:4,axaxa:10,axcop:8,gfp:2,rfp:3,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
- realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:34,
- csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:20,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:12,   // v65: corn snake (spesies murah)
- cshetpalm:11,cspalm:13,cscinder:26,cssunk:24,csdilute:15,   // v72 (v83–v84: Palmetto turun, lihat catatan v83 & v84)
- bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:29,bdsmooth:40,bddunner:28};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
+// v85 (keputusan pemilik game): pengali kombinasi (+35% per gen tambahan) dihapus, jadi semua harga gen di bawah ini dinaikkan
+// +30% (dibulatkan) untuk mengimbangi. Aturan v83–v84 tetap terpenuhi (co-dominan, dominan & bentuk super < resesif termurah).
+const TV={pastel:59,superpastel:195,mojave:72,lesser:72,bel:267,enchi:78,superenchi:260,yb:52,ivory:195,cinnamon:65,supercinnamon:221,banana:104,superbanana:280,spider:91,pinstripe:78,albino:364,piebald:494,clown:546,axanthic:468,
+ blackpastel:72,superblackpastel:221,eightball:221,fire:78,superfire:260,orangedream:98,superorangedream:273,leopard:85,ghost:286,
+ tremper:72,bell:98,rainwater:111,eclipse:104,blizzard:98,murphy:72,marble:98,macksnow:59,supersnow:68,giant:62,supergiant:69,lemonfrost:65,superlemonfrost:70,enigma:59,wy:62,
+ axleu:5,axalb:7,axmel:5,axaxa:13,axcop:10,gfp:3,rfp:4,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
+ realb:52,recar:78,rehyp:46,rechar:59,releu:260,regf:39,resgf:44,
+ csamel:20,csultra:33,csultramel:59,csanery:20,cschar:29,cscar:23,cshypo:18,cslava:26,cslav:46,csdif:29,csmotley:23,csstripe:26,cstess:16,   // v65: corn snake (spesies murah)
+ cshetpalm:14,cspalm:17,cscinder:34,cssunk:31,csdilute:20,   // v72 (v83–v84: Palmetto turun, lihat catatan v83 & v84)
+ bdhypo:39,bdtrans:59,bdwit:91,bdzero:104,bdleather:33,bdsilk:38,bdsmooth:52,bddunner:36};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
  blackpastel:'cinnamon',superblackpastel:'cinnamon',eightball:'cinnamon',fire:'fire',superfire:'fire',orangedream:'orangedream',superorangedream:'orangedream',leopard:'leopard',ghost:'ghost',
  tremper:'tremper',bell:'bell',rainwater:'rainwater',eclipse:'eclipse',blizzard:'blizzard',murphy:'murphy',marble:'marble',macksnow:'macksnow',supersnow:'macksnow',giant:'giant',supergiant:'giant',lemonfrost:'lemonfrost',superlemonfrost:'lemonfrost',enigma:'enigma',wy:'wy',
@@ -453,7 +455,7 @@ function odds(m,f){
      meleset satu tingkat (tetap sama untuk hewan itu, dari seed-nya), tanpa label, dan bonus harga line-bred belum dihitung.
    Bonus harga per sifat (LB_PRICE): label $50, tingkat tertinggi $110, Reverse Stripe $160; warna & pola 40–59 naik pelan
    sampai $20 (bintik tidak, karena semua gecko mulai di sana). Jumlahnya dikali 1 + 10% untuk setiap sifat berlabel
-   tambahan (maks. +50%), lebih kecil dari tambahan gen biasa (+35% per gen). */
+   tambahan (maks. +50%). (Sampai v84 gen biasa juga punya pengali +35% per gen tambahan; dihapus di v85.) */
 const LB_KEYS=['yellow','orange','lav','emer','dark','spots','pattern'];
 const LB_COLORS=['yellow','orange','lav','emer'];          // warna yang tertutup Black Night
 const LB_SD=6,LB_LABEL=60,LB_SUPER=85,LB_REVERSE=95,LB_BOLD=19,LB_REVEAL=6;
@@ -739,7 +741,7 @@ const mm=t=>S.mm[t]||1;
 // yang sudah cukup umur kawin (fAge / mAge spesiesnya) bernilai ×1,3, dan betina ×1,35 lagi, tapi hanya kalau sudah siap kawin
 // (dulu semua betina ×1,35). SPECIES[sp].wBonus tidak dipakai lagi.
 const READY_MULT=1.3,FEMALE_MULT=1.35;
-function baseValue(tr,sp){let sum=0;for(const t of tr)sum+=TV[t]*mm(t);return SPECIES[sp||spOfTr(tr)].base+sum*(1+0.35*Math.max(0,tr.length-1))}
+function baseValue(tr,sp){let sum=0;for(const t of tr)sum+=TV[t]*mm(t);return SPECIES[sp||spOfTr(tr)].base+sum}   // v85: tanpa pengali kombinasi (dulu × (1 + 0,35 × (jumlah gen − 1)))
 function value(s){const sp=spOfG(s.g),P=SPECIES[sp],tr=traitsOf(s.g),vs=new Set(tr);let v=baseValue(tr,sp)+lbBonus(s);
  for(const l of P.loci){if(l.t==='ra'){const h=raHid(s,l);for(const k in h)v+=h[k]*TV[k]*0.18*mm(k);continue}
   if(l.t==='rec'&&!vs.has(l.k))v+=((s.hp||{})[l.k]||0)*TV[l.k]*0.18*mm(l.k)}

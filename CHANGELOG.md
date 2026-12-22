@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v85 — 2026-12-22 · tanpa pengali kombinasi, semua gen +30%
+- Keputusan pemilik game: pengali kombinasi di `baseValue` (× (1 + 0,35 × (jumlah gen − 1))) dihapus; nilai = harga dasar spesies + jumlah `TV` × harga pasar. Sebagai gantinya semua `TV` dinaikkan +30% (dibulatkan); aturan v83–v84 tetap terpenuhi.
+- Contoh (harga pasar 1): Pastel betina dewasa $150 → $175, Clown betina dewasa $805 → $1.030, Bumblebee jantan dewasa $255 → $245, Pastel Albino bayi $480 → $465, betina 5 gen $3.860 → $2.125.
+- Uji: test-weekly 13 PASS; simulasi 60 game hampir sama dengan v84 (rak ke-4 ±74 bulan, rak ke-5 ±122 bulan).
+
 ## v84 — 2026-12-22 · harga tanpa berat, bonus siap kawin, bentuk super di bawah resesif
 - Keputusan pemilik game: berat tidak lagi jadi pengali nilai (dulu 1 + min(1,6, (w − wBonus[0]) / wBonus[1]), sampai ×2,6). Gantinya `READY_MULT` ×1,3 untuk hewan yang umurnya ≥ fAge/mAge, dan `FEMALE_MULT` ×1,35 hanya untuk betina yang siap kawin (dulu semua betina). Panduan ball python & leopard gecko disesuaikan.
 - Simulasi 60 game (jual anakan 6 bulan): rak ke-4 ±61 → ±76 bulan, rak ke-5 ±98 → ±128 bulan, uang tahun ke-20 ±$19k → ±$11k (pemilik game memilih ekonomi lebih lambat ini, tanpa kompensasi).
