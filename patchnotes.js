@@ -4,6 +4,7 @@
    v86 (web): catatan sebelum v75 dipindah ke patchnotes-arsip.js (window.PATCH_NOTES_OLD), yang baru diunduh saat
    pemain membuka "Semua catatan", supaya game lebih cepat terbuka. */
 window.PATCH_NOTES=[
+ {v:87.0001,d:'2026-12-23',label:'v87 (web)',id:['Hadiah uang kontes dikembalikan: juara 1 $5,000, juara 2 $3,000, juara 3 $1,000. Reputasi tetap (+4 / +3 / +2, peserta lain +1). Berlaku juga untuk putaran yang sedang berjalan.'],en:['Contest cash prizes are back: 1st $5,000, 2nd $3,000, 3rd $1,000. Reputation stays the same (+4 / +3 / +2, other entrants +1). Applies to the rounds running now too.']},
  {v:87,d:'2026-12-22',
   id:['Server lebih ringan: aksi kecil seperti kawinkan, pilih bayi, atur suhu, iklankan, jual cepat, dan beri nama kini langsung tampil, lalu dikirim ke server bersama-sama (setelah beberapa detik, atau saat kamu menekan Lanjut bulan). Hasilnya tetap dihitung ulang oleh server.','Kalau sebuah aksi ternyata ditolak server (mis. hewannya baru saja terkirim lewat trade), aksi itu dibatalkan dan muncul pemberitahuan.'],
   en:['Lighter server load: small actions like pairing, picking babies, setting the temperature, listing, quick selling and naming now show instantly and are sent to the server together (after a few seconds, or when you press Next month). The server still re-checks every result.','If an action turns out to be rejected by the server (e.g. the animal was just sent away in a trade), it is undone and you get a notice.']},

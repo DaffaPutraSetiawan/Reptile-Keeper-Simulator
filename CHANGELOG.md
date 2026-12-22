@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v87 (web) — 2026-12-23 · hadiah uang kontes kembali ke angka lama
+- `_ct_close` (migration `contest_prize_money_old_v87`): uang juara 1–3 jadi $5,000 / $3,000 / $1,000 untuk semua putaran (termasuk yang sedang berjalan). Reputasi tidak berubah (+4/+3/+2, peserta +1; putaran mingguan lama tetap +5 untuk juara 1).
+- core `CT_PRIZE=[[5000,4],[3000,3],[1000,2]]` (hanya dipakai tampilan web; server tidak memakainya, jadi tidak perlu deploy Edge Function). Tabel hadiah di Panduan ID/EN & README ikut diperbarui.
+
 ## v87 (web) — 2026-12-23 · simulator visual (khusus admin)
 - Tab Admin → tombol 🧪 **Simulator visual**: pilih spesies, genotipe per lokus (het, satu salinan, super/visual), geser sifat line-bred 0–100, kelamin & umur, lalu lihat gambar foto yang sama persis dengan di game, plus nama morph, het, label line-bred, dan perkiraan nilai. Tombol 🔀 Pola lain mengganti seed pola. Hanya tampilan: tidak menyentuh save atau server. Pemain non-admin tidak bisa membukanya.
 - Tata letak dirapikan: judul + gambar menempel di atas saat digulir, spesies & kelamin/umur berupa tombol pilihan, gen dikelompokkan (Dominan & ko-dominan / Resesif) dalam grid 2–3 kolom dengan penanda gen aktif, slider line-bred satu kolom di HP.

@@ -287,8 +287,7 @@ begin
   with r as (select user_id, row_number() over (order by main desc, tot desc, entered_at asc) as rk
                from public.contest_entries where contest_id = c.id)
   update public.contest_entries x set rank = r.rk,
-         prize = case r.rk when 1 then (case when v_old then 5000 else 2000 end) when 2 then (case when v_old then 3000 else 1200 end)
-                           when 3 then (case when v_old then 1000 else 500 end) else 0 end,
+         prize = case r.rk when 1 then 5000 when 2 then 3000 when 3 then 1000 else 0 end,   -- v87: uang kembali ke angka lama untuk semua putaran
          rep   = case r.rk when 1 then (case when v_old then 5 else 4 end) when 2 then 3 when 3 then 2 else 1 end
     from r where x.contest_id = c.id and x.user_id = r.user_id;
   for e in select * from public.contest_entries where contest_id = c.id loop

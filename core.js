@@ -674,8 +674,8 @@ function addQ(){let n=0;for(const s of S.snakes)if(!qOf(s)){s.q=qInit();n++}
    Hewan yang bintang kualitasnya belum terlihat tidak bisa didaftarkan. */
 const CT_PTS={c:30,w:30,b:15,p:10,o:10,a:5},CT_OLD=24;
 // juara 1–3: [uang, reputasi]; peserta lain +1 reputasi. v81: putaran 2 hari (sejak 28 Des 2026, contest.sql _ct_close);
-// CT_PRIZE_WEEK = hadiah putaran mingguan lama (sampai 28 Des 2026)
-const CT_PRIZE=[[2000,4],[1200,3],[500,2]],CT_PRIZE_WEEK=[[5000,5],[3000,3],[1000,2]],CT_REP_JOIN=1;
+// CT_PRIZE_WEEK = hadiah putaran mingguan lama (sampai 23 Des 2026). v87: uang putaran 2 hari kembali $5,000/$3,000/$1,000
+const CT_PRIZE=[[5000,4],[3000,3],[1000,2]],CT_PRIZE_WEEK=[[5000,5],[3000,3],[1000,2]],CT_REP_JOIN=1;
 // Pilihan tema Kontes Line-bred: k = kunci sifat, d = 1 makin tinggi makin bagus / -1 makin rendah, req / ex = gen wajib / dilarang
 const CT_LB={
  leo:[{n:'High Yellow',k:'yellow',d:1},{n:'Tangerine',k:'orange',d:1},{n:'Lavender',k:'lav',d:1},{n:'Emerine',k:'emer',d:1},{n:'Black Night',k:'dark',d:1},
