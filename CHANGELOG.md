@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v86 (server) — 2026-12-22 · kategori `hatched` dihapus
+- Migration `drop_hatched_rank_profile_v86`: `get_leaderboard` tidak lagi menerima kategori `hatched` (diganti `fert` sejak v82), `get_profile` tidak lagi mengirim `stats.hatched`. Grant tetap.
+- Penghitung `S.stats.hatched` di save tetap dipakai (misi & tutorial, pengaman mulai ulang, Morph Dex, panel statistik). `rankStats` (core.js) masih menulis `hatched` ke `saves.rank`; tidak dibaca lagi, dibuang saat core berikutnya di-deploy.
+
 ## v86 (web) — 2026-12-22 · form "Tambah tema" dihapus
 - Semua gen (83) & sifat line-bred kontes (26) sudah punya tema, jadi form admin "Tambah tema" tidak terpakai lagi. Dihapus dari menu admin Kontes (UI, teks, handler). Tema untuk gen baru nanti ditambahkan lewat seed `contest.sql`.
 - Migration `drop_admin_ct_theme_add_v86`: fungsi `admin_ct_theme_add` dihapus.
