@@ -4,6 +4,9 @@
    v86 (web): catatan sebelum v75 dipindah ke patchnotes-arsip.js (window.PATCH_NOTES_OLD), yang baru diunduh saat
    pemain membuka "Semua catatan", supaya game lebih cepat terbuka. */
 window.PATCH_NOTES=[
+ {v:86.0002,d:'2026-12-22',label:'v86 (web)',
+  id:['<b>Suhu inkubator kini dipilih dari daftar</b> (saran pemain #5): semua pilihan suhu langsung terlihat beserta peluang ♀/♂-nya, jadi tidak perlu menekan − / + berkali-kali.','Notifikasi suhu kini menampilkan peluang jenis kelamin sesuai spesies clutch-nya (sebelumnya selalu memakai hitungan ball python).'],
+  en:['<b>Incubator temperature is now picked from a list</b> (player suggestion #5): every temperature is shown with its ♀/♂ odds, so no more pressing − / + repeatedly.','The temperature notice now shows the sex odds for the clutch\'s own species (it always used ball python odds before).']},
  {v:86.0001,d:'2026-12-22',label:'v86 (web)',
   id:['<b>Kontes 2 harian dimajukan:</b> kontes minggu ini (Dark Line, Emerine, Lavender, Caramel Pink) selesai malam ini, Rabu 23 Desember 2026 pukul 00.00 WIB, dengan hadiah mingguan seperti biasa ($5,000 / $3,000 / $1,000). Setelah itu kontes berganti tiap 2 hari: 23–24 Des, 25–26 Des, dan seterusnya.'],
   en:['<b>2-day contests start earlier:</b> this week\'s contests (Dark Line, Emerine, Lavender, Caramel Pink) end tonight, Wednesday 23 December 2026 at 00:00 WIB, with the usual weekly prizes ($5,000 / $3,000 / $1,000). After that contests change every 2 days: 23–24 Dec, 25–26 Dec, and so on.']},

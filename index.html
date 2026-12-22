@@ -498,7 +498,7 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
 .egg.slug{background:none;border:1.5px dashed var(--mut);opacity:.7;box-shadow:none}.eggs em{font-style:normal;font-size:11px;color:var(--mut);margin-left:2px}
 .ibar{height:6px;border-radius:6px;background:var(--panel2);overflow:hidden;margin-top:4px}.ibar i{display:block;height:100%;background:var(--acc);border-radius:6px}.ccard.soon .ibar i{background:var(--good)}
 .tcell{display:flex;flex-direction:column;gap:5px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}.trow{display:flex;align-items:center;gap:8px}.tval{font-size:15px}
-.tstep{width:34px;height:32px;padding:0;font-size:17px;font-weight:700}
+
 .sexbar{display:flex;height:20px;border-radius:7px;overflow:hidden;font-size:11px;font-weight:700;line-height:20px}.sexbar i{font-style:normal;text-align:center;color:#1c1712;transition:width .2s}
 .sexbar .f{background:var(--pink)}.sexbar .m{background:var(--blue)}
 .glist{padding:4px 10px}.grow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.grow:last-child{border-bottom:0}
@@ -2691,7 +2691,9 @@ function sexBar(f){return `<div class="sexbar" aria-hidden="true"><i class="f" s
 function tempCell(c){const sp=spOf(c),T=tempRange(sp);if(!T)return `<div class="tcell">${sexBar(50)}<div class="kbd">${t('inc_notemp')}</div></div>`;const cur=c.temp==null?T.mid:c.temp,f=Math.round(femaleChance(cur,sp)*100);
  const val=`<b class="tval">🌡️ ${fmtTemp(cur)}</b>${cur===T.mid?` <span class="kbd">(${t('inc_default')})</span>`:''}`;
  if(!tempOpen(c))return `<div class="tcell"><div class="trow">${val}</div>${sexBar(f)}<div class="kbd">🔒 ${t('inc_locked')}</div></div>`;
- return `<div class="tcell" data-tempctl="${c.cid}"><div class="trow"><button class="ghost tstep" data-act="temp_step" data-id="${c.cid}" data-d="-1" ${cur<=T.min?'disabled':''} aria-label="${t('th_temp')} −">−</button>${val}<button class="ghost tstep" data-act="temp_step" data-id="${c.cid}" data-d="1" ${cur>=T.max?'disabled':''} aria-label="${t('th_temp')} +">+</button></div>${sexBar(f)}<div class="kbd">🔓 ${t('inc_open',{n:tempMonthsLeft(c)})}</div></div>`}
+ // v86 (web): dropdown suhu (dulu tombol − / +, saran pemain #5): semua pilihan terlihat beserta peluang jenis kelaminnya
+ const opts=[];for(let x=T.min;x<=T.max+1e-9;x+=T.step){const v=Math.round(x*10)/10;opts.push(`<option value="${v}" ${v===cur?'selected':''}>${fmtTemp(v)} · ${sexOdds(v,sp)}${v===T.mid?' ('+t('inc_default')+')':''}</option>`)}
+ return `<div class="tcell" data-tempctl="${c.cid}"><div class="trow"><span class="tval">🌡️</span><select data-temp="${c.cid}" aria-label="${t('th_temp')}">${opts.join('')}</select></div>${sexBar(f)}<div class="kbd">🔓 ${t('inc_open',{n:tempMonthsLeft(c)})}</div></div>`}
 // Brood (axolotl, ball python, kura-kura): bayi dikelompokkan per morph & jenis kelamin; pemain memilih sampai SPECIES.brood ekor.
 const BSEL={};
 // v56: sifat line-bred axolotl langsung terlihat, jadi kelompoknya juga dibedakan per tingkat sifat yang terlihat
@@ -3673,9 +3675,6 @@ function act(a,id,el){
  if(a==='tab'&&el.dataset.tab==='teman'&&Social.on)Social.refresh();
  switch(a){
   case 'bnav_more':modal(`<h2>${t('tab_more')}</h2><div class="bmore">${BNAV_REST.map(([k,c,hot])=>`<button class="${TAB===k?'on':''}" data-act="tab" data-tab="${k}">${t('tab_'+k)}${c!=null?`<span class="cnt${hot?' hot':''}">${c}</span>`:''}</button>`).join('')}</div><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return;
-  case 'temp_step':{const c=S.clutches.find(x=>x.cid===+el.dataset.id);if(!c)return;const sp=spOf(c),T=tempRange(sp);if(!T)return;
-   const cur=c.temp==null?T.mid:c.temp,temp=Math.round(clamp(cur+(+el.dataset.d)*T.step,T.min,T.max)*10)/10;if(temp===cur)return;
-   game({type:'incubate',cid:c.cid,temp}).then(r=>{if(r)toast(t('t_temp',{t:fmtTemp(temp),o:sexOdds(temp,sp)}))});return}
   case 'col_filt':COL.fopen=!COL.fopen;render();return;
   case 'tab':if(el.closest('#modal'))closeModal();if(TAB!==el.dataset.tab)FX.tabIn=1;TAB=el.dataset.tab;if(TAB==='pasar'&&PM.view!=='npc')PM.load();if(TAB==='bugs'){Bugs.loaded=false;Bugs.count()}if(TAB==='admin'){Mod.load();if(ADMV==='ct')CTA.load()}if(TAB==='kontes')CT.load();if(TAB==='global'){if(Global.view==='chat')Global.unread=0;else Rank.load();Global.focus=false;if(!Global.loaded)Global.load()}break;
   case 'lang':{const reopen=settingsOpen();setLang(el.dataset.v);if(reopen){render();showSettings();return}break}
@@ -5114,7 +5113,7 @@ function boot(){
   else if(el.id==='pmmin'||el.id==='pmmax'){PM.f[el.id.slice(2)]=el.value===''?'':String(Math.max(0,Math.floor(+el.value||0)));PM.save();paintPM()}
   else if(el.id==='chatin'){Social.draft=el.value;Social.chatFocus=true}
   else if(el.id==='gchatin'){Global.draft=el.value;Global.focus=true;Men.suggest(el)}
-  else if(el.dataset&&el.dataset.temp){const cid=+el.dataset.temp,temp=+el.value;game({type:'incubate',cid,temp}).then(r=>{if(r)toast(t('t_temp',{t:fmtTemp(temp),o:sexOdds(temp)}))})}
+  else if(el.dataset&&el.dataset.temp){const cid=+el.dataset.temp,temp=+el.value,c=S.clutches.find(x=>x.cid===cid),sp=c?spOf(c):'ball';game({type:'incubate',cid,temp}).then(r=>{if(r)toast(t('t_temp',{t:fmtTemp(temp),o:sexOdds(temp,sp)}))})}
   else if(el.dataset&&el.dataset.tbf&&TB){TB[el.dataset.tbf]=el.dataset.tbf==='note'?el.value:Math.max(0,Math.floor(+el.value||0));
    const sm=$('tbsum');if(el.dataset.tbf!=='note'&&sm){const gv=S.snakes.filter(s=>TB.mine.has(s.id)).reduce((a,s)=>a+value(s),0)+TB.om,rv=TB.coll.filter(s=>TB.theirs.has(s.id)).reduce((a,s)=>a+value(s),0)+TB.rm;sm.innerHTML=t('tb_sum',{g:money(gv),r:money(rv)})+(!TB.theirs.size&&!TB.rm?' · '+t('tb_gift'):'')}}});
  document.addEventListener('focusout',e=>{if(e.target.id==='chatin')Social.chatFocus=false;if(e.target.id==='gchatin')setTimeout(()=>{if(document.activeElement!==e.target)Men.close()},150)});
