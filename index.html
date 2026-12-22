@@ -1537,7 +1537,7 @@ Object.assign(I18N.id,{
  e_ct_theme_off:'Tema ini sedang dimatikan.',e_ct_has_entries:'Kontes ini sudah punya peserta, jadi temanya tidak bisa diganti.',e_ct_kind:'Jenis tema harus sama.',
  q_h:'Kualitas',q_corak:'Corak',q_warna:'Warna',q_bentuk:'Bentuk',q_unseen:'? belum jelas',q_young:p=>`Kualitas baru terlihat di umur ${p.a} (${p.n} lagi).`,
  q_note:'Corak = kerapian pola, Warna = kecerahan warna, Bentuk = proporsi tubuh. Diturunkan dari induk (rata-rata kedua induk ± sedikit acak), dinilai di Kontes Morph, dan tidak memengaruhi harga.',
- adm_mod:'🛡️ Moderasi',adm_ct:'🏆 Kontes',cta_now:p=>`Putaran ini (${p.w})`,cta_theme:'Tema',cta_kind:'Jenis',cta_entries:'Peserta',cta_swap:'Ganti',cta_has:'sudah ada peserta',
+ adm_mod:'🛡️ Moderasi',adm_lab:'Simulator visual',adm_ct:'🏆 Kontes',cta_now:p=>`Putaran ini (${p.w})`,cta_theme:'Tema',cta_kind:'Jenis',cta_entries:'Peserta',cta_swap:'Ganti',cta_has:'sudah ada peserta',
  cta_queue:'Antrean tema',cta_week:'Putaran',cta_del:'Hapus',cta_queue_none:'Belum ada tema yang diantrekan.',cta_auto:'Slot yang tidak diantrekan diisi otomatis: 2 Morph + 2 Line-bred, spesies tidak dobel, tema 6 putaran terakhir (12 hari) dilewati.',
  cta_list:p=>`Daftar tema (${p.n})`,cta_last:'Terakhir dipakai',cta_status:'Status',
  cta_never:'belum pernah',cta_on:'Aktif',cta_off:'Dimatikan',cta_disable:'Matikan',cta_enable:'Aktifkan',cta_enqueue:'Antrekan',cta_use:'Pakai',
@@ -1577,7 +1577,7 @@ Object.assign(I18N.en,{
  e_ct_theme_off:'This theme is turned off.',e_ct_has_entries:'This contest already has entries, so its theme can’t be changed.',e_ct_kind:'The theme must be the same kind.',
  q_h:'Quality',q_corak:'Pattern',q_warna:'Color',q_bentuk:'Build',q_unseen:'? not clear yet',q_young:p=>`Quality shows at ${p.a} old (${p.n} to go).`,
  q_note:'Pattern = how neat the markings are, Color = how bright the colors are, Build = body proportions. Inherited from the parents (average of both ± a little randomness), judged in Morph Contests, and doesn’t affect price.',
- adm_mod:'🛡️ Moderation',adm_ct:'🏆 Contests',cta_now:p=>`This round (${p.w})`,cta_theme:'Theme',cta_kind:'Kind',cta_entries:'Entries',cta_swap:'Change',cta_has:'already has entries',
+ adm_mod:'🛡️ Moderation',adm_lab:'Visual simulator',adm_ct:'🏆 Contests',cta_now:p=>`This round (${p.w})`,cta_theme:'Theme',cta_kind:'Kind',cta_entries:'Entries',cta_swap:'Change',cta_has:'already has entries',
  cta_queue:'Theme queue',cta_week:'Round',cta_del:'Remove',cta_queue_none:'No themes queued.',cta_auto:'Slots without a queued theme are filled automatically: 2 Morph + 2 Line-bred, no repeated species, themes from the last 6 rounds (12 days) skipped.',
  cta_list:p=>`Themes (${p.n})`,cta_last:'Last used',cta_status:'Status',
  cta_never:'never',cta_on:'Active',cta_off:'Off',cta_disable:'Turn off',cta_enable:'Turn on',cta_enqueue:'Queue',cta_use:'Use',
@@ -3709,6 +3709,7 @@ function act(a,id,el){
   case 'ct_cancel':{const c=CT.find(id);if(!c||!c.mine)return;modal(`<h2>${t('ct_cancel_h')}</h2><p class="sub">${t('ct_cancel_b',{c:esc(c.mine.code+' '+c.mine.name),n:esc(ctTitle(c))})}</p><div class="actions"><button class="danger" data-act="ct_cancel_yes" data-id="${id}">${t('ct_cancel_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`);return}
   case 'ct_cancel_yes':closeModal(true);game({type:'contest_cancel',cid:id}).then(r=>{if(r){CT.d=null;CT.load()}});return;
   case 'adm_view':ADMV=el.dataset.v;if(ADMV==='ct')CTA.load();break;
+  case 'adm_lab':Lab.open();return;   // v87 (web): simulator visual, khusus admin
   case 'cta_swap':case 'cta_swap_yes':case 'cta_unq':case 'cta_act':case 'cta_q':case 'cta_q_yes':ctaAct(a,id,el);return;
   case 'stud_go':TAB='pasar';PM.view='stud';PM.save();STD.load();break;
   case 'pm_sell':pmSellAsk(id);return;
@@ -4601,7 +4602,7 @@ var Mod={sum:null,reports:[],hist:false,mutes:[],log:[],logMore:false,loaded:fal
   return `<div class="modlog"><span class="kbd">${dtm(l.created_at)}</span> <b>${who(l.admin_name)}</b> ${t('ml_'+l.action)} <b>${who(l.target_name)}</b>${ex?`<div class="kbd">${ex}</div>`:''}</div>`}
 };
 function vAdmin(){const M=Mod;if(!Bugs.admin)return `<div class="empty">${t('e_not_admin')}</div>`;
- const chips=`<div class="toolbar"><button class="chip ${ADMV!=='ct'?'on':''}" data-act="adm_view" data-v="mod">${t('adm_mod')}</button><button class="chip ${ADMV==='ct'?'on':''}" data-act="adm_view" data-v="ct">${t('adm_ct')}</button></div>`;
+ const chips=`<div class="toolbar"><button class="chip ${ADMV!=='ct'?'on':''}" data-act="adm_view" data-v="mod">${t('adm_mod')}</button><button class="chip ${ADMV==='ct'?'on':''}" data-act="adm_view" data-v="ct">${t('adm_ct')}</button><button class="chip" data-act="adm_lab">🧪 ${t('adm_lab')}</button></div>`;
  if(ADMV==='ct')return `<h2>🛡️ ${t('tab_admin')}</h2>${chips}${ctAdminView()}`;
  return vAdminMod().replace('<!--admchips-->',chips)}
 function vAdminMod(){const M=Mod;
@@ -5171,6 +5172,56 @@ function boot(){
  Cloud.init();
  render();
 }
+/* ========= SIMULATOR VISUAL (v87 web) =========
+   Khusus admin: dibuka dari menu Admin (tombol 🧪). Pilih spesies, gen tiap lokus (het / satu salinan / super / visual), sifat line-bred
+   (0–100), kelamin & umur, lalu lihat gambar hewan persis seperti di game (lapisan foto yang sama), nama morph, label line-bred,
+   dan perkiraan nilai. Hanya tampilan: tidak menyentuh save. */
+const Lab={sp:'ball',g:{},lb:{},sex:'F',adult:1,seed:12345,
+ id:()=>LANG==='id',
+ opts(l){const T=k=>TL[k]||k;
+  if(l.t==='id')return[['-',[0,0]],[T(l.k),[1,0]],[T(l.sk),[1,1]]];
+  if(l.t==='dom')return[['-',[0,0]],[T(l.k),[1,0]]];
+  if(l.t==='rec')return[['-',[0,0]],['het '+T(l.k),[1,0]],[T(l.k),[1,1]]];
+  if(l.t==='bel')return[['-',[0,0]],['Mojave',[1,0]],['Lesser',[2,0]],['Super Mojave (BEL)',[1,1]],['Mojave Lesser (BEL)',[1,2]],['Super Lesser (BEL)',[2,2]]];
+  if(l.t==='co')return[['-',[0,0]],[T(l.al[0]),[1,0]],[T(l.al[1]),[2,0]],[T(l.sup[0]),[1,1]],[T(l.sup[1]),[1,2]],[T(l.sup[2]),[2,2]]];
+  if(l.t==='ra'){const[A,B]=l.al,o=[['-',[0,0]],['het '+T(A),[1,0]],['het '+T(B),[2,0]],[T(A),[1,1]],[T(B),[2,2]]];o.push([l.mx===A?T(A)+' (het '+T(B)+')':T(l.mx),[1,2]]);return o}
+  return[['-',[0,0]]]},
+ geno(){const sp=this.sp,g=Core.emptyGeno(sp);for(const l of Core.SPECIES[sp].loci){const i=+(this.g[sp+':'+l.k]||0);g[l.k]=this.opts(l)[i][1].slice()}return g},
+ snake(){const sp=this.sp,g=this.geno(),P=Core.SPECIES[sp],K=Core.lbKeysOf(sp),s={id:1,sex:this.sex,age:this.adult?Math.max(P.fAge,P.mAge)+6:2,w:100,g,hp:{},seed:this.seed};
+  if(sp!=='ball')s.sp=sp;if(K)s.lb=K.map(k=>{const v=this.lb[sp+':'+k];return v==null?(['spots','tone','btone','bord','bpat'].includes(k)?50:0):+v});
+  for(const l of P.loci)if(l.t==='rec'&&+(this.g[sp+':'+l.k]||0)===1)s.hp[l.k]=1;return s},
+ view(){const sp=this.sp,P=Core.SPECIES[sp],K=Core.lbKeysOf(sp),ID=this.id();
+  const sel=(id,opts,cur,lab)=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0"><span>${esc(lab)}</span><select id="${id}" data-lab="1" style="width:56%;flex:none">${opts.map((o,i)=>`<option value="${i}" ${i==cur?'selected':''}>${esc(o[0])}</option>`).join('')}</select></label>`;
+  let h=`<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">🧪 ${ID?'Simulator visual':'Visual simulator'}</h2><button class="ghost" data-labx="close">✕</button></div>
+  <p class="sub">${ID?'Pilih gen & sifat, lalu lihat gambarnya persis seperti di game. Tidak mengubah save.':'Pick genes & traits to see the animal exactly as the game draws it. Does not touch your save.'}</p>
+  <div class="panel" style="padding:8px 12px">${sel('lab_sp',Core.SPECIES_LIST.map(x=>[t('sp_'+x)]),Core.SPECIES_LIST.indexOf(sp),ID?'Spesies':'Species')}</div>
+  <div class="panel" style="padding:10px;text-align:center;position:sticky;top:-16px;z-index:2;background:var(--panel)"><canvas id="lab_cv" width="640" height="296" style="width:100%;max-width:640px;height:auto"></canvas>
+  <div id="lab_info" style="margin-top:6px"></div><div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="ghost" data-labx="seed">🔀 ${ID?'Pola lain':'Another pattern'}</button><button class="ghost" data-labx="clear">${ID?'Kosongkan':'Clear'}</button></div></div>
+  <h3>${ID?'Gen':'Genes'}</h3><div class="panel" style="padding:8px 12px">${P.loci.map(l=>sel('lab_g_'+l.k,this.opts(l),this.g[sp+':'+l.k]||0,l.a||TL[l.k])).join('')}</div>`;
+  if(K)h+=`<h3>${ID?'Sifat line-bred':'Line-bred traits'}</h3><div class="panel" style="padding:8px 12px">${K.map(k=>{const v=this.lb[sp+':'+k]!=null?this.lb[sp+':'+k]:(['spots','tone','btone','bord','bpat'].includes(k)?50:0);
+   return `<label style="display:block;margin:6px 0"><span style="display:flex;justify-content:space-between"><span>${esc(t('lb_'+k))}</span><b id="lab_lv_${k}">${v}</b></span><input type="range" min="0" max="100" step="1" value="${v}" id="lab_lb_${k}" data-lab="1" style="width:100%"></label>`}).join('')}</div>`;
+  h+=`<h3>${ID?'Hewan':'Animal'}</h3><div class="panel" style="padding:8px 12px">${sel('lab_sex',[[ID?'Betina':'Female'],[ID?'Jantan':'Male']],this.sex==='F'?0:1,ID?'Kelamin':'Sex')}${sel('lab_age',[[ID?'Bayi':'Baby'],[ID?'Dewasa (siap kawin)':'Adult (breeding age)']],this.adult,ID?'Umur':'Age')}</div>`;
+  return h},
+ open(){if(!Bugs.admin){toast(t('e_not_admin'));return}let el=$('lab');if(!el){el=document.createElement('div');el.id='lab';el.style.cssText='position:fixed;inset:0;z-index:9000;overflow:auto;background:var(--bg,#14120e);padding:16px;max-width:720px;margin:0 auto';document.body.appendChild(el);
+   el.addEventListener('input',e=>this.on(e.target));el.addEventListener('change',e=>this.on(e.target));
+   el.addEventListener('click',e=>{const b=e.target.closest('[data-labx]');if(!b)return;const a=b.dataset.labx;
+    if(a==='close'){el.remove();return}
+    if(a==='seed'){this.seed=1+Math.floor(Math.random()*1e9);this.draw();return}
+    if(a==='clear'){for(const k in this.g)if(k.startsWith(this.sp+':'))delete this.g[k];for(const k in this.lb)if(k.startsWith(this.sp+':'))delete this.lb[k];this.paint()}})}
+  this.paint();const FT=FOTO[this.sp];if(FT){FT.init();const w=()=>{if(FT.st==='wait')setTimeout(w,200);else this.draw()};w()}},
+ paint(){const el=$('lab');if(!el)return;el.innerHTML=this.view();this.draw()},
+ on(x){if(!x.id||!x.id.startsWith('lab_'))return;const sp=this.sp;
+  if(x.id==='lab_sp'){this.sp=Core.SPECIES_LIST[+x.value];this.open();return}
+  if(x.id==='lab_sex'){this.sex=+x.value?'M':'F'}else if(x.id==='lab_age'){this.adult=+x.value}
+  else if(x.id.startsWith('lab_g_'))this.g[sp+':'+x.id.slice(6)]=+x.value;
+  else if(x.id.startsWith('lab_lb_')){const k=x.id.slice(7);this.lb[sp+':'+k]=+x.value;const o=$('lab_lv_'+k);if(o)o.textContent=x.value}
+  if(!this.q)this.q=requestAnimationFrame(()=>{this.q=0;this.draw()})},   // gambar foto berat: digambar sekali per frame saat slider digeser
+ draw(){const cv=$('lab_cv');if(!cv)return;const s=this.snake(),sp=this.sp,tr=Core.traitsOf(s.g),L=Core.hasLb(sp)&&!(s.age<Core.lbRevealAge(sp))?Core.lbLabels(s):[];
+  const FT=FOTO[sp];cv.getContext('2d').clearRect(0,0,cv.width,cv.height);(FT?FT.draw.bind(FT):drawTurtle)(cv,tr,this.seed,L.length?L:null,{});
+  const prev=Core.state();Core.use(S||{mm:{}});let v=0,nm='';try{v=Core.value(s);nm=Core.displayName(s)}catch(e){nm=Core.nameOf(tr,s.g,sp)}finally{if(prev)Core.use(prev)}
+  const het=Core.hetText(s),ID=this.id();
+  $('lab_info').innerHTML=`<b style="font-size:17px">${esc(nm)}</b>${het?`<div class="kbd">${esc(het)}</div>`:''}${L.length?`<div class="kbd">✨ ${esc(L.join(' · '))}</div>`:''}<div class="kbd">${ID?'Perkiraan nilai':'Estimated value'}: <b>${money(v)}</b>${S?'':' '+(ID?'(harga pasar normal)':'(normal market)')}</div>`}
+};
 if(typeof window!=='undefined'&&window.document&&!window.__TEST__)boot();
 </script>
 </body>
