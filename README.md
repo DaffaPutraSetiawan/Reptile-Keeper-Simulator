@@ -110,6 +110,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `rs-foto.js` | Gambar 2D kura-kura brazil dari foto berlapis (lapisan di `assets/turtle/`, dibuat `scripts/rs-lapisan.py`) |
 | `foto-gerak.js` | Gerakan halus di detail hewan untuk gambar dari foto (insang axolotl, kepala kura-kura) |
 | `patchnotes.js` | Catatan pembaruan untuk pemain (ID & EN), tampil di game |
+| `patchnotes-arsip.js` | Catatan pembaruan lama (sebelum v75), dimuat hanya saat daftar lengkap dibuka |
 | `CHANGELOG.md` | Riwayat perubahan per versi |
 | `supabase/functions/game/` | Edge Function `game` (`index.ts`, `handler.js`, salinan `core.js`) |
 | `supabase/schema.sql` | Tabel `profiles` & `saves` dengan Row Level Security |

@@ -791,10 +791,10 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  dex_sub:p=>`${p.f}/${p.t} morph target ditemukan. Statistik: ${p.c} clutch, ${p.h} bayi menetas, ${p.s} hewan terjual (${p.e}).`,
  save_h:'Simpan / ulang',newgame:'Mulai game baru',
  save_cloud:'Progres dihitung dan disimpan di server, jadi aman dari kecurangan dan bisa dilanjutkan dari perangkat mana pun.', d_code:'Kode',d_agew:'Umur · berat',gv_chat:'Chat',gv_rank:'Peringkat',rk_sub:'Papan peringkat sepanjang masa. Angka dihitung server setiap kali kamu bermain; turn ditampilkan supaya kamu bisa membandingkan dengan pemain di tahap yang sama.',
- rk_wealth:'Kekayaan',rk_dex:'Morph Dex',rk_top:'Hewan termahal',rk_hatched:'Breeder produktif',rk_fert:'Breeder produktif',rk_orders:'Pesanan',rk_allsp:'Semua spesies',rk_all:'Semua pemain',rk_friends:'Teman saja',rk_refresh:'Muat ulang',
- rk_d_wealth:'Uang + nilai seluruh koleksi hewan.',rk_d_dex:'Jumlah morph yang tercatat di Morph Dex (semua spesies). Kalau seri, yang lebih dulu mencapainya ada di atas.',rk_d_top:'Hewan bernilai tertinggi yang sedang dimiliki tiap pemain.',rk_d_hatched:'Total bayi yang berhasil menetas.',rk_d_fert:'Jumlah perkawinan yang berhasil membuahi (betina ovulasi), termasuk dengan pejantan sewaan. Dihitung sejak 22 Desember 2026.',rk_d_orders:'Total pesanan pembeli yang dipenuhi.',
- rk_player:'Pemain',rk_animal:'Hewan',rk_turn:'Turn',rk_score_wealth:'Kekayaan',rk_score_dex:'Morph',rk_score_top:'Nilai',rk_score_hatched:'Bayi',rk_score_fert:'Perkawinan berhasil',rk_score_orders:'Pesanan',rk_score_rep:'Reputasi',
- rk_u_dex:'morph',rk_u_hatched:'bayi',rk_u_fert:'perkawinan',rk_u_orders:'pesanan',rk_me:p=>`Posisi kamu: #${p.p} dari ${p.n} pemain.`,rk_me_none:'Kamu belum masuk papan peringkat ini.',rk_me_none_sp:'Kamu belum memelihara spesies ini.',
+ rk_wealth:'Kekayaan',rk_dex:'Morph Dex',rk_top:'Hewan termahal',rk_fert:'Breeder produktif',rk_orders:'Pesanan',rk_allsp:'Semua spesies',rk_all:'Semua pemain',rk_friends:'Teman saja',rk_refresh:'Muat ulang',
+ rk_d_wealth:'Uang + nilai seluruh koleksi hewan.',rk_d_dex:'Jumlah morph yang tercatat di Morph Dex (semua spesies). Kalau seri, yang lebih dulu mencapainya ada di atas.',rk_d_top:'Hewan bernilai tertinggi yang sedang dimiliki tiap pemain.',rk_d_fert:'Jumlah perkawinan yang berhasil membuahi (betina ovulasi), termasuk dengan pejantan sewaan. Dihitung sejak 22 Desember 2026.',rk_d_orders:'Total pesanan pembeli yang dipenuhi.',
+ rk_player:'Pemain',rk_animal:'Hewan',rk_turn:'Turn',rk_score_wealth:'Kekayaan',rk_score_dex:'Morph',rk_score_top:'Nilai',rk_score_fert:'Perkawinan berhasil',rk_score_orders:'Pesanan',rk_score_rep:'Reputasi',
+ rk_u_dex:'morph',rk_u_fert:'perkawinan',rk_u_orders:'pesanan',rk_me:p=>`Posisi kamu: #${p.p} dari ${p.n} pemain.`,rk_me_none:'Kamu belum masuk papan peringkat ini.',rk_me_none_sp:'Kamu belum memelihara spesies ini.',
  rk_empty:'Belum ada pemain di papan peringkat ini.',rk_empty_fr:'Belum ada teman di papan peringkat ini.',
  tab_bugs:'Masukan',bug_sub:'Laporkan bug atau kirim saran untuk Morph Lab. Semua pemain bisa membaca, berkomentar, dan mendukung saran; admin menanggapi dan mengubah statusnya.',
  fb_all:'Semua',fb_bug:'🐞 Bug',fb_idea:'💡 Saran',fb_voted:'👍 Saya dukung',fb_sort_new:'Terbaru',fb_sort_votes:'Dukungan terbanyak',fb_empty_voted:'Kamu belum mendukung saran apa pun.',
@@ -967,7 +967,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  l_trade_sent:p=>`🔁 Tawaran trade dikirim ke ${p.u}: ${p.n} hewan${p.mo?` + ${money(p.mo)}`:''} dititipkan (escrow).`,
  l_trade_done:p=>`🤝 Trade dengan ${p.u} selesai! Kamu menerima ${p.n} hewan${p.mo?` dan ${money(p.mo)}`:''}.`,
  l_trade_back:p=>`↩️ Tawaranmu ke ${p.u} ${p.why==='declined'?'ditolak':p.why==='deleted'?`dibatalkan karena akun ${p.u} dihapus`:p.why==='reset'?`dibatalkan karena ${p.u} me-reset akunnya`:'dibatalkan'}; ${p.n} hewan${p.mo?` dan ${money(p.mo)}`:''} kembali ke koleksimu.`,
- e_busy:'Tunggu sebentar, sedang memproses…',e_sync_timeout:'Sinkronisasi terlalu lama. Coba lagi.',e_sync_failed:'Gagal menyimpan ke cloud. Coba lagi.',
+ e_busy:'Tunggu sebentar, sedang memproses…',
  t_online:'🌐 Game dimuat. Semua aksi dihitung dan disimpan di server.',t_reset:'Game online dimulai ulang dari awal.',t_reloaded:'Save dimuat ulang dari server.',
  mode_online_t:'Online · dihitung server',ac_mode:'Mode',
  pj_btn:'Project',pj_h:'Project',pj_sub:'Tandai hewan dengan project buatanmu. Satu hewan boleh masuk beberapa project, dan bayinya otomatis masuk semua project milik kedua induknya. Project bersifat pribadi: tandanya hilang kalau hewan dipasang di Pasar Pemain atau di-trade.',pj_new_h:'Project baru',pj_name_ph:'Nama project (maks. 24 huruf)',pj_create:'Buat project',pj_none:'Belum ada project.',pj_count:p=>`${p.n} hewan`,pj_edit:'Ubah',pj_save:'Simpan',pj_del:'Hapus',pj_del_q:p=>`Hapus project “${p.n}”?`,pj_del_sub:p=>`Tanda project ini dilepas dari ${p.k} hewan. Hewannya tidak ikut terhapus, dan bayi berikutnya tidak lagi mewarisi project ini.`,pj_del_yes:'Ya, hapus project',pj_max:p=>`Maksimal ${p.n} project.`,pj_color:'Warna',pj_d_none:'Belum masuk project.',pj_manage:'Kelola project',pj_bulk:'Project',pj_bulk_h:p=>`Project untuk ${p.n} hewan terpilih`,pj_bulk_in:p=>`${p.k} dari ${p.n} sudah masuk`,pj_add:'Tambahkan',pj_rem:'Lepaskan',pj_bulk_new:'Atau buat project baru berisi hewan terpilih:',pj_kids:'Bayinya masuk project',opt_ready:p=>`✓ Siap kawin (${p.n})`,tut_step:p=>`Langkah ${p.i} dari ${p.n}`,tut_skip:'Lewati tutorial',tut_start:'Mulai tutorial',tut_next:'Lanjut',tut_close:'Selesai',tut_again:'🎓 Tampilkan tutorial lagi',
@@ -1209,10 +1209,10 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  save_h:'Save / restart',newgame:'Start a new game',
  save_cloud:'Progress is calculated and saved on the server, so it can’t be cheated and you can continue on any device.',
  d_code:'ID',d_agew:'Age · weight',gv_chat:'Chat',gv_rank:'Leaderboard',rk_sub:'All-time leaderboard. Scores are calculated by the server every time you play; turns are shown so you can compare yourself with players at the same stage.',
- rk_wealth:'Wealth',rk_dex:'Morph Dex',rk_top:'Most valuable animal',rk_hatched:'Most productive',rk_fert:'Most productive',rk_orders:'Orders',rk_allsp:'All species',rk_all:'All players',rk_friends:'Friends only',rk_refresh:'Refresh',
- rk_d_wealth:'Money + the value of the whole collection.',rk_d_dex:'Number of morphs recorded in the Morph Dex (all species). Ties go to whoever reached it first.',rk_d_top:'Each player’s most valuable animal they currently own.',rk_d_hatched:'Total babies successfully hatched.',rk_d_fert:'Number of pairings that succeeded (the female ovulated), including with rented studs. Counted since 22 December 2026.',rk_d_orders:'Total buyer orders filled.',
- rk_player:'Player',rk_animal:'Animal',rk_turn:'Turn',rk_score_wealth:'Wealth',rk_score_dex:'Morphs',rk_score_top:'Value',rk_score_hatched:'Babies',rk_score_fert:'Successful pairings',rk_score_orders:'Orders',rk_score_rep:'Reputation',
- rk_u_dex:'morphs',rk_u_hatched:'babies',rk_u_fert:'pairings',rk_u_orders:'orders',rk_me:p=>`Your position: #${p.p} of ${p.n} players.`,rk_me_none:'You’re not on this leaderboard yet.',rk_me_none_sp:'You don’t keep this species yet.',
+ rk_wealth:'Wealth',rk_dex:'Morph Dex',rk_top:'Most valuable animal',rk_fert:'Most productive',rk_orders:'Orders',rk_allsp:'All species',rk_all:'All players',rk_friends:'Friends only',rk_refresh:'Refresh',
+ rk_d_wealth:'Money + the value of the whole collection.',rk_d_dex:'Number of morphs recorded in the Morph Dex (all species). Ties go to whoever reached it first.',rk_d_top:'Each player’s most valuable animal they currently own.',rk_d_fert:'Number of pairings that succeeded (the female ovulated), including with rented studs. Counted since 22 December 2026.',rk_d_orders:'Total buyer orders filled.',
+ rk_player:'Player',rk_animal:'Animal',rk_turn:'Turn',rk_score_wealth:'Wealth',rk_score_dex:'Morphs',rk_score_top:'Value',rk_score_fert:'Successful pairings',rk_score_orders:'Orders',rk_score_rep:'Reputation',
+ rk_u_dex:'morphs',rk_u_fert:'pairings',rk_u_orders:'orders',rk_me:p=>`Your position: #${p.p} of ${p.n} players.`,rk_me_none:'You’re not on this leaderboard yet.',rk_me_none_sp:'You don’t keep this species yet.',
  rk_empty:'No players on this leaderboard yet.',rk_empty_fr:'None of your friends are on this leaderboard yet.',
  tab_bugs:'Feedback',bug_sub:'Report a bug or send a suggestion for Morph Lab. Every player can read, comment and support suggestions; the admin responds and updates the status.',
  fb_all:'All',fb_bug:'🐞 Bugs',fb_idea:'💡 Suggestions',fb_voted:'👍 I support',fb_sort_new:'Newest',fb_sort_votes:'Most supported',fb_empty_voted:'You haven’t supported any suggestions yet.',
@@ -1383,7 +1383,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  l_trade_sent:p=>`🔁 Trade offer sent to ${p.u}: ${p.n} ${p.n===1?'animal':'animals'}${p.mo?` + ${money(p.mo)}`:''} held in escrow.`,
  l_trade_done:p=>`🤝 Trade with ${p.u} complete! You received ${p.n} ${p.n===1?'animal':'animals'}${p.mo?` and ${money(p.mo)}`:''}.`,
  l_trade_back:p=>`↩️ Your offer to ${p.u} was ${p.why==='declined'?'declined':p.why==='deleted'?`cancelled because ${p.u}’s account was deleted`:p.why==='reset'?`cancelled because ${p.u} reset their account`:'cancelled'}; ${p.n} ${p.n===1?'animal':'animals'}${p.mo?` and ${money(p.mo)}`:''} returned to your collection.`,
- e_busy:'One moment, still working…',e_sync_timeout:'Sync took too long. Try again.',e_sync_failed:'Couldn’t save to the cloud. Try again.',
+ e_busy:'One moment, still working…',
  t_online:'🌐 Game loaded. Every action is calculated and saved on the server.',t_reset:'Your online game was restarted from scratch.',t_reloaded:'Save reloaded from the server.',
  mode_online_t:'Online · server-calculated',ac_mode:'Mode',
  pj_btn:'Projects',pj_h:'Projects',pj_sub:'Tag animals with your own projects. An animal can be in several projects, and its babies automatically join every project of both parents. Projects are private: the tag is removed when the animal is listed on the Player Market or traded.',pj_new_h:'New project',pj_name_ph:'Project name (max. 24 characters)',pj_create:'Create project',pj_none:'No projects yet.',pj_count:p=>`${p.n} animal${p.n===1?'':'s'}`,pj_edit:'Edit',pj_save:'Save',pj_del:'Delete',pj_del_q:p=>`Delete project “${p.n}”?`,pj_del_sub:p=>`This tag is removed from ${p.k} animal${p.k===1?'':'s'}. The animals stay, and future babies won’t inherit this project.`,pj_del_yes:'Yes, delete project',pj_max:p=>`Up to ${p.n} projects.`,pj_color:'Color',pj_d_none:'Not in a project.',pj_manage:'Manage projects',pj_bulk:'Project',pj_bulk_h:p=>`Projects for ${p.n} selected animal${p.n===1?'':'s'}`,pj_bulk_in:p=>`${p.k} of ${p.n} already in`,pj_add:'Add',pj_rem:'Remove',pj_bulk_new:'Or create a new project with the selected animals:',pj_kids:'Babies join project',opt_ready:p=>`✓ Ready to breed (${p.n})`,tut_step:p=>`Step ${p.i} of ${p.n}`,tut_skip:'Skip tutorial',tut_start:'Start tutorial',tut_next:'Next',tut_close:'Done',tut_again:'🎓 Show the tutorial again',
@@ -3161,7 +3161,10 @@ function vPanduan(){const g=GUIDESP,sp=SPECIES[g]?g:null,chip=(k,l)=>`<button cl
 // Catatan pembaruan (patchnotes.js): daftar lengkap di Pengaturan → Tentang, popup sekali tiap versi baru.
 const PN={
  KEY:'morphlab_seen_v',
- list(){return (window.PATCH_NOTES||[]).slice().sort((a,b)=>b.v-a.v)},
+ list(){return (window.PATCH_NOTES||[]).concat(window.PATCH_NOTES_OLD||[]).sort((a,b)=>b.v-a.v)},
+ // v86 (web): catatan lama (sebelum v75) ada di patchnotes-arsip.js, diunduh saat daftar lengkap dibuka
+ loadOld(){if(window.PATCH_NOTES_OLD)return Promise.resolve();if(this._old)return this._old;
+  return this._old=new Promise(res=>{const sc=document.createElement('script');sc.src='patchnotes-arsip.js';sc.onload=sc.onerror=()=>{this._old=null;res()};document.head.appendChild(sc)})},
  latest(){const l=this.list();return l.length?l[0].v:0},
  // Saran pemain yang selesai di versi itu (status Selesai + nomor versi di tab Masukan) → "Saran dari ..."
  ideasCache:null,
@@ -3170,7 +3173,7 @@ const PN={
   return `<div class="pn"><div class="pnh"><b>${n.label||'v'+n.v}</b> <span class="kbd">${longDate(n.d+'T12:00:00')}</span></div><ul>${items.concat(cred).map(x=>`<li>${x}</li>`).join('')}</ul></div>`},
  seen(){try{return +localStorage.getItem(this.KEY)||0}catch(e){return 0}},
  mark(){try{localStorage.setItem(this.KEY,String(this.latest()))}catch(e){}},
- async showAll(){this.mark();const ideas=await this.ideas();modal(`<h2>${t('pn_h')}</h2><p class="sub">${t('pn_sub')}</p><div class="pnl">${this.list().map(n=>this.entry(n,ideas)).join('')}</div><div class="actions"><button data-act="close">${t('close')}</button></div>`)},
+ async showAll(){this.mark();const[ideas]=await Promise.all([this.ideas(),this.loadOld()]);modal(`<h2>${t('pn_h')}</h2><p class="sub">${t('pn_sub')}</p><div class="pnl">${this.list().map(n=>this.entry(n,ideas)).join('')}</div><div class="actions"><button data-act="close">${t('close')}</button></div>`)},
  // Dipanggil setelah game dimuat. Pemain baru (turn 0, belum pernah lihat) tidak diberi popup.
  async maybeShow(){
   const L=this.latest();if(!L||!S)return;

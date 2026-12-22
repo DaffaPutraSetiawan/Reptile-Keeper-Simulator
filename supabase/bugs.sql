@@ -356,11 +356,6 @@ begin
                where public._vote_unread(r, me)));
 end $$;
 
-create or replace function public.bug_unread_count()
-returns integer language sql stable security definer set search_path = '' as $$
-  select (x ->> 'mine')::int + (x ->> 'voted')::int from (select public.feedback_unread() x) s;
-$$;
-
 -- ---------------------------------------------------------------------
 -- KHUSUS ADMIN
 -- ---------------------------------------------------------------------
@@ -455,7 +450,7 @@ begin
   foreach f in array array['is_admin()', 'bug_upload_ok()',
     'submit_bug_report(text, text, text, text[], jsonb, text)',
     'list_bug_reports(boolean, text, text, bigint, text, text, integer, boolean)',
-    'get_bug_report(bigint)', 'add_bug_comment(bigint, text)', 'bug_unread_count()', 'feedback_unread()',
+    'get_bug_report(bigint)', 'add_bug_comment(bigint, text)', 'feedback_unread()',
     'vote_idea(bigint, boolean)', 'similar_reports(text, text)', 'done_ideas()',
     'admin_update_bug(bigint, text, text, integer, bigint)', 'admin_delete_bug_comment(bigint)', 'admin_delete_bug(bigint)',
     'admin_bug_cleanup()', 'admin_bug_mark_purged(bigint[])'] loop

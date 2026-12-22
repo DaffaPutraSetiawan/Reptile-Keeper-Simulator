@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:85,date:'2026-12-22'};
+const VERSION={v:86,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -151,21 +151,21 @@ const ALLT=Object.keys(TL);
 // Semua angka yang berbeda antarspesies ada di sini. 1 turn = 1 bulan; berat dalam gram.
 //  fAge/mAge: umur minimal kawin · recover: jeda bulan setelah bertelur · ovul: peluang ovulasi setelah kawin
 //  layIn: bulan dari ovulasi sampai bertelur · K/r: pertumbuhan logistik (H = bayi yang belum diketahui kelaminnya)
-//  wBonus: [berat awal, pembagi] bonus harga dari berat (tidak dipakai sejak v84) · inc: lama inkubasi · temp: pilihan suhu inkubator
+//  inc: lama inkubasi · temp: pilihan suhu inkubator
 //  clutches: jumlah clutch dari sekali kawin (betina menyimpan sperma) · minLayW: musim bertelur berhenti lebih awal
 //  kalau berat betina turun di bawah angka ini · slugStep: tambahan peluang telur tidak subur di tiap clutch berikutnya
 //  temp: null = suhu tidak menentukan jenis kelamin (50:50) · brood: bayi menetas sebagai satu kelompok, pemain memilih
 //  maksimal sekian ekor untuk disimpan dan sisanya otomatis dijual cepat (60% nilai)
 const SPECIES={
  ball:{name:'ball python',orderBonus:60,code:'BP',loci:BALL_LOCI,maxAge:360,base:40,fAge:24,mAge:10,recover:8,ovul:.55,layIn:2,slug:.12,layLoss:.72,gravidLoss:.99,clutches:[1,1],minLayW:0,slugStep:0,
-  K:{F:2300,M:1400,H:1850},r:{F:.14,M:.18,H:.16},hatchW:[55,95],wBonus:[80,1100],foodBase:2,inc:2,
+  K:{F:2300,M:1400,H:1850},r:{F:.14,M:.18,H:.16},hatchW:[55,95],foodBase:2,inc:2,
   temp:{min:29,max:33,mid:31,step:.5},brood:3,   // v61: bayi menetas sebagai satu kelompok, simpan maks. 3 per clutch
   eggs:f=>clamp(Math.round(2+(f.w-1300)/170+R()*2.5-1),2,11),
   mk:{baby:{a:[1,3],w:[70,180]},F:{a:[24,30],w:[1500,1900]},M:{a:[10,16],w:[550,900]}},
   pool:[['normal',8],['pastel',10],['mojave',6],['lesser',6],['enchi',6],['yb',7],['cinnamon',6],['banana',7],['spider',6],['pinstripe',6],['albino',6],['piebald',4],['clown',3],['axanthic',4],['fire',6],['blackpastel',6],['orangedream',5],['leopard',5],['ghost',5]],
   orderBase:['pastel','spider','albino','enchi'],orderSkip:['bel','superbanana','supercinnamon','superblackpastel','eightball','superfire','superorangedream']},
  leo:{name:'leopard gecko',orderBonus:30,code:'LG',loci:LEO_LOCI,maxAge:240,base:35,fAge:10,mAge:9,recover:3,ovul:.7,layIn:1,slug:.1,layLoss:.94,gravidLoss:1,clutches:[4,6],minLayW:40,slugStep:.04,
-  K:{F:65,M:75,H:70},r:{F:.4,M:.4,H:.4},hatchW:[3,5],wBonus:[4,40],foodBase:1,inc:2,
+  K:{F:65,M:75,H:70},r:{F:.4,M:.4,H:.4},hatchW:[3,5],foodBase:1,inc:2,
   temp:{min:26,max:34,mid:30,step:.5},brood:1,   // v63: simpan 1 bayi per clutch, sisanya dijual otomatis
   eggs:()=>R()<.1?1:2,
   mk:{baby:{a:[1,3],w:[6,15]},F:{a:[10,14],w:[50,62]},M:{a:[9,13],w:[55,70]}},
@@ -173,7 +173,7 @@ const SPECIES={
   pool:[['normal',8],['tremper',10],['macksnow',10],['bell',6],['eclipse',6],['giant',6],['enigma',6],['blizzard',5],['wy',5],['rainwater',4],['murphy',6],['marble',2],['lemonfrost',2]],
   orderBase:['macksnow','tremper','eclipse','giant'],orderSkip:['superlemonfrost','supergiant']},
  axo:{name:'axolotl',orderBonus:10,code:'AX',loci:AXO_LOCI,maxAge:180,base:5,fAge:18,mAge:12,recover:4,ovul:.6,layIn:1,slug:.15,layLoss:.9,gravidLoss:1,clutches:[1,1],minLayW:0,slugStep:0,
-  K:{F:110,M:95,H:100},r:{F:.5,M:.5,H:.5},hatchW:[2,3],wBonus:[2,60],foodBase:1,inc:1,
+  K:{F:110,M:95,H:100},r:{F:.5,M:.5,H:.5},hatchW:[2,3],foodBase:1,inc:1,
   temp:null,brood:3,
   eggs:f=>clamp(Math.round(50+(f.w-70)*1.2+R()*20-10),30,100),
   mk:{baby:{a:[2,4],w:[6,15]},F:{a:[18,24],w:[85,110]},M:{a:[12,18],w:[70,95]}},
@@ -181,7 +181,7 @@ const SPECIES={
   orderBase:['axleu','axalb','axmel','gfp'],orderSkip:[]},
  // v60: kura-kura brazil. Betina jauh lebih besar dari jantan; suhu inkubasi kebalikan ball python (dingin = jantan, panas = betina).
  rs:{name:'red-eared slider',orderBonus:15,code:'RS',loci:RS_LOCI,maxAge:360,base:10,fAge:36,mAge:24,recover:6,ovul:.65,layIn:1,slug:.15,layLoss:.92,gravidLoss:1,clutches:[2,4],minLayW:900,slugStep:.04,
-  K:{F:1300,M:550,H:900},r:{F:.18,M:.22,H:.2},hatchW:[7,11],wBonus:[10,900],foodBase:1,inc:2,
+  K:{F:1300,M:550,H:900},r:{F:.18,M:.22,H:.2},hatchW:[7,11],foodBase:1,inc:2,
   temp:{min:26,max:32,mid:29,step:.5},brood:1,   // v61: simpan 1 bayi per clutch, sisanya dijual otomatis
   eggs:f=>clamp(Math.round(6+(f.w-900)/60+R()*4-2),6,20),
   mk:{baby:{a:[1,3],w:[12,22]},F:{a:[36,44],w:[1100,1400]},M:{a:[24,30],w:[450,600]}},
@@ -190,7 +190,7 @@ const SPECIES={
  // v65: corn snake (v66: simpan maks. 2 bayi per clutch). Dewasa ±18–36 bulan, 5–34 telur per clutch (rata-rata ±12), inkubasi ±2 bulan, bisa bertelur clutch kedua
  // dari sekali kawin. Jenis kelamin ditentukan kromosom (ZZ/ZW), jadi suhu tidak berpengaruh (50:50). Umur di penangkaran ±21 tahun.
  cs:{name:'corn snake',orderBonus:12,code:'CS',loci:CS_LOCI,maxAge:252,base:10,fAge:24,mAge:18,recover:6,ovul:.7,layIn:1,slug:.1,layLoss:.8,gravidLoss:1,clutches:[1,2],minLayW:330,slugStep:.05,
-  K:{F:560,M:620,H:590},r:{F:.21,M:.21,H:.21},hatchW:[7,12],wBonus:[10,600],foodBase:1,inc:2,
+  K:{F:560,M:620,H:590},r:{F:.21,M:.21,H:.21},hatchW:[7,12],foodBase:1,inc:2,
   temp:null,brood:2,   // v66: simpan maks. 2 bayi per clutch (keputusan pemilik game; v65: 3)
   eggs:f=>clamp(Math.round(8+(f.w-400)/40+R()*6-3),6,24),
   mk:{baby:{a:[1,3],w:[9,20]},F:{a:[24,30],w:[400,520]},M:{a:[18,24],w:[380,500]}},
@@ -200,7 +200,7 @@ const SPECIES={
  // kawin (selang 3–4 minggu), inkubasi 55–75 hari, berat dewasa ±300–550 g, menetas ±4 g, umur ±8–15 tahun.
  // Jenis kelamin: kromosom ZZ/ZW, tapi embrio ZZ berbalik jadi betina kalau diinkubasi di atas 32 °C (bdRev, lihat inkubator).
  bd:{name:'bearded dragon',orderBonus:15,code:'BD',loci:BD_LOCI,maxAge:144,base:30,fAge:18,mAge:12,recover:4,ovul:.7,layIn:1,slug:.12,layLoss:.9,gravidLoss:1,clutches:[3,4],minLayW:300,slugStep:.04,
-  K:{F:430,M:480,H:455},r:{F:.45,M:.45,H:.45},hatchW:[3,5],wBonus:[5,300],foodBase:1,inc:2,
+  K:{F:430,M:480,H:455},r:{F:.45,M:.45,H:.45},hatchW:[3,5],foodBase:1,inc:2,
   temp:{min:27,max:34,mid:29,step:.5},brood:2,
   eggs:f=>clamp(Math.round(10+(f.w-320)/12+R()*6-3),8,30),
   mk:{baby:{a:[1,3],w:[6,25]},F:{a:[18,24],w:[380,460]},M:{a:[12,18],w:[400,480]}},
@@ -457,7 +457,6 @@ function odds(m,f){
    sampai $20 (bintik tidak, karena semua gecko mulai di sana). Jumlahnya dikali 1 + 10% untuk setiap sifat berlabel
    tambahan (maks. +50%). (Sampai v84 gen biasa juga punya pengali +35% per gen tambahan; dihapus di v85.) */
 const LB_KEYS=['yellow','orange','lav','emer','dark','spots','pattern'];
-const LB_COLORS=['yellow','orange','lav','emer'];          // warna yang tertutup Black Night
 const LB_SD=6,LB_LABEL=60,LB_SUPER=85,LB_REVERSE=95,LB_BOLD=19,LB_REVEAL=6;
 const LB_INIT={spots:[44,55]},LB_INIT_DEF=[0,15];
 // batas tingkat perkiraan per sifat (jumlah batas yang dilewati = nomor tingkat)
@@ -739,7 +738,7 @@ function ctSnap(s){const o={};for(const k of ['id','sp','sex','age','w','g','hp'
 const mm=t=>S.mm[t]||1;
 // v84 (keputusan pemilik game): berat tidak lagi jadi pengali harga (dulu sampai ×2,6 untuk hewan dewasa penuh). Gantinya hewan
 // yang sudah cukup umur kawin (fAge / mAge spesiesnya) bernilai ×1,3, dan betina ×1,35 lagi, tapi hanya kalau sudah siap kawin
-// (dulu semua betina ×1,35). SPECIES[sp].wBonus tidak dipakai lagi.
+// (dulu semua betina ×1,35). Data bonus berat (wBonus) dihapus di v86.
 const READY_MULT=1.3,FEMALE_MULT=1.35;
 function baseValue(tr,sp){let sum=0;for(const t of tr)sum+=TV[t]*mm(t);return SPECIES[sp||spOfTr(tr)].base+sum}   // v85: tanpa pengali kombinasi (dulu × (1 + 0,35 × (jumlah gen − 1)))
 function value(s){const sp=spOfG(s.g),P=SPECIES[sp],tr=traitsOf(s.g),vs=new Set(tr);let v=baseValue(tr,sp)+lbBonus(s);
@@ -1409,9 +1408,9 @@ root.MorphCore={
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
- LB_SD_MID,LB_MID_KEYS,LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_COLORS,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_PRIZE_WEEK,CT_REP_JOIN,CT_LB,CT_HIDE,ctHiddenBy,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
+ LB_SD_MID,LB_MID_KEYS,LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_PRIZE_WEEK,CT_REP_JOIN,CT_LB,CT_HIDE,ctHiddenBy,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
  QUESTS,checkQuests,WQ,WQ_BONUS,wqWeek,wqEnds,wqSync,checkWeekly,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
- newGame,advance,applyAction,syncDex,isState,ACTION_TYPES:Object.keys(ACTIONS)
+ newGame,advance,applyAction,syncDex,isState
 };
 })(typeof globalThis!=='undefined'?globalThis:this);

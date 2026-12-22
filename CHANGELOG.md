@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v86 — 2026-12-22 · perapian kode tak terpakai
+- `core.js`: data `wBonus` di keenam spesies (tidak dipakai sejak v84), konstanta `LB_COLORS`, dan ekspor `ACTION_TYPES` dihapus.
+- `index.html`: teks `rk_hatched`, `rk_d_hatched`, `rk_score_hatched`, `rk_u_hatched` (papan Breeder produktif lama) dan `e_sync_timeout`, `e_sync_failed` (sistem simpan lama) dihapus, ID & EN.
+- Database: fungsi `bug_unread_count()` dihapus (web memakai `feedback_unread()`); migrasi `drop_bug_unread_count_v86`.
+- Catatan pembaruan sebelum v75 dipindah ke `patchnotes-arsip.js` (`window.PATCH_NOTES_OLD`), diunduh hanya saat daftar lengkap dibuka (`PN.loadOld`). `patchnotes.js` yang dimuat tiap kali game dibuka turun dari ±107 KB ke ±17 KB.
+
 ## v85 — 2026-12-22 · tanpa pengali kombinasi, semua gen +30%
 - Keputusan pemilik game: pengali kombinasi di `baseValue` (× (1 + 0,35 × (jumlah gen − 1))) dihapus; nilai = harga dasar spesies + jumlah `TV` × harga pasar. Sebagai gantinya semua `TV` dinaikkan +30% (dibulatkan); aturan v83–v84 tetap terpenuhi.
 - Contoh (harga pasar 1): Pastel betina dewasa $150 → $175, Clown betina dewasa $805 → $1.030, Bumblebee jantan dewasa $255 → $245, Pastel Albino bayi $480 → $465, betina 5 gen $3.860 → $2.125.
