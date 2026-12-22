@@ -4934,13 +4934,14 @@ if(window.visualViewport){const vv=visualViewport,kb=()=>{const h=Math.max(0,Mat
 // memeriksa perubahan untuk setiap pemain online sampai memorinya penuh (22 Des 2026). Sekarang trigger mengirim kabar sekali per
 // perubahan ke 2 topik private: 'u:<id saya>' (msg = pesan pribadi baru/berubah, soc = pertemanan/trade untuk saya, claim = kiriman
 // baru, mute = status bisu chat, fb = kabar masukan) dan 'global' (g = chat Global); admin juga 'admin' (rep = laporan chat).
-// Polling tinggal cadangan (2,5–5 menit) + muat ulang saat realtime tersambung lagi / tab dibuka lagi.
+// Polling tinggal cadangan (5–10 menit) + muat ulang saat realtime tersambung lagi / tab dibuka lagi.
 var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,gch:null,ach:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
  started(){return this.on},
  sub(){
   this.subRt();
-  // polling cadangan (v79 web: semua kabar sudah lewat broadcast): tiap 2,5 menit saat membuka Teman/Global, selain itu tiap 5 menit
-  this.tick=0;this.timer=setInterval(()=>{this.tick++;const busy=TAB==='teman'||TAB==='global';if(!busy&&this.tick%2)return;this.catchUp(true)},150000)},
+  // polling cadangan (v79 web: semua kabar sudah lewat broadcast): tiap 5 menit saat membuka Teman/Global
+  // atau realtime sedang putus, selain itu tiap 10 menit (v90 web: dulu 2,5 / 5 menit)
+  this.tick=0;this.timer=setInterval(()=>{this.tick++;const busy=TAB==='teman'||TAB==='global'||[this.ch,this.gch,this.ach].some(c=>c&&c.lost);if(!busy&&this.tick%2)return;this.catchUp(true)},300000)},
  // muat ulang semua yang bisa ketinggalan: saat polling, saat realtime tersambung lagi, dan saat tab dibuka lagi (maks. sekali per menit)
  lastCU:0,
  catchUp(poll){const now=Date.now();if(!poll&&now-this.lastCU<60000)return;this.lastCU=now;

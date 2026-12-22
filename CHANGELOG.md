@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 (web) — 2026-12-23 · cek berkala lebih jarang (log ingestion)
+- Cek cadangan (`get_status`) tiap 10 menit (dulu 5), atau 5 menit (dulu 2,5) saat tab Teman/Global terbuka atau sambungan realtime sedang putus. Kabar chat, trade, dan kiriman tetap lewat realtime; muat ulang saat tersambung lagi / tab dibuka lagi tidak berubah.
+
 ## v90 (web) — 2026-12-23 · salinan save di browser (hemat egress saat membuka game)
 - `SaveCache` (index.html): save terakhir yang sudah dipastikan server (`Online.base`) disimpan di localStorage `ml_save_v1` (5 detik setelah berubah, dan saat tab disembunyikan/ditutup). Saat masuk, browser hanya menanyakan `rev` (±50 byte); kalau sama, salinan dipakai dan aksi `init` ke Edge Function dilewati. Kalau beda, unduh penuh seperti biasa.
 - Salinan tidak dipakai kalau: akun lain, versi game (`Core.VERSION.v`) berubah, panjang/isi rusak, atau save belum memenuhi syarat `init` (pasar, inbreeding, line-bred, kualitas). Dihapus saat keluar akun. Penyimpanan penuh/diblokir = seperti sebelumnya.
