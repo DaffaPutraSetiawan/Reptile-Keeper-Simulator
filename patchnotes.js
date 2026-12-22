@@ -2,6 +2,9 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:82.0002,d:'2026-12-22',label:'v82 (web)',
+  id:['Profil pemain: kotak <b>Menetas</b> diganti <b>Perkawinan berhasil</b>, sama dengan papan Breeder produktif. Dihitung mulai 22 Desember 2026. Jumlah bayi menetas tetap ada di Statistik.'],
+  en:['Player profile: the <b>Hatched</b> tile is now <b>Successful pairings</b>, matching the Most productive board. Counted from 22 December 2026. Total babies hatched is still in Statistics.']},
  {v:82.0001,d:'2026-12-22',label:'v82 (web)',
   id:['HP: bilah chat kini menempel rapat di atas menu bawah (dulu di beberapa HP ada celah tipis).'],
   en:['Phone: the chat bar now sits flush on top of the bottom menu (some phones showed a thin gap).']},

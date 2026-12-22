@@ -727,6 +727,8 @@ begin
       -- v73 (web): jumlah target Morph Dex (sama dengan leaderboard Morph Dex), bukan semua kombinasi yang pernah menetas
       'morphs', coalesce((v_rank ->> 'dex')::int, 0),
       'hatched', coalesce((v_data -> 'stats' ->> 'hatched')::int, 0),
+      -- v82 (web): kotak profil menampilkan perkawinan berhasil membuahi (dihitung sejak v82, 22 Des 2026); hatched tetap dikirim untuk web lama
+      'fert', coalesce((v_data -> 'stats' ->> 'fert')::int, 0),
       -- reputasi breeder (save lama tanpa 'rep': sama dengan jumlah pesanan yang dipenuhi)
       'rep', coalesce((v_data ->> 'rep')::int, (v_data -> 'stats' ->> 'orders')::int, 0),
       'friends', (select count(*) from public.friendships where status = 'accepted' and p.id in (requester, addressee)),

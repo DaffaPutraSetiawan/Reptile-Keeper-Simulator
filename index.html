@@ -644,7 +644,7 @@ id:{
  og_bred:'hasil breeding',og_market:'beli dari pasar',og_unknown:'asal tidak tercatat',
  og_line:p=>`Origin: ${p.u} (${p.how})`,og_prev:p=>`${p.n} keeper sebelumnya`,
  pf_title:'Profil',pf_mine:'Profil saya',pf_view:'Lihat profil',pf_loading:'Memuat profil…',pf_you:'kamu',pf_joined:p=>`Bergabung ${p.d}`,pf_rep:p=>`Reputasi ${p.r} · Level ${p.l}`,pf_medals:'Medali kontes',
- pf_turn:'Turn dimainkan',pf_snakes:'Hewan',pf_morphs:'Morph Dex',pf_hatched:'Menetas',pf_friends:'Teman',
+ pf_turn:'Turn dimainkan',pf_snakes:'Hewan',pf_morphs:'Morph Dex',pf_fert:'Perkawinan berhasil',pf_friends:'Teman',
  pf_showcase:'Showcase',pf_nobio:'Belum ada bio.',pf_nobio_self:'Belum ada bio. Klik “Edit profil” untuk memperkenalkan dirimu.',
  pf_noshow:'Belum memilih hewan untuk showcase.',pf_noshow_self:'Pilih sampai 6 hewan terbaikmu untuk dipamerkan di profil lewat “Edit profil”.',
  pf_edit:'Edit profil',pf_add:'Tambah teman',pf_sent:'Permintaan terkirim',pf_accept:'Terima permintaan teman',pf_isfriend:'Berteman',pf_chat:'Chat',
@@ -1068,7 +1068,7 @@ en:{
  og_bred:'bred',og_market:'bought from market',og_unknown:'origin not recorded',
  og_line:p=>`Origin: ${p.u} (${p.how})`,og_prev:p=>`${p.n} previous ${p.n===1?'keeper':'keepers'}`,
  pf_title:'Profile',pf_mine:'My profile',pf_view:'View profile',pf_loading:'Loading profile…',pf_you:'you',pf_joined:p=>`Joined ${p.d}`,pf_rep:p=>`Reputation ${p.r} · Level ${p.l}`,pf_medals:'Contest medals',
- pf_turn:'Turns played',pf_snakes:'Animals',pf_morphs:'Morph Dex',pf_hatched:'Hatched',pf_friends:'Friends',
+ pf_turn:'Turns played',pf_snakes:'Animals',pf_morphs:'Morph Dex',pf_fert:'Successful pairings',pf_friends:'Friends',
  pf_showcase:'Showcase',pf_nobio:'No bio yet.',pf_nobio_self:'No bio yet. Click “Edit profile” to introduce yourself.',
  pf_noshow:'No animals in the showcase yet.',pf_noshow_self:'Pick up to 6 of your best animals to show off on your profile via “Edit profile”.',
  pf_edit:'Edit profile',pf_add:'Add friend',pf_sent:'Request sent',pf_accept:'Accept friend request',pf_isfriend:'Friends',pf_chat:'Chat',
@@ -4204,7 +4204,7 @@ async function openProfile(u){u=String(u||'').trim();if(!u)return;
  if(error){modal(`<h2>${t('pf_title')}</h2><p class="warn">${errText(error)}</p><div class="actions"><button class="ghost" data-act="close">${t('close')}</button></div>`);return}
  showProfile(data)}
 function showProfile(p){Profile.cur=p;const self=p.relation==='self',st=p.stats;
- const tiles=[['pf_turn',st.turn],['pf_snakes',st.snakes],['pf_morphs',st.morphs],['pf_hatched',st.hatched],['pf_friends',st.friends]];
+ const tiles=[['pf_turn',st.turn],['pf_snakes',st.snakes],['pf_morphs',st.morphs],['pf_fert',st.fert||0],['pf_friends',st.friends]];
  const U=esc(p.username);let btns='';
  if(self)btns=`<button class="pri" data-act="prof_edit">✏️ ${t('pf_edit')}</button><button data-act="prof_stats">${t('st_btn')}</button>`;
  else if(p.relation==='none')btns=`<button class="pri" data-act="prof_add" data-u="${U}">➕ ${t('pf_add')}</button>`;

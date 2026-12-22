@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v82 (web) — 2026-12-22 · profil: perkawinan berhasil
+- Kotak profil "Menetas" diganti "Perkawinan berhasil" (`stats.fert`, dihitung sejak v82). `get_profile` (supabase/social.sql) kini juga mengirim `fert`; `hatched` tetap dikirim untuk web lama. Migrasi `profile_fert_v82`, tanpa deploy Edge Function.
+
 ## v82 (web) — 22 Des 2026 · bilah chat menempel di menu bawah
 - HP: tinggi `#bnav` diukur langsung (ResizeObserver → `--bnh`), dipakai `#fab`, `#gdock`, `#gsheet`, toast & recap. Dulu angka tetap 58px, jadi di HP dengan font/tinggi menu berbeda ada celah tipis antara bilah chat dan menu bawah.
 
