@@ -5,7 +5,7 @@
 --   bergulir tanpa ikut hari dalam minggu). Sebelumnya satu putaran = 1 minggu (Senin 00.00 WIB ke Senin berikutnya).
 --   Kolom week_start tetap bernama begitu (= awal putaran), supaya data & fungsi lama tidak perlu diubah.
 -- * Pergantian putaran dijalankan oleh _ct_tick(): terjadwal lewat pg_cron (tiap hari 00.00–00.55 WIB tiap 5 menit, v81) dan
---   juga dipanggil setiap kali pemain membuka tab Kontes, mendaftar, atau membuka game (contest_tick). Saat itu kontes yang sudah lewat waktunya ditutup: peserta diurutkan, hadiah
+--   juga dipanggil setiap kali pemain membuka tab Kontes atau mendaftar (get_contests, _contest_enter, dll.). Saat itu kontes yang sudah lewat waktunya ditutup: peserta diurutkan, hadiah
 --   dikirim ke save lewat deliveries (uang + reputasi), lalu 4 tema minggu ini dipilih.
 -- * Pemilihan tema: antrean admin untuk minggu itu lebih dulu, sisa slot diundi (Line-bred dulu, karena kura-kura tidak
 --   punya sifat line-bred), spesies tidak dobel, tema yang dipakai 6 minggu terakhir dilewati, dan tema yang lebih lama
@@ -416,9 +416,8 @@ end $$;
 -- ---------------------------------------------------------------------
 -- UNTUK PEMAIN
 -- ---------------------------------------------------------------------
-create or replace function public.contest_tick()
-returns void language plpgsql security definer set search_path = '' as $$
-begin perform public._ct_tick(); end $$;
+-- v86: contest_tick() dihapus (tidak pernah dipanggil; cron & fungsi kontes memanggil _ct_tick langsung).
+drop function if exists public.contest_tick();
 
 -- Tab Kontes: kontes putaran ini (+ 3 pendaftar terbaru & pendaftaran sendiri) dan pemenang 3 putaran terakhir.
 create or replace function public.get_contests()
@@ -580,7 +579,7 @@ begin
                            '_contest_cancel(uuid, jsonb, bigint, jsonb, bigint)'] loop
     execute format('grant execute on function public.%s to service_role', f);
   end loop;
-  foreach f in array array['contest_tick()', 'get_contests()', 'get_contest_entries(bigint)', 'admin_contests()',
+  foreach f in array array['get_contests()', 'get_contest_entries(bigint)', 'admin_contests()',
                            'admin_ct_theme_active(bigint, boolean)',
                            'admin_ct_queue_add(bigint, timestamptz)', 'admin_ct_queue_del(bigint)', 'admin_ct_replace(bigint, bigint)'] loop
     execute format('revoke all on function public.%s from public, anon', f);

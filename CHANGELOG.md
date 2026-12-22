@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v86 (server) — 2026-12-22 · `contest_tick()` dihapus
+- Migration `drop_contest_tick_v86`: fungsi `contest_tick()` dihapus (tidak pernah dipanggil web; cron `morphlab-contest-tick` dan fungsi kontes memanggil `_ct_tick()` langsung).
+
 ## v86 (server) — 2026-12-22 · kategori `hatched` dihapus
 - Migration `drop_hatched_rank_profile_v86`: `get_leaderboard` tidak lagi menerima kategori `hatched` (diganti `fert` sejak v82), `get_profile` tidak lagi mengirim `stats.hatched`. Grant tetap.
 - Penghitung `S.stats.hatched` di save tetap dipakai (misi & tutorial, pengaman mulai ulang, Morph Dex, panel statistik). `rankStats` (core.js) masih menulis `hatched` ke `saves.rank`; tidak dibaca lagi, dibuang saat core berikutnya di-deploy.
