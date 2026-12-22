@@ -5010,7 +5010,7 @@ function vTeman(){
    return `<div class="bub ${mine?'me':''}" id="dm${m.id}">${rqHtml(m,'dm')}${attCard(m,'dm')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)} ${rpBtn('dm_reply',m.id)}${mine&&mdCan(m)?mdBtn('dm_del',m.id,Social.armed===m.id):''}</span></div>`}).join(''):`<p class="kbd" style="text-align:center;margin:30px 0">${t('so_chat_empty',{u:esc(cur.username)})}</p>`}</div>
   ${replyBar(Social.reply,'dm')}<form data-form="chat" class="row chatin" novalidate><input id="chatin" name="body" maxlength="1000" autocomplete="off" placeholder="${t('so_chat_ph')}" value="${esc(Social.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`}
  h+=`</div></div>`;
- const tin=d.trades.filter(x=>x.dir==='in'&&x.status==='pending'),tout=d.trades.filter(x=>x.dir==='out'&&x.status==='pending'),hist=d.trades.filter(x=>x.status!=='pending').slice(0,10);
+ const tin=d.trades.filter(x=>x.dir==='in'&&x.status==='pending'),tout=d.trades.filter(x=>x.dir==='out'&&x.status==='pending'),hist=d.trades.filter(x=>x.status!=='pending').slice(0,30);   // v87 (web): 10 → 30, sama dengan riwayat My Listing
  h+=`<h3>${t('tr_in_h')} (${tin.length})</h3>${tin.length?`<div class="tgrid">${tin.map(tradeCard).join('')}</div>`:`<p class="kbd">${t('tr_none')}</p>`}
  <h3>${t('tr_out_h')} (${tout.length})</h3>${tout.length?`<div class="tgrid">${tout.map(tradeCard).join('')}</div>`:`<p class="kbd">${t('tr_none')}</p>`}
  ${hist.length?`<h3>${t('tr_hist_h')}</h3><div class="tgrid">${hist.map(tradeCard).join('')}</div>`:''}`;
