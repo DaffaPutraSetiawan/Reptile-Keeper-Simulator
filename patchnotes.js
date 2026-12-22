@@ -2,6 +2,15 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:84,d:'2026-12-22',
+  id:['<b>Berat tidak lagi memengaruhi harga.</b> Gantinya, hewan yang sudah cukup umur kawin bernilai ×1,3, dan betina yang siap kawin ×1,35 lagi. Betina yang belum siap kawin kini sama harganya dengan jantan. Akibatnya nilai hewan dewasa turun cukup banyak (dulu berat bisa menaikkan harga sampai ×2,6).',
+   'Bentuk super (dua salinan gen co-dominan, termasuk BEL) kini juga lebih murah daripada gen <b>resesif</b> termurah di spesiesnya, tapi tetap sedikit di atas gen tunggalnya.',
+   'Ball python: Super Banana $250 → $215, Super Orange Dream $230 → $210, BEL $220 → $205. Leopard gecko: Super Lemon Frost $150 → $54, Super Giant $145 → $53, Super Snow $140 → $52.',
+   'Corn snake: Het Palmetto $13 → $11, Palmetto $39 → $13. Kura-kura brazil: Super Golden Flame $90 → $34. Bearded dragon: Silkback $70 → $29. Nilai hewan yang sudah kamu punya ikut menyesuaikan.'],
+  en:['<b>Weight no longer affects price.</b> Instead, animals old enough to breed are worth ×1.3, and breeding-age females ×1.35 on top. Females too young to breed are now priced the same as males. As a result, adult animals are worth noticeably less (weight used to raise the price up to ×2.6).',
+   'Super forms (two copies of a co-dominant gene, including BEL) now also cost less than the cheapest <b>recessive</b> gene of their species, while staying a little above the single gene.',
+   'Ball python: Super Banana $250 → $215, Super Orange Dream $230 → $210, BEL $220 → $205. Leopard gecko: Super Lemon Frost $150 → $54, Super Giant $145 → $53, Super Snow $140 → $52.',
+   'Corn snake: Het Palmetto $13 → $11, Palmetto $39 → $13. Red-eared slider: Super Golden Flame $90 → $34. Bearded dragon: Silkback $70 → $29. The value of animals you already own adjusts too.']},
  {v:83,d:'2026-12-22',
   id:['Harga gen disesuaikan: gen <b>co-dominan & dominan</b> kini selalu lebih murah daripada gen <b>resesif</b> termurah di spesiesnya, karena gen resesif butuh dua generasi dan tebakan het. Bentuk super ikut turun (±3× gen tunggalnya).',
    'Leopard gecko: Lemon Frost $215 → $50 (Super $330 → $150), Giant $55 → $48 (Super $150 → $145), White & Yellow $55 → $48, Enigma $50 → $45.',

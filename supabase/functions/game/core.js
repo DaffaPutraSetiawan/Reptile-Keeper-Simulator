@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:83,date:'2026-12-22'};
+const VERSION={v:84,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -123,14 +123,19 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
 // Giant 55→48 (super 150→145), W&Y 55→48, Enigma 50→45 (resesif termurah Tremper/Murphy $55). Corn snake: Het Palmetto 60→13
 // (Palmetto 180→39), Tessera 45→12 (resesif termurah Hypo $14). Axolotl: GFP 5→2, RFP 8→3 (Leucistic/Melanoid $4).
 // Bearded dragon: Dunner 35→28 (Hypo $30). Ball python & kura-kura brazil sudah sesuai, tidak diubah.
-const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:220,enchi:60,superenchi:200,yb:40,ivory:150,cinnamon:50,supercinnamon:170,banana:80,superbanana:250,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
- blackpastel:55,superblackpastel:170,eightball:170,fire:60,superfire:200,orangedream:75,superorangedream:230,leopard:65,ghost:220,
- tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:140,giant:48,supergiant:145,lemonfrost:50,superlemonfrost:150,enigma:45,wy:48,
+// v84: aturan diperluas (pilihan pemilik game): bentuk super (2 salinan gen co-dominan, termasuk BEL) juga harus lebih murah dari
+// gen resesif termurah spesiesnya, tapi tetap lebih mahal dari gen tunggalnya. Ball python (Ghost $220): Super Banana 250→215,
+// Super Orange Dream 230→210, BEL 220→205. Leopard gecko (Tremper/Murphy $55): Super Lemon Frost 150→54, Super Giant 145→53,
+// Super Snow 140→52. Corn snake (Hypo $14): Het Palmetto 13→11, Palmetto 39→13. Kura-kura (Hypo $35): Super Golden Flame 90→34.
+// Bearded dragon (Hypo $30): Silkback 70→29.
+const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:205,enchi:60,superenchi:200,yb:40,ivory:150,cinnamon:50,supercinnamon:170,banana:80,superbanana:215,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
+ blackpastel:55,superblackpastel:170,eightball:170,fire:60,superfire:200,orangedream:75,superorangedream:210,leopard:65,ghost:220,
+ tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:52,giant:48,supergiant:53,lemonfrost:50,superlemonfrost:54,enigma:45,wy:48,
  axleu:4,axalb:5,axmel:4,axaxa:10,axcop:8,gfp:2,rfp:3,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
- realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,
+ realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:34,
  csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:20,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:12,   // v65: corn snake (spesies murah)
- cshetpalm:13,cspalm:39,cscinder:26,cssunk:24,csdilute:15,   // v72 (v83: Palmetto turun, lihat catatan v83)
- bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:28};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
+ cshetpalm:11,cspalm:13,cscinder:26,cssunk:24,csdilute:15,   // v72 (v83–v84: Palmetto turun, lihat catatan v83 & v84)
+ bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:29,bdsmooth:40,bddunner:28};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
  blackpastel:'cinnamon',superblackpastel:'cinnamon',eightball:'cinnamon',fire:'fire',superfire:'fire',orangedream:'orangedream',superorangedream:'orangedream',leopard:'leopard',ghost:'ghost',
  tremper:'tremper',bell:'bell',rainwater:'rainwater',eclipse:'eclipse',blizzard:'blizzard',murphy:'murphy',marble:'marble',macksnow:'macksnow',supersnow:'macksnow',giant:'giant',supergiant:'giant',lemonfrost:'lemonfrost',superlemonfrost:'lemonfrost',enigma:'enigma',wy:'wy',
@@ -144,7 +149,7 @@ const ALLT=Object.keys(TL);
 // Semua angka yang berbeda antarspesies ada di sini. 1 turn = 1 bulan; berat dalam gram.
 //  fAge/mAge: umur minimal kawin · recover: jeda bulan setelah bertelur · ovul: peluang ovulasi setelah kawin
 //  layIn: bulan dari ovulasi sampai bertelur · K/r: pertumbuhan logistik (H = bayi yang belum diketahui kelaminnya)
-//  wBonus: [berat awal, pembagi] untuk bonus harga dari berat · inc: lama inkubasi · temp: pilihan suhu inkubator
+//  wBonus: [berat awal, pembagi] bonus harga dari berat (tidak dipakai sejak v84) · inc: lama inkubasi · temp: pilihan suhu inkubator
 //  clutches: jumlah clutch dari sekali kawin (betina menyimpan sperma) · minLayW: musim bertelur berhenti lebih awal
 //  kalau berat betina turun di bawah angka ini · slugStep: tambahan peluang telur tidak subur di tiap clutch berikutnya
 //  temp: null = suhu tidak menentukan jenis kelamin (50:50) · brood: bayi menetas sebagai satu kelompok, pemain memilih
@@ -730,11 +735,15 @@ function ctSnap(s){const o={};for(const k of ['id','sp','sex','age','w','g','hp'
 
 /* ========= EKONOMI ========= */
 const mm=t=>S.mm[t]||1;
+// v84 (keputusan pemilik game): berat tidak lagi jadi pengali harga (dulu sampai ×2,6 untuk hewan dewasa penuh). Gantinya hewan
+// yang sudah cukup umur kawin (fAge / mAge spesiesnya) bernilai ×1,3, dan betina ×1,35 lagi, tapi hanya kalau sudah siap kawin
+// (dulu semua betina ×1,35). SPECIES[sp].wBonus tidak dipakai lagi.
+const READY_MULT=1.3,FEMALE_MULT=1.35;
 function baseValue(tr,sp){let sum=0;for(const t of tr)sum+=TV[t]*mm(t);return SPECIES[sp||spOfTr(tr)].base+sum*(1+0.35*Math.max(0,tr.length-1))}
 function value(s){const sp=spOfG(s.g),P=SPECIES[sp],tr=traitsOf(s.g),vs=new Set(tr);let v=baseValue(tr,sp)+lbBonus(s);
  for(const l of P.loci){if(l.t==='ra'){const h=raHid(s,l);for(const k in h)v+=h[k]*TV[k]*0.18*mm(k);continue}
   if(l.t==='rec'&&!vs.has(l.k))v+=((s.hp||{})[l.k]||0)*TV[l.k]*0.18*mm(l.k)}
- if(s.sex==='F')v*=1.35;v*=1+Math.min(1.6,Math.max(0,(s.w-P.wBonus[0])/P.wBonus[1]));return Math.round(v/5)*5}
+ if(typeof s.age==='number'&&s.age>=(s.sex==='F'?P.fAge:P.mAge)){v*=READY_MULT;if(s.sex==='F')v*=FEMALE_MULT}return Math.round(v/5)*5}
 
 /* ========= ULAR ========= */
 // Asal-usul: s.src = cara pemilik sekarang mendapatkannya {t:'starter'|'market'|'bred'|'trade', turn, from?}.
@@ -1394,7 +1403,7 @@ root.MorphCore={
  emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,raHid,raPass,raPairs,settleHp,raProve,CS_LOCI,nameCorn,isRec1,ALL_LOCI,
  OLD_WARN,maxAge,maxAgeB,lifeLeft,sizeMult,kOf,growW,
  pedNode,pedParents,labelNode,ancRec,kinship,relation,inbOf,inbFromAnc,repairInb,INB_SLUG,INB_DEAD,HATCH_DEAD,
- mm,baseValue,value,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,STUD_MAX,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
+ mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,STUD_MAX,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,

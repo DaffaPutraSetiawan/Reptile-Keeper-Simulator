@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v84 — 2026-12-22 · harga tanpa berat, bonus siap kawin, bentuk super di bawah resesif
+- Keputusan pemilik game: berat tidak lagi jadi pengali nilai (dulu 1 + min(1,6, (w − wBonus[0]) / wBonus[1]), sampai ×2,6). Gantinya `READY_MULT` ×1,3 untuk hewan yang umurnya ≥ fAge/mAge, dan `FEMALE_MULT` ×1,35 hanya untuk betina yang siap kawin (dulu semua betina). Panduan ball python & leopard gecko disesuaikan.
+- Simulasi 60 game (jual anakan 6 bulan): rak ke-4 ±61 → ±76 bulan, rak ke-5 ±98 → ±128 bulan, uang tahun ke-20 ±$19k → ±$11k (pemilik game memilih ekonomi lebih lambat ini, tanpa kompensasi).
+- Pilihan pemilik game (opsi A): bentuk super (termasuk BEL) harus lebih murah dari gen resesif termurah spesiesnya, tapi tetap di atas gen tunggalnya.
+- Ball python: Super Banana 250→215, Super Orange Dream 230→210, BEL 220→205. Leopard gecko: Super Lemon Frost 150→54, Super Giant 145→53, Super Snow 140→52. Corn snake: Het Palmetto 13→11, Palmetto 39→13. Kura-kura brazil: Super Golden Flame 90→34. Bearded dragon: Silkback 70→29.
+- Uji: test-weekly 13 PASS; cek aturan harga semua spesies OK. Saat diubah: 102 hewan BEL (18 pemain), 49 Super Snow, 32 Super Lemon Frost, 25 Super Banana, 14 Super Giant, 13 Super Orange Dream, 7 Super Golden Flame, 7 Silkback.
+
 ## v83 — 2026-12-22 · harga gen co-dominan & dominan di bawah resesif
 - Aturan pemilik game: gen co-dominan & dominan tunggal lebih murah dari gen resesif termurah spesiesnya; bentuk super ikut turun ±3× gen tunggalnya (`TV` di core.js).
 - Leopard gecko: Lemon Frost 215→50 (super 330→150), Giant 55→48 (super 150→145), W&Y 55→48, Enigma 50→45. Corn snake: Het Palmetto 60→13 (Palmetto 180→39), Tessera 45→12. Axolotl: GFP 5→2, RFP 8→3. Bearded dragon: Dunner 35→28. Ball python & kura-kura brazil sudah sesuai.
