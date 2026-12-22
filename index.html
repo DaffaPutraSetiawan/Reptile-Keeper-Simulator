@@ -745,7 +745,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  pm_cancel_h:'Batalkan jualan?',pm_cancel_q:p=>`${p.n} akan dikembalikan ke koleksimu lewat kiriman.`,pm_cancel_yes:'Ya, batalkan',
  pm_sell:'🏪 Jual di Pasar Pemain',pm_sell_h:'Jual di Pasar Pemain',pm_minp:'Harga minimum (50% nilai)',pm_hist:'Riwayat harga (30 hari)',pm_hist_v:p=>`📊 median <b>${p.m}</b>${p.lo?` · kebanyakan terjual ${p.lo}–${p.hi}`:''} · termahal ${p.mx} · ${p.n}× terjual`,pm_hist_none:'Belum ada yang terjual',pm_hist_fb:'Kombinasi sifat line-bred ini belum pernah terjual. Ini riwayat morph gen secara umum (belum memperhitungkan sifat line-bred):',lb_view:'Lihat sifat',
  pm_price:'Harga jual ($)',pm_sell_note:p=>`Selama dijual, hewan keluar dari koleksimu (tidak bisa dikawinkan atau dijual di toko). Tayang ${p.d} hari; kalau tidak laku, hewan kembali otomatis. Tanpa biaya.`,pm_sell_yes:'Pasang jualan',
- pm_blocked:'Tidak bisa dijual di Pasar Pemain selama bunting, diiklankan di toko NPC, atau dipasangkan.',pm_mine_sub:'Jualanmu yang masih tayang dan riwayat 30 jualan terakhir.',pm_active:p=>`Sedang dijual (${p.n})`,pm_history:'Riwayat',pm_mine_none:'Kamu belum menjual apa pun di Pasar Pemain.',
+ pm_blocked:'Tidak bisa dijual di Pasar Pemain selama bunting, diiklankan di toko NPC, atau dipasangkan.',pm_mine_sub:'Jualanmu yang masih tayang dan 30 jualan terakhir yang terjual.',pm_active:p=>`Sedang dijual (${p.n})`,pm_history:'Riwayat terjual',pm_mine_none:'Kamu belum menjual apa pun di Pasar Pemain.',
  pms_sold:p=>`✅ Terjual ke ${p.u}`,pms_cancelled:'✖ Dibatalkan',pms_expired:'↩️ Tidak laku (kembali)',
  t_mkt_listed:'🏪 Hewan dipasang di Pasar Pemain.',t_mkt_bought:p=>`🎉 ${p.n} masuk ke koleksimu!`,t_mkt_cancelled:'Jualan dibatalkan. Hewan sedang dikembalikan.',
  l_mkt_list:p=>`🏪 ${p.c} ${p.n} dipasang di Pasar Pemain seharga ${money(p.p)}.`,l_mkt_bought:p=>`🛒 Membeli ${p.n} dari ${p.u} di Pasar Pemain seharga ${money(p.p)}.`,
@@ -935,7 +935,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  so_rm_trades:p=>p.n?`<b>${p.n} trade</b> yang sedang berlangsung dengan ${p.u} akan <b>dibatalkan</b>. Hewan dan uang di dalamnya dikembalikan ke penawarnya.`:`Tidak ada trade yang sedang berlangsung dengan ${p.u}.`,
  so_rm_final:'Tindakan ini tidak bisa dibatalkan.',
  so_remove_yes:'Ya, hapus teman & chat',so_you:'Kamu',so_loading:'Memuat…',
- tr_in_h:'Tawaran masuk',tr_out_h:'Tawaran kamu',tr_hist_h:'Riwayat trade',tr_none:'Belum ada tawaran.',
+ tr_in_h:'Tawaran masuk',tr_out_h:'Tawaran kamu',tr_hist_h:'Riwayat trade berhasil',tr_none:'Belum ada tawaran.',
  tr_from:p=>`Dari ${p.u}`,tr_gone:'(akun dihapus)',tr_to:p=>`Ke ${p.u}`,tr_get:'Kamu dapat',tr_give:'Kamu berikan',tr_nothing:'Tidak ada',
  tr_accept:'Terima',tr_decline:'Tolak',tr_cancel:'Batalkan tawaran',
  tr_escrow:'Barangmu dititipkan (escrow) sampai tawaran diterima, ditolak, atau dibatalkan.',
@@ -1167,7 +1167,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  pm_cancel_h:'Cancel listing?',pm_cancel_q:p=>`${p.n} will be returned to your collection as a delivery.`,pm_cancel_yes:'Yes, cancel',
  pm_sell:'🏪 Sell on the player market',pm_sell_h:'Sell on the player market',pm_minp:'Minimum price (50% of value)',pm_hist:'Price history (30 days)',pm_hist_v:p=>`📊 median <b>${p.m}</b>${p.lo?` · most sold for ${p.lo}–${p.hi}`:''} · highest ${p.mx} · ${p.n}× sold`,pm_hist_none:'None sold yet',pm_hist_fb:'This line-bred trait combination hasn’t sold yet. This is the history for the gene morph in general (line-bred traits not taken into account):',lb_view:'View traits',
  pm_price:'Sale price ($)',pm_sell_note:p=>`While listed, the animal leaves your collection (it can’t be bred or sold in the shop). Listed for ${p.d} days; if it doesn’t sell, it comes back automatically. No fees.`,pm_sell_yes:'Create listing',
- pm_blocked:'Can’t be sold on the player market while gravid, listed in the NPC shop or paired.',pm_mine_sub:'Your active listings and your last 30 finished ones.',pm_active:p=>`For sale (${p.n})`,pm_history:'History',pm_mine_none:'You haven’t sold anything on the player market yet.',
+ pm_blocked:'Can’t be sold on the player market while gravid, listed in the NPC shop or paired.',pm_mine_sub:'Your active listings and your last 30 sold ones.',pm_active:p=>`For sale (${p.n})`,pm_history:'Sold history',pm_mine_none:'You haven’t sold anything on the player market yet.',
  pms_sold:p=>`✅ Sold to ${p.u}`,pms_cancelled:'✖ Cancelled',pms_expired:'↩️ Didn’t sell (returned)',
  t_mkt_listed:'🏪 Animal listed on the player market.',t_mkt_bought:p=>`🎉 ${p.n} joined your collection!`,t_mkt_cancelled:'Listing cancelled. The animal is on its way back.',
  l_mkt_list:p=>`🏪 ${p.c} ${p.n} listed on the player market for ${money(p.p)}.`,l_mkt_bought:p=>`🛒 Bought ${p.n} from ${p.u} on the player market for ${money(p.p)}.`,
@@ -1351,7 +1351,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  so_rm_trades:p=>p.n?`<b>${p.n} ${p.n===1?'trade':'trades'}</b> in progress with ${p.u} will be <b>cancelled</b>. The animals and money in them go back to whoever offered them.`:`There are no trades in progress with ${p.u}.`,
  so_rm_final:'This can’t be undone.',
  so_remove_yes:'Yes, remove friend & chat',so_you:'You',so_loading:'Loading…',
- tr_in_h:'Incoming offers',tr_out_h:'Your offers',tr_hist_h:'Trade history',tr_none:'No offers.',
+ tr_in_h:'Incoming offers',tr_out_h:'Your offers',tr_hist_h:'Completed trades',tr_none:'No offers.',
  tr_from:p=>`From ${p.u}`,tr_gone:'(deleted account)',tr_to:p=>`To ${p.u}`,tr_get:'You get',tr_give:'You give',tr_nothing:'Nothing',
  tr_accept:'Accept',tr_decline:'Decline',tr_cancel:'Cancel offer',
  tr_escrow:'Your items are held in escrow until the offer is accepted, declined or cancelled.',
@@ -5010,7 +5010,7 @@ function vTeman(){
    return `<div class="bub ${mine?'me':''}" id="dm${m.id}">${rqHtml(m,'dm')}${attCard(m,'dm')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)} ${rpBtn('dm_reply',m.id)}${mine&&mdCan(m)?mdBtn('dm_del',m.id,Social.armed===m.id):''}</span></div>`}).join(''):`<p class="kbd" style="text-align:center;margin:30px 0">${t('so_chat_empty',{u:esc(cur.username)})}</p>`}</div>
   ${replyBar(Social.reply,'dm')}<form data-form="chat" class="row chatin" novalidate><input id="chatin" name="body" maxlength="1000" autocomplete="off" placeholder="${t('so_chat_ph')}" value="${esc(Social.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`}
  h+=`</div></div>`;
- const tin=d.trades.filter(x=>x.dir==='in'&&x.status==='pending'),tout=d.trades.filter(x=>x.dir==='out'&&x.status==='pending'),hist=d.trades.filter(x=>x.status!=='pending').slice(0,30);   // v87 (web): 10 → 30, sama dengan riwayat My Listing
+ const tin=d.trades.filter(x=>x.dir==='in'&&x.status==='pending'),tout=d.trades.filter(x=>x.dir==='out'&&x.status==='pending'),hist=d.trades.filter(x=>x.status==='accepted').slice(0,30);   // v87 (web): 30 trade berhasil terakhir (server hanya mengirim yang diterima)
  h+=`<h3>${t('tr_in_h')} (${tin.length})</h3>${tin.length?`<div class="tgrid">${tin.map(tradeCard).join('')}</div>`:`<p class="kbd">${t('tr_none')}</p>`}
  <h3>${t('tr_out_h')} (${tout.length})</h3>${tout.length?`<div class="tgrid">${tout.map(tradeCard).join('')}</div>`:`<p class="kbd">${t('tr_none')}</p>`}
  ${hist.length?`<h3>${t('tr_hist_h')}</h3><div class="tgrid">${hist.map(tradeCard).join('')}</div>`:''}`;

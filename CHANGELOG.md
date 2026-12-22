@@ -8,7 +8,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ## v87 (web) — 2026-12-23 · hadiah uang kontes kembali ke angka lama
 - `_ct_close` (migration `contest_prize_money_old_v87`): uang juara 1–3 jadi $5,000 / $3,000 / $1,000 untuk semua putaran (termasuk yang sedang berjalan). Reputasi tidak berubah (+4/+3/+2, peserta +1; putaran mingguan lama tetap +5 untuk juara 1).
-- Riwayat trade di web: 10 → 30 trade terakhir yang sudah selesai (server tetap mengirim 40 trade, tawaran menunggu didahulukan).
+- Riwayat hanya yang berhasil (migration `history_success_only_v87`): `get_social` mengirim tawaran menunggu (maks. 40) + 30 trade `accepted` terakhir; `get_my_listings` riwayatnya hanya `sold` (30 terakhir). Web menampilkan 30 trade berhasil (sebelumnya 10 trade selesai apa pun statusnya); judul jadi "Riwayat trade berhasil" / "Riwayat terjual".
 - core `CT_PRIZE=[[5000,4],[3000,3],[1000,2]]` (hanya dipakai tampilan web; server tidak memakainya, jadi tidak perlu deploy Edge Function). Tabel hadiah di Panduan ID/EN & README ikut diperbarui.
 
 ## v87 (web) — 2026-12-23 · simulator visual (khusus admin)

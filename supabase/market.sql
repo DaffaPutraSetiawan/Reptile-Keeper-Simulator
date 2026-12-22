@@ -181,7 +181,7 @@ begin
     'active', coalesce((select jsonb_agg(public._market_row(l, me) order by l.id desc) from public.market_listings l
                          where l.seller = me and l.status = 'active'), '[]'::jsonb),
     'history', coalesce((select jsonb_agg(public._market_row(l, me) order by l.resolved_at desc) from (
-                          select * from public.market_listings where seller = me and status <> 'active'
+                          select * from public.market_listings where seller = me and status = 'sold'   -- v87: riwayat hanya yang terjual
                            order by resolved_at desc limit 30) l), '[]'::jsonb));
 end $$;
 

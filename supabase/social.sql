@@ -511,8 +511,11 @@ begin
                'offer_money', t.offer_money, 'request_money', t.request_money,
                'offer', t.offer_preview, 'request', t.request_preview, 'note', t.note,
                'status', t.status, 'at', t.created_at, 'resolved', t.resolved_at) order by t.id desc)
-        from (select * from public.trades where me in (from_user, to_user)
-               order by (status = 'pending') desc, id desc limit 40) t), '[]'::jsonb),
+        from ((select * from public.trades where me in (from_user, to_user) and status = 'pending'
+                order by id desc limit 40)
+              union all   -- v87: riwayat hanya trade yang berhasil (diterima), 30 terakhir
+              (select * from public.trades where me in (from_user, to_user) and status = 'accepted'
+                order by id desc limit 30)) t), '[]'::jsonb),
     'deliveries', (select count(*) from public.deliveries where user_id = me and claimed_at is null)
   );
 end $$;
