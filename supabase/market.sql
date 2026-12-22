@@ -4,7 +4,7 @@
 --   dan menolak harga di bawah 50% nilai. Hewan keluar dari save dan dititipkan (escrow) di market_escrow.
 -- * Pembeli membeli langsung (buy_listing): uang terpotong, hewan masuk ke save pembeli, uang dikirim ke penjual
 --   lewat deliveries (diklaim otomatis seperti hasil trade).
--- * Tanpa biaya, tanpa batas jumlah jualan. Tayang 14 hari; yang tidak laku kembali ke penjual.
+-- * Tanpa biaya, tanpa batas jumlah jualan. Tayang 7 hari (v87; sebelumnya 14); yang tidak laku kembali ke penjual.
 -- * Riwayat harga: harga terjual per morph, kelamin & label sifat line-bred dalam 30 hari terakhir (v50),
 --   ditambah ringkasan per morph & kelamin saja sebagai cadangan.
 -- * Admin (tab Admin): daftar jualan aktif & terjual, menurunkan jualan (hewan kembali ke penjual + alasan),
@@ -27,7 +27,7 @@ create table if not exists public.market_listings (
   buyer       uuid references auth.users (id) on delete set null,
   buyer_name  text not null default '',
   created_at  timestamptz not null default now(),
-  expires_at  timestamptz not null default now() + interval '14 days',
+  expires_at  timestamptz not null default now() + interval '7 days',   -- v87: 14 → 7 hari
   resolved_at timestamptz
 );
 -- kolom tambahan (v36): penjualan yang dikeluarkan admin dari riwayat harga; status 'removed' = diturunkan admin
@@ -111,7 +111,7 @@ begin
   delete from public.market_escrow where listing_id = p_l.id;
 end $$;
 
--- Jualan yang lewat 14 hari dikembalikan ke penjual. Dipanggil di awal fungsi pasar lainnya.
+-- Jualan yang lewat 7 hari dikembalikan ke penjual. Dipanggil di awal fungsi pasar lainnya.
 create or replace function public._market_expire()
 returns void language plpgsql security definer set search_path = '' as $$
 declare l public.market_listings;
@@ -333,3 +333,7 @@ end $$;
 -- v50: jualan yang sedang tayang sebelum v50: tampilan hewan diisi ulang dari data aslinya di escrow (nilai line-bred ikut terlihat)
 update public.market_listings l set preview = public._public_snake(e.snake)
   from public.market_escrow e where e.listing_id = l.id and l.status = 'active' and l.sp = 'leo' and not (l.preview ? 'lb');
+
+-- v87: masa tayang 14 → 7 hari. Jualan aktif yang sudah ada ikut dipendekkan jadi 7 hari sejak dipasang
+-- (migration market_listing_7_days_v87; saat itu semua jualan aktif berumur kurang dari 7 hari, jadi tidak ada yang langsung berakhir).
+alter table public.market_listings alter column expires_at set default now() + interval '7 days';
