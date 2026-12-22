@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:87,date:'2026-12-22'};
+const VERSION={v:88,date:'2026-12-23'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -245,7 +245,7 @@ const RACK_REFUND=.5;
 const rackRefund=()=>S.racks>START_RACKS?Math.round((RACK_BASE+RACK_STEP*(S.racks-1-START_RACKS))*RACK_REFUND):0;
 // Catatan disimpan sebagai kunci + parameter supaya ikut berganti bahasa.
 // Catatan breeder maksimal LOG_MAX entri: entri baru masuk di atas, yang paling lama terhapus.
-const LOG_MAX=100;
+const LOG_MAX=50;   // v88: 100 → 50 (save lebih kecil)
 function trimLog(){if(!Array.isArray(S.log))S.log=[];if(S.log.length>LOG_MAX)S.log.length=LOG_MAX}
 function log(m,p,k){S.log.unshift({w:S.turn,m,p:p||{},k:k||'info'});trimLog()}
 
@@ -995,7 +995,7 @@ function hasTrait(s,tr,t){if(tr.includes(t))return true;if(SUPER_OF[t]&&tr.inclu
 // Bayaran pesanan: hadiah tetap pesanan, atau ORDER_PREMIUM × nilai hewan yang dikirim kalau itu lebih tinggi.
 // Dengan begitu mengirim ke pembeli selalu lebih untung daripada iklan (100% nilai) dan jual cepat (60%).
 const ORDER_PREMIUM=2;   // v59: 200% (sebelumnya 125%)
-const MKT_MIN=.5,MKT_MAX=100000000,MKT_DAYS=14;   // Pasar Pemain: harga minimal 50% nilai, tayang 14 hari
+const MKT_MIN=.5,MKT_MAX=100000000,MKT_DAYS=7;   // Pasar Pemain: harga minimal 50% nilai, tayang 7 hari (v87 web: 14 → 7)
 const STUD_MAX=5;   // v58 sewa pejantan: satu penawaran bisa disewa 5 kali (biaya minimal juga 50% nilai jantan)
 const orderPay=(o,s)=>Math.max(o.reward,Math.ceil(value(s)*ORDER_PREMIUM/5)*5);   // dibulatkan ke atas: selalu ≥200%
 function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter(s=>{const tr=traitsOf(s.g);return spOf(s)===sp&&o.tr.every(t=>hasTrait(s,tr,t))&&(!o.sex||s.sex===o.sex)&&!s.gravid&&!s.listed&&!ctLocked(s)})}
@@ -1008,7 +1008,7 @@ function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter
     hs  = bayi menetas per spesies · cl/laid/slug/dead = clutch, telur, telur tidak subur, gagal menetas
     hist = titik bulanan {t: turn, m: uang, w: kekayaan bersih, n: jumlah hewan, e: event bulan itu} untuk HIST_MAX bulan terakhir;
     hy  = ringkasan per tahun game untuk bulan yang lebih lama {y, m, w, n} (nilai akhir tahun) */
-const HIST_MAX=120,MP_MAX=150;
+const HIST_MAX=120,MP_MAX=60;   // v88: MP_MAX 150 → 60 (save lebih kecil)
 function ps(){let p=S.ps;if(!p||typeof p!=='object'||Array.isArray(p))p=S.ps={};
  if(typeof p.since!=='number')p.since=S.turn;
  for(const k of ['ch','ex','mp','hs'])if(!p[k]||typeof p[k]!=='object'||Array.isArray(p[k]))p[k]={};
@@ -1073,7 +1073,7 @@ function checkWeekly(){const q=wqSync(),done=[];
 
 /* ========= PAPAN PERINGKAT ========= */
 // Angka peringkat pemain, dihitung server setiap kali save disimpan (tidak bisa dipalsukan dari browser).
-//  nw = kekayaan (uang + nilai semua hewan) · dex = jumlah morph di Morph Dex · hatched = total bayi menetas
+//  nw = kekayaan (uang + nilai semua hewan) · dex = jumlah morph di Morph Dex (v88: 'hatched' tidak dikirim lagi, sudah tidak dipakai papan peringkat)
 //  fert (v82) = perkawinan yang berhasil membuahi (betina ovulasi, termasuk pejantan sewaan; S.stats.fert, dicatat sejak v82)
 //  orders = pesanan dipenuhi · top = hewan termahal per spesies (untuk ditampilkan, tanpa het tersembunyi;
 //  l = label line-bred yang terlihat untuk gambarnya, v55)
@@ -1081,7 +1081,7 @@ function rankStats(st){const prev=S;S=st;try{
  let nw=st.money;const top={};
  for(const s of st.snakes){const v=value(s),sp=spOf(s);nw+=v;
   if(!top[sp]||v>top[sp].v){top[sp]={v,n:displayName(s),c:code(s),x:s.sex,tr:traitsOf(s.g),k:s.seed,nick:s.nick||''};const L=hasLb(sp)?lbVisibleLabels(s):[];if(L.length)top[sp].l=L}}
- return{turn:st.turn,nw:Math.round(nw),dex:dexCount(st),hatched:(st.stats&&st.stats.hatched)||0,fert:(st.stats&&st.stats.fert)||0,orders:(st.stats&&st.stats.orders)||0,rep:typeof st.rep==='number'?st.rep:((st.stats&&st.stats.orders)||0),top}
+ return{turn:st.turn,nw:Math.round(nw),dex:dexCount(st),fert:(st.stats&&st.stats.fert)||0,orders:(st.stats&&st.stats.orders)||0,rep:typeof st.rep==='number'?st.rep:((st.stats&&st.stats.orders)||0),top}
 }finally{S=prev}}
 
 /* ========= GAME BARU ========= */
@@ -1319,7 +1319,7 @@ const ACTIONS={
   return{toast:'t_stud_booked',studBook:{lid:Number(pk.id),fee,f:code(f)}}},
  // Pasar Pemain: pasang hewan dengan harga pas. Harga minimal 50% dari nilai pasar hewan (dihitung di sini, di server),
  // maksimal $100.000.000 (batas teknis). Hewan keluar dari save; Edge Function menyimpannya ke escrow & daftar jualan
- // dalam satu transaksi. Tayang 14 hari, tanpa biaya.
+ // dalam satu transaksi. Tayang 7 hari, tanpa biaya.
  market_list(a){const s=noCt(mustSnake(a.id));if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
   const price=Number(a.price);if(!Number.isInteger(price))fail('bad_price');
   const v=value(s),min=Math.max(1,Math.ceil(v*MKT_MIN));if(price<min)fail('price_too_low');if(price>MKT_MAX)fail('price_too_high');

@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v88 — 2026-12-23 · save lebih ramping
+- `LOG_MAX` 100 → 50 dan `MP_MAX` 150 → 60 (dipangkas otomatis lewat `trimLog()` / `ps()` di aksi berikutnya). Dicoba pada 6 save terbesar: total 1.861 KB → 1.803 KB (−3,1%); angka inbreeding tidak berubah.
+- `MKT_DAYS` 14 → 7 (teks "tayang … hari" di form jual Pasar Pemain ikut 7 hari, sesuai perubahan database v87).
+- `rankStats` tidak lagi mengirim `hatched` (papan peringkat & profil sudah tidak memakainya sejak v86).
+- Dipertimbangkan tapi tidak dipakai: silsilah 5 → 4 generasi (−15%), karena di garis keturunan yang banyak kawin sedarah inbreeding anak berikutnya turun rata-rata 0,7 poin (maks. 6,2 poin). Keputusan pemilik game: tetap 5 generasi.
+
 ## v87 (web) — 2026-12-23 · hadiah uang kontes kembali ke angka lama
 - `_ct_close` (migration `contest_prize_money_old_v87`): uang juara 1–3 jadi $5,000 / $3,000 / $1,000 untuk semua putaran (termasuk yang sedang berjalan). Reputasi tidak berubah (+4/+3/+2, peserta +1; putaran mingguan lama tetap +5 untuk juara 1).
 - Pasar Pemain: masa tayang 14 → 7 hari (migration `market_listing_7_days_v87`: default `expires_at` + 114 jualan aktif dipendekkan jadi `created_at + 7 hari`; yang tertua berakhir 28 Des). Panduan ID/EN & README ikut diperbarui.
