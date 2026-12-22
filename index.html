@@ -763,7 +763,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  l_bulk_sell:p=>`💰 ${p.n} hewan dijual cepat sekaligus: ${p.v}.`,l_bulk_list:p=>`📣 ${p.n} hewan diiklankan sekaligus.`,l_bulk_unlist:p=>`✖ Iklan ${p.n} hewan dibatalkan.`,col_empty:'Belum ada hewan di koleksi.',
  // kawinkan
  
- br_need:'Kamu butuh minimal 1 jantan dan 1 betina.',ready_ok:'✓ Siap kawin',pair_btn:'Pasangkan bulan ini',
+ br_need:'Kamu butuh minimal 1 jantan dan 1 betina.',ready_ok:'✓ Siap kawin',pair_btn:'Pasangkan bulan ini',pm2_btn:p=>`Kawinkan ke beberapa betina (maks. ${p.n})`,pm2_h:'Kawinkan ke beberapa betina',pm2_sub:p=>`Jantan ini masih bisa dipasangkan dengan ${p.n} betina bulan ini.`,pm2_pick:'Betina siap kawin',pm2_count:p=>`Dipilih ${p.n}/${p.k}`,pm2_inb:p=>`${p.n} betina yang dipilih berkerabat dengan jantan ini`,pm2_go:p=>`Pasangkan ${p.n} betina`,pm2_go_inb:p=>`Tetap pasangkan ${p.n} betina`,t_pm2:p=>`💞 ${p.c} dipasangkan dengan ${p.n} betina.`,
  odds_h:'Peluang keturunan',
  odds_sub:p=>`Estimasi nilai rata-rata per bayi: <b>${p.v}</b>. Keturunan yang tampak normal untuk gen resesif: ${p.h||'tidak membawa het yang diketahui'}.`,
  th_morph:'Morph',th_chance:'Peluang',th_value:'Nilai bayi ♂',tag_new:'baru',odds_more:p=>`+${p.n} kombinasi lain dengan peluang lebih kecil.`,
@@ -1184,7 +1184,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  t_bulk_sell:'Selected animals quick-sold.',t_bulk_list:'Selected animals listed for sale.',t_bulk_unlist:'Selected listings cancelled.',
  l_bulk_sell:p=>`💰 ${p.n} animals quick-sold at once: ${p.v}.`,l_bulk_list:p=>`📣 ${p.n} animals listed at once.`,l_bulk_unlist:p=>`✖ ${p.n} listings cancelled.`,col_empty:'No animals in your collection yet.',
  
- br_need:'You need at least 1 male and 1 female.',ready_ok:'✓ Ready to breed',pair_btn:'Pair this month',
+ br_need:'You need at least 1 male and 1 female.',ready_ok:'✓ Ready to breed',pair_btn:'Pair this month',pm2_btn:p=>`Pair with several females (max ${p.n})`,pm2_h:'Pair with several females',pm2_sub:p=>`This male can still be paired with ${p.n} ${p.n===1?'female':'females'} this month.`,pm2_pick:'Females ready to breed',pm2_count:p=>`Selected ${p.n}/${p.k}`,pm2_inb:p=>`${p.n} selected ${p.n===1?'female is':'females are'} related to this male`,pm2_go:p=>`Pair ${p.n} ${p.n===1?'female':'females'}`,pm2_go_inb:p=>`Pair ${p.n} ${p.n===1?'female':'females'} anyway`,t_pm2:p=>`💞 ${p.c} paired with ${p.n} ${p.n===1?'female':'females'}.`,
  odds_h:'Offspring odds',
  odds_sub:p=>`Estimated average value per hatchling: <b>${p.v}</b>. Normal-looking offspring for recessive genes: ${p.h||'carry no known hets'}.`,
  th_morph:'Morph',th_chance:'Chance',th_value:'♂ hatchling value',tag_new:'new',odds_more:p=>`+${p.n} more combinations with lower odds.`,
@@ -2670,7 +2670,7 @@ function vBreeding(){
  const rel=relation(m,f);
  html+=`<div class="pair">${box(m,M,'selM',rm,f)}<div class="x">×</div>${box(f,F,'selF',rf||(f.pairedWith?'r_paired':''),m)}</div>
  ${rel?`<div class="inbwarn" id="inbwarn">⚠️ <b>${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</b><div>${inbEff(rel.F)}</div></div>`:''}
- <div class="toolbar" style="margin-top:12px"><button class="pri" data-act="pair" ${can?'':'disabled'}>${t('pair_btn')}</button></div>`;
+ <div class="toolbar" style="margin-top:12px"><button class="pri" data-act="pair" ${can?'':'disabled'}>${t('pair_btn')}</button>${!rm&&pmReady(m).length>=2?`<button class="ghost" data-act="pairmany">💞 ${t('pm2_btn',{n:4-(m.pairs||0)})}</button>`:''}</div>`;
  const od=odds(m,f);const hp=childHp(m,f);
  const ev=od.reduce((a,o)=>a+o.p*baseValue(o.tr,BRSP),0)*1.175,LC=lociOf(f.g);
  const hn=LC.filter(l=>l.t==='rec'&&hp[l.k]>0.001&&hp[l.k]<.999).map(l=>Math.round(hp[l.k]*100)+'% pos het '+l.a).concat(LC.filter(l=>l.t==='rec'&&hp[l.k]>=.999&&!od.every(o=>o.tr.includes(l.k))).map(l=>'100% het '+l.a))
@@ -3549,8 +3549,8 @@ document.addEventListener('visibilitychange',()=>{try{Social.vis()}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(!Snd.ctx)return;if(document.hidden)Snd.ctx.suspend();else Snd.ctx.resume()});
 // bunyi klik yang sangat pelan untuk tombol & tab (aksi yang punya suara sendiri tidak ikut)
 document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('#modal img.big[data-sp]')){Snd.last.spx=0;Snd.spec(e.target.dataset.sp);return}const b=e.target.closest('button,[data-act],[data-tab]');if(!b||b.disabled)return;const a=b.dataset.act;if(['advance','snd_tog','snd_mute'].includes(a))return;Snd.play('tick')},true);
-async function game(a){
- if(!Cloud.user||!S)return null;
+async function game(a,o){
+ if(!Cloud.user||!S)return null;const quiet=!!(o&&o.quiet);   // v88 (web): quiet = tanpa toast/animasi per aksi (kawinkan beberapa betina)
  const rep0=typeof S.rep==='number'?S.rep:null,dex0=new Set(Object.keys(S.dex||{}));
  const gone=FX.full()?FX.grab(a):null;
  let r;
@@ -3565,7 +3565,7 @@ async function game(a){
   render();return null}
  // v73 (web): label line-bred yang baru terungkap bulan ini (umur tepat sama dengan umur terungkap; sama dengan catatan breeder l_lbreveal)
  const rv=a.type==='advance'&&r?S.snakes.filter(x=>{const sp=spOfG(x.g),ra=Core.hasLb(sp)?Core.lbRevealAge(sp):0;return ra>0&&x.age===ra&&Core.lbLabels(x).length}):[];if(r)r._rv=rv.length;
- render();Snd.after(a,r,rep0);
+ render();if(!quiet)Snd.after(a,r,rep0);
  const qa=(r.quests||[]).map(k=>{if(k==='w_all')return t('t_wq_all',{r:Core.WQ_BONUS});if(k.startsWith('w_')){const m=Core.WQ.find(x=>'w_'+x.k===k);return m?t('t_wq',{n:t('wqn_'+m.k,{n:m.n}),v:money(m.m),r:m.r}):''}   // v69
   const q=QUESTS.find(x=>x.k===k);return q?t('t_quest',{n:t('qn_'+k),v:money(q.r)}):''}).filter(Boolean),qd=qa.join(' · ');
  // v69 (web): animasi Penuh: ringkasan bulan, banner morph baru / naik level, konfeti misi
@@ -3575,11 +3575,11 @@ async function game(a){
  else if(full&&a.type!=='advance'){const nk=Object.keys(S.dex||{}).filter(k=>!dex0.has(k)&&Core.isDexTarget(k));if(nk.length){const e=S.dex[nk[0]],sp=e.sp||'ball',nm=e.lb||nameOf(e.tr||[],null,sp);
   FX.banner('spark',t('bn_morph'),(e.lb?'✨ ':'')+nm,e.lb?null:thumb(e.tr||[],strHash(nm),false,sp));Snd.sparkle()}}
  if(full&&gone)FX.sold(gone,a.type==='fulfill');
- if(full&&(a.type==='pair'||a.type==='stud_book'))FX.heart();
+ if(full&&!quiet&&(a.type==='pair'||a.type==='stud_book'))FX.heart();
  if(a.type==='advance'&&full){FX.recap(r.head||[],qa,rv)}
  else if(a.type==='advance')toast(`<b>${dateTxt()}</b>${r.head&&r.head.length?' — '+esc(r.head.slice(0,3).map(h=>t(h[0],h[1])).join(' · ')):esc(t('h_quiet'))}${qd?'<br>'+esc(qd):''}${rv.length?'<br>✨ '+esc(t('rc_lb',{c:code(rv[0]),l:Core.lbLabels(rv[0]).join(' · ')}))+(rv.length>1?` (+${rv.length-1})`:''):''}`);
  else if(qd)toast(esc(qd));
- else if(r.toast)toast(t(r.toast));
+ else if(r.toast&&!quiet)toast(t(r.toast));
  if(rep0!=null&&S&&S.rep>rep0&&!(full&&lvUp)){const L=repLevel(S.rep);toast(L>repLevel(rep0)?t(L===BIG_LEVEL?'t_replevel_big':'t_replevel',{l:L}):t('t_rep',{n:S.rep-rep0,r:fmt(S.rep)}))}
  return r}
 const GATE_ACTS=new Set(['email_fix','anim','snd_tog','snd_reset','snd_mute','settings','theme','dz_open','dz_next','lang','login','signup','authmode','close','togglepw','forgot','acctinfo','gate_retry','gate_reload','logout','account','pickname']);
@@ -3811,6 +3811,8 @@ function act(a,id,el){
    modal(`<h2>⚠️ ${t('inb_q')}</h2><p class="sub">${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</p><div class="inbwarn">${inbEff(rel.F)}</div>
    <div class="actions"><button class="pri" data-act="pairyes">${t('inb_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`);return}
   case 'pairyes':closeModal();game({type:'pair',m:SEL.m,f:SEL.f});return;
+  case 'pairmany':{const f=byId(SEL.f),m=byId(SEL.m);MF={m:SEL.m,sel:new Set(f&&pmReady(m).includes(f)&&!relation(m,f)?[f.id]:[])};paintPM();return}
+  case 'pairmany_go':pairMany();return;
   case 'unpair':game({type:'unpair',f:id});return;
   case 'buy':game({type:'buy',lid:id,age:el.dataset.age,sex:MKSEX[id]||'F'});return;
   case 'mk_sex':MKSEX[id]=el.dataset.v;break;
@@ -5039,6 +5041,22 @@ async function openTradeBuilder(uid,pre){
 }
 function tbRow(s,side){const tr=traitsOf(s.g),blk=tradeBlock(s),on=TB[side].has(s.id);
  return `<label class="tbrow ${blk?'off':''} ${on?'on':''}"><input type="checkbox" data-tb="${side}" data-sid="${s.id}" ${on?'checked':''} ${blk?'disabled':''}><img${ltS(s)} class="mini" src="${sThumb(s)}" alt=""><div><div><span class="tbid">${code(s)}</span> ${sexIcon(s.sex)} ${esc(dispName(s))}</div><div class="het">${esc(hetText(s))}</div>${lbLine(s)}<div class="meta">${ageTxt(s.age)} · ${fmt(s.w)} g · ${money(value(s))}${blk?` · <span class="warn">${t(blk)}</span>`:''}</div>${originLine(s,side==='mine'?null:TB.u,true)}</div></label>`}
+/* v88 (web): kawinkan 1 jantan dengan beberapa betina sekaligus (maks. sisa jatah jantan, 4 per bulan).
+   Tiap pasangan tetap aksi 'pair' biasa (dicek core.js), dijalankan berurutan di browser lalu dikirim berkelompok (v87). */
+let MF=null;
+const pmReady=m=>m?S.snakes.filter(f=>f.sex==='F'&&spOf(f)===spOf(m)&&brIn(f)&&!f.pairedWith&&!femaleReady(f)):[];
+function paintPM(){const m=byId(MF&&MF.m);if(!m||maleReady(m)){closeModal();MF=null;return}
+ const slots=4-(m.pairs||0),L=pmReady(m);for(const id of [...MF.sel])if(!L.some(f=>f.id===id))MF.sel.delete(id);
+ const n=MF.sel.size,rel=f=>relation(m,f),relSel=L.filter(f=>MF.sel.has(f.id)&&rel(f));
+ const row=f=>{const on=MF.sel.has(f.id),off=!on&&n>=slots,r=rel(f);
+  return `<label class="tbrow ${off?'off':''} ${on?'on':''}"><input type="checkbox" data-pm="${f.id}" ${on?'checked':''} ${off?'disabled':''}><img${ltS(f)} class="mini" src="${sThumb(f)}" alt=""><div><div><span class="tbid">${code(f)}</span> ${sexIcon(f.sex)} ${esc(dispName(f))}</div><div class="het">${esc(hetText(f))}</div>${lbLine(f)}<div class="meta">${ageTxt(f.age)} · ${fmt(f.w)} g · ${money(value(f))}${r?` · <span class="warn">⚠️ ${t(r.r)} ${pct(r.F)}</span>`:''}</div></div></label>`};
+ modal(`<h2>💞 ${t('pm2_h')}</h2><div class="mini-row"><img${ltS(m)} class="mini" src="${sThumb(m)}" alt=""><div><div><span class="tbid">${code(m)}</span> ${sexIcon('M')} ${esc(dispName(m))}</div><div class="kbd">${t('pm2_sub',{n:slots})}</div></div></div>
+  <div class="tb"><div class="row" style="justify-content:space-between;margin:8px 0 6px"><b>${t('pm2_pick')}</b><span class="kbd">${t('pm2_count',{n,k:slots})}</span></div><div class="tblist">${L.map(row).join('')}</div></div>
+  ${relSel.length?`<div class="inbwarn" style="margin-top:10px">⚠️ <b>${t('pm2_inb',{n:relSel.length})}</b><div>${relSel.map(f=>esc(code(f))+' '+pct(rel(f).F)).join(' · ')}</div></div>`:''}
+  <div class="actions"><button class="pri" data-act="pairmany_go" ${n?'':'disabled'}>${t(relSel.length?'pm2_go_inb':'pm2_go',{n})}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
+async function pairMany(){const m=byId(MF&&MF.m);if(!m||!MF.sel.size)return;const ids=[...MF.sel];closeModal();MF=null;let ok=0;
+ for(const fid of ids){const r=await game({type:'pair',m:m.id,f:fid},{quiet:1});if(!r)break;ok++}
+ if(ok){toast(t('t_pm2',{c:code(m),n:ok}));if(FX.full())FX.heart();Snd.play('pair')}}
 function paintTB(){
  if(!TB||!TB.coll)return;
  const gv=S.snakes.filter(s=>TB.mine.has(s.id)).reduce((a,s)=>a+value(s),0)+TB.om,rv=TB.coll.filter(s=>TB.theirs.has(s.id)).reduce((a,s)=>a+value(s),0)+TB.rm;
@@ -5136,6 +5154,7 @@ function boot(){
  document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='bugst'||el.id==='bugcat'||el.id==='bugsort'){Bugs[{bugst:'st',bugcat:'cat',bugsort:'sort'}[el.id]]=el.value;Bugs.loaded=false;Bugs.load();return}
   if(el.name==='img'&&el.form&&el.form.dataset.form==='bug'){Bugs.addFiles([...el.files]);el.value='';return}
+  if(el.dataset&&el.dataset.pm&&MF){const id=+el.dataset.pm;el.checked?MF.sel.add(id):MF.sel.delete(id);const L=document.querySelector('#modal .tblist'),y=L?L.scrollTop:0;paintPM();const L2=document.querySelector('#modal .tblist');if(L2)L2.scrollTop=y;return}
   if(el.dataset&&el.dataset.tb&&TB){const set=TB[el.dataset.tb],id=+el.dataset.sid;el.checked?set.add(id):set.delete(id);TB.err='';
    const sc=[...document.querySelectorAll('#modal .tblist')].map(x=>x.scrollTop);paintTB();document.querySelectorAll('#modal .tblist').forEach((x,i)=>x.scrollTop=sc[i]||0);return}
   if(el.id==='selM'){SEL.m=+el.value;render()}else if(el.id==='selF'){SEL.f=+el.value;render()}else if(el.id==='sort'){COL.sort=el.value;COL.dir=COL_SORT[el.value][1];colSave();render()}
