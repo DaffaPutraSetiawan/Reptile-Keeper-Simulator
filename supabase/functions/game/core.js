@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:82,date:'2026-12-22'};
+const VERSION={v:83,date:'2026-12-22'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -118,14 +118,19 @@ const TL={pastel:'Pastel',superpastel:'Super Pastel',mojave:'Mojave',lesser:'Les
 // v77: bentuk super ball python dari gen co-dominan diturunkan ke ±3–4× gen tunggalnya (dunia nyata ±2–4×; sebelumnya 4–8×,
 // sehingga sepasang co-dominan dari toko jauh lebih untung daripada gen resesif): BEL 450→220, Super Banana 500→250,
 // Super Fire 400→200, Ivory 280→150, Super Cinnamon / Super Black Pastel / 8-Ball 260→170, Super Enchi 260→200, Super Orange Dream 320→230.
+// v83: aturan pemilik game: gen co-dominan & dominan tunggal lebih murah dari gen resesif termurah spesiesnya (resesif butuh
+// dua generasi & tebakan het); bentuk super ikut turun ±3× gen tunggalnya. Leopard gecko: Lemon Frost 215→50 (super 330→150),
+// Giant 55→48 (super 150→145), W&Y 55→48, Enigma 50→45 (resesif termurah Tremper/Murphy $55). Corn snake: Het Palmetto 60→13
+// (Palmetto 180→39), Tessera 45→12 (resesif termurah Hypo $14). Axolotl: GFP 5→2, RFP 8→3 (Leucistic/Melanoid $4).
+// Bearded dragon: Dunner 35→28 (Hypo $30). Ball python & kura-kura brazil sudah sesuai, tidak diubah.
 const TV={pastel:45,superpastel:150,mojave:55,lesser:55,bel:220,enchi:60,superenchi:200,yb:40,ivory:150,cinnamon:50,supercinnamon:170,banana:80,superbanana:250,spider:70,pinstripe:60,albino:280,piebald:380,clown:420,axanthic:360,
  blackpastel:55,superblackpastel:170,eightball:170,fire:60,superfire:200,orangedream:75,superorangedream:230,leopard:65,ghost:220,
- tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:140,giant:55,supergiant:150,lemonfrost:215,superlemonfrost:330,enigma:50,wy:55,
- axleu:4,axalb:5,axmel:4,axaxa:10,axcop:8,gfp:5,rfp:8,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
+ tremper:55,bell:75,rainwater:85,eclipse:80,blizzard:75,murphy:55,marble:75,macksnow:45,supersnow:140,giant:48,supergiant:145,lemonfrost:50,superlemonfrost:150,enigma:45,wy:48,
+ axleu:4,axalb:5,axmel:4,axaxa:10,axcop:8,gfp:2,rfp:3,   // v75: jarak harga axolotl dirapatkan (dunia nyata: morph umum ±1,3–2,5× Wild Type)
  realb:40,recar:60,rehyp:35,rechar:45,releu:200,regf:30,resgf:90,
- csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:20,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:45,   // v65: corn snake (spesies murah)
- cshetpalm:60,cspalm:180,cscinder:26,cssunk:24,csdilute:15,   // v72 (Palmetto = gen corn termahal)
- bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:35};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
+ csamel:15,csultra:25,csultramel:45,csanery:15,cschar:22,cscar:18,cshypo:14,cslava:20,cslav:35,csdif:22,csmotley:18,csstripe:20,cstess:12,   // v65: corn snake (spesies murah)
+ cshetpalm:13,cspalm:39,cscinder:26,cssunk:24,csdilute:15,   // v72 (v83: Palmetto turun, lihat catatan v83)
+ bdhypo:30,bdtrans:45,bdwit:70,bdzero:80,bdleather:25,bdsilk:70,bdsmooth:40,bddunner:28};   // v70: bearded dragon (Zero, Witblits & Wero termahal)
 const TLOC={pastel:'pastel',superpastel:'pastel',mojave:'bel',lesser:'bel',bel:'bel',enchi:'enchi',superenchi:'enchi',yb:'yb',ivory:'yb',cinnamon:'cinnamon',supercinnamon:'cinnamon',banana:'banana',superbanana:'banana',spider:'spider',pinstripe:'pinstripe',albino:'albino',piebald:'piebald',clown:'clown',axanthic:'axanthic',
  blackpastel:'cinnamon',superblackpastel:'cinnamon',eightball:'cinnamon',fire:'fire',superfire:'fire',orangedream:'orangedream',superorangedream:'orangedream',leopard:'leopard',ghost:'ghost',
  tremper:'tremper',bell:'bell',rainwater:'rainwater',eclipse:'eclipse',blizzard:'blizzard',murphy:'murphy',marble:'marble',macksnow:'macksnow',supersnow:'macksnow',giant:'giant',supergiant:'giant',lemonfrost:'lemonfrost',superlemonfrost:'lemonfrost',enigma:'enigma',wy:'wy',

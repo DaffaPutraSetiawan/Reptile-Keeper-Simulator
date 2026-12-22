@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v83 — 2026-12-22 · harga gen co-dominan & dominan di bawah resesif
+- Aturan pemilik game: gen co-dominan & dominan tunggal lebih murah dari gen resesif termurah spesiesnya; bentuk super ikut turun ±3× gen tunggalnya (`TV` di core.js).
+- Leopard gecko: Lemon Frost 215→50 (super 330→150), Giant 55→48 (super 150→145), W&Y 55→48, Enigma 50→45. Corn snake: Het Palmetto 60→13 (Palmetto 180→39), Tessera 45→12. Axolotl: GFP 5→2, RFP 8→3. Bearded dragon: Dunner 35→28. Ball python & kura-kura brazil sudah sesuai.
+- Uji: test-weekly 13 PASS; simulasi ekonomi 60 game hampir sama dengan v82. Saat diubah: 77 hewan Lemon Frost (7 pemain), 78 Enigma, 53 Giant, 45 W&Y, 26 GFP/RFP, 9 Dunner; belum ada corn Palmetto/Tessera.
+
 ## v82 (web) — 2026-12-22 · profil: perkawinan berhasil
 - Kotak profil "Menetas" diganti "Perkawinan berhasil" (`stats.fert`, dihitung sejak v82). `get_profile` (supabase/social.sql) kini juga mengirim `fert`; `hatched` tetap dikirim untuk web lama. Migrasi `profile_fert_v82`, tanpa deploy Edge Function.
 

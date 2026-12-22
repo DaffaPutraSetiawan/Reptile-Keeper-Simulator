@@ -2,6 +2,15 @@
    Terbaru di atas. v = versi game (core.js VERSION). Riwayat teknis lengkap ada di CHANGELOG.md.
    Tambahkan entri baru di paling atas setiap kali versi game naik. */
 window.PATCH_NOTES=[
+ {v:83,d:'2026-12-22',
+  id:['Harga gen disesuaikan: gen <b>co-dominan & dominan</b> kini selalu lebih murah daripada gen <b>resesif</b> termurah di spesiesnya, karena gen resesif butuh dua generasi dan tebakan het. Bentuk super ikut turun (±3× gen tunggalnya).',
+   'Leopard gecko: Lemon Frost $215 → $50 (Super $330 → $150), Giant $55 → $48 (Super $150 → $145), White & Yellow $55 → $48, Enigma $50 → $45.',
+   'Corn snake: Het Palmetto $60 → $13 (Palmetto $180 → $39), Tessera $45 → $12. Axolotl: GFP $5 → $2, RFP $8 → $3. Bearded dragon: Dunner $35 → $28.',
+   'Ball python dan kura-kura brazil tidak berubah. Nilai hewan yang sudah kamu punya ikut menyesuaikan.'],
+  en:['Gene prices rebalanced: <b>co-dominant & dominant</b> genes now always cost less than the cheapest <b>recessive</b> gene of their species, since recessive genes take two generations and het guesswork. Super forms drop with them (±3× the single gene).',
+   'Leopard gecko: Lemon Frost $215 → $50 (Super $330 → $150), Giant $55 → $48 (Super $150 → $145), White & Yellow $55 → $48, Enigma $50 → $45.',
+   'Corn snake: Het Palmetto $60 → $13 (Palmetto $180 → $39), Tessera $45 → $12. Axolotl: GFP $5 → $2, RFP $8 → $3. Bearded dragon: Dunner $35 → $28.',
+   'Ball python and red-eared slider are unchanged. The value of animals you already own adjusts too.']},
  {v:82.0002,d:'2026-12-22',label:'v82 (web)',
   id:['Profil pemain: kotak <b>Menetas</b> diganti <b>Perkawinan berhasil</b>, sama dengan papan Breeder produktif. Dihitung mulai 22 Desember 2026. Jumlah bayi menetas tetap ada di Statistik.'],
   en:['Player profile: the <b>Hatched</b> tile is now <b>Successful pairings</b>, matching the Most productive board. Counted from 22 December 2026. Total babies hatched is still in Statistics.']},
