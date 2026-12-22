@@ -3921,7 +3921,8 @@ var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,b
 };
 document.addEventListener('scroll',e=>{const g=e.target;if(g&&g.id==='glog'&&g.scrollTop<60&&Global.more&&Global.loaded)Global.older()},true);   // v90 (web): chat Global digulir ke atas
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Online.pending()){if(Online.busy)return;Online.flush().catch(()=>{})}});
-window.addEventListener('pagehide',ev=>Online.beacon(ev));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)SaveCache.put()});
+window.addEventListener('pagehide',ev=>{SaveCache.put();Online.beacon(ev)});
 
 /* ========= KARTU BAGIKAN HEWAN (v68 web) =========
    Gambar 1080×1080 dibuat di browser (canvas) dari hewan milikmu: gambar hewan, nama, kelamin, spesies & kode, het, label
@@ -4016,6 +4017,27 @@ const Captcha={key:'',tok:null,wid:null,p:null,
  opt(){return this.on()&&this.tok?{captchaToken:this.tok}:{}}
 };
 /* ========= AKUN & CLOUD (Supabase) ========= */
+/* v90 (web): salinan save di browser (localStorage), supaya membuka ulang game di perangkat yang sama tidak mengunduh seluruh save.
+   Yang disimpan hanya save yang sudah dipastikan server (Online.base), bukan perubahan yang masih antre. Saat masuk, browser menanyakan
+   nomor versi (rev) saja: sama = pakai salinan; beda (main di perangkat lain, trade, dll.) = unduh penuh seperti biasa lewat aksi init.
+   Server tetap satu-satunya sumber: browser tidak pernah mengirim isi save. Satu salinan per browser, dihapus saat keluar akun, dan
+   tidak dipakai kalau versi game berubah (init di server mungkin perlu memperbaiki save lama). Rusak / diblokir / penuh = unduh penuh. */
+const SaveCache={KEY:'ml_save_v1',MAX:1.5e6,t:null,last:'',
+ get(uid){try{const x=localStorage.getItem(this.KEY);if(!x)return null;const i=x.indexOf('\n'),[v,u,rev,n]=x.slice(0,i).split('|'),json=x.slice(i+1);
+   if(v!==String(Core.VERSION.v)||u!==uid||json.length!==+n){return null}
+   const d=JSON.parse(json);if(!Core.isState(d)||!(+rev>0))return null;
+   Core.use(d);const ok=Core.marketOk()&&d.fx&&d.fx.inb&&Core.lbOk()&&Core.qOk();if(S)Core.use(S);   // syarat sama dengan init di handler.js
+   return ok?{data:d,rev:+rev,json}:null}catch(e){return null}},
+ later(){if(!this.t)this.t=setTimeout(()=>this.put(),5000)},
+ put(){clearTimeout(this.t);this.t=null;const b=Online.base,u=Cloud.user;if(!b||!u)return;const h=[Core.VERSION.v,u.id,b.rev,b.json.length].join('|');if(h===this.last)return;
+  try{if(b.json.length>this.MAX)throw 0;localStorage.setItem(this.KEY,h+'\n'+b.json);this.last=h}catch(e){this.drop()}},
+ drop(){clearTimeout(this.t);this.t=null;this.last='';try{localStorage.removeItem(this.KEY)}catch(e){}},
+ // true = save di server masih sama dengan salinan, langsung dipakai
+ async open(){const c=this.get(Cloud.user.id);if(!c)return false;const uid=Cloud.user.id;
+  try{const{data,error}=await Cloud.sb.from('saves').select('rev').eq('user_id',uid).maybeSingle();
+   if(error||!data||data.rev!==c.rev||!Cloud.user||Cloud.user.id!==uid)return false}catch(e){return false}
+  Cloud.adopt({data:c.data,rev:c.rev},c.json);return true}
+};
 var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,rpcBusy:false,
  init(){
   const C=window.MORPHLAB_CONFIG||{};
@@ -4037,7 +4059,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
   this.status='sync';this.err='';render();
   try{
    await this.ensureProfile();
-   await Online.act({type:'init'});
+   if(!await SaveCache.open())await Online.act({type:'init'});
    SEL={m:null,f:null};render();toast(t('t_online'));
    setTimeout(()=>{PN.maybeShow().catch(e=>console.warn('pn',e))},400);
    try{Social.start()}catch(e){console.warn('social',e)}
@@ -4049,7 +4071,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
  // Keluar: kembali ke halaman masuk.
  toGate(){
   Social.stop();this.user=null;this.profile=null;this.status=this.sb?'guest':'off';
-  setS(null);Online.base=null;SEL={m:null,f:null};TAB='koleksi';closeModal(true);render()},
+  SaveCache.drop();setS(null);Online.base=null;SEL={m:null,f:null};TAB='koleksi';closeModal(true);render()},
  expired(){toast(t('e_not_authenticated'))},
  async ensureProfile(){
   const{data,error}=await this.sb.from('profiles').select('username').eq('id',this.user.id).maybeSingle();
@@ -4081,6 +4103,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
   finally{this.rpcBusy=false}},
  adopt(r,js){
   Online.base={rev:r.rev,json:js||JSON.stringify(r.data)};   // v89: dasar untuk patch dari server (sebelum antrean dijalankan ulang)
+  SaveCache.later();
   setS(r.data);S.rev=r.rev;Online.replay();S.snakes.forEach(s=>{s.hp=s.hp||{};dexAdd(traitsOf(s.g),spOf(s))});
   this.status=Online.pending()?'sync':'saved';this.err='';this.lastSaved=Date.now();render()},
  fail(e){console.warn('Cloud:',e);this.status='error';this.err=(e&&e.message)||String(e);renderAcct()},

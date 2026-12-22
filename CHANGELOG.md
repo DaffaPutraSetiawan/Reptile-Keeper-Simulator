@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 (web) — 2026-12-23 · salinan save di browser (hemat egress saat membuka game)
+- `SaveCache` (index.html): save terakhir yang sudah dipastikan server (`Online.base`) disimpan di localStorage `ml_save_v1` (5 detik setelah berubah, dan saat tab disembunyikan/ditutup). Saat masuk, browser hanya menanyakan `rev` (±50 byte); kalau sama, salinan dipakai dan aksi `init` ke Edge Function dilewati. Kalau beda, unduh penuh seperti biasa.
+- Salinan tidak dipakai kalau: akun lain, versi game (`Core.VERSION.v`) berubah, panjang/isi rusak, atau save belum memenuhi syarat `init` (pasar, inbreeding, line-bred, kualitas). Dihapus saat keluar akun. Penyimpanan penuh/diblokir = seperti sebelumnya.
+- Aksi yang masih antre tidak ikut disimpan. Browser tetap tidak pernah mengirim isi save ke server.
+- **Penting:** perubahan `saves.data` lewat SQL manual wajib menaikkan `rev`, kalau tidak pemain bisa melihat salinan lama.
+- Versi server di Pengaturan baru tampil setelah aksi pertama kalau game dibuka dari salinan.
+
 ## v90 (web) — 2026-12-23 · Pasar Pemain, chat Global & cek berkala lebih hemat; perbaikan filter pasar
 - **Perbaikan**: fungsi "kawinkan ke beberapa betina" bernama sama (`paintPM`) dengan fungsi penyegar daftar Pasar Pemain, sehingga pencarian/harga/filter dewasa di pasar tidak memperbarui daftar. Fungsi baru diganti nama jadi `paintMF`.
 - **Pasar Pemain** (`PM.load`): daftar penuh diambil sekali dan disimpan 90 detik; spesies & urutan dihitung di browser (`pmList`, urutan sama dengan `get_market`). `get_my_listings` hanya untuk tab Jualanku; riwayat harga hanya kalau punya jualan / membuka form jual (disimpan 10 menit). Beli/batal menghapus hewan dari daftar tanpa unduh ulang. Kalau jualan aktif mencapai 300 (batas server), daftar diminta per spesies & urutan seperti dulu.
