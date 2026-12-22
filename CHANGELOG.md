@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v89 — 2026-12-23 · hemat egress (kuota Free 5 GB/bulan)
+- Latar belakang: egress 22 Des ±1,1 GB/hari (PostgREST 50% = Edge Function membaca seluruh save tiap aksi; Functions 46% = seluruh save dikirim balik tiap aksi), sedangkan sisa kuota periode 17 Des–17 Jan hanya ±115 MB/hari.
+- **Balasan berisi perubahan saja**: browser mengirim `rev` save terakhir dari server (`Online.base`); kalau sama, Edge Function membalas `patch` (diff save sebelum→sesudah) + `from` + `n` (panjang JSON, dicek browser; kalau tidak cocok browser memuat ulang save). Dipakai kalau patch < 70% ukuran save. Format diff: `handler.js` `diff/patch`, browser `mlPatch`. Uji pada 6 save terbesar: data terkirim −76,5%, 144 cek patch == hasil server.
+- **Edge Function mengingat save** (Map di memori, maks. 20 juta karakter / 300 pemain): setiap aksi cukup membaca kolom `rev`; save lengkap hanya diambil kalau rev berubah (trade, Pasar Pemain, kiriman, perangkat lain). Semua fungsi database yang mengubah `saves.data` sudah menaikkan `rev`; **perubahan manual lewat SQL juga wajib menaikkan rev**.
+- Kiriman keepalive saat halaman ditutup memakai `quiet:1` (balasan tanpa save). Browser lama (tanpa `rev`) tetap menerima save penuh.
+- Kompresi gzip buatan sendiri tidak dipakai: ukuran egress yang tercatat sudah sesuai respons terkompres, jadi tidak akan menghemat.
+
 ## v88 (web) — 2026-12-23 · kawinkan ke beberapa betina
 - Tab Kawinkan: tombol **💞 Kawinkan ke beberapa betina** (muncul kalau jantan siap kawin & ada ≥2 betina siap kawin). Jendela berisi betina spesies yang sama yang siap kawin & belum berpasangan (ikut filter project), dicentang maks. sisa jatah jantan (4 − pairs); kerabat diberi tanda ⚠️ + persen, dan tombol berubah jadi "Tetap pasangkan".
 - Tiap pasangan tetap aksi `pair` biasa (dicek core.js), dijalankan berurutan lewat `game(a,{quiet:1})` (tanpa toast/animasi per aksi), lalu satu toast & satu animasi hati. Dikirim berkelompok (v87), tanpa deploy server.

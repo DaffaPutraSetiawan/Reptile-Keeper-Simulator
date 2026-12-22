@@ -13,6 +13,57 @@ export const BATCH = new Set(['pair', 'unpair', 'incubate', 'brood', 'list', 'qu
   'project_tag', 'quest_hide', 'clearlog', 'fulfill', 'rack', 'rack_sell']);
 const BATCH_MAX = 60;
 
+// v89: hemat egress. Browser mengirim body.rev = rev save terakhir yang ia terima dari server. Kalau sama dengan rev save
+// sebelum aksi, balasannya berisi PERUBAHAN saja (patch, lihat diff di bawah) + from (rev awal) + n (panjang JSON save baru,
+// untuk dicek browser), bukan seluruh save. body.quiet = balasan tanpa save sama sekali (kiriman keepalive saat halaman ditutup).
+// Patch: objek {kunci: patch} (kunci yang hilang = ['-']), ['=', nilai] = ganti, ['@', {indeks: patch}] = array sama panjang,
+// ['#', kunciId, [urutan id], {id: patch}] = array objek ber-id unik (hewan, clutch, pesanan). Harus sama dengan mlPatch di index.html.
+const IDK = ['id', 'cid', 'bid', 'oid', 'lid'];
+const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+function idKey(a, b) {
+  if (!a.length || !b.length) return null;
+  for (const k of IDK) {
+    const ok = arr => { const seen = new Set(); for (const x of arr) { if (!isObj(x) || typeof x[k] !== 'number' || seen.has(x[k])) return false; seen.add(x[k]); } return true; };
+    if (ok(a) && ok(b)) return k;
+  }
+  return null;
+}
+export function diff(a, b) {
+  if (isObj(a) && isObj(b)) {
+    const p = {}; let n = 0;
+    for (const k in b) { const d = k in a ? diff(a[k], b[k]) : ['=', b[k]]; if (d !== undefined) { p[k] = d; n++; } }
+    for (const k in a) if (!(k in b)) { p[k] = ['-']; n++; }
+    return n ? p : undefined;
+  }
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const k = idKey(a, b);
+    if (k) {
+      const A = new Map(a.map(x => [x[k], x])), items = {}; let n = 0;
+      for (const x of b) { const d = A.has(x[k]) ? diff(A.get(x[k]), x) : ['=', x]; if (d !== undefined) { items[x[k]] = d; n++; } }
+      if (!n && a.length === b.length && a.every((x, i) => x[k] === b[i][k])) return undefined;
+      return ['#', k, b.map(x => x[k]), items];
+    }
+    if (a.length === b.length) {
+      const p = {}; let n = 0;
+      for (let i = 0; i < b.length; i++) { const d = diff(a[i], b[i]); if (d !== undefined) { p[i] = d; n++; } }
+      return n ? ['@', p] : undefined;
+    }
+    return ['=', b];
+  }
+  return a === b ? undefined : ['=', b];
+}
+// Penerapan patch (dipakai uji; versi browser = mlPatch di index.html)
+export function patch(a, p) {
+  if (Array.isArray(p)) {
+    if (p[0] === '=') return p[1];
+    if (p[0] === '#') { const A = new Map((a || []).map(x => [x[p[1]], x])); return p[2].map(id => (id in p[3] ? patch(A.get(id), p[3][id]) : A.get(id))); }
+    if (p[0] === '@') { const r = (a || []).slice(); for (const i in p[1]) r[i] = patch(r[i], p[1][i]); return r; }
+  }
+  const r = { ...(a || {}) };
+  for (const k in p) { const v = p[k]; if (Array.isArray(v) && v[0] === '-') delete r[k]; else r[k] = patch(r[k], v); }
+  return r;
+}
+
 /**
  * @param {object} body  isi request: { action?: { type, ... }, actions?: [aksi BATCH], bid?: id kelompok }
  * @param {string} uid   id pemain yang sudah diverifikasi
@@ -27,16 +78,29 @@ const BATCH_MAX = 60;
  *                         contestEnter(uid, data, oldRev, rank, entry) -> true | null (save berubah),
  *                         contestCancel(uid, data, oldRev, rank, contestId) -> true | null (save berubah),
  *                         rate(uid) -> 0 (boleh) | detik tunggu (opsional; v68) }
- * @returns {Promise<object>} { state, rev, head?, toast?, batch?: {errs: [[index, kode]], quests, dup?}, error? }
+ *                         cache(uid, rev, json) -> void (opsional, v89: ingat save terbaru; load boleh mengembalikan json juga)
+ * @returns {Promise<object>} { state | patch+from+n, rev, head?, toast?, batch?: {errs: [[index, kode]], quests, dup?}, error? }
  *   (melempar Error(kode) kalau gagal; kalau aksi utama ditolak tapi kelompok aksi sudah dijalankan, kelompoknya tetap
  *   disimpan dan balasannya berisi state + error)
  */
 export async function handle(body, uid, db) {
+  const ctx = { pre: null };
+  const res = await run(body, uid, db, ctx);
+  if (res.state) {
+    const post = JSON.stringify(res.state);
+    if (db.cache && typeof res.rev === 'number') db.cache(uid, res.rev, post);   // v89: save terbaru diingat Edge Function
+    if (body && body.quiet) delete res.state;
+    else if (ctx.pre && ctx.pre.json && body && body.rev === ctx.pre.rev) {
+      const d = diff(JSON.parse(ctx.pre.json), JSON.parse(post)) || {};
+      const ds = JSON.stringify(d);
+      if (ds.length < post.length * 0.7) { delete res.state; res.patch = d; res.from = ctx.pre.rev; res.n = post.length; }
+    }
+  }
   // Setiap balasan menyertakan versi server supaya browser bisa menampilkannya di Pengaturan.
-  return { ...(await run(body, uid, db)), server: C.VERSION };
+  return { ...res, server: C.VERSION };
 }
 
-async function run(body, uid, db) {
+async function run(body, uid, db, ctx) {
   const list = body && Array.isArray(body.actions) ? body.actions : [];
   const action = body && body.action != null ? body.action : null;
   if (action !== null && (typeof action !== 'object' || typeof action.type !== 'string')) throw new Error('bad_action');
@@ -65,6 +129,8 @@ async function run(body, uid, db) {
   for (let attempt = 0; attempt < MAX_RETRY; attempt++) {
     const row = await db.load(uid);
     const valid = row && C.isState(row.data);
+    // v89: salinan save sebelum aksi (untuk patch), hanya kalau browser punya save dengan rev yang sama
+    ctx.pre = valid && body && body.rev === row.rev ? { rev: row.rev, json: row.json || JSON.stringify(row.data) } : null;
 
     // Buat game baru kalau pemain belum punya save (atau minta mulai ulang).
     if (action && (action.type === 'init' || action.type === 'reset')) {

@@ -20,13 +20,43 @@ const CORS = {
 };
 const json = (obj: unknown) => new Response(JSON.stringify(obj), { headers: { ...CORS, 'Content-Type': 'application/json' } });
 
+// v89: hemat egress. Save terbaru tiap pemain diingat di memori Edge Function (selama instance-nya hidup). Setiap aksi cukup
+// membaca kolom rev (kecil); save lengkap hanya diambil dari database kalau rev-nya berbeda (diubah trade, Pasar Pemain,
+// kiriman, perangkat lain, dll.). SEMUA yang mengubah saves.data wajib menaikkan rev (fungsi database sudah begitu; perubahan
+// manual lewat SQL juga harus menaikkan rev), kalau tidak Edge Function bisa memakai save lama.
+const CACHE = new Map<string, { rev: number; json: string; rank: unknown }>();
+const CACHE_MAX_CHARS = 20_000_000, CACHE_MAX_N = 300;   // batas memori Edge Function 150 MB
+let cacheChars = 0;
+function remember(uid: string, rev: number, json: string, rank: unknown) {
+  const old = CACHE.get(uid);
+  if (old) { cacheChars -= old.json.length; CACHE.delete(uid); }
+  CACHE.set(uid, { rev, json, rank });
+  cacheChars += json.length;
+  while (cacheChars > CACHE_MAX_CHARS || CACHE.size > CACHE_MAX_N) {
+    const first = CACHE.keys().next().value as string;
+    cacheChars -= CACHE.get(first)!.json.length;
+    CACHE.delete(first);
+  }
+}
+
 // Akses database dengan kunci server. Hanya baris milik pemain yang memanggil yang disentuh.
 const db = {
   async load(uid: string) {
+    const c = CACHE.get(uid);
+    if (c) {
+      const { data, error } = await admin.from('saves').select('rev').eq('user_id', uid).maybeSingle();
+      if (error) throw new Error('db_error');
+      if (!data) { cacheChars -= c.json.length; CACHE.delete(uid); return null; }
+      if (data.rev === c.rev) { remember(uid, c.rev, c.json, c.rank); return { data: JSON.parse(c.json), rev: c.rev, rank: c.rank, json: c.json }; }
+    }
     const { data, error } = await admin.from('saves').select('data, rev, rank').eq('user_id', uid).maybeSingle();
     if (error) throw new Error('db_error');
-    return data;
+    if (!data) return null;
+    const json = JSON.stringify(data.data);
+    remember(uid, data.rev, json, data.rank);
+    return { ...data, json };
   },
+  cache(uid: string, rev: number, json: string) { remember(uid, rev, json, true); },
   async insert(uid: string, state: Record<string, unknown>, rank: unknown) {
     const { error } = await admin.from('saves').insert({ user_id: uid, data: state, game_turn: state.turn, rev: 1, rank });
     if (error) { if (error.code === '23505') return false; throw new Error('db_error'); }
