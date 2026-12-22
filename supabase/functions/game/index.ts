@@ -40,8 +40,33 @@ function remember(uid: string, rev: number, json: string, rank: unknown) {
 }
 
 // Akses database dengan kunci server. Hanya baris milik pemain yang memanggil yang disentuh.
-const db = {
+// v90: dibuat per request. rate() memanggil _game_load (batas kecepatan + baca save sekaligus, satu permintaan); hasilnya
+// dipakai load() pertama di request yang sama. load() berikutnya (ulang karena save berubah di tengah jalan) membaca biasa.
+function makeDb() {
+  let first: Record<string, unknown> | null = null;
+  return {
+  async rate(uid: string) {
+    const c = CACHE.get(uid);
+    const { data, error } = await admin.rpc('_game_load', { p_user: uid, p_rev: c ? c.rev : null });
+    if (error || !data) throw new Error('db_error');
+    const wait = Number(data.wait) || 0;
+    if (wait <= 0) first = data;
+    return wait;
+  },
   async load(uid: string) {
+    const r = first;
+    first = null;
+    if (r) {
+      const c = CACHE.get(uid);
+      if (r.none) { if (c) { cacheChars -= c.json.length; CACHE.delete(uid); } return null; }
+      if (r.data === undefined) {
+        if (c && c.rev === r.rev) { remember(uid, c.rev, c.json, c.rank); return { data: JSON.parse(c.json), rev: c.rev, rank: c.rank, json: c.json }; }
+      } else {
+        const json = JSON.stringify(r.data);
+        remember(uid, r.rev as number, json, r.rank);
+        return { data: r.data, rev: r.rev, rank: r.rank, json };
+      }
+    }
     const c = CACHE.get(uid);
     if (c) {
       const { data, error } = await admin.from('saves').select('rev').eq('user_id', uid).maybeSingle();
@@ -107,12 +132,6 @@ const db = {
     if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
     return data || null;
   },
-  // v68: catat satu aksi; hasil > 0 = terlalu cepat, tunggu sekian detik
-  async rate(uid: string) {
-    const { data, error } = await admin.rpc('_rate_hit', { p_user: uid });
-    if (error) throw new Error('db_error');
-    return Number(data) || 0;
-  },
   async update(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown) {
     const { data, error } = await admin.from('saves')
       .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank })
@@ -120,17 +139,31 @@ const db = {
     if (error) throw new Error('db_error');
     return !!(data && data.length);
   },
-};
+  };
+}
+
+// v90: id pemain dari token login. getClaims memeriksa tanda tangan token di Edge Function sendiri (kunci publik JWKS,
+// disimpan sementara), jadi tidak perlu memanggil Auth di setiap aksi. Kalau gagal / token jenis lama, kembali ke getUser.
+async function userId(jwt: string): Promise<string | null> {
+  if (!jwt) return null;
+  try {
+    const { data, error } = await admin.auth.getClaims(jwt);
+    const c = data?.claims as Record<string, unknown> | undefined;
+    if (!error && c && typeof c.sub === 'string' && c.role === 'authenticated') return c.sub;
+  } catch (_) { /* pakai getUser */ }
+  const { data: auth, error } = await admin.auth.getUser(jwt);
+  return error || !auth?.user ? null : auth.user.id;
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'bad_request' });
   try {
     const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-    const { data: auth, error: authError } = await admin.auth.getUser(jwt);
-    if (authError || !auth?.user) return json({ error: 'not_authenticated' });
+    const uid = await userId(jwt);
+    if (!uid) return json({ error: 'not_authenticated' });
     const body = await req.json().catch(() => null);
-    return json(await handle(body, auth.user.id, db));
+    return json(await handle(body, uid, makeDb()));
   } catch (e) {
     const code = e instanceof Error ? e.message : String(e);
     const wait = Number((e as { wait?: number })?.wait) || 0;

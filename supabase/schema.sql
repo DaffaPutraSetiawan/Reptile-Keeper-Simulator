@@ -127,3 +127,20 @@ begin
 end $$;
 revoke all on function public._rate_hit(uuid) from public, anon, authenticated;
 grant execute on function public._rate_hit(uuid) to service_role;
+
+-- v90: hemat permintaan (log ingestion). Satu panggilan dari Edge Function "game" di awal setiap aksi: catat batas kecepatan
+-- (_rate_hit) lalu baca save. p_rev = rev save yang diingat Edge Function; kalau sama, data save tidak dikirim (hemat egress).
+-- Hasil: {wait} kalau terlalu cepat · {none: true} kalau belum punya save · {rev} kalau sama dengan p_rev · {rev, data, rank} kalau beda.
+create or replace function public._game_load(p_user uuid, p_rev bigint default null)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare w integer; r record;
+begin
+  w := public._rate_hit(p_user);
+  if w > 0 then return jsonb_build_object('wait', w); end if;
+  select s.rev, s.data, s.rank into r from public.saves s where s.user_id = p_user;
+  if not found then return jsonb_build_object('wait', 0, 'none', true); end if;
+  if p_rev is not null and r.rev = p_rev then return jsonb_build_object('wait', 0, 'rev', r.rev); end if;
+  return jsonb_build_object('wait', 0, 'rev', r.rev, 'data', r.data, 'rank', r.rank);
+end $$;
+revoke all on function public._game_load(uuid, bigint) from public, anon, authenticated;
+grant execute on function public._game_load(uuid, bigint) to service_role;

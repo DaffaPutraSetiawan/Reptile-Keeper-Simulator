@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 — 2026-12-23 · lebih sedikit permintaan per aksi (log ingestion)
+- Latar belakang: Log Ingestion ±200 MB/hari (kuota Free 1 GB/periode); volume log mengikuti jumlah permintaan, ±6 catatan per aksi.
+- Fungsi database baru `_game_load(p_user, p_rev)` (schema.sql, migration `game_load_v90`): batas kecepatan (`_rate_hit`) + baca save dalam satu permintaan; data save hanya dikirim kalau rev beda dari yang diingat Edge Function. Hanya `service_role`.
+- Edge Function: `db` dibuat per request (`makeDb()`); `rate()` memanggil `_game_load` dan hasilnya dipakai `load()` pertama. Login dicek dengan `auth.getClaims` (tanda tangan token diperiksa di Edge Function lewat JWKS, tanpa memanggil Auth tiap aksi); kalau gagal kembali ke `getUser`.
+- Akibatnya: token yang sudah logout tetap diterima sampai kedaluwarsa (±1 jam).
+
 ## v89 — 2026-12-23 · hemat egress (kuota Free 5 GB/bulan)
 - Latar belakang: egress 22 Des ±1,1 GB/hari (PostgREST 50% = Edge Function membaca seluruh save tiap aksi; Functions 46% = seluruh save dikirim balik tiap aksi), sedangkan sisa kuota periode 17 Des–17 Jan hanya ±115 MB/hari.
 - **Balasan berisi perubahan saja**: browser mengirim `rev` save terakhir dari server (`Online.base`); kalau sama, Edge Function membalas `patch` (diff save sebelum→sesudah) + `from` + `n` (panjang JSON, dicek browser; kalau tidak cocok browser memuat ulang save). Dipakai kalau patch < 70% ukuran save. Format diff: `handler.js` `diff/patch`, browser `mlPatch`. Uji pada 6 save terbesar: data terkirim −76,5%, 144 cek patch == hasil server.
