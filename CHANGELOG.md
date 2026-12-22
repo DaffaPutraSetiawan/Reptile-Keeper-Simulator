@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v86 (web) — 2026-12-22 · tanpa tema kombinasi di kontes
+- Keputusan pemilik game: Kontes Morph hanya untuk satu gen (termasuk bentuk super). 7 tema kombinasi dihapus (Bumblebee, RAPTOR, White Albino, Snow kura-kura, Hybino, Snow corn snake, Wero); riwayat kontes lama tetap menyimpan namanya.
+- Migration `contest_no_combo_themes_v86`: `admin_ct_theme_add` menolak tema Morph lebih dari satu gen. `contest.sql`: seed kombinasi dibuang + `delete` kombinasi (aman dijalankan ulang).
+- Form admin "Tambah tema" hanya menampilkan gen tunggal.
+- Dicek: semua gen tiap spesies (83) dan semua sifat line-bred kontes (26) punya tema aktif.
+
 ## v86 (web) — 2026-12-22 · putaran kontes 2 hari dimajukan ke 23 Des
 - Keputusan pemilik game: putaran mingguan 21 Des selesai malam ini (Rabu 23 Des 2026 00.00 WIB), lalu putaran 2 hari langsung mulai (23–24, 25–26 Des, dst.).
 - Migration `contest_anchor_23des_v86`: `_ct_anchor()` 28 Des → 23 Des; `_ct_end()` putaran mingguan paling lambat sampai anchor; `_ct_close()` memilih hadiah mingguan lama dari awal putaran (`week_start < anchor`), jadi juara putaran 21 Des tetap dapat $5,000/$3,000/$1,000. `ends_at` 4 kontes yang berjalan diubah ke 23 Des, dan kunci `s.ct.e` hewan peserta di save ikut diubah ke 23 Des 00.10 WIB (rev dinaikkan).

@@ -82,34 +82,28 @@ alter table public.contest_entries enable row level security;
 alter table public.contest_queue   enable row level security;
 revoke all on public.contest_themes, public.contests, public.contest_entries, public.contest_queue from anon, authenticated;
 
--- Tema awal (41). Nama morph = nama Morph Dex (core.js ctName).
+-- Tema awal (v86: tanpa kombinasi). Nama morph = nama Morph Dex (core.js ctName).
 insert into public.contest_themes (kind, sp, spec, name) values
   ('morph','ball','{"tr":["pastel"]}','Pastel'),
   ('morph','ball','{"tr":["spider"]}','Spider'),
   ('morph','ball','{"tr":["albino"]}','Albino'),
-  ('morph','ball','{"tr":["pastel","spider"]}','Bumblebee'),
   ('morph','ball','{"tr":["piebald"]}','Piebald'),
   ('morph','leo','{"tr":["tremper"]}','Tremper Albino'),
   ('morph','leo','{"tr":["macksnow"]}','Mack Snow'),
-  ('morph','leo','{"tr":["tremper","eclipse"]}','RAPTOR'),
   ('morph','leo','{"tr":["murphy"]}','Murphy Patternless'),
   ('morph','leo','{"tr":["enigma"]}','Enigma'),
   ('morph','axo','{"tr":["axleu"]}','Leucistic'),
   ('morph','axo','{"tr":["axalb"]}','Golden Albino'),
   ('morph','axo','{"tr":["axmel"]}','Melanoid'),
   ('morph','axo','{"tr":["axcop"]}','Copper'),
-  ('morph','axo','{"tr":["axalb","axleu"]}','White Albino'),
   ('morph','rs','{"tr":["realb"]}','Albino'),
   ('morph','rs','{"tr":["recar"]}','Caramel Pink'),
   ('morph','rs','{"tr":["rehyp"]}','Hypo'),
   ('morph','rs','{"tr":["releu"]}','Leucistic'),
   ('morph','rs','{"tr":["regf"]}','Golden Flame'),
-  ('morph','rs','{"tr":["realb","recar"]}','Snow'),
-  ('morph','rs','{"tr":["rehyp","realb"]}','Hybino'),
   ('morph','cs','{"tr":["csamel"]}','Amel'),
   ('morph','cs','{"tr":["csanery"]}','Anery'),
   ('morph','cs','{"tr":["csultramel"]}','Ultramel'),
-  ('morph','cs','{"tr":["csamel","csanery"]}','Snow'),
   ('morph','cs','{"tr":["csmotley"]}','Motley'),
   ('lb','ball','{"lb":"Fader"}','Fader'),
   ('lb','ball','{"lb":"High Intensity"}','High Intensity'),
@@ -130,7 +124,6 @@ insert into public.contest_themes (kind, sp, spec, name) values
   ('morph','bd','{"tr":["bdtrans"]}','Translucent'),
   ('morph','bd','{"tr":["bdleather"]}','Leatherback'),
   ('morph','bd','{"tr":["bdzero"]}','Zero'),
-  ('morph','bd','{"tr":["bdwit","bdzero"]}','Wero'),
   ('lb','bd','{"lb":"Red"}','Red'),
   ('lb','bd','{"lb":"Citrus"}','Citrus'),
   ('lb','bd','{"lb":"Tiger"}','Tiger'),
@@ -203,6 +196,8 @@ insert into public.contest_themes (kind, sp, spec, name) values
   ('morph','bd','{"tr":["bddunner"]}','Dunner'),
   ('lb','bd','{"lb":"Blue"}','Blue')
 on conflict (kind, sp, name) do nothing;
+-- v86 (keputusan pemilik game): tidak ada tema kombinasi; Kontes Morph hanya untuk satu gen (termasuk bentuk super).
+delete from public.contest_themes where kind = 'morph' and jsonb_array_length(spec -> 'tr') > 1;
 
 -- ---------------------------------------------------------------------
 -- FUNGSI BANTU
@@ -505,7 +500,7 @@ begin
   if p_kind not in ('morph', 'lb') or p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd') or (p_kind = 'lb' and p_sp = 'rs') then raise exception 'bad_action'; end if;
   if char_length(v_name) not between 1 and 60 or jsonb_typeof(p_spec) <> 'object' then raise exception 'bad_action'; end if;
   if p_kind = 'morph' then
-    if jsonb_typeof(p_spec -> 'tr') <> 'array' or jsonb_array_length(p_spec -> 'tr') not between 1 and 8
+    if jsonb_typeof(p_spec -> 'tr') <> 'array' or jsonb_array_length(p_spec -> 'tr') <> 1   -- v86: hanya satu gen
        or exists (select 1 from jsonb_array_elements(p_spec -> 'tr') x where jsonb_typeof(x) <> 'string' or x #>> '{}' !~ '^[a-z]{2,16}$') then
       raise exception 'bad_action'; end if;
     p_spec := jsonb_build_object('tr', p_spec -> 'tr');

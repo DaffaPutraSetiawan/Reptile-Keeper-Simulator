@@ -3036,9 +3036,9 @@ var CTA={d:null,loading:false,err:'',f:{kind:'morph',sp:'cs',v:'0'},
   try{const{data,error}=await Cloud.sb.rpc('admin_contests');this.err=error?error.message:'';if(!error)this.d=data}catch(e){this.err=String(e)}
   finally{this.loading=false}if(TAB==='admin'&&ADMV==='ct'&&!$('modal').innerHTML)render()},
  async call(fn,args,msg){const{error}=await Cloud.sb.rpc(fn,args);if(error){toast(errText(error));return false}if(msg)toast(t(msg));this.d=null;CT.d=null;await this.load();return true},
- opts(){const f=this.f;return f.kind==='lb'?(Core.CT_LB[f.sp]||[]).map((o,i)=>[String(i),`${o.n} — ${t('lb_'+o.k)} · ${t(o.d>0?'ct_dir_hi_s':'ct_dir_lo_s')}`]):DEX_T[f.sp].map((tr,i)=>[String(i),tr]).filter(x=>x[1].length).map(([i,tr])=>[i,nameOf(tr,null,this.f.sp)])},
+ opts(){const f=this.f;return f.kind==='lb'?(Core.CT_LB[f.sp]||[]).map((o,i)=>[String(i),`${o.n} — ${t('lb_'+o.k)} · ${t(o.d>0?'ct_dir_hi_s':'ct_dir_lo_s')}`]):DEX_T[f.sp].map((tr,i)=>[String(i),tr]).filter(x=>x[1].length===1).map(([i,tr])=>[i,nameOf(tr,null,this.f.sp)])},
  spec(){const f=this.f;if(f.kind==='lb'){const o=(Core.CT_LB[f.sp]||[])[+f.v];return o?{spec:{lb:o.n},name:o.n}:null}
-  const tr=DEX_T[f.sp][+f.v];return tr&&tr.length?{spec:{tr:tr.slice()},name:nameOf(tr,null,f.sp)}:null}
+  const tr=DEX_T[f.sp][+f.v];return tr&&tr.length===1?{spec:{tr:tr.slice()},name:nameOf(tr,null,f.sp)}:null}
 };
 const ctaTh=x=>`${esc(t('ctsp_'+x.sp)+' '+x.name)}`;
 const ctaKind=x=>{const o=x.kind==='lb'&&Core.ctLbOpt(ctTheme(x));return t('ct_kind_'+x.kind)+(o&&o.d<0?` <span class="kbd">(${t('ct_dir_lo_s')})</span>`:'')};
