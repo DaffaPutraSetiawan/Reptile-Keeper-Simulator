@@ -3639,6 +3639,8 @@ const Tut={
   Object.assign(ring.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
   const bw=box.offsetWidth,bh=box.offsetHeight;let top=r.bottom+14;if(top+bh>innerHeight-8)top=Math.max(8,r.top-bh-14);
   let left=Math.min(Math.max(8,r.left+r.width/2-bw/2),innerWidth-bw-8);box.style.left=left+'px';box.style.top=top+'px';
+  // v90 (web): di HP kotak menempel di bawah layar; kalau yang disorot ada di bawah (mis. tombol Lanjut bulan), kotak naik ke atasnya supaya tidak menutupi
+  box.style.bottom=innerWidth<=640&&r.top>innerHeight/2?Math.round(innerHeight-r.top+pad+10)+'px':'';
   this.last=id},
  // klik / tombol di luar elemen yang disorot ditahan selama tutorial aktif
  allowed(el){if(!this.cur)return true;if(!el||!el.closest)return false;if(el.closest('#tutb')||el.closest('#modal')||el.closest('#toast'))return true;

@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 (web) — 2026-12-23 · kotak tutorial tidak menutupi tombol (saran pemain)
+- Di HP (≤640 px) kotak tutorial menempel di bawah layar (CSS `bottom:12px`), jadi menutupi target yang juga di bawah (bar Lanjut bulan, tab navigasi bawah). Sekarang `Tut.paint` mengatur `bottom` kotak ke atas target kalau target ada di separuh bawah layar.
+
 ## v90 — 2026-12-23 · lebih sedikit permintaan per aksi (log ingestion)
 - Latar belakang: Log Ingestion ±200 MB/hari (kuota Free 1 GB/periode); volume log mengikuti jumlah permintaan, ±6 catatan per aksi.
 - Fungsi database baru `_game_load(p_user, p_rev)` (schema.sql, migration `game_load_v90`): batas kecepatan (`_rate_hit`) + baca save dalam satu permintaan; data save hanya dikirim kalau rev beda dari yang diingat Edge Function. Hanya `service_role`.
