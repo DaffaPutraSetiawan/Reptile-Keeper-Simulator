@@ -346,7 +346,7 @@ button.danger{background:var(--bad);border-color:var(--bad);color:var(--ondanger
 table.cttab{width:100%;margin-top:4px;border-collapse:collapse}table.cttab th{text-align:left;font-weight:600}table.cttab th,table.cttab td{padding:4px 6px;vertical-align:middle}
 table.cttab td.c,table.cttab th.c{text-align:center}table.cttab tr.me{background:rgba(255,200,80,.12)}table.cttab tr.off{opacity:.55}
 .ctweek{padding:8px 12px;margin-bottom:8px}.ctweek summary{cursor:pointer;font-weight:600}.tblwrap{overflow-x:auto;contain:inline-size}
-.mbox.wide{width:min(980px,96vw);max-width:980px}.ctaform{padding:10px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.mbox.wide{width:min(980px,96vw);max-width:980px}
 @media (max-width:640px){.cthead{flex-direction:column;align-items:flex-start}.ctgrid{grid-template-columns:1fr}}
 /* v69 web: telur sesuai spesies */
 .eggs.sp-ball .egg,.eggs.sp-cs .egg{width:12px;height:16px;border-radius:50%/46% 46% 54% 54%;background:#f2ead6;margin-right:-3px;box-shadow:inset -2px -2px 0 rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.18)}   /* ular: lonjong, saling menempel */
@@ -1533,16 +1533,16 @@ Object.assign(I18N.id,{
  l_ct_result:p=>p.r<=3?`🏆 Kontes ${p.t}: ${p.c} juara ${p.r} dari ${p.of} peserta. Hadiah ${money(p.v)} dan +${p.rp} reputasi.`:`🏆 Kontes ${p.t}: ${p.c} peringkat ${p.r} dari ${p.of} peserta. +${p.rp} reputasi.`,
  e_ct_closed:'Kontes ini sudah ditutup.',e_ct_not_found:'Kontes tidak ditemukan.',e_ct_morph:'Hewan ini tidak sesuai tema kontes.',e_ct_young:'Bintang kualitas hewan ini belum terlihat, jadi belum bisa didaftarkan.',
  e_ct_species:'Spesies hewan ini tidak sesuai kontes.',e_ct_noq:'Hewan ini belum punya nilai kualitas.',e_ct_theme:'Hewan ini tidak bisa ikut kontes ini.',e_ct_cover:'Sifat yang dinilai tertutup gen lain.',e_ct_hidden:'Gen tema kontes ini tertutup gen lain pada hewan ini, jadi tidak terlihat.',e_ct_req:'Gen hewan ini tidak sesuai syarat kontes.',
- e_ct_theme_dup:'Tema ini sudah ada.',e_ct_queue_sp:'Putaran itu sudah ada tema untuk spesies ini.',e_ct_queue_full:'Putaran itu sudah ada 2 tema jenis ini.',e_ct_week_past:'Pilih putaran berikutnya atau sesudahnya.',
+ e_ct_queue_sp:'Putaran itu sudah ada tema untuk spesies ini.',e_ct_queue_full:'Putaran itu sudah ada 2 tema jenis ini.',e_ct_week_past:'Pilih putaran berikutnya atau sesudahnya.',
  e_ct_theme_off:'Tema ini sedang dimatikan.',e_ct_has_entries:'Kontes ini sudah punya peserta, jadi temanya tidak bisa diganti.',e_ct_kind:'Jenis tema harus sama.',
  q_h:'Kualitas',q_corak:'Corak',q_warna:'Warna',q_bentuk:'Bentuk',q_unseen:'? belum jelas',q_young:p=>`Kualitas baru terlihat di umur ${p.a} (${p.n} lagi).`,
  q_note:'Corak = kerapian pola, Warna = kecerahan warna, Bentuk = proporsi tubuh. Diturunkan dari induk (rata-rata kedua induk ± sedikit acak), dinilai di Kontes Morph, dan tidak memengaruhi harga.',
  adm_mod:'🛡️ Moderasi',adm_ct:'🏆 Kontes',cta_now:p=>`Putaran ini (${p.w})`,cta_theme:'Tema',cta_kind:'Jenis',cta_entries:'Peserta',cta_swap:'Ganti',cta_has:'sudah ada peserta',
  cta_queue:'Antrean tema',cta_week:'Putaran',cta_del:'Hapus',cta_queue_none:'Belum ada tema yang diantrekan.',cta_auto:'Slot yang tidak diantrekan diisi otomatis: 2 Morph + 2 Line-bred, spesies tidak dobel, tema 6 putaran terakhir (12 hari) dilewati.',
- cta_add:'Tambah tema',cta_sp:'Spesies',cta_morph:'Morph',cta_trait:'Sifat',cta_name:'Nama tema',cta_add_btn:'Tambah',cta_list:p=>`Daftar tema (${p.n})`,cta_last:'Terakhir dipakai',cta_status:'Status',
+ cta_list:p=>`Daftar tema (${p.n})`,cta_last:'Terakhir dipakai',cta_status:'Status',
  cta_never:'belum pernah',cta_on:'Aktif',cta_off:'Dimatikan',cta_disable:'Matikan',cta_enable:'Aktifkan',cta_enqueue:'Antrekan',cta_use:'Pakai',
  cta_swap_h:p=>`Ganti tema ${p.n}`,cta_swap_note:'Hanya tema sejenis yang spesiesnya belum dipakai kontes lain di putaran ini.',cta_q_h:p=>`Antrekan ${p.n}`,cta_q_note:'Tema ini dipakai di putaran yang dipilih (maks. 2 tema sejenis & 1 tema per spesies per putaran).',
- t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.',t_cta_added:'Tema ditambahkan.'
+ t_cta_swapped:'Tema kontes diganti.',t_cta_unq:'Antrean dihapus.',t_cta_queued:'Tema diantrekan.'
 });
 Object.assign(I18N.en,{
  gd_empty:'Global chat, tap to open',gd_close:'Close chat',gd_full:'Full view',
@@ -1573,16 +1573,16 @@ Object.assign(I18N.en,{
  l_ct_result:p=>p.r<=3?`🏆 ${p.t} contest: ${p.c} placed ${['1st','2nd','3rd'][p.r-1]} of ${p.of}. Prize ${money(p.v)} and +${p.rp} reputation.`:`🏆 ${p.t} contest: ${p.c} ranked ${p.r} of ${p.of}. +${p.rp} reputation.`,
  e_ct_closed:'This contest has closed.',e_ct_not_found:'Contest not found.',e_ct_morph:'This animal doesn’t fit the contest theme.',e_ct_young:'This animal’s quality stars aren’t visible yet, so it can’t enter.',
  e_ct_species:'This animal’s species doesn’t match the contest.',e_ct_noq:'This animal has no quality values yet.',e_ct_theme:'This animal can’t enter this contest.',e_ct_cover:'The judged trait is covered by another gene.',e_ct_hidden:'This contest’s theme gene is hidden by another gene on this animal, so it isn’t visible.',e_ct_req:'This animal’s genes don’t meet the contest rule.',
- e_ct_theme_dup:'This theme already exists.',e_ct_queue_sp:'That round already has a theme for this species.',e_ct_queue_full:'That round already has 2 themes of this kind.',e_ct_week_past:'Pick the next round or later.',
+ e_ct_queue_sp:'That round already has a theme for this species.',e_ct_queue_full:'That round already has 2 themes of this kind.',e_ct_week_past:'Pick the next round or later.',
  e_ct_theme_off:'This theme is turned off.',e_ct_has_entries:'This contest already has entries, so its theme can’t be changed.',e_ct_kind:'The theme must be the same kind.',
  q_h:'Quality',q_corak:'Pattern',q_warna:'Color',q_bentuk:'Build',q_unseen:'? not clear yet',q_young:p=>`Quality shows at ${p.a} old (${p.n} to go).`,
  q_note:'Pattern = how neat the markings are, Color = how bright the colors are, Build = body proportions. Inherited from the parents (average of both ± a little randomness), judged in Morph Contests, and doesn’t affect price.',
  adm_mod:'🛡️ Moderation',adm_ct:'🏆 Contests',cta_now:p=>`This round (${p.w})`,cta_theme:'Theme',cta_kind:'Kind',cta_entries:'Entries',cta_swap:'Change',cta_has:'already has entries',
  cta_queue:'Theme queue',cta_week:'Round',cta_del:'Remove',cta_queue_none:'No themes queued.',cta_auto:'Slots without a queued theme are filled automatically: 2 Morph + 2 Line-bred, no repeated species, themes from the last 6 rounds (12 days) skipped.',
- cta_add:'Add theme',cta_sp:'Species',cta_morph:'Morph',cta_trait:'Trait',cta_name:'Theme name',cta_add_btn:'Add',cta_list:p=>`Themes (${p.n})`,cta_last:'Last used',cta_status:'Status',
+ cta_list:p=>`Themes (${p.n})`,cta_last:'Last used',cta_status:'Status',
  cta_never:'never',cta_on:'Active',cta_off:'Off',cta_disable:'Turn off',cta_enable:'Turn on',cta_enqueue:'Queue',cta_use:'Use',
  cta_swap_h:p=>`Change theme ${p.n}`,cta_swap_note:'Only themes of the same kind whose species isn’t used by another contest this round.',cta_q_h:p=>`Queue ${p.n}`,cta_q_note:'This theme will be used in the chosen round (max. 2 themes of a kind & 1 theme per species per round).',
- t_cta_swapped:'Contest theme changed.',t_cta_unq:'Queue entry removed.',t_cta_queued:'Theme queued.',t_cta_added:'Theme added.'
+ t_cta_swapped:'Contest theme changed.',t_cta_unq:'Queue entry removed.',t_cta_queued:'Theme queued.'
 });
 let LANG=(()=>{try{const l=localStorage.getItem('morphlab_lang');if(l==='id'||l==='en')return l}catch(e){}
  const nl=(typeof navigator!=='undefined'&&navigator.language)||'';return /^(id|in|ms)\b/i.test(nl)?'id':'en'})();
@@ -3031,31 +3031,22 @@ function qSection(s){const q=Core.qOf(s);if(!q)return '';const rv=Core.qRevealed
  return `<h3 style="margin:14px 0 6px">🏅 ${t('q_h')}</h3><div class="lbgrid" id="qgrid">${Core.Q_KEYS.map(row).join('')}</div>${rv?'':`<p class="kbd" style="margin-top:6px">🥚 ${t('q_young',{a:ageTxt(ra),n:ageTxt(Math.max(1,ra-s.age))})}</p>`}<p class="kbd" style="margin-top:6px">${t('q_note')}</p>`}
 /* ---- Admin: 🏆 Kontes (chip di tab Admin) ---- */
 var ADMV='mod';
-var CTA={d:null,loading:false,err:'',f:{kind:'morph',sp:'cs',v:'0'},
+var CTA={d:null,loading:false,err:'',
  async load(){if(!Cloud.sb||this.loading)return;this.loading=true;
   try{const{data,error}=await Cloud.sb.rpc('admin_contests');this.err=error?error.message:'';if(!error)this.d=data}catch(e){this.err=String(e)}
   finally{this.loading=false}if(TAB==='admin'&&ADMV==='ct'&&!$('modal').innerHTML)render()},
- async call(fn,args,msg){const{error}=await Cloud.sb.rpc(fn,args);if(error){toast(errText(error));return false}if(msg)toast(t(msg));this.d=null;CT.d=null;await this.load();return true},
- opts(){const f=this.f;return f.kind==='lb'?(Core.CT_LB[f.sp]||[]).map((o,i)=>[String(i),`${o.n} — ${t('lb_'+o.k)} · ${t(o.d>0?'ct_dir_hi_s':'ct_dir_lo_s')}`]):DEX_T[f.sp].map((tr,i)=>[String(i),tr]).filter(x=>x[1].length===1).map(([i,tr])=>[i,nameOf(tr,null,this.f.sp)])},
- spec(){const f=this.f;if(f.kind==='lb'){const o=(Core.CT_LB[f.sp]||[])[+f.v];return o?{spec:{lb:o.n},name:o.n}:null}
-  const tr=DEX_T[f.sp][+f.v];return tr&&tr.length===1?{spec:{tr:tr.slice()},name:nameOf(tr,null,f.sp)}:null}
+ async call(fn,args,msg){const{error}=await Cloud.sb.rpc(fn,args);if(error){toast(errText(error));return false}if(msg)toast(t(msg));this.d=null;CT.d=null;await this.load();return true}
 };
 const ctaTh=x=>`${esc(t('ctsp_'+x.sp)+' '+x.name)}`;
 const ctaKind=x=>{const o=x.kind==='lb'&&Core.ctLbOpt(ctTheme(x));return t('ct_kind_'+x.kind)+(o&&o.d<0?` <span class="kbd">(${t('ct_dir_lo_s')})</span>`:'')};
 function ctAdminView(){const A=CTA;if(!A.d&&!A.loading)setTimeout(()=>A.load(),0);
  if(!A.d)return A.err?`<div class="warn">${errText(A.err)}</div>`:`${SKEL()}`;
- const d=A.d,f=A.f,opts=A.opts();if(!opts.some(o=>o[0]===f.v))f.v=opts.length?opts[0][0]:'';const sp=A.spec();
- const sel=(id,cur,list)=>`<select id="${id}" style="width:auto">${list.map(([v,l])=>`<option value="${v}" ${v===cur?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ const d=A.d;
  return `<h3>${t('cta_now',{w:ctRange(d.week_start,d.ends_at)})}</h3><div class="panel tblwrap" style="padding:8px 12px"><table class="cttab"><tr><th>${t('cta_theme')}</th><th>${t('cta_kind')}</th><th class="c">${t('cta_entries')}</th><th></th></tr>
  ${d.current.map(c=>`<tr><td>${ctaTh(c)}</td><td>${ctaKind(c)}</td><td class="c">${c.n}</td><td><button class="ghost sm" data-act="cta_swap" data-id="${c.id}" ${c.n?'disabled':''}>${t('cta_swap')}</button>${c.n?` <span class="kbd">${t('cta_has')}</span>`:''}</td></tr>`).join('')}</table></div>
  <h3>${t('cta_queue')}</h3><div class="panel tblwrap" style="padding:8px 12px">${d.queue.length?`<table class="cttab"><tr><th>${t('cta_week')}</th><th>${t('cta_theme')}</th><th></th></tr>
  ${d.queue.map(q=>`<tr><td>${t('ct_week',{w:ctRange(q.week_start,q.ends_at)})}</td><td>${ctaTh(q)} <span class="kbd">(${t('ct_kind_'+q.kind)})</span></td><td><button class="ghost sm" data-act="cta_unq" data-id="${q.id}">${t('cta_del')}</button></td></tr>`).join('')}</table>`:`<p class="kbd">${t('cta_queue_none')}</p>`}
  <p class="kbd">${t('cta_auto')}</p></div>
- <h3>${t('cta_add')}</h3><div class="panel ctaform">
- <label>${t('cta_kind')}<br>${sel('ctaKind',f.kind,[['morph',t('ct_kind_morph')],['lb',t('ct_kind_lb')]])}</label>
- <label>${t('cta_sp')}<br>${sel('ctaSp',f.sp,SPECIES_LIST.filter(s=>f.kind!=='lb'||Core.CT_LB[s]).map(s=>[s,t('sp_'+s)]))}</label>
- <label>${t(f.kind==='lb'?'cta_trait':'cta_morph')}<br>${sel('ctaVal',f.v,opts)}</label>
- <span class="kbd">${t('cta_name')}: <b>${sp?esc(t('ctsp_'+f.sp)+' '+sp.name):'—'}</b></span><button data-act="cta_add" ${sp?'':'disabled'}>${t('cta_add_btn')}</button></div>
  <h3>${t('cta_list',{n:d.themes.length})}</h3><div class="panel tblwrap" style="padding:8px 12px"><table class="cttab"><tr><th>${t('cta_theme')}</th><th>${t('cta_kind')}</th><th>${t('cta_last')}</th><th>${t('cta_status')}</th><th></th></tr>
  ${d.themes.map(x=>`<tr${x.active?'':' class="off"'}><td>${ctaTh(x)}</td><td>${ctaKind(x)}</td><td>${x.last_wk?t('ct_week',{w:ctRange(x.last)}):t('cta_never')}</td><td>${t(x.active?'cta_on':'cta_off')}</td><td><button class="ghost sm" data-act="cta_act" data-id="${x.id}" data-v="${x.active?0:1}">${t(x.active?'cta_disable':'cta_enable')}</button> <button class="ghost sm" data-act="cta_q" data-id="${x.id}" ${x.active?'':'disabled'}>${t('cta_enqueue')}</button></td></tr>`).join('')}</table></div>`}
 function ctaSwapAsk(cid){const d=CTA.d;if(!d)return;const c=d.current.find(x=>x.id===cid);if(!c)return;
@@ -3073,7 +3064,6 @@ function ctaAct(a,id,el){const A=CTA;
   case 'cta_act':A.call('admin_ct_theme_active',{p_theme:id,p_active:el.dataset.v==='1'},null);return;
   case 'cta_q':ctaQueueAsk(id);return;
   case 'cta_q_yes':{const w=($('ctaWeek')||{}).value;closeModal(true);if(w)A.call('admin_ct_queue_add',{p_theme:id,p_week:w},'t_cta_queued');return}
-  case 'cta_add':{const s=A.spec();if(s)A.call('admin_ct_theme_add',{p_kind:A.f.kind,p_sp:A.f.sp,p_spec:s.spec,p_name:s.name},'t_cta_added');return}
  }}
 // tombol & status di detail hewan jantan
 function studDetail(s){if(s.sex!=='M')return '';const o=STD.offerOf(s),P=SPECIES[spOf(s)];
@@ -3715,7 +3705,7 @@ function act(a,id,el){
   case 'ct_cancel':{const c=CT.find(id);if(!c||!c.mine)return;modal(`<h2>${t('ct_cancel_h')}</h2><p class="sub">${t('ct_cancel_b',{c:esc(c.mine.code+' '+c.mine.name),n:esc(ctTitle(c))})}</p><div class="actions"><button class="danger" data-act="ct_cancel_yes" data-id="${id}">${t('ct_cancel_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`);return}
   case 'ct_cancel_yes':closeModal(true);game({type:'contest_cancel',cid:id}).then(r=>{if(r){CT.d=null;CT.load()}});return;
   case 'adm_view':ADMV=el.dataset.v;if(ADMV==='ct')CTA.load();break;
-  case 'cta_swap':case 'cta_swap_yes':case 'cta_unq':case 'cta_act':case 'cta_q':case 'cta_q_yes':case 'cta_add':ctaAct(a,id,el);return;
+  case 'cta_swap':case 'cta_swap_yes':case 'cta_unq':case 'cta_act':case 'cta_q':case 'cta_q_yes':ctaAct(a,id,el);return;
   case 'stud_go':TAB='pasar';PM.view='stud';PM.save();STD.load();break;
   case 'pm_sell':pmSellAsk(id);return;
   case 'share_card':Share.open(id);return;   // v68 (web)
@@ -5103,7 +5093,6 @@ function boot(){
   else if(el.id==='pmsort'){PM.f.sort=el.value;PM.save();PM.load()}
   else if(el.id==='studsort'){STD.sort=el.value;STD.list=null;STD.load();render()}
   else if(el.id==='studf'){studAsk(+el.dataset.lid,+el.value)}
-  else if(el.id==='ctaKind'||el.id==='ctaSp'||el.id==='ctaVal'){const f=CTA.f;f[{ctaKind:'kind',ctaSp:'sp',ctaVal:'v'}[el.id]]=el.value;if(f.kind==='lb'&&!Core.CT_LB[f.sp])f.sp='leo';if(el.id!=='ctaVal')f.v='0';render()}
   else if(el.id==='colst'||el.id==='colsrc'||el.id==='colgene'||el.id==='colgm'||el.id==='colpj'||el.id==='colqm'){COL[el.id.slice(3)]=el.value;colSave();render()}
   else if(el.dataset&&el.dataset.colsel){const id=+el.dataset.colsel;el.checked?COL.sel.add(id):COL.sel.delete(id);paintCol()}
   else if(el.dataset&&el.dataset.colall){const L=colList().filter(s=>!s.gravid);if(el.checked)L.forEach(s=>COL.sel.add(s.id));else L.forEach(s=>COL.sel.delete(s.id));paintCol()}});

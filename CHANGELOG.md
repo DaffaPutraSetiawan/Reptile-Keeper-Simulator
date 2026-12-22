@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v86 (web) — 2026-12-22 · form "Tambah tema" dihapus
+- Semua gen (83) & sifat line-bred kontes (26) sudah punya tema, jadi form admin "Tambah tema" tidak terpakai lagi. Dihapus dari menu admin Kontes (UI, teks, handler). Tema untuk gen baru nanti ditambahkan lewat seed `contest.sql`.
+- Migration `drop_admin_ct_theme_add_v86`: fungsi `admin_ct_theme_add` dihapus.
+
 ## v86 (web) — 2026-12-22 · tanpa tema kombinasi di kontes
 - Keputusan pemilik game: Kontes Morph hanya untuk satu gen (termasuk bentuk super). 7 tema kombinasi dihapus (Bumblebee, RAPTOR, White Albino, Snow kura-kura, Hybino, Snow corn snake, Wero); riwayat kontes lama tetap menyimpan namanya.
 - Migration `contest_no_combo_themes_v86`: `admin_ct_theme_add` menolak tema Morph lebih dari satu gen. `contest.sql`: seed kombinasi dibuang + `delete` kombinasi (aman dijalankan ulang).

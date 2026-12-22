@@ -492,26 +492,8 @@ begin
       left join lateral (select max(c.week_start) as last, count(*) as n from public.contests c where c.theme_id = t.id) u on true), '[]'::jsonb));
 end $$;
 
-create or replace function public.admin_ct_theme_add(p_kind text, p_sp text, p_spec jsonb, p_name text)
-returns bigint language plpgsql security definer set search_path = '' as $$
-declare v_id bigint; v_name text := btrim(coalesce(p_name, ''));
-begin
-  perform public._ct_admin();
-  if p_kind not in ('morph', 'lb') or p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd') or (p_kind = 'lb' and p_sp = 'rs') then raise exception 'bad_action'; end if;
-  if char_length(v_name) not between 1 and 60 or jsonb_typeof(p_spec) <> 'object' then raise exception 'bad_action'; end if;
-  if p_kind = 'morph' then
-    if jsonb_typeof(p_spec -> 'tr') <> 'array' or jsonb_array_length(p_spec -> 'tr') <> 1   -- v86: hanya satu gen
-       or exists (select 1 from jsonb_array_elements(p_spec -> 'tr') x where jsonb_typeof(x) <> 'string' or x #>> '{}' !~ '^[a-z]{2,16}$') then
-      raise exception 'bad_action'; end if;
-    p_spec := jsonb_build_object('tr', p_spec -> 'tr');
-  else
-    if jsonb_typeof(p_spec -> 'lb') <> 'string' or char_length(p_spec ->> 'lb') not between 1 and 40 then raise exception 'bad_action'; end if;
-    p_spec := jsonb_build_object('lb', p_spec -> 'lb');
-  end if;
-  if exists (select 1 from public.contest_themes where kind = p_kind and sp = p_sp and (name = v_name or spec = p_spec)) then raise exception 'ct_theme_dup'; end if;
-  insert into public.contest_themes (kind, sp, spec, name) values (p_kind, p_sp, p_spec, v_name) returning id into v_id;
-  return v_id;
-end $$;
+-- v86: form "Tambah tema" dihapus (semua gen & sifat line-bred sudah punya tema; gen baru ditambahkan lewat seed di atas).
+drop function if exists public.admin_ct_theme_add(text, text, jsonb, text);
 
 create or replace function public.admin_ct_theme_active(p_theme bigint, p_active boolean)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -599,7 +581,7 @@ begin
     execute format('grant execute on function public.%s to service_role', f);
   end loop;
   foreach f in array array['contest_tick()', 'get_contests()', 'get_contest_entries(bigint)', 'admin_contests()',
-                           'admin_ct_theme_add(text, text, jsonb, text)', 'admin_ct_theme_active(bigint, boolean)',
+                           'admin_ct_theme_active(bigint, boolean)',
                            'admin_ct_queue_add(bigint, timestamptz)', 'admin_ct_queue_del(bigint)', 'admin_ct_replace(bigint, bigint)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
