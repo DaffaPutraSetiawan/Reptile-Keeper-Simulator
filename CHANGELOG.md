@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 (web) — 2026-12-23 · Pasar Pemain, chat Global & cek berkala lebih hemat; perbaikan filter pasar
+- **Perbaikan**: fungsi "kawinkan ke beberapa betina" bernama sama (`paintPM`) dengan fungsi penyegar daftar Pasar Pemain, sehingga pencarian/harga/filter dewasa di pasar tidak memperbarui daftar. Fungsi baru diganti nama jadi `paintMF`.
+- **Pasar Pemain** (`PM.load`): daftar penuh diambil sekali dan disimpan 90 detik; spesies & urutan dihitung di browser (`pmList`, urutan sama dengan `get_market`). `get_my_listings` hanya untuk tab Jualanku; riwayat harga hanya kalau punya jualan / membuka form jual (disimpan 10 menit). Beli/batal menghapus hewan dari daftar tanpa unduh ulang. Kalau jualan aktif mencapai 300 (batas server), daftar diminta per spesies & urutan seperti dulu.
+- **Chat Global**: fungsi database baru `get_global_chat` (social.sql, migration `chat_delta_status_v90`): buka = 50 pesan (±21 KB, dulu ±72 KB), kembali ke tab = hanya pesan baru + id yang masih ada / dihapus (±0,4 KB). Pesan lama dimuat saat digulir ke atas; sebutan lama yang belum dilihat dan lompat ke kutipan tetap jalan.
+- **Cek berkala**: fungsi baru `get_status` (moderation.sql) menggantikan 3 permintaan (4 untuk admin, 5 saat mulai) dengan 1.
+- Fungsi database lama tetap ada untuk web versi lama yang masih terbuka. Edge Function tidak berubah.
+
 ## v90 (web) — 2026-12-23 · kotak tutorial tidak menutupi tombol (saran pemain)
 - Di HP (≤640 px) kotak tutorial menempel di bawah layar (CSS `bottom:12px`), jadi menutupi target yang juga di bawah (bar Lanjut bulan, tab navigasi bawah). Sekarang `Tut.paint` mengatur `bottom` kotak ke atas target kalau target ada di separuh bawah layar.
 

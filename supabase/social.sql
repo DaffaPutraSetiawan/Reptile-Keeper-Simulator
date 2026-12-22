@@ -608,6 +608,48 @@ begin
    where auth.uid() is not null);
 end $$;
 
+-- v90: chat Global hemat data. get_global_messages() di atas tetap ada untuk web versi lama yang masih tersimpan di browser.
+--   tanpa p_after : p_limit pesan terakhir (atau sebelum p_before) + more (masih ada yang lebih lama), mine (id pesan sendiri,
+--                   untuk tanda "dibalas"), men (id sebutan lama yang belum dilihat, dihitung dari p_seen), sale (kartu yang dijual)
+--   dengan p_after: hanya pesan baru (rows) + ids yang masih ada sejak p_from, gone (dihapus pengirim), noq (kutipannya hilang), sale
+create or replace function public.get_global_chat(p_after bigint default null, p_from bigint default null, p_before bigint default null,
+                                                  p_limit int default 50, p_seen bigint default null)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare me uuid := public._me(); w0 bigint; lo bigint; rws jsonb; mn jsonb; un text; men bigint; sales jsonb;
+begin
+  select min(id) into w0 from (select id from public.global_messages order by id desc limit 200) w;
+  if w0 is null then return jsonb_build_object('rows', '[]'::jsonb, 'ids', '[]'::jsonb, 'more', false, 'mine', '[]'::jsonb); end if;
+  select coalesce(jsonb_object_agg(g.id, jsonb_build_object('id', l.id, 'price', l.price)), '{}'::jsonb) into sales
+    from public.global_messages g
+    cross join lateral (select l.id, l.price from public.market_listings l join public.market_escrow e on e.listing_id = l.id
+                         where l.seller = g.sender and l.status = 'active' and l.expires_at > now()
+                           and (e.snake ->> 'id') = (g.att -> 's' ->> 'id') limit 1) l
+   where g.id >= w0 and g.att is not null;
+  if p_after is not null then
+    lo := greatest(w0, coalesce(p_from, w0));
+    return (select jsonb_build_object(
+      'rows', coalesce(jsonb_agg(to_jsonb(g) order by g.id) filter (where g.id > p_after), '[]'::jsonb),
+      'ids', coalesce(jsonb_agg(g.id order by g.id), '[]'::jsonb),
+      'gone', coalesce(jsonb_object_agg(g.id, g.deleted_at) filter (where g.deleted_at is not null), '{}'::jsonb),
+      'noq', coalesce(jsonb_agg(g.id) filter (where g.reply_to is not null and g.reply_body is null), '[]'::jsonb),
+      'sale', sales)
+      from public.global_messages g where g.id >= lo);
+  end if;
+  select coalesce(jsonb_agg(to_jsonb(g) order by g.id), '[]'::jsonb), min(g.id) into rws, lo
+    from (select * from public.global_messages where id >= w0 and (p_before is null or id < p_before)
+           order by id desc limit least(greatest(coalesce(p_limit, 50), 1), 200)) g;
+  select coalesce(jsonb_agg(id), '[]'::jsonb) into mn from public.global_messages where id >= w0 and sender = me;
+  if p_seen is not null and lo is not null then
+    un := lower(public._username(me));
+    select min(g.id) into men from public.global_messages g
+     where g.id >= w0 and g.id > p_seen and g.id < lo and g.sender <> me and g.deleted_at is null
+       and ((un is not null and position('@' || un in lower(g.body)) > 0) or (g.reply_to is not null and mn @> to_jsonb(g.reply_to)));
+  end if;
+  return jsonb_build_object('rows', rws, 'more', coalesce(lo > w0, false), 'mine', mn, 'men', men, 'sale', sales);
+end $$;
+revoke all on function public.get_global_chat(bigint, bigint, bigint, int, bigint) from public, anon;
+grant execute on function public.get_global_chat(bigint, bigint, bigint, int, bigint) to authenticated;
+
 -- ---------------------------------------------------------------------
 -- v73 (web): HAPUS PESAN SENDIRI. Hanya pengirimnya, paling lambat 15 menit setelah dikirim. Pesannya tidak dibuang:
 -- isi, kartu hewan & kutipannya dikosongkan dan deleted_at diisi (di chat tampil "Pesan dihapus"); balasan yang mengutipnya

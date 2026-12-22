@@ -890,7 +890,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  set_about:'Tentang',pn_btn:'📜 Catatan pembaruan',pn_h:'Catatan pembaruan',pn_sub:'Perubahan game dari versi terbaru sampai rilis awal.',pn_new_h:'Yang baru di Morph Lab',pn_new_sub:'Ringkasan pembaruan sejak terakhir kamu bermain.',pn_all:'Lihat semua catatan',pn_ok:'Oke',pn_more:p=>`+${p.n} versi lainnya di Catatan pembaruan.`,ver_server:'Versi server game',ver_web:'Versi web',ver_ok:'Web & server sudah versi terbaru yang sama.',ver_old_web:'Halaman ini masih versi lama. Muat ulang (Ctrl+Shift+R) untuk memakai versi terbaru.',ver_old_server:'Server sedang diperbarui; versi web lebih baru dari server.',ver_reload:'Muat ulang halaman',
  set_title:'Pengaturan',set_lang:'Bahasa',set_theme:'Tema warna',th_terra:'Terrarium',th_terra_d:'Cokelat hangat & amber (bawaan)',th_forest:'Hutan Hujan',th_forest_d:'Hijau gelap & zamrud',th_ocean:'Samudra Malam',th_ocean_d:'Biru tua & biru langit',th_snow:'Salju',th_snow_d:'Putih bersih & amber (terang)',th_obsidian:'Obsidian',th_obsidian_d:'Hitam pekat & perak',th_lavender:'Lavender',th_lavender_d:'Ungu redup & lembut',th_mint:'Daun Mint',th_mint_d:'Putih kehijauan & hijau daun (terang)',th_sky:'Langit Pagi',th_sky_d:'Putih kebiruan & biru (terang)',th_sakura:'Sakura',th_sakura_d:'Putih merah muda & pink (terang)',
  pv_open:'Lihat perkiraan saldo bulan depan',pv_h:'Perkiraan saldo bulan depan',pv_sub:'Biaya ini dipotong otomatis saat kamu menekan “Lanjut bulan”.',pv_now:'Saldo sekarang',pv_food:p=>`Pakan · ${p.n} ekor`,pv_util:p=>`Listrik & rak · ${p.r} rak × $8`,pv_over:p=>`Space darurat · ${p.n} ekor di atas kapasitas (${p.c}) × $15`,pv_total:'Total pengeluaran',pv_after:'Perkiraan saldo',pv_formula:'Pakan per hewan: $2 (ball python) atau $1 (leopard gecko) + $1 per 250 g berat (dihitung dari berat setelah tumbuh bulan depan).',pv_debt:'⚠️ Saldo akan minus! Jual, iklankan, atau kirim hewan ke pesanan dulu.',pv_n_born:p=>`Termasuk ${p.n} bayi yang akan menetas (bisa kurang kalau ada telur yang mati).`,pv_n_lay:p=>`${p.n} betina akan bertelur, beratnya turun ±28% sehingga pakannya lebih murah.`,pv_n_foodx:'Harga pakan sedang naik +50% (event bulan ini).',pv_n_listed:p=>`Belum termasuk uang dari ${p.n} hewan yang diiklankan kalau terjual.`,pv_n_old:p=>`${p.n} hewan akan mati karena tua bulan depan, jadi tidak dihitung biaya pakannya.`,pv_n_random:'Ini perkiraan: pertumbuhan & event baru bersifat acak.',
- tab_teman:'Teman',tab_global:'Global',gc_sub:p=>`Ngobrol dengan semua pemain Morph Lab. Hanya ${p.n} pesan terakhir yang disimpan; pesan yang lebih lama terhapus otomatis.`,gc_ph:'Tulis pesan untuk semua pemain…',gc_empty:'Belum ada pesan. Jadilah yang pertama menyapa!',e_empty_message:'Pesan masih kosong.',e_message_too_long:'Pesan terlalu panjang.',busy:'Tunggu sebentar, sedang memproses…',
+ tab_teman:'Teman',tab_global:'Global',gc_sub:p=>`Ngobrol dengan semua pemain Morph Lab. Hanya ${p.n} pesan terakhir yang disimpan; pesan yang lebih lama terhapus otomatis.`,gc_ph:'Tulis pesan untuk semua pemain…',gc_older:'Pesan lebih lama',gc_empty:'Belum ada pesan. Jadilah yang pertama menyapa!',e_empty_message:'Pesan masih kosong.',e_message_too_long:'Pesan terlalu panjang.',busy:'Tunggu sebentar, sedang memproses…',
  tab_admin:'Admin',mod_sub:'Hanya terlihat oleh admin. Laporan chat global, pemain yang dibisukan, dan catatan semua tindakan moderasi.',mod_reload:'Muat ulang',
  ms_players:'Pemain',ms_new:p=>`+${p.a} (24 jam) · +${p.b} (7 hari)`,ms_active24:'Aktif 24 jam',ms_active7:'Aktif 7 hari',ms_msgs:'Chat global 24 jam',ms_msgs7:p=>`${p.n} dalam 7 hari`,ms_trades:'Trade 7 hari',ms_trades_ok:p=>`${p.n} diterima`,ms_reports:'Laporan chat menunggu',ms_mutes:'Pemain dibisukan',ms_bugs:'Bug belum selesai',ms_bugs_sm:p=>`${p.a} baru · ${p.b} ditinjau`,ms_ideas:'Saran baru',ms_ideas_sm:p=>`${p.a} baru · ${p.b} ditinjau`,
  st_btn:'📊 Statistik saya',st_h:'📊 Statistik saya',st_sub:'Hanya kamu yang bisa melihat halaman ini.',st_since:p=>`Grafik, penjualan per saluran, morph, pengeluaran, dan rincian breeding dihitung sejak bulan ke-${p.t} (Tahun ${p.y}).`,
@@ -1306,7 +1306,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  set_about:'About',pn_btn:'📜 Patch notes',pn_h:'Patch notes',pn_sub:'Game changes, from the latest version back to the first release.',pn_new_h:'What’s new in Morph Lab',pn_new_sub:'A summary of updates since you last played.',pn_all:'See all notes',pn_ok:'OK',pn_more:p=>`+${p.n} more version${p.n===1?'':'s'} in Patch notes.`,ver_server:'Game server version',ver_web:'Web version',ver_ok:'Web & server are on the same latest version.',ver_old_web:'This page is an older version. Reload (Ctrl+Shift+R) to get the latest.',ver_old_server:'The server is being updated; the web version is newer than the server.',ver_reload:'Reload page',
  set_title:'Settings',set_lang:'Language',set_theme:'Color theme',th_terra:'Terrarium',th_terra_d:'Warm brown & amber (default)',th_forest:'Rainforest',th_forest_d:'Deep green & emerald',th_ocean:'Night Ocean',th_ocean_d:'Navy & sky blue',th_snow:'Snow',th_snow_d:'Clean white & amber (light)',th_obsidian:'Obsidian',th_obsidian_d:'Pure black & silver',th_lavender:'Lavender',th_lavender_d:'Soft muted purple',th_mint:'Mint Leaf',th_mint_d:'Greenish white & leaf green (light)',th_sky:'Morning Sky',th_sky_d:'Bluish white & blue (light)',th_sakura:'Sakura',th_sakura_d:'Pinkish white & pink (light)',
  pv_open:'See next month’s balance forecast',pv_h:'Next month’s balance forecast',pv_sub:'These costs are deducted automatically when you press “Next month”.',pv_now:'Current balance',pv_food:p=>`Feeders · ${p.n} ${p.n===1?'animal':'animals'}`,pv_util:p=>`Power & racks · ${p.r} ${p.r===1?'rack':'racks'} × $8`,pv_over:p=>`Emergency space · ${p.n} over capacity (${p.c}) × $15`,pv_total:'Total costs',pv_after:'Expected balance',pv_formula:'Feeders per animal: $2 (ball python) or $1 (leopard gecko) + $1 per 250 g of body weight (using next month’s weight after growth).',pv_debt:'⚠️ Your balance will go negative! Sell, list, or ship animals to orders first.',pv_n_born:p=>`Includes ${p.n} ${p.n===1?'hatchling':'hatchlings'} due to hatch (could be fewer if an egg fails).`,pv_n_lay:p=>`${p.n} ${p.n===1?'female':'females'} will lay eggs and lose ~28% of their weight, so feeding them costs less.`,pv_n_foodx:'Feeder prices are up +50% (this month’s event).',pv_n_listed:p=>`Doesn’t include money from ${p.n} listed ${p.n===1?'animal':'animals'} if they sell.`,pv_n_old:p=>`${p.n} ${p.n===1?'animal':'animals'} will die of old age next month, so they aren’t counted in feeder costs.`,pv_n_random:'This is an estimate: growth and new events are random.',
- tab_teman:'Friends',tab_global:'Global',gc_sub:p=>`Chat with every Morph Lab player. Only the last ${p.n} messages are kept; older ones are deleted automatically.`,gc_ph:'Write a message to everyone…',gc_empty:'No messages yet. Be the first to say hi!',e_empty_message:'The message is empty.',e_message_too_long:'The message is too long.',busy:'One moment, still working…',
+ tab_teman:'Friends',tab_global:'Global',gc_sub:p=>`Chat with every Morph Lab player. Only the last ${p.n} messages are kept; older ones are deleted automatically.`,gc_ph:'Write a message to everyone…',gc_older:'Older messages',gc_empty:'No messages yet. Be the first to say hi!',e_empty_message:'The message is empty.',e_message_too_long:'The message is too long.',busy:'One moment, still working…',
  tab_admin:'Admin',mod_sub:'Only visible to admins. Global chat reports, muted players, and a log of every moderation action.',mod_reload:'Reload',
  ms_players:'Players',ms_new:p=>`+${p.a} (24 h) · +${p.b} (7 days)`,ms_active24:'Active 24 h',ms_active7:'Active 7 days',ms_msgs:'Global chat 24 h',ms_msgs7:p=>`${p.n} in 7 days`,ms_trades:'Trades 7 days',ms_trades_ok:p=>`${p.n} accepted`,ms_reports:'Chat reports waiting',ms_mutes:'Muted players',ms_bugs:'Open bugs',ms_bugs_sm:p=>`${p.a} new · ${p.b} in review`,ms_ideas:'New suggestions',ms_ideas_sm:p=>`${p.a} new · ${p.b} in review`,
  st_btn:'📊 My statistics',st_h:'📊 My statistics',st_sub:'Only you can see this page.',st_since:p=>`Charts, sales per channel, morphs, expenses and breeding details are counted from month ${p.t} (Year ${p.y}).`,
@@ -2766,23 +2766,37 @@ function vPasarNpc(sub){
   <div class="buyopt"><div><b>${SP_ICON[spOf(L)]} ${t('mk_adult')}</b><span class="kbd">${mkRange(spOf(L),sx)} · ${t('mk_pairnow')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="adult" ${S.money<pa?'disabled':''}>${money(pa)}</button></div></div>`}).join('')+'</div></section>').join('')+'</div>';
  return h}
 /* ========= PASAR PEMAIN (jual-beli antarpemain) ========= */
-const PM_KEY='ml_pm_v1',PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
+const PM_TTL=90e3,PM_PTTL=600e3,PM_LIM=300,PM_KEY='ml_pm_v1',PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
 var PM={view:'npc',list:null,mine:null,prices:null,loading:false,err:'',q:'',f:Object.assign({},PM_DEF),
  restore(){try{const o=JSON.parse(localStorage.getItem(PM_KEY)||'{}');for(const k in PM_DEF)if(o[k]!==undefined)this.f[k]=o[k];if(['npc','pm','stud','mine'].includes(o.view))this.view=o.view}catch(e){}},
  save(){try{localStorage.setItem(PM_KEY,JSON.stringify(Object.assign({view:this.view},this.f)))}catch(e){}},
- async load(){if(!Cloud.user||!Cloud.sb||this.loading)return;this.loading=true;
-  try{const sb=Cloud.sb,[a,b,c]=await Promise.all([sb.rpc('get_market',{p_sp:this.f.sp==='all'?null:this.f.sp,p_sort:this.f.sort}),sb.rpc('get_market_prices',{p_sp:null}),sb.rpc('get_my_listings')]);
-   this.err=a.error?a.error.message:'';this.list=a.error?(this.list||[]):(a.data||[]);
-   if(!b.error)this.setPrices(b.data||[]);if(!c.error)this.mine=c.data||{active:[],history:[]};else if(!this.mine)this.mine={active:[],history:[]}}
+ // v90 (web): hemat egress & permintaan. Daftar jualan disimpan PM_TTL lalu disaring & diurutkan di browser (pmList); hanya bagian
+ // yang dipakai tampilan ini yang diminta. Riwayat harga (±50 KB) hanya untuk jualan sendiri, disimpan PM_PTTL. force = ambil ulang.
+ // Kalau jualan aktif mencapai batas server (300), daftar diminta per spesies & urutan seperti dulu (full).
+ at:0,mAt:0,pAt:0,key:'',uid:'',full:false,redo:false,
+ fresh(x,ttl){return x>0&&Date.now()-x<ttl},
+ async load(force){if(!Cloud.user||!Cloud.sb)return;if(this.loading){if(force)this.redo=true;return}   // redo: diminta ambil ulang selagi permintaan lama jalan
+  if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=this.prices=null;this.at=this.mAt=this.pAt=0}
+  const f=this.f,mv=this.view==='mine',key=this.full?f.sp+'|'+f.sort:'';
+  const L=!mv&&(force||!this.list||this.key!==key||!this.fresh(this.at,PM_TTL)),M=mv&&(force||!this.mine||!this.fresh(this.mAt,PM_TTL));
+  this.loading=true;let again=false;
+  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?sb.rpc('get_market',this.full?{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}:{p_sp:null,p_sort:'new'}):null,M?sb.rpc('get_my_listings'):null]);
+   if(a){this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{this.list=a.data||[];this.at=Date.now();this.key=key;
+    const n=this.list.length;if(!this.full&&n>=PM_LIM){this.full=true;again=f.sp!=='all'||f.sort!=='new';if(!again)this.key=f.sp+'|'+f.sort}else if(this.full&&f.sp==='all'&&n<PM_LIM){this.full=false;this.key=''}}}
+   if(c){if(!c.error){this.mine=c.data||{active:[],history:[]};this.mAt=Date.now()}else if(!this.mine)this.mine={active:[],history:[]}}
+   if((mv?this.mine.active.length:(this.list||[]).some(x=>x.mine))&&!this.fresh(this.pAt,PM_PTTL))await this.loadPrices()}
   catch(e){this.err=String(e&&e.message||e);if(!this.list)this.list=[];if(!this.mine)this.mine={active:[],history:[]}}
   finally{this.loading=false}
-  if(TAB==='pasar'&&this.view!=='npc'&&!MODAL_LOCK&&!$('modal').innerHTML)render()},
+  if(again||this.redo){this.redo=false;return this.load(true)}
+  if((L||M)&&TAB==='pasar'&&this.view!=='npc'&&!MODAL_LOCK&&!$('modal').innerHTML)render()},
+ // hewan yang baru dibeli / dibatalkan langsung hilang dari daftar tanpa mengunduh ulang semuanya
+ drop(id){if(this.list)this.list=this.list.filter(x=>x.id!==id)},
  setPrices(arr){const m={};arr.forEach(p=>m[p.sp+'|'+p.name+'|'+p.sex+'|'+(p.all?'*':p.lbl)]=p);this.prices=m},
  // v50: riwayat per morph + kelamin + label sifat line-bred; kalau kombinasi itu belum pernah terjual, pakai riwayat
  // morph secara umum (fb = cadangan, belum memperhitungkan sifat line-bred; ditandai untuk spesies yang punya sifat line-bred)
  price(sp,name,sex,lbl){if(!this.prices)return null;const b=sp+'|'+name+'|'+sex,e=this.prices[b+'|'+(lbl||'')];if(e)return{ph:e};
   const a=this.prices[b+'|*'];return a?{ph:a,fb:Core.hasLb(sp)}:null},
- async loadPrices(){if(this.prices||!Cloud.sb)return;try{const{data,error}=await Cloud.sb.rpc('get_market_prices',{p_sp:null});if(!error)this.setPrices(data||[])}catch(e){}},
+ async loadPrices(){if((this.prices&&this.fresh(this.pAt,PM_PTTL))||!Cloud.sb)return;try{const{data,error}=await Cloud.sb.rpc('get_market_prices',{p_sp:null});if(!error){this.setPrices(data||[]);this.pAt=Date.now()}}catch(e){}},
  find(id){return (this.list||[]).concat(this.mine?this.mine.active:[]).find(x=>x.id===id)}
 };
 PM.restore();
@@ -2791,8 +2805,9 @@ const pmHist=r=>{const ph=r.ph;return (r.fb?`<span class="kbd">⚠️ ${t('pm_hi
 const pmBlocked=s=>!!(s.gravid||s.listed||s.pairedWith||s.pairs||Core.ctLocked(s));
 function pmLeft(iso){const ms=Math.max(0,new Date(iso)-Date.now());return t('pm_left',{d:Math.floor(ms/864e5),h:Math.floor(ms%864e5/36e5)})}
 function pmList(){const f=PM.f,q=PM.q.toLowerCase().trim(),mn=+f.min||0,mx=f.max===''?Infinity:+f.max;
- return (PM.list||[]).filter(L=>(f.sp==='all'||L.sp===f.sp)&&(f.sex==='all'||L.sex===f.sex)&&L.price>=mn&&L.price<=mx&&(!f.adult||!isBaby(L.snake))&&(!f.gene||colGene(L.snake,f.gene,f.gm))
-  &&(!q||[L.name,dispName(L.snake),L.code,L.seller_name,hetText(L.snake),L.snake.nick||'',lbVisibleLabels(L.snake).join(' ')].some(x=>String(x).toLowerCase().includes(q))))}
+ const now=Date.now(),by={cheap:(a,b)=>a.price-b.price,value:(a,b)=>b.value-a.value,ending:(a,b)=>Date.parse(a.expires_at)-Date.parse(b.expires_at)}[f.sort];   // v90 (web): urutan sama dengan get_market
+ return (PM.list||[]).filter(L=>Date.parse(L.expires_at)>now&&(f.sp==='all'||L.sp===f.sp)&&(f.sex==='all'||L.sex===f.sex)&&L.price>=mn&&L.price<=mx&&(!f.adult||!isBaby(L.snake))&&(!f.gene||colGene(L.snake,f.gene,f.gm))
+  &&(!q||[L.name,dispName(L.snake),L.code,L.seller_name,hetText(L.snake),L.snake.nick||'',lbVisibleLabels(L.snake).join(' ')].some(x=>String(x).toLowerCase().includes(q)))).sort((a,b)=>(by?by(a,b):0)||b.id-a.id)}
 // v73 (web): riwayat harga (median dll.) hanya di kartu jualan sendiri & form jual, tidak terlihat pembeli
 function pmCard(L){const s=L.snake,tr=traitsOf(s.g),sp=spOfG(s.g),ph=PM.price(L.sp,L.name,L.sex,lbKey(s)),ht=hetText(s);
  return `<div class="card pm${L.mine?' mine':''}"><img${ltS(s)} class="snk" src="${sThumbP(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon(L.sex)} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'pm'+L.id)}
@@ -2836,14 +2851,13 @@ function pmBuyAsk(id){const L=PM.find(id);if(!L)return;const n=S.snakes.length+1
   ${w.length?warnBlock({w},t('pm_buy_final',{p:money(L.price),u:esc(L.seller_name),n:esc(dispName(L.snake))})):`<p class="sub">${t('pm_buy_final',{p:money(L.price),u:esc(L.seller_name),n:esc(dispName(L.snake))})}</p>`}
   <div class="actions"><button class="pri" data-act="pm_buy_yes" data-id="${id}">${t('pm_buy_yes',{p:money(L.price)})}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmBuy(id){const L=PM.find(id);if(!L)return;
- try{await Cloud.rpcSave('buy_listing',{p_listing:id});closeModal(true);toast(t('t_mkt_bought',{n:esc(dispName(L.snake))}))}
- catch(e){closeModal(true);toast(errText(e))}
- PM.load()}
+ try{await Cloud.rpcSave('buy_listing',{p_listing:id});PM.drop(id);closeModal(true);toast(t('t_mkt_bought',{n:esc(dispName(L.snake))}));render()}
+ catch(e){closeModal(true);toast(errText(e));PM.load(true)}}
 function pmCancelAsk(id){const L=PM.find(id);if(!L)return;
  modal(`<h2>${t('pm_cancel_h')}</h2><p class="sub">${t('pm_cancel_q',{n:esc(L.code+' '+dispName(L.snake))})}</p><div class="actions"><button class="danger" data-act="pm_cancel_yes" data-id="${id}">${t('pm_cancel_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmCancel(id){closeModal(true);
- try{const{error}=await Cloud.sb.rpc('cancel_listing',{p_listing:id});if(error)throw new Error(error.message);toast(t('t_mkt_cancelled'));Social.claim()}
- catch(e){toast(errText(e))}
+ try{const{error}=await Cloud.sb.rpc('cancel_listing',{p_listing:id});if(error)throw new Error(error.message);toast(t('t_mkt_cancelled'));Social.claim();PM.drop(id);PM.mAt=0;if(PM.view!=='mine')render()}
+ catch(e){toast(errText(e));PM.at=PM.mAt=0}
  PM.load()}
 /* ========= SEWA PEJANTAN (v58) =========
    Tab Pasar → 🧬 Pejantan: jantan milik pemain lain yang bisa disewa (maks. STUD_MAX kali per penawaran).
@@ -3081,7 +3095,7 @@ async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await P
   <div class="actions"><button class="pri" data-act="pm_sell_yes" data-id="${id}">${t('pm_sell_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmSell(id){const el=$('pmprice');if(!el)return;const price=Math.round(+el.value);
  if(!Number.isFinite(price)||price<1){toast(t('e_bad_price'));return}
- closeModal();const r=await game({type:'market_list',id,price});if(r){PM.list=null;PM.mine=null;PM.load()}}
+ closeModal();const r=await game({type:'market_list',id,price});if(r){PM.list=null;PM.mine=null;PM.load(true)}}
 const SP_ICON={ball:'🐍',leo:'🦎',axo:'💧',rs:'🐢',cs:'🌽',bd:'🐉'};
 const mkRange=(sp,k)=>{const M=SPECIES[sp].mk[k];const w=v=>v>=1000?(v/1000).toLocaleString(LANG==='id'?'id-ID':'en-US',{maximumFractionDigits:1})+' kg':v+' g';return `${ageTxt(M.a[0])}–${ageTxt(M.a[1])} · ${w(M.w[0])}–${w(M.w[1])}`};
 function repPanel(){const r=S.rep||0,L=repLevel(r),lo=repNeed(L),hi=repNeed(L+1),pc=Math.round((r-lo)/(hi-lo)*100);
@@ -3348,7 +3362,7 @@ function openSnake(id){const s=byId(id);if(!s)return;setTimeout(()=>{const im=do
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:s.gravid?`<p class="kbd">${t('gravid_nosale')}</p>`:pmBlocked(s)?`<p class="kbd">${t('pm_blocked')}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['gdock','gdock_full','uv_tog','men_pick','g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['gdock','g_older','gdock_full','uv_tog','men_pick','g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
 
 /* ========= SUARA & MUSIK (v69 web) =========
@@ -3691,7 +3705,7 @@ function act(a,id,el){
   case 'pm_view':PM.view=el.dataset.v;PM.save();if(PM.view==='pm'||PM.view==='mine')PM.load();if(PM.view==='stud'||PM.view==='mine')STD.load();break;
   case 'pm_sp':PM.f.sp=el.dataset.v;if(PM.f.gene&&PM.f.sp!=='all'&&!colGenes(PM.f.sp).includes(PM.f.gene))PM.f.gene='';PM.save();PM.load();break;
   case 'pm_sex':PM.f.sex=el.dataset.v;PM.save();break;
-  case 'pm_refresh':if(PM.view==='stud'){STD.list=null;STD.load();render();return}PM.load();if(PM.view==='mine')STD.load();return;
+  case 'pm_refresh':if(PM.view==='stud'){STD.list=null;STD.load();render();return}PM.load(true);if(PM.view==='mine')STD.load();return;
   case 'pm_buy':pmBuyAsk(id);return;
   case 'lbv':lbView(el.dataset.k);return;
   case 'pm_buy_yes':pmBuy(id);return;
@@ -3723,7 +3737,7 @@ function act(a,id,el){
   case 'att_view':attView(el.dataset.k);return;
   case 'att_trade':closeModal();TAB='teman';render();openTradeBuilder(el.dataset.uid,+el.dataset.sid);return;
   case 'att_sale':{closeModal();const lid=+el.dataset.lid;TAB='pasar';PM.view='pm';PM.f.sp='all';PM.q=el.dataset.c||'';render();
-   PM.load().then(()=>{if(PM.find(lid))pmBuyAsk(lid)});return}
+   PM.load(!PM.find(lid)).then(()=>{if(PM.find(lid))pmBuyAsk(lid)});return}
   case 'gdock':GDock.toggle();return;
   case 'gdock_full':GDock.close();TAB='global';Global.view='chat';Global.unread=0;Global.focus=false;break;
   case 'on_tog':Presence.open=!Presence.open;Presence.paintOnl();return;
@@ -3775,6 +3789,7 @@ function act(a,id,el){
    Social.reply={id,name:mine?(Cloud.profile&&Cloud.profile.username):(f&&f.username),body:m.body};Social.chatFocus=true;render();return}
   case 'dm_x':Social.reply=null;Social.chatFocus=true;render();return;
   case 'rq_jump':rqJump(el.dataset.k);return;
+  case 'g_older':el.disabled=true;Global.older();return;
   case 'g_del':Mod.delMsg(id,true);return;
   case 'g_mydel':Global.delMine(id);return;
   case 'men_pick':Men.pick(el.dataset.u);return;
@@ -3813,7 +3828,7 @@ function act(a,id,el){
    modal(`<h2>⚠️ ${t('inb_q')}</h2><p class="sub">${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</p><div class="inbwarn">${inbEff(rel.F)}</div>
    <div class="actions"><button class="pri" data-act="pairyes">${t('inb_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`);return}
   case 'pairyes':closeModal();game({type:'pair',m:SEL.m,f:SEL.f});return;
-  case 'pairmany':{const f=byId(SEL.f),m=byId(SEL.m);MF={m:SEL.m,sel:new Set(f&&pmReady(m).includes(f)&&!relation(m,f)?[f.id]:[])};paintPM();return}
+  case 'pairmany':{const f=byId(SEL.f),m=byId(SEL.m);MF={m:SEL.m,sel:new Set(f&&pmReady(m).includes(f)&&!relation(m,f)?[f.id]:[])};paintMF();return}
   case 'pairmany_go':pairMany();return;
   case 'unpair':game({type:'unpair',f:id});return;
   case 'buy':game({type:'buy',lid:id,age:el.dataset.age,sex:MKSEX[id]||'F'});return;
@@ -3904,6 +3919,7 @@ var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,b
  replay(){const L=(this.out?this.out.q:[]).concat(this.q);if(!L.length||!S)return;Core.use(S);
   for(const a of L)try{Core.applyAction(S,JSON.parse(JSON.stringify(a)))}catch(e){}}
 };
+document.addEventListener('scroll',e=>{const g=e.target;if(g&&g.id==='glog'&&g.scrollTop<60&&Global.more&&Global.loaded)Global.older()},true);   // v90 (web): chat Global digulir ke atas
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Online.pending()){if(Online.busy)return;Online.flush().catch(()=>{})}});
 window.addEventListener('pagehide',ev=>Online.beacon(ev));
 
@@ -4436,11 +4452,11 @@ const MD_MS=15*60e3,mdCan=m=>!m.deleted_at&&Date.now()-Date.parse(m.created_at)<
  mdBtn=(act,id,armed)=>`<button type="button" class="gact mdb${armed?' arm':''}" data-act="${act}" data-id="${id}" title="${t('md_btn')}">${armed?t('mod_sure'):'🗑️'}</button>`,
  mdGone=()=>`<div class="mdel">🚫 ${t('md_gone')}</div>`;
 const rpBtn=(act,id)=>`<button type="button" class="gact rpb" data-act="${act}" data-id="${id}" title="${t('rp_btn')}">↩</button>`;
-function rqJump(k){const el=document.getElementById(k);if(!el){toast(t('rq_gone'));return}
+async function rqJump(k){let el=document.getElementById(k);if(!el&&k.startsWith('gm')&&Global.more){await Global.older(200);el=document.getElementById(k)}if(!el){toast(t('rq_gone'));return}
  el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
 
 /* ========= GLOBAL CHAT ========= */
-const GLOBAL_MAX=200,GMSG_MAX=300;   // v73: 200 pesan terakhir (sebelumnya 50)
+const GLOBAL_MAX=200,GLOBAL_PAGE=50,GMSG_MAX=300;   // v73: 200 pesan terakhir (sebelumnya 50)
 // v73 (web): tag @nama di chat Global. Murni di browser: pesan baru sudah sampai lewat realtime, jadi cukup dicek di sini.
 // Disebut = isi pesan memuat @username-mu, atau pesan itu membalas pesanmu. Yang belum dilihat dicatat di Global.men;
 // batas "sudah dilihat" (id pesan) disimpan per akun di localStorage supaya sebutan saat offline tetap muncul.
@@ -4449,7 +4465,7 @@ var Men={sel:0,list:[],
  me(){return(Cloud.profile&&Cloud.profile.username)||''},
  hits(m){const me=this.me().toLowerCase();if(!me||!m||!Cloud.user||m.sender===Cloud.user.id||m.deleted_at)return false;
   let hit=false;(m.body||'').replace(MEN_RE,(x,a,n)=>{if(n.toLowerCase()===me)hit=true;return x});if(hit)return true;
-  if(m.reply_to){const q=Global.msgs.find(x=>x.id===m.reply_to);if(q&&q.sender===Cloud.user.id)return true}return false},
+  if(m.reply_to){const q=Global.msgs.find(x=>x.id===m.reply_to);if(q?q.sender===Cloud.user.id:Global.mineIds.has(m.reply_to))return true}return false},
  // nama yang bisa disebut: pemain online, yang baru chat, lalu teman (tanpa diri sendiri)
  known(){const me=this.me().toLowerCase(),seen=new Set(),on=new Set(),o=[];
   const add=(n,online)=>{if(!n)return;const k=n.toLowerCase();if(online)on.add(k);if(k===me||seen.has(k))return;seen.add(k);o.push(n)};
@@ -4476,13 +4492,33 @@ var Men={sel:0,list:[],
  pick(n){const el=$('gchatin');if(!el||!n)return;const c=el.selectionStart==null?el.value.length:el.selectionStart,before=el.value.slice(0,c),after=el.value.slice(c);
   const nb=before.replace(/@([A-Za-z0-9_]{0,20})$/,'@'+n+' ');el.value=(nb+after).slice(0,el.maxLength>0?el.maxLength:9999);
   Global.draft=el.value;Global.focus=true;this.close();el.focus();el.setSelectionRange(nb.length,nb.length)}};
-var Global={msgs:[],unread:0,loaded:false,men:new Set(),draft:'',focus:false,view:'chat',mute:null,reported:new Set(),armed:null,muteT:null,reply:null,relT:null,
- reset(){this.msgs=[];this.unread=0;this.loaded=false;this.men=new Set();this.draft='';this.mute=null;this.reported=new Set();this.armed=null;this.reply=null;clearTimeout(this.muteT)},
+var Global={msgs:[],unread:0,loaded:false,more:false,mineIds:new Set(),oldBusy:false,men:new Set(),draft:'',focus:false,view:'chat',mute:null,reported:new Set(),armed:null,muteT:null,reply:null,relT:null,
+ reset(){this.msgs=[];this.unread=0;this.loaded=false;this.more=false;this.mineIds=new Set();this.oldBusy=false;this.men=new Set();this.draft='';this.mute=null;this.reported=new Set();this.armed=null;this.reply=null;clearTimeout(this.muteT)},
  // Server = sumber kebenaran: pesan yang dihapus admin / tergeser keluar dari 50 terakhir ikut hilang di sini
- async load(){if(!Cloud.user||!Cloud.sb)return;const{data,error}=await Cloud.sb.rpc('get_global_messages');
-  if(error){console.warn('global',error);return}
-  const list=data||[],top=list.length?list[list.length-1].id:0;this.msgs=list.concat(this.msgs.filter(m=>m.id>top));this.trim();this.loaded=true;this.scanMen();this.paint()},
- async loadMute(){if(!Cloud.user||!Cloud.sb)return;const{data,error}=await Cloud.sb.rpc('get_chat_mute');if(error)return;
+ // v90 (web): hemat egress (get_global_chat, dulu selalu 200 pesan). Pertama buka: 50 pesan terakhir; yang lebih lama dimuat saat digulir
+ // ke atas (older). Setelah itu load() hanya meminta pesan baru + id yang masih ada, yang dihapus, kutipan yang hilang & status jual (sync).
+ async load(){if(!Cloud.user||!Cloud.sb)return;if(this.loaded&&this.msgs.length)return this.sync();
+  let raw=null;try{raw=localStorage.getItem(this.menKey())}catch(e){}
+  const uid=Cloud.user.id,{data:d,error}=await Cloud.sb.rpc('get_global_chat',{p_limit:GLOBAL_PAGE,p_seen:raw==null?null:+raw||0});
+  if(error||!d){console.warn('global',error);return}if(!Cloud.user||Cloud.user.id!==uid)return;
+  this.mineIds=new Set(d.mine||[]);this.more=!!d.more;this.add(d.rows,d.sale);this.loaded=true;
+  if(d.men)await this.older(200);   // disebut di pesan yang lebih lama dari 50 terakhir: muat sekalian supaya tandanya tidak hilang
+  this.scanMen();this.paint()},
+ add(rows,sale){const K=new Map((rows||[]).map(m=>[m.id,m]));this.msgs=this.msgs.filter(m=>!K.has(m.id)).concat([...K.values()]);
+  for(const m of this.msgs)if(sale&&m.att)m.sale=sale[m.id]||null;this.trim()},
+ async older(n){if(!this.more||this.oldBusy||!this.msgs.length)return;this.oldBusy=true;
+  const uid=Cloud.user.id,{data:d,error}=await Cloud.sb.rpc('get_global_chat',{p_before:this.msgs[0].id,p_limit:n||GLOBAL_PAGE});this.oldBusy=false;
+  if(error||!d||!Cloud.user||Cloud.user.id!==uid)return;
+  const el=$('glog'),h=el?el.scrollHeight:0,y=el?el.scrollTop:0;this.more=!!d.more;this.add(d.rows,d.sale);if(!this.loaded)return;
+  this.paint();const e2=$('glog');if(e2)e2.scrollTop=y+e2.scrollHeight-h},
+ async sync(){const uid=Cloud.user.id,top=this.msgs[this.msgs.length-1].id,{data:d,error}=await Cloud.sb.rpc('get_global_chat',{p_after:top,p_from:this.msgs[0].id});
+  if(error||!d){console.warn('global',error);return}if(!Cloud.user||Cloud.user.id!==uid||!this.msgs.length)return;
+  const live=new Set(d.ids||[]),noq=new Set(d.noq||[]),gone=d.gone||{},mx=Math.max(top,...live);
+  this.msgs=this.msgs.filter(m=>m.id>mx||live.has(m.id)).map(m=>gone[m.id]&&!m.deleted_at?{...m,body:'',att:null,reply_to:null,reply_name:null,reply_body:null,sale:undefined,deleted_at:gone[m.id]}:noq.has(m.id)?{...m,reply_body:null}:m);
+  this.add(d.rows,d.sale);for(const id of [...this.men])if(!live.has(id)&&id<=mx||gone[id])this.men.delete(id);
+  this.scanMen();this.paint()},
+ async loadMute(){if(!Cloud.user||!Cloud.sb)return;const{data,error}=await Cloud.sb.rpc('get_chat_mute');if(!error)this.setMute(data)},
+ setMute(data){
   const was=JSON.stringify(this.mute);this.mute=data||null;clearTimeout(this.muteT);
   if(this.mute&&this.mute.until){const ms=Date.parse(this.mute.until)-Date.now();if(ms>0&&ms<2e9)this.muteT=setTimeout(()=>this.loadMute(),ms+1500)}
   if(was!==JSON.stringify(this.mute)){if(GDock.open)GDock.render();else if(TAB==='global'&&this.view==='chat'&&!MODAL_LOCK)render()}},
@@ -4515,7 +4551,7 @@ var Global={msgs:[],unread:0,loaded:false,men:new Set(),draft:'',focus:false,vie
  html(){if(!this.loaded)return `${SKEL()}`;
   if(!this.msgs.length)return `<p class="kbd" style="text-align:center;margin:30px 0">${t('gc_empty')}</p>`;
   const me=Cloud.user&&Cloud.user.id,A=Bugs.admin,rp=Cloud.profile&&!this.muted(),K=new Set(Men.known().map(x=>x.toLowerCase()));
-  return this.msgs.map(m=>{const mine=m.sender===me;
+  return (this.more?`<div style="text-align:center;margin:4px 0 10px"><button type="button" class="ghost sm" data-act="g_older">↑ ${t('gc_older')}</button></div>`:'')+this.msgs.map(m=>{const mine=m.sender===me;
    if(m.deleted_at)return `<div class="bub del ${mine?'me':''}" id="gm${m.id}"><div class="gname">${mine?t('so_you'):profLink(m.username)}</div>${mdGone()}<span>${hm(m.created_at)}</span></div>`;
    const acts=(rp?rpBtn('g_reply',m.id):'')+(mine?(mdCan(m)?mdBtn('g_mydel',m.id,this.armed==='m'+m.id):''):A?`<button type="button" class="gact" data-act="g_del" data-id="${m.id}" title="${t('mod_del')}">${this.armed===m.id?t('mod_sure'):'🗑️'}</button><button type="button" class="gact" data-act="g_mute" data-u="${m.sender}" data-n="${esc(m.username)}" title="${t('mod_mute')}">🔇</button>`
     :this.reported.has(m.id)?`<span class="gact done" title="${t('gr_done')}">⚑✓</span>`:`<button type="button" class="gact" data-act="g_rep" data-id="${m.id}" title="${t('gr_btn')}">⚑</button>`);
@@ -4559,7 +4595,8 @@ var Mod={sum:null,reports:[],hist:false,mutes:[],log:[],logMore:false,loaded:fal
  reset(){this.sum=null;this.reports=[];this.hist=false;this.mutes=[];this.log=[];this.loaded=false;this.open=0;this.armed=null;this.mk={kind:'active',d:null,rows:[],more:false}},
  sb(){return Cloud.sb},
  async count(){if(!Bugs.admin||!Cloud.user)return;const{data,error}=await this.sb().rpc('admin_list_chat_reports',{p_open:true});
-  if(error)return;const n=(data||[]).length;if(n!==this.open){this.open=n;renderTabs()}},
+  if(!error)this.setOpen((data||[]).length)},
+ setOpen(n){if(n!==this.open){this.open=n;renderTabs()}},
  async load(){if(!Bugs.admin||this.loading)return;this.loading=true;
   const sb=this.sb(),[a,b,c,d,m]=await Promise.all([sb.rpc('admin_summary'),sb.rpc('admin_list_chat_reports',{p_open:!this.hist}),sb.rpc('admin_list_mutes'),sb.rpc('admin_get_log',{p_before:null}),sb.rpc('admin_market',{p_kind:this.mk.kind,p_before:null})]);
   this.loading=false;const e=a.error||b.error||c.error||d.error;if(e){toast(errText(e));return}
@@ -4659,9 +4696,11 @@ const dtm=iso=>{try{return new Date(iso).toLocaleString(LANG==='id'?'id-ID':'en-
 var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,kind:'',sort:'new',st:'',cat:'',unread:0,um:0,uv:0,admin:false,files:[],cur:null,armed:null,cleaned:false,sim:[],simT:null,simQ:'',
  reset(){this.list=[];this.loaded=false;this.unread=0;this.um=0;this.uv=0;this.admin=false;this.files=[];this.cur=null;this.armed=null;this.cleaned=false;this.sim=[]},
  sb(){return Cloud.sb},
- async init(){const{data}=await this.sb().rpc('is_admin');this.admin=!!data;this.count();if(this.admin){renderTabs();Mod.count();Global.paint();Social.subAdmin()}},
+ // status admin datang bersama get_status (Social.status); tab & pendengar admin dipasang saat pertama diketahui
+ setAdmin(v){if(this.admin===v)return;this.admin=v;renderTabs();if(v){Global.paint();Social.subAdmin()}},
  async count(){if(!Cloud.user)return;const{data,error}=await this.sb().rpc('feedback_unread');
-  if(!error&&data){this.um=data.mine||0;this.uv=data.voted||0;this.unread=this.um+this.uv;renderTabs();if(TAB==='bugs'&&this.loaded)render()}},
+  if(!error)this.setUnread(data)},
+ setUnread(data){if(data){this.um=data.mine||0;this.uv=data.voted||0;this.unread=this.um+this.uv;renderTabs();if(TAB==='bugs'&&this.loaded)render()}},
  cats(k){return k==='idea'?IDEA_CATS:k==='bug'?BUG_CATS:[...new Set(BUG_CATS.concat(IDEA_CATS))]},
  sts(k){return k==='idea'?IDEA_ST:k==='bug'?BUG_ST:FB_ST_ALL},
  catLbl(c,k){return t((k==='idea'||(!k&&!BUG_CATS.includes(c))?'icat_':'bcat_')+c)},
@@ -4882,7 +4921,7 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  // muat ulang semua yang bisa ketinggalan: saat polling, saat realtime tersambung lagi, dan saat tab dibuka lagi (maks. sekali per menit)
  lastCU:0,
  catchUp(poll){const now=Date.now();if(!poll&&now-this.lastCU<60000)return;this.lastCU=now;
-  this.refresh();Bugs.count();Mod.count();Global.loadMute();if(TAB==='global'||GDock.open||(!poll&&Global.loaded))Global.load();
+  this.status();if(TAB==='global'||GDock.open||(!poll&&Global.loaded))Global.load();
   if(!poll&&this.open){const id=this.open;Cloud.sb.rpc('get_messages',{p_friend:id,p_before:null,p_limit:80}).then(({data,error})=>{if(!error&&this.open===id){this.msgs=data||[];if(TAB==='teman')this.markRead(id);this.paint()}})}},
  // status channel: setelah putus (error / timeout / tertutup) lalu tersambung lagi, muat ulang yang mungkin terlewat
  rtSt(st,c){if(st==='SUBSCRIBED'){if(c.lost){c.lost=false;this.catchUp()}}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'||st==='CLOSED')c.lost=true},
@@ -4900,7 +4939,7 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
    .on('broadcast',{event:'g'},({payload:p})=>{if(!p)return;if(p.op==='INSERT')Global.onNew(p.row);else if(p.op==='DELETE')Global.onDel(p.id);else Global.onUpd(p.row)});
   g.subscribe(st=>this.rtSt(st,g));
   this.subAdmin()},
- // laporan chat baru untuk admin (topik 'admin', hanya admin yang diizinkan database). Dipanggil lagi oleh Bugs.init setelah status admin diketahui.
+ // laporan chat baru untuk admin (topik 'admin', hanya admin yang diizinkan database). Dipanggil lagi oleh Bugs.setAdmin setelah status admin diketahui.
  subAdmin(){if(!this.on||this.paused||!this.ch||this.ach||!Bugs.admin||!Cloud.sb)return;
   const a=this.ach=Cloud.sb.channel('admin',{config:{private:true}}).on('broadcast',{event:'rep'},()=>Mod.count());a.subscribe(st=>this.rtSt(st,a))},
  unsub(){for(const c of [this.ch,this.gch,this.ach])if(c&&Cloud.sb)try{Cloud.sb.removeChannel(c)}catch(e){}this.ch=this.gch=this.ach=null;clearInterval(this.timer);this.timer=null},
@@ -4908,8 +4947,8 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  start(){
   if(this.on||!Cloud.user||!Cloud.sb)return;
   this.on=true;this.paused=false;this.sub();
-  Global.load();Global.loadMute();Bugs.init();Presence.start();
-  this.refresh();
+  Global.load();Presence.start();
+  this.status();
  },
  pause(){if(!this.on||this.paused)return;this.paused=true;this.unsub()},
  resume(){if(!this.on||!this.paused||!Cloud.user||!Cloud.sb)return;this.paused=false;this.sub();this.lastCU=0;this.catchUp()},
@@ -4919,7 +4958,13 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  friend(id){return this.data&&this.data.friends.find(f=>f.id===id)},
  async refresh(){
   if(!Cloud.user)return;
-  const{data,error}=await Cloud.sb.rpc('get_social');if(error){console.warn('get_social',error);return}
+  const{data,error}=await Cloud.sb.rpc('get_social');if(error){console.warn('get_social',error);return}this.apply(data)},
+ // v90 (web): satu permintaan (get_status) menggantikan get_social + get_chat_mute + feedback_unread + is_admin + laporan chat admin,
+ // dipakai saat mulai, cek berkala, dan saat tab dibuka lagi. Kabar realtime tetap memuat bagiannya sendiri saja.
+ async status(){if(!Cloud.user||!Cloud.sb)return;const uid=Cloud.user.id,{data:d,error}=await Cloud.sb.rpc('get_status');
+  if(error||!d){console.warn('get_status',error);return}if(!Cloud.user||Cloud.user.id!==uid)return;
+  Bugs.setAdmin(!!d.admin);Global.setMute(d.mute);Bugs.setUnread(d.fb);if(d.admin)Mod.setOpen(d.rep||0);this.apply(d.social)},
+ apply(data){
   const prev=this.seen;this.data=data;
   const ids={req:new Set(data.incoming.map(x=>x.fid)),tr:new Set(data.trades.filter(x=>x.dir==='in'&&x.status==='pending').map(x=>x.id))};
   if(prev){data.incoming.filter(x=>!prev.req.has(x.fid)).forEach(x=>toast(t('t_newreq',{u:esc(x.username)})));
@@ -4932,7 +4977,7 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  paint(){if(TAB==='teman'&&!MODAL_LOCK)render();else renderTabs()},
  async claim(){
   if(this.claiming||!Cloud.user)return;this.claiming=true;
-  try{for(let i=0;i<3;i++){const r=await Cloud.rpcSave('claim_deliveries',{});if(r&&r.count>0){Snd.play('coin');toast(t('t_claimed',{n:r.count}));if(S&&(S.log||[]).some(l=>l.m==='l_ct_result')){CT.d=null;CT.load().then(()=>ctResultsCheck(),()=>{})}break}if(r)break}}
+  try{for(let i=0;i<3;i++){const r=await Cloud.rpcSave('claim_deliveries',{});if(r&&r.count>0){PM.mAt=0;Snd.play('coin');toast(t('t_claimed',{n:r.count}));if(S&&(S.log||[]).some(l=>l.m==='l_ct_result')){CT.d=null;CT.load().then(()=>ctResultsCheck(),()=>{})}break}if(r)break}}
   catch(e){console.warn('claim',e)}
   this.claiming=false;
  },
@@ -5057,7 +5102,7 @@ function tbRow(s,side){const tr=traitsOf(s.g),blk=tradeBlock(s),on=TB[side].has(
    Tiap pasangan tetap aksi 'pair' biasa (dicek core.js), dijalankan berurutan di browser lalu dikirim berkelompok (v87). */
 let MF=null;
 const pmReady=m=>m?S.snakes.filter(f=>f.sex==='F'&&spOf(f)===spOf(m)&&brIn(f)&&!f.pairedWith&&!femaleReady(f)):[];
-function paintPM(){const m=byId(MF&&MF.m);if(!m||maleReady(m)){closeModal();MF=null;return}
+function paintMF(){const m=byId(MF&&MF.m);if(!m||maleReady(m)){closeModal();MF=null;return}
  const slots=4-(m.pairs||0),L=pmReady(m);for(const id of [...MF.sel])if(!L.some(f=>f.id===id))MF.sel.delete(id);
  const n=MF.sel.size,rel=f=>relation(m,f),relSel=L.filter(f=>MF.sel.has(f.id)&&rel(f));
  const row=f=>{const on=MF.sel.has(f.id),off=!on&&n>=slots,r=rel(f);
@@ -5166,13 +5211,13 @@ function boot(){
  document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='bugst'||el.id==='bugcat'||el.id==='bugsort'){Bugs[{bugst:'st',bugcat:'cat',bugsort:'sort'}[el.id]]=el.value;Bugs.loaded=false;Bugs.load();return}
   if(el.name==='img'&&el.form&&el.form.dataset.form==='bug'){Bugs.addFiles([...el.files]);el.value='';return}
-  if(el.dataset&&el.dataset.pm&&MF){const id=+el.dataset.pm;el.checked?MF.sel.add(id):MF.sel.delete(id);const L=document.querySelector('#modal .tblist'),y=L?L.scrollTop:0;paintPM();const L2=document.querySelector('#modal .tblist');if(L2)L2.scrollTop=y;return}
+  if(el.dataset&&el.dataset.pm&&MF){const id=+el.dataset.pm;el.checked?MF.sel.add(id):MF.sel.delete(id);const L=document.querySelector('#modal .tblist'),y=L?L.scrollTop:0;paintMF();const L2=document.querySelector('#modal .tblist');if(L2)L2.scrollTop=y;return}
   if(el.dataset&&el.dataset.tb&&TB){const set=TB[el.dataset.tb],id=+el.dataset.sid;el.checked?set.add(id):set.delete(id);TB.err='';
    const sc=[...document.querySelectorAll('#modal .tblist')].map(x=>x.scrollTop);paintTB();document.querySelectorAll('#modal .tblist').forEach((x,i)=>x.scrollTop=sc[i]||0);return}
   if(el.id==='selM'){SEL.m=+el.value;render()}else if(el.id==='selF'){SEL.f=+el.value;render()}else if(el.id==='sort'){COL.sort=el.value;COL.dir=COL_SORT[el.value][1];colSave();render()}
   else if(el.id==='pmgene'||el.id==='pmgm'){PM.f[el.id.slice(2)]=el.value;PM.save();render()}
   else if(el.id==='pmadult'){PM.f.adult=el.checked;PM.save();paintPM()}
-  else if(el.id==='pmsort'){PM.f.sort=el.value;PM.save();PM.load()}
+  else if(el.id==='pmsort'){PM.f.sort=el.value;PM.save();paintPM();PM.load()}
   else if(el.id==='studsort'){STD.sort=el.value;STD.list=null;STD.load();render()}
   else if(el.id==='studf'){studAsk(+el.dataset.lid,+el.value)}
   else if(el.id==='colst'||el.id==='colsrc'||el.id==='colgene'||el.id==='colgm'||el.id==='colpj'||el.id==='colqm'){COL[el.id.slice(3)]=el.value;colSave();render()}
