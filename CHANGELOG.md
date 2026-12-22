@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v86 (web) — 2026-12-22 · putaran kontes 2 hari dimajukan ke 23 Des
+- Keputusan pemilik game: putaran mingguan 21 Des selesai malam ini (Rabu 23 Des 2026 00.00 WIB), lalu putaran 2 hari langsung mulai (23–24, 25–26 Des, dst.).
+- Migration `contest_anchor_23des_v86`: `_ct_anchor()` 28 Des → 23 Des; `_ct_end()` putaran mingguan paling lambat sampai anchor; `_ct_close()` memilih hadiah mingguan lama dari awal putaran (`week_start < anchor`), jadi juara putaran 21 Des tetap dapat $5,000/$3,000/$1,000. `ends_at` 4 kontes yang berjalan diubah ke 23 Des, dan kunci `s.ct.e` hewan peserta di save ikut diubah ke 23 Des 00.10 WIB (rev dinaikkan).
+- Web: `CT_ANCHOR` & `ctEndOf` disesuaikan.
+
 ## v86 — 2026-12-22 · perapian kode tak terpakai
 - `core.js`: data `wBonus` di keenam spesies (tidak dipakai sejak v84), konstanta `LB_COLORS`, dan ekspor `ACTION_TYPES` dihapus.
 - `index.html`: teks `rk_hatched`, `rk_d_hatched`, `rk_score_hatched`, `rk_u_hatched` (papan Breeder produktif lama) dan `e_sync_timeout`, `e_sync_failed` (sistem simpan lama) dihapus, ID & EN.

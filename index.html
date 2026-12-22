@@ -2930,9 +2930,10 @@ function ctLeft(iso){const ms=Math.max(0,new Date(iso).getTime()-Date.now()),h=M
 function ctAgo(iso){const s=(Date.now()-new Date(iso).getTime())/1000;if(!(s>=60))return t('ct_now');
  const rt=new Intl.RelativeTimeFormat(LANG==='id'?'id':'en',{numeric:'auto'});
  return s<3600?rt.format(-Math.floor(s/60),'minute'):s<86400?rt.format(-Math.floor(s/3600),'hour'):rt.format(-Math.floor(s/86400),'day')}
-// v81: putaran kontes. Sebelum CT_ANCHOR putarannya 1 minggu, sesudahnya 2 hari (contest.sql _ct_end).
-const CT_ANCHOR=Date.parse('2026-12-28T00:00:00+07:00');
-const ctEndOf=iso=>new Date(new Date(iso).getTime()+(new Date(iso).getTime()<CT_ANCHOR?7:2)*864e5).toISOString();
+// v81: putaran kontes. Sebelum CT_ANCHOR putarannya 1 minggu (paling lambat CT_ANCHOR), sesudahnya 2 hari (contest.sql _ct_end).
+// v86 (web): CT_ANCHOR dimajukan dari 28 Des ke 23 Des 2026.
+const CT_ANCHOR=Date.parse('2026-12-23T00:00:00+07:00');
+const ctEndOf=iso=>{const t=new Date(iso).getTime();return new Date(t<CT_ANCHOR?Math.min(t+7*864e5,CT_ANCHOR):t+2*864e5).toISOString()};
 // label putaran: rentang tanggal WIB, hari terakhir ikut dihitung (putaran berakhir 00.00 WIB hari sesudahnya), mis. "28–29 Des"
 function ctRange(st,en){try{const a=new Date(st),b=new Date(new Date(en||ctEndOf(st)).getTime()-1),o={timeZone:'Asia/Jakarta'},
   p=(d,x)=>d.toLocaleDateString(ctLoc(),Object.assign({},o,x)),ya=p(a,{year:'numeric'}),yb=p(b,{year:'numeric'}),ma=p(a,{month:'short'}),mb=p(b,{month:'short'});

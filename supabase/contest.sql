@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Morph Lab — KONTES (v67; putaran 2 hari sejak v81)
 -- * Tiap putaran ada 4 kontes bersamaan: 2 Kontes Morph + 2 Kontes Line-bred, keempatnya beda spesies.
---   v81 (keputusan pemilik game): sejak Senin 28 Des 2026 00.00 WIB satu putaran = 2 hari (00.00 WIB ke 00.00 WIB, terus
+--   v81 (keputusan pemilik game): sejak Rabu 23 Des 2026 00.00 WIB (v86: dimajukan dari 28 Des) satu putaran = 2 hari (00.00 WIB ke 00.00 WIB, terus
 --   bergulir tanpa ikut hari dalam minggu). Sebelumnya satu putaran = 1 minggu (Senin 00.00 WIB ke Senin berikutnya).
 --   Kolom week_start tetap bernama begitu (= awal putaran), supaya data & fungsi lama tidak perlu diubah.
 -- * Pergantian putaran dijalankan oleh _ct_tick(): terjadwal lewat pg_cron (tiap hari 00.00–00.55 WIB tiap 5 menit, v81) dan
@@ -19,7 +19,7 @@
 --   Satu hewan (seed) hanya bisa terdaftar sekali per kontes.
 -- * Urutan: nilai utama (Kontes Morph = total kartu; Line-bred = nilai sifat) ↓, total kartu Kontes Morph ↓, waktu daftar ↑.
 -- * Hadiah (sama dengan CT_PRIZE di core.js), v81 putaran 2 hari: juara 1 $2,000 +4 reputasi · juara 2 $1,200 +3 ·
---   juara 3 $500 +2 · peserta lain +1 reputasi. Putaran mingguan lama (sebelum 28 Des 2026): $5,000 +5 · $3,000 +3 · $1,000 +2.
+--   juara 3 $500 +2 · peserta lain +1 reputasi. Putaran mingguan lama (sebelum 23 Des 2026; putaran 21 Des dipercepat selesai 23 Des tapi tetap hadiah lama): $5,000 +5 · $3,000 +3 · $1,000 +2.
 -- Jalankan SETELAH schema.sql, social.sql dan bugs.sql (is_admin). Aman dijalankan ulang.
 -- =====================================================================
 
@@ -207,10 +207,11 @@ on conflict (kind, sp, name) do nothing;
 -- ---------------------------------------------------------------------
 -- FUNGSI BANTU
 -- ---------------------------------------------------------------------
--- v81: awal putaran 2 hari pertama (Senin 28 Des 2026 00.00 WIB). Sebelum ini putarannya mingguan.
+-- v81: awal putaran 2 hari pertama. v86 (keputusan pemilik game): dimajukan dari Senin 28 Des ke Rabu 23 Des 2026 00.00 WIB.
+-- Sebelum ini putarannya mingguan.
 create or replace function public._ct_anchor()
 returns timestamptz language sql immutable set search_path = '' as $$
-  select timestamptz '2026-12-28 00:00:00+07';
+  select timestamptz '2026-12-23 00:00:00+07';
 $$;
 -- Awal putaran kontes yang memuat p_ts: sebelum _ct_anchor = Senin 00.00 WIB minggu itu; sesudahnya tiap 2 hari dari _ct_anchor.
 create or replace function public._ct_week(p_ts timestamptz default now())
@@ -219,10 +220,11 @@ returns timestamptz language sql stable set search_path = '' as $$
     then (date_trunc('week', p_ts at time zone 'Asia/Jakarta') at time zone 'Asia/Jakarta')
     else public._ct_anchor() + floor(extract(epoch from p_ts - public._ct_anchor()) / 172800) * interval '2 days' end;
 $$;
--- Akhir putaran yang mulai p_start (v81): 7 hari untuk putaran mingguan lama, 2 hari sesudahnya.
+-- Akhir putaran yang mulai p_start (v81): 7 hari untuk putaran mingguan lama (v86: paling lambat _ct_anchor, jadi putaran
+-- 21 Des selesai 23 Des), 2 hari sesudahnya.
 create or replace function public._ct_end(p_start timestamptz)
 returns timestamptz language sql stable set search_path = '' as $$
-  select p_start + case when p_start < public._ct_anchor() then interval '7 days' else interval '2 days' end;
+  select case when p_start < public._ct_anchor() then least(p_start + interval '7 days', public._ct_anchor()) else p_start + interval '2 days' end;
 $$;
 -- Nomor minggu ISO (dipakai untuk "Minggu 49").
 create or replace function public._ct_wk(p_week timestamptz)
@@ -286,7 +288,7 @@ begin
   if not found or c.status <> 'open' then return; end if;
   perform public._ct_sweep(c.id);
   select count(*) into n from public.contest_entries where contest_id = c.id;
-  v_old := c.ends_at - c.week_start > interval '3 days';   -- v81: putaran mingguan lama memakai hadiah lama
+  v_old := c.week_start < public._ct_anchor();   -- v81: putaran mingguan lama memakai hadiah lama (v86: dilihat dari awal putaran)
   with r as (select user_id, row_number() over (order by main desc, tot desc, entered_at asc) as rk
                from public.contest_entries where contest_id = c.id)
   update public.contest_entries x set rank = r.rk,

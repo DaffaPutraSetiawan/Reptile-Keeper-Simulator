@@ -4,6 +4,9 @@
    v86 (web): catatan sebelum v75 dipindah ke patchnotes-arsip.js (window.PATCH_NOTES_OLD), yang baru diunduh saat
    pemain membuka "Semua catatan", supaya game lebih cepat terbuka. */
 window.PATCH_NOTES=[
+ {v:86.0001,d:'2026-12-22',label:'v86 (web)',
+  id:['<b>Kontes 2 harian dimajukan:</b> kontes minggu ini (Dark Line, Emerine, Lavender, Caramel Pink) selesai malam ini, Rabu 23 Desember 2026 pukul 00.00 WIB, dengan hadiah mingguan seperti biasa ($5,000 / $3,000 / $1,000). Setelah itu kontes berganti tiap 2 hari: 23–24 Des, 25–26 Des, dan seterusnya.'],
+  en:['<b>2-day contests start earlier:</b> this week\'s contests (Dark Line, Emerine, Lavender, Caramel Pink) end tonight, Wednesday 23 December 2026 at 00:00 WIB, with the usual weekly prizes ($5,000 / $3,000 / $1,000). After that contests change every 2 days: 23–24 Dec, 25–26 Dec, and so on.']},
  {v:86,d:'2026-12-22',
   id:['Game sedikit lebih cepat terbuka: catatan pembaruan lama (sebelum v75) baru dimuat saat kamu membuka daftar lengkapnya.','Perapian kode: beberapa teks dan data lama yang sudah tidak dipakai dihapus. Tidak ada perubahan pada cara bermain.'],
   en:['The game opens a little faster: older patch notes (before v75) load only when you open the full list.','Code cleanup: some old texts and data that were no longer used have been removed. Gameplay is unchanged.']},
