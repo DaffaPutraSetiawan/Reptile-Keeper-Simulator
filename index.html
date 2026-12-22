@@ -1815,7 +1815,7 @@ function leoColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);
   if(spot){c=A.p.slice();c.sp=1}}
  // carrot tail: pangkal ekor Tangerine lebih oranye dari badan
  if(st.carrot&&!st.bn&&t>.55&&t<.88){const w=Math.sin((t-.55)/.33*Math.PI);if(!c.sp)c=lerp(c,[250,96,18],.45*w)}
- if(st.emer&&!st.bn&&(t<.17||au>.45))c=lerp(c,[134,156,58],(st.carrot?.58:.38)*(t<.17?1:(au-.45)/.55+.3));
+ if(st.emer&&!st.bn){if(st.carrot){if(t<.17||au>.45)c=lerp(c,[134,156,58],.58*(t<.17?1:(au-.45)/.55+.3))}else if(!c.sp)c=lerp(c,[134,156,58],.4*(1-clamp((t-.55)/.15,0,1)))}   // v90 (web): tanpa Tangerine hijaunya rata di badan
  if(st.lav===2&&!st.bn&&!c.sp&&au>.28&&t<.92)c=lerp(c,[192,158,226],.72*Math.min(1,(au-.28)/.3));
  if(st.wy&&au>.5)c=lerp(c,[252,250,246],.55*(au-.5)/.5+.2);
  if(st.frost&&hash3(Math.floor(t*190),Math.floor((u+1)*14),seed+4)<.07*st.frost)c=lerp(c,[255,255,255],.85);

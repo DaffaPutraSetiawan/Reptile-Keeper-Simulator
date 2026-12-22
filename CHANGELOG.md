@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 (web) — 2026-12-23 · Emerine: hijau rata di badan
+- `gecko-foto.js` (dan gambar cadangan `leoColor` di index.html): Emerine tanpa Tangerine memakai hijau yang sama ([134,156,58], ±40%) dari kepala sampai pangkal ekor, bukan hanya kepala & sisi. Emerine + Tangerine (termasuk SHTCT, Sunglow, Red Stripe) tetap seperti v80. Hanya gambar; keputusan pemilik game.
+
 ## v90 (web) — 2026-12-23 · cek berkala lebih jarang (log ingestion)
 - Cek cadangan (`get_status`) tiap 10 menit (dulu 5), atau 5 menit (dulu 2,5) saat tab Teman/Global terbuka atau sambungan realtime sedang putus. Kabar chat, trade, dan kiriman tetap lewat realtime; muat ulang saat tersambung lagi / tab dibuka lagi tidak berubah.
 

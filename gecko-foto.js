@@ -94,7 +94,9 @@ function gfRender(pw,tr,seed,lb){const L=gfLayers(pw),M=GF.M,A=gfLook(tr,lb),st=
   if(pat){const v=(n1(X/92)+n2(X/31+T*1.3)*.5-.75)*.5;mix(be,(st.carrot?.07:.16)*ss(-.02,.4,v)*(1-lg)*(1-hd))}   // pita samar alami
   if(!st.bn){const m=1+.075*(gfVN(X/26,T*5.5,seed%983+3)-.5)+.06*(gfVN(X/7,T*20,seed%977+5)-.5);r*=m;gg*=m;b*=m}
   if(st.carrot&&!st.bn){const w=clamp((X-(tail-170))/(M.Xmax*.4),0,1);if(w>0&&w<1)mix(CAR,.5*Math.sin(w*Math.PI)*(1-lg))}
-  if(st.emer&&!st.bn)mix(EM,(st.carrot?.58:.4)*Math.max(hd,clamp((au-.55)/.6,0,1))*(1-lg*.5));   // v80 (web): hijau Emerine lebih kuat di atas oranye Tangerine
+  if(st.emer&&!st.bn){const sd=clamp((au-.55)/.6,0,1);
+   if(st.carrot)mix(EM,.58*Math.max(hd,sd)*(1-lg*.5));   // v80 (web): + Tangerine: hijau di kepala & sisi, lebih kuat di atas oranye
+   else mix(EM,clamp(Math.max((.4+.02*Math.max(1-ss(400,700,X),sd))*(1-ss(tail-60,tail+260,X)),.4*sd)*(1+(n1(X/80+9)+n2(X/33+T*1.6)*.5-.75)*.12),0,1)*(1-lg*.5))}   // v90 (web): tanpa Tangerine: hijau rata dari kepala sampai pangkal ekor
   if(st.lav===2&&!st.bn)mix(LAV,.62*clamp((au-.35)/.45,0,1)*(1-lg*.4)*(1-hd*.6));   // v80 (web): Lavender + Tangerine: ungu muda di sisi badan
   mix(lc,lg);
   const bw=ss(.92,1.5,T<0&&X<tail+150?0:au)*(1-lg);mix(be,bw*(st.bn?.5:.82));
