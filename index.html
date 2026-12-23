@@ -227,7 +227,9 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .bub{max-width:78%;background:var(--panel2);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:7px 11px;align-self:flex-start;word-wrap:break-word;white-space:pre-wrap}
 .bub.me{align-self:flex-end;background:var(--me);border-color:var(--meline);border-radius:12px 12px 4px 12px}
 .bub span{display:block;font-size:10.5px;color:var(--mut);margin-top:3px}
-.chatin{padding-top:10px;border-top:1px solid var(--line)}.chatin input{flex:1}
+.chatin{padding-top:10px;border-top:1px solid var(--line)}
+/* v90 (web): kolom chat = textarea satu baris. Chrome Android selalu memunculkan bilah kata sandi/kartu/alamat di atas keyboard untuk <input>, tidak untuk textarea */
+.chatin textarea{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%;flex:1;min-width:0;display:block;resize:none;white-space:pre;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.chatin textarea::-webkit-scrollbar{display:none}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .trade.done{opacity:.75}.trade .note{font-style:italic;color:var(--prose);margin:6px 0 0}
 .mini-row{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13px}.mini-row img.mini{width:84px}.mini-row.money{font-weight:700}
@@ -4883,7 +4885,7 @@ function vGlobal(){
 function gChatPanel(){
  return `<div class="panel gchat"><div class="chatlog" id="glog">${Global.html()}</div>
  ${Cloud.profile&&Global.muted()?`<div class="gmuted">🔇 <b>${t('gm_h',{w:Mod.untilTxt(Global.mute.until)})}</b><div>${t('gm_reason')}: “${esc(Global.mute.reason)}”</div></div>`
-  :Cloud.profile?`${replyBar(Global.reply,'g')}<form data-form="gchat" class="row chatin" novalidate><input id="gchatin" name="body" maxlength="${GMSG_MAX}" autocomplete="off" placeholder="${t('gc_ph')}" value="${esc(Global.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`
+  :Cloud.profile?`${replyBar(Global.reply,'g')}<form data-form="gchat" class="row chatin" novalidate><textarea id="gchatin" name="body" rows="1" wrap="off" enterkeyhint="send" maxlength="${GMSG_MAX}" autocomplete="off" placeholder="${t('gc_ph')}">${esc(Global.draft)}</textarea><button class="pri" type="submit">${t('so_send')}</button></form>`
   :`<div class="empty" style="border:none">${t('so_needname')}<div class="actions" style="justify-content:center"><button class="pri" data-act="pickname">${t('ac_pick')}</button></div></div>`}</div>`}
 
 // v79 (web): bilah chat (usulan pemain). HP: satu baris tetap di atas navigasi bawah berisi pesan terakhir; diketuk → lembar chat
@@ -4924,9 +4926,21 @@ addEventListener('resize',()=>GDock.paint());
 // geser ke bawah di kepala lembar chat untuk menutup
 document.addEventListener('touchstart',e=>{GDock.ty=e.target.closest&&e.target.closest('#gsheet .gsh,#gsheet .gshr')?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchmove',e=>{if(GDock.ty!=null&&e.touches[0].clientY-GDock.ty>70){GDock.ty=null;GDock.close()}},{passive:true});
+// kolom chat satu baris (textarea): Enter = kirim. Sebagian keyboard HP tidak mengirim tombol Enter, hanya baris baru, jadi baris baru
+// yang diketik juga berarti kirim; baris baru dari tempelan jadi spasi.
+const isChatIn=el=>!!el&&(el.id==='gchatin'||el.id==='chatin');
+function chatSend(el){const b=el.form&&el.form.querySelector('button[type=submit]');if(b)b.click()}
+function chatOneLine(el,e){if(!/[\r\n]/.test(el.value))return;const typed=e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'||(e.inputType==='insertText'&&(e.data==null||e.data==='\n'));
+  const c=el.selectionStart,a=el.value.slice(0,c),b=el.value.slice(c),fix=x=>x.replace(/\r?\n|\r/g,typed?'':' '),n=fix(a);el.value=n+fix(b);el.setSelectionRange(n.length,n.length);if(typed)setTimeout(()=>chatSend(el),0)}
+// daftar pesan tetap di pesan terbaru saat ukurannya berubah (keyboard dibuka/ditutup), kecuali pemain sedang membaca pesan lama
+// (dicek sebelum ukurannya berubah; selama keyboard masih bergerak, keputusan pertama dipakai terus)
+let stickEl=null,stickT=null;
+function chatStick(){if(!stickT)stickEl=[...document.querySelectorAll('.chatlog')].filter(g=>g.scrollHeight-g.scrollTop-g.clientHeight<80);
+  const go=()=>stickEl.forEach(g=>{g.scrollTop=g.scrollHeight});clearTimeout(stickT);stickT=setTimeout(()=>{go();stickT=null},300);requestAnimationFrame(()=>{if(stickT)go()})}
 // keyboard HP: lembar chat mengikuti area yang masih terlihat supaya kolom ketik tidak tertutup keyboard
-if(window.visualViewport){const vv=visualViewport,kb=()=>{const h=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)),r=document.documentElement.style;
-  r.setProperty('--kb',h+'px');r.setProperty('--vvt',Math.round(vv.offsetTop)+'px');document.body.classList.toggle('kb-on',h>80)};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
+let kbH=0;
+if(window.visualViewport){const vv=visualViewport,kb=()=>{const h=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop)),r=document.documentElement.style;if(h!==kbH){kbH=h;chatStick()}
+  r.setProperty('--kb',h+'px');r.setProperty('--vvt',Math.round(vv.offsetTop)+'px');document.body.classList.toggle('kb-on',h>80);};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}
 
 // v74 (web): hemat beban Realtime/disk database. Tab tersembunyi > 2 menit: pendengar & polling dijeda (Presence tetap),
 // tersambung lagi saat tab dibuka. Mute chat cukup lewat polling.
@@ -5091,7 +5105,7 @@ function vTeman(){
   <div class="chatlog" id="chatlog">${Social.msgs.length?Social.msgs.map(m=>{const mine=m.sender===Cloud.user.id;
    if(m.deleted_at)return `<div class="bub del ${mine?'me':''}" id="dm${m.id}">${mdGone()}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)}</span></div>`;
    return `<div class="bub ${mine?'me':''}" id="dm${m.id}">${rqHtml(m,'dm')}${attCard(m,'dm')}${m.body?`<div>${esc(m.body)}</div>`:''}<span>${mine?t('so_you'):esc(cur.username)} · ${hm(m.created_at)} ${rpBtn('dm_reply',m.id)}${mine&&mdCan(m)?mdBtn('dm_del',m.id,Social.armed===m.id):''}</span></div>`}).join(''):`<p class="kbd" style="text-align:center;margin:30px 0">${t('so_chat_empty',{u:esc(cur.username)})}</p>`}</div>
-  ${replyBar(Social.reply,'dm')}<form data-form="chat" class="row chatin" novalidate><input id="chatin" name="body" maxlength="1000" autocomplete="off" placeholder="${t('so_chat_ph')}" value="${esc(Social.draft)}"><button class="pri" type="submit">${t('so_send')}</button></form>`}
+  ${replyBar(Social.reply,'dm')}<form data-form="chat" class="row chatin" novalidate><textarea id="chatin" name="body" rows="1" wrap="off" enterkeyhint="send" maxlength="1000" autocomplete="off" placeholder="${t('so_chat_ph')}">${esc(Social.draft)}</textarea><button class="pri" type="submit">${t('so_send')}</button></form>`}
  h+=`</div></div>`;
  const tin=d.trades.filter(x=>x.dir==='in'&&x.status==='pending'),tout=d.trades.filter(x=>x.dir==='out'&&x.status==='pending'),hist=d.trades.filter(x=>x.status==='accepted').slice(0,30);   // v87 (web): 30 trade berhasil terakhir (server hanya mengirim yang diterima)
  h+=`<h3>${t('tr_in_h')} (${tin.length})</h3>${tin.length?`<div class="tgrid">${tin.map(tradeCard).join('')}</div>`:`<p class="kbd">${t('tr_none')}</p>`}
@@ -5247,11 +5261,13 @@ function boot(){
   else if(el.id==='colst'||el.id==='colsrc'||el.id==='colgene'||el.id==='colgm'||el.id==='colpj'||el.id==='colqm'){COL[el.id.slice(3)]=el.value;colSave();render()}
   else if(el.dataset&&el.dataset.colsel){const id=+el.dataset.colsel;el.checked?COL.sel.add(id):COL.sel.delete(id);paintCol()}
   else if(el.dataset&&el.dataset.colall){const L=colList().filter(s=>!s.gravid);if(el.checked)L.forEach(s=>COL.sel.add(s.id));else L.forEach(s=>COL.sel.delete(s.id));paintCol()}});
- document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gchatin'&&Men.key(e,e.target)){e.preventDefault();return}if(e.key==='Escape'){if(GDock.open&&$('modal').classList.contains('hidden'))GDock.close();else closeModal()}});
+ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='gchatin'&&Men.key(e,e.target)){e.preventDefault();return}
+  if(e.key==='Enter'&&!e.isComposing&&isChatIn(e.target)){e.preventDefault();chatSend(e.target);return}
+  if(e.key==='Escape'){if(GDock.open&&$('modal').classList.contains('hidden'))GDock.close();else closeModal()}});
  document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.mensug'))e.preventDefault()});   // pilih saran @nama tanpa melepas fokus kolom chat
  document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();
   const k=f.dataset.form;if(k==='gchat'){Global.send(f);return}if(k==='greport'){Global.report(f);return}if(k==='gmute'){Mod.mute(f);return}if(k==='mktdown'){Mod.mktDown(f);return}if(k==='bug'){Bugs.submit(f);return}if(k==='bugc'){Bugs.comment(f);return}if(k==='bugadm'){Bugs.adminSave(f);return}if(k==='addfriend'||k==='chat')guarded(()=>socialForm(k,f));else if(k.startsWith('dz_'))dangerGo(k.slice(3),f);else if(k==='profile')saveProfile(f);else handleForm(k,f)});
- document.addEventListener('input',e=>{const el=e.target;
+ document.addEventListener('input',e=>{const el=e.target;if(isChatIn(el))chatOneLine(el,e);
   if(el.form&&el.form.dataset.form==='profile'&&Profile.edit){
    if(el.name==='bio'){Profile.edit.bio=el.value;const c=$('biocnt');if(c)c.textContent=el.value.length+'/'+BIO_MAX}
    else if(el.dataset.sc){const id=+el.dataset.sc,sel=Profile.edit.sel;const i=sel.indexOf(id);if(el.checked&&i<0&&sel.length<SHOW_MAX)sel.push(id);else if(!el.checked&&i>=0)sel.splice(i,1);paintProfileEdit()}}

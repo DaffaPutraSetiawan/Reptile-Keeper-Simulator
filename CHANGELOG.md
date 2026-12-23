@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v90 (web) — 2026-12-23 · kolom chat di HP
+- Kolom chat Global & pesan pribadi memakai `<textarea>` satu baris, bukan `<input>`: Chrome Android memunculkan bilah kata sandi/kartu/alamat untuk setiap `<input>` walaupun `autocomplete="off"`. Tampilan sama; Enter mengirim (`chatSend`), baris baru dari keyboard tanpa tombol Enter juga mengirim, baris baru dari tempelan jadi spasi (`chatOneLine`).
+- `chatStick`: daftar pesan tetap di pesan terbaru saat keyboard dibuka/ditutup, kecuali pemain sedang membaca pesan lama.
+
 ## v90 (web) — 2026-12-23 · Emerine: hijau rata di badan
 - `gecko-foto.js` (dan gambar cadangan `leoColor` di index.html): Emerine tanpa Tangerine memakai hijau yang sama ([134,156,58], ±40%) dari kepala sampai pangkal ekor, bukan hanya kepala & sisi. Emerine + Tangerine (termasuk SHTCT, Sunglow, Red Stripe) tetap seperti v80. Hanya gambar; keputusan pemilik game.
 
