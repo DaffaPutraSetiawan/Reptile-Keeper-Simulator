@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v93 (web) — 2026-12-24 · bilah "Ada versi baru"
+Dari log 23 Des 17.00–22.00 WIB: satu halaman lama (sebelum v89, tidak pernah dimuat ulang) memakai 33% egress balasan server.
+- `Upd` (index.html): versi server di balasan aksi, atau nomor teratas patchnotes.js (GitHub Pages, 1,5 KB pertama; saat kembali setelah ≥5 menit & tiap 30 menit) lebih baru → bilah di bawah header. Muat ulang: antrean aksi dikirim dulu, cache berkas disegarkan, lalu kembali ke tab yang sama. ✕ = sembunyi 30 menit.
+- Otomatis hanya kalau tab ditinggal ≥5 menit, tidak ada antrean, jendela, atau tulisan, dan pemain belum menyentuh layar; sekali per versi.
+- Supaya bilah ini bekerja untuk perubahan web, setiap perubahan harus punya entri baru di patchnotes.js.
+
 ## v93 (web) — 2026-12-24 · Pasar Pemain: unduh yang baru saja
 Hasil ukur log (23 Des, 19.00–22.00 WIB): get_market dipanggil 150 kali oleh 22 pemain, ±26 KB (gzip) sekali panggil untuk 253 jualan.
 - Fungsi baru `get_market_sync(p_ids)` (migration `market_sync_v93`): browser mengirim id jualan yang sudah dimiliki; balasan = id semua jualan aktif (maks. 600) + isi jualan yang belum dimiliki. Tanpa perubahan: ±1,3 KB mentah.
