@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v93 (web) — 2026-12-24 · pemain baru tidak tertahan di layar username
+- Log 23 Des: profil berhasil dibuat (201) tapi balasannya tidak sampai ke browser, lalu 6 percobaan username ditolak `profiles_pkey` (409) dan tampil "sudah dipakai". Sekarang setiap penolakan diikuti pengecekan profil sendiri (`Cloud.ownProfile`); kalau sudah ada, langsung dipakai. Gangguan jaringan tidak lagi dianggap username terpakai (halaman menampilkan tombol coba lagi).
+- `Cloud.fail` tidak menggambar ulang halaman masuk, jadi kegagalan memuat berhenti di "Memuat game dari server…" tanpa tombol. Sekarang tombol "Coba lagi" tampil.
+
 ## v93 (web) — 2026-12-24 · bilah "Ada versi baru"
 Dari log 23 Des 17.00–22.00 WIB: satu halaman lama (sebelum v89, tidak pernah dimuat ulang) memakai 33% egress balasan server.
 - `Upd` (index.html): versi server di balasan aksi, atau nomor teratas patchnotes.js (GitHub Pages, 1,5 KB pertama; saat kembali setelah ≥5 menit & tiap 30 menit) lebih baru → bilah di bawah header. Muat ulang: antrean aksi dikirim dulu, cache berkas disegarkan, lalu kembali ke tab yang sama. ✕ = sembunyi 30 menit.

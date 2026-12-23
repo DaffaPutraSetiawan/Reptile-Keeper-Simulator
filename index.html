@@ -4162,17 +4162,22 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
   Social.stop();this.user=null;this.profile=null;this.status=this.sb?'guest':'off';
   SaveCache.drop();setS(null);Online.base=null;SEL={m:null,f:null};TAB='koleksi';closeModal(true);render()},
  expired(){toast(t('e_not_authenticated'))},
+ // v93 (web): profil akun ini di server (null = belum ada). Dicek lagi setiap pembuatan username ditolak: bisa jadi sudah berhasil dibuat,
+ // tapi balasannya hilang di jalan (dulu pemain baru tertahan dengan pesan "username sudah dipakai" untuk username-nya sendiri).
+ async ownProfile(){const{data,error}=await this.sb.from('profiles').select('username').eq('id',this.user.id).maybeSingle();if(error)throw error;return data||null},
  async ensureProfile(){
-  const{data,error}=await this.sb.from('profiles').select('username').eq('id',this.user.id).maybeSingle();
-  if(error)throw error;
+  const data=await this.ownProfile();
   if(data){this.profile=data;return}
   const want=(this.user.user_metadata||{}).username;
-  if(want){const r=await this.sb.from('profiles').insert({id:this.user.id,username:want}).select('username').single();if(!r.error){this.profile=r.data;return}}
+  if(want){const r=await this.sb.from('profiles').insert({id:this.user.id,username:want}).select('username').single();if(!r.error){this.profile=r.data;return}
+   const own=await this.ownProfile();if(own){this.profile=own;return}
+   if(!/^23/.test(r.error.code||''))throw r.error}   // gangguan jaringan / server: bukan berarti username-nya dipakai orang
   setTimeout(()=>showUsername(want?t('un_taken_meta',{u:esc(want)}):''),0);
  },
  async setUsername(name){
   const r=await this.sb.from('profiles').insert({id:this.user.id,username:name}).select('username').single();
-  if(r.error){if(r.error.code==='23505')return t('e_taken');if(r.error.code==='23514')return t('e_unamechk');return r.error.message}
+  if(r.error){try{const own=await this.ownProfile();if(own){this.profile=own;renderAcct();if(TAB==='teman')render();return ''}}catch(e){}
+   if(r.error.code==='23505')return t('e_taken');if(r.error.code==='23514')return t('e_unamechk');return r.error.message}
   this.profile=r.data;renderAcct();if(TAB==='teman')render();return ''},
  // Ambil ulang save dari server (mis. setelah berubah dari perangkat lain).
  async reload(){
@@ -4195,7 +4200,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
   SaveCache.later();
   setS(r.data);S.rev=r.rev;Online.replay();S.snakes.forEach(s=>{s.hp=s.hp||{};dexAdd(traitsOf(s.g),spOf(s))});
   this.status=Online.pending()?'sync':'saved';this.err='';this.lastSaved=Date.now();render()},
- fail(e){console.warn('Cloud:',e);this.status='error';this.err=(e&&e.message)||String(e);renderAcct()},
+ fail(e){console.warn('Cloud:',e);this.status='error';this.err=(e&&e.message)||String(e);if(!S)render();else renderAcct()},   // v93 (web): belum masuk game = tampilkan tombol "Coba lagi" (dulu berhenti di "Memuat game…")
  async logout(){Social.stop();try{await this.sb.auth.signOut()}catch(e){}this.toGate();toast(t('t_logout'))}
 };
 
@@ -4330,7 +4335,7 @@ async function handleForm(kind,f){
    if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){btn.disabled=false;btn.classList.remove('busy');return warn('e_exists')}
    if(data.session){closeModal(true);toast(t('t_signup'))}
    else msg(`<span class="ok">${t('su_confirm',{e:esc(email)})}</span>`)}
-  else if(kind==='username'){const e=await Cloud.setUsername(un);if(e)throw new Error(e);closeModal(true);toast(t('t_uname',{u:esc(un)}))}
+  else if(kind==='username'){const e=await Cloud.setUsername(un);if(e)throw new Error(e);closeModal(true);toast(t('t_uname',{u:esc(Cloud.profile?Cloud.profile.username:un)}))}
   else if(kind==='setpw'){const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;closeModal(true);toast(t('t_pw'))}
  }catch(e){msg('<span class="warn">'+AUTH_ERR(e.message||e,e.code)+'</span>');if(auth)authShake(f)}
  if(kind==='login'||kind==='signup')Captcha.reset();   // token hanya sekali pakai
