@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Morph Lab — KONTES (v67; putaran 2 hari sejak v81)
--- * Tiap putaran ada 4 kontes bersamaan: 2 Kontes Morph + 2 Kontes Line-bred, keempatnya beda spesies.
+-- * Tiap putaran ada 4 kontes bersamaan: 2 Kontes Morph + 2 Kontes Line-bred, beda spesies kecuali diatur admin.
 --   v81 (keputusan pemilik game): sejak Rabu 23 Des 2026 00.00 WIB (v86: dimajukan dari 28 Des) satu putaran = 2 hari (00.00 WIB ke 00.00 WIB, terus
 --   bergulir tanpa ikut hari dalam minggu). Sebelumnya satu putaran = 1 minggu (Senin 00.00 WIB ke Senin berikutnya).
 --   Kolom week_start tetap bernama begitu (= awal putaran), supaya data & fungsi lama tidak perlu diubah.
@@ -8,7 +8,8 @@
 --   juga dipanggil setiap kali pemain membuka tab Kontes atau mendaftar (get_contests, _contest_enter, dll.). Saat itu kontes yang sudah lewat waktunya ditutup: peserta diurutkan, hadiah
 --   dikirim ke save lewat deliveries (uang + reputasi), lalu 4 tema minggu ini dipilih.
 -- * Pemilihan tema: antrean admin untuk minggu itu lebih dulu, sisa slot diundi (Line-bred dulu, karena kura-kura tidak
---   punya sifat line-bred), spesies tidak dobel, tema yang dipakai 6 minggu terakhir dilewati, dan tema yang lebih lama
+--   punya sifat line-bred), spesies tidak dobel (24 Des 2026: spesies yang sama hanya boleh dobel kalau admin sendiri
+--   yang mengantrekan / mengganti temanya; undian otomatis tetap memilih spesies yang belum ada), tema yang dipakai 6 minggu terakhir dilewati, dan tema yang lebih lama
 --   tidak muncul lebih berpeluang (bobot = minggu sejak terakhir dipakai, maks. 20).
 -- * Pendaftaran lewat Edge Function "game" (aksi contest_enter): logika game memeriksa hewan & menghitung skornya
 --   (core.js contestCheck / contestScore), lalu _contest_enter menyimpan salinan data hewan + skornya. 1 hewan per pemain
@@ -46,7 +47,7 @@ create table if not exists public.contests (
   name       text not null,
   status     text not null default 'open' check (status in ('open', 'closed')),
   closed_at  timestamptz,
-  unique (week_start, sp)
+  unique (week_start, theme_id)               -- sejak 24 Des 2026 (dulu week_start, sp): spesies boleh dobel lewat admin
 );
 create index if not exists contests_week_idx on public.contests (week_start desc);
 
@@ -231,7 +232,7 @@ create or replace function public._ct_new(p_week timestamptz, t public.contest_t
 returns void language sql security definer set search_path = '' as $$
   insert into public.contests (week_start, ends_at, theme_id, kind, sp, spec, name)
   values (p_week, public._ct_end(p_week), t.id, t.kind, t.sp, t.spec, t.name)
-  on conflict (week_start, sp) do nothing;
+  on conflict (week_start, theme_id) do nothing;
 $$;
 
 -- Undi satu tema: jenis p_kind, spesies belum dipakai putaran itu. p_fresh = lewati tema 6 putaran terakhir
@@ -258,7 +259,7 @@ declare t public.contest_themes; k text; n int;
 begin
   for t in select th.* from public.contest_queue q join public.contest_themes th on th.id = q.theme_id
             where q.week_start = p_week and th.active order by q.id loop
-    if exists (select 1 from public.contests c where c.week_start = p_week and c.sp = t.sp) then continue; end if;
+    if exists (select 1 from public.contests c where c.week_start = p_week and c.theme_id = t.id) then continue; end if;
     if (select count(*) from public.contests c where c.week_start = p_week and c.kind = t.kind) >= 2 then continue; end if;
     perform public._ct_new(p_week, t);
   end loop;
@@ -501,7 +502,7 @@ begin
   if not found then raise exception 'ct_not_found'; end if;
 end $$;
 
--- Antrekan tema untuk putaran p_week (putaran berikutnya atau sesudahnya). Satu spesies & maks. 2 tema sejenis per putaran.
+-- Antrekan tema untuk putaran p_week (putaran berikutnya atau sesudahnya). Maks. 2 tema sejenis per putaran; spesies boleh sama, tema tidak.
 create or replace function public.admin_ct_queue_add(p_theme bigint, p_week timestamptz)
 returns bigint language plpgsql security definer set search_path = '' as $$
 declare t public.contest_themes; v_week timestamptz := public._ct_week(p_week); v_id bigint;
@@ -512,8 +513,8 @@ begin
   if not t.active then raise exception 'ct_theme_off'; end if;
   if v_week <= public._ct_week() then raise exception 'ct_week_past'; end if;
   if v_week > public._ct_week() + interval '52 weeks' then raise exception 'bad_action'; end if;
-  if exists (select 1 from public.contest_queue q join public.contest_themes x on x.id = q.theme_id where q.week_start = v_week and x.sp = t.sp) then
-    raise exception 'ct_queue_sp'; end if;
+  if exists (select 1 from public.contest_queue q where q.week_start = v_week and q.theme_id = t.id) then
+    raise exception 'ct_queue_dup'; end if;
   if (select count(*) from public.contest_queue q join public.contest_themes x on x.id = q.theme_id where q.week_start = v_week and x.kind = t.kind) >= 2 then
     raise exception 'ct_queue_full'; end if;
   insert into public.contest_queue (week_start, theme_id) values (v_week, t.id) returning id into v_id;
@@ -527,7 +528,7 @@ begin
   delete from public.contest_queue where id = p_queue;
 end $$;
 
--- Ganti tema kontes putaran ini: hanya kalau belum ada peserta; jenisnya sama dan spesiesnya belum dipakai kontes lain.
+-- Ganti tema kontes putaran ini: hanya kalau belum ada peserta; jenisnya sama dan temanya belum dipakai kontes lain (spesies boleh sama).
 create or replace function public.admin_ct_replace(p_contest bigint, p_theme bigint)
 returns void language plpgsql security definer set search_path = '' as $$
 declare c public.contests; t public.contest_themes;
@@ -541,7 +542,7 @@ begin
   if not found then raise exception 'ct_not_found'; end if;
   if not t.active then raise exception 'ct_theme_off'; end if;
   if t.kind <> c.kind then raise exception 'ct_kind'; end if;
-  if exists (select 1 from public.contests x where x.week_start = c.week_start and x.id <> c.id and x.sp = t.sp) then raise exception 'ct_queue_sp'; end if;
+  if exists (select 1 from public.contests x where x.week_start = c.week_start and x.id <> c.id and x.theme_id = t.id) then raise exception 'ct_queue_dup'; end if;
   update public.contests set theme_id = t.id, sp = t.sp, spec = t.spec, name = t.name where id = c.id;
 end $$;
 

@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v92 (web) — 2026-12-24 · kontes: spesies boleh dobel lewat admin
+- Migration `contest_same_species_by_admin`: `contests` unik per (putaran, tema), dulu (putaran, spesies). Antrean tema & tombol Ganti di tab Admin boleh memakai spesies yang sama; tema yang sama tetap ditolak (`ct_queue_dup`). Undian otomatis (`_ct_draw`) tidak berubah: hanya spesies yang belum ada di putaran itu. Tetap 2 Morph + 2 Line-bred.
+- Web: hewan yang sudah terdaftar di kontes lain ditandai "Sedang ikut kontes lain" saat memilih (dulu tidak mungkin terjadi); teks admin & panduan disesuaikan.
+
 ## v92 — 2026-12-24 · lencana breeder & harga minimal Pasar Pemain 1× nilai
 - **Lencana** (`core.js` BADGES, `checkBadges` setelah setiap aksi; save: `S.bdg = {g: tingkat, p: yang dipasang}`): Morph Dex 15/40/100, generasi hasil sendiri 15/30/50, spesies ditetaskan 2/4/6, bintang kualitas hasil sendiri ★3/★4/★5, pesanan 5/50/200, kontes (ikut 1 / 3 besar mengalahkan minimal 1 peserta / juara 1 tiga kali dengan minimal 3 peserta). Reputasi +1/+2/+5 per tingkat, sekali saja, tidak pernah turun. Keenam Emas = lencana rahasia Morph Legend. Aksi baru `badge_pick`.
 - Hitungan kontes di `stats.ct`, ditambah `claim_deliveries` saat hasil kontes diterima; hasil lama diisi sekali lewat migration `badges_ct_backfill_v92`.
