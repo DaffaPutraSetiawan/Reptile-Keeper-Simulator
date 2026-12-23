@@ -18,6 +18,9 @@ const BATCH_MAX = 60;
 // untuk dicek browser), bukan seluruh save. body.quiet = balasan tanpa save sama sekali (kiriman keepalive saat halaman ditutup).
 // Patch: objek {kunci: patch} (kunci yang hilang = ['-']), ['=', nilai] = ganti, ['@', {indeks: patch}] = array sama panjang,
 // ['#', kunciId, [urutan id], {id: patch}] = array objek ber-id unik (hewan, clutch, pesanan). Harus sama dengan mlPatch di index.html.
+// v93 (hanya kalau browser mengirim body.pv = 2, supaya halaman versi lama tidak menerima bentuk yang tidak ia kenal):
+// ['^', [isi baru], sisa] = isi baru di depan + sekian isi lama dari depan (catatan breeder) ·
+// ['>', buang, [isi baru]] = isi lama tanpa sekian isi terdepan + isi baru di belakang (riwayat bulanan).
 const IDK = ['id', 'cid', 'bid', 'oid', 'lid'];
 const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 function idKey(a, b) {
@@ -28,10 +31,24 @@ function idKey(a, b) {
   }
   return null;
 }
-export function diff(a, b) {
+// Array yang hanya bergeser (isi baru di depan atau di belakang): kirim isi barunya saja.
+function shift(a, b) {
+  if (a.length < 4 || !b.length) return null;
+  const A = a.map(x => JSON.stringify(x)), B = b.map(x => JSON.stringify(x));
+  for (let k = 0; k < B.length; k++) if (B[k] === A[0]) {
+    const keep = B.length - k;
+    if (keep <= A.length && B.every((x, i) => i < k || x === A[i - k])) return ['^', b.slice(0, k), keep];
+  }
+  for (let d = 0; d < A.length; d++) if (A[d] === B[0]) {
+    const keep = A.length - d;
+    if (keep <= B.length && A.every((x, i) => i < d || x === B[i - d])) return ['>', d, b.slice(keep)];
+  }
+  return null;
+}
+export function diff(a, b, v2) {
   if (isObj(a) && isObj(b)) {
     const p = {}; let n = 0;
-    for (const k in b) { const d = k in a ? diff(a[k], b[k]) : ['=', b[k]]; if (d !== undefined) { p[k] = d; n++; } }
+    for (const k in b) { const d = k in a ? diff(a[k], b[k], v2) : ['=', b[k]]; if (d !== undefined) { p[k] = d; n++; } }
     for (const k in a) if (!(k in b)) { p[k] = ['-']; n++; }
     return n ? p : undefined;
   }
@@ -39,16 +56,18 @@ export function diff(a, b) {
     const k = idKey(a, b);
     if (k) {
       const A = new Map(a.map(x => [x[k], x])), items = {}; let n = 0;
-      for (const x of b) { const d = A.has(x[k]) ? diff(A.get(x[k]), x) : ['=', x]; if (d !== undefined) { items[x[k]] = d; n++; } }
+      for (const x of b) { const d = A.has(x[k]) ? diff(A.get(x[k]), x, v2) : ['=', x]; if (d !== undefined) { items[x[k]] = d; n++; } }
       if (!n && a.length === b.length && a.every((x, i) => x[k] === b[i][k])) return undefined;
       return ['#', k, b.map(x => x[k]), items];
     }
     if (a.length === b.length) {
       const p = {}; let n = 0;
-      for (let i = 0; i < b.length; i++) { const d = diff(a[i], b[i]); if (d !== undefined) { p[i] = d; n++; } }
-      return n ? ['@', p] : undefined;
+      for (let i = 0; i < b.length; i++) { const d = diff(a[i], b[i], v2); if (d !== undefined) { p[i] = d; n++; } }
+      if (!n) return undefined;
+      const s = v2 ? shift(a, b) : null;
+      return s && JSON.stringify(s).length < JSON.stringify(p).length ? s : ['@', p];
     }
-    return ['=', b];
+    return (v2 && shift(a, b)) || ['=', b];
   }
   return a === b ? undefined : ['=', b];
 }
@@ -58,14 +77,55 @@ export function patch(a, p) {
     if (p[0] === '=') return p[1];
     if (p[0] === '#') { const A = new Map((a || []).map(x => [x[p[1]], x])); return p[2].map(id => (id in p[3] ? patch(A.get(id), p[3][id]) : A.get(id))); }
     if (p[0] === '@') { const r = (a || []).slice(); for (const i in p[1]) r[i] = patch(r[i], p[1][i]); return r; }
+    if (p[0] === '^') return p[1].concat((a || []).slice(0, p[2]));
+    if (p[0] === '>') return (a || []).slice(p[1]).concat(p[2]);
   }
   const r = { ...(a || {}) };
   for (const k in p) { const v = p[k]; if (Array.isArray(v) && v[0] === '-') delete r[k]; else r[k] = patch(r[k], v); }
   return r;
 }
 
+// v93: hemat egress. Ingatan Edge Function (CACHE di index.ts) sering hilang karena prosesnya berganti-ganti, dan setiap kali itu
+// save penuh diunduh lagi dari database. Sekarang save boleh dibawa browser (body.sv), tapi hanya dipakai kalau sidiknya
+// (SHA-256 dari canon) sama dengan sidik yang disimpan server di saves.chk ("rev:sidik") saat save itu ditulis. Jadi browser
+// tidak bisa mengubah isinya: beda satu angka = sidik beda = dibuang, dan save diambil dari database seperti biasa.
+// canon = JSON dengan kunci terurut, karena urutan kunci di browser, server & jsonb bisa berbeda.
+export function canon(x) {
+  if (Array.isArray(x)) return '[' + Array.from(x, v => (v === undefined ? 'null' : canon(v))).join(',') + ']';   // Array.from: lubang array (daftar leluhur) = null, sama seperti JSON
+  if (x !== null && typeof x === 'object') return '{' + Object.keys(x).filter(k => x[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + canon(x[k])).join(',') + '}';
+  return JSON.stringify(x);
+}
+export async function saveHash(state) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon(state)));
+  return Array.from(new Uint8Array(h), b => b.toString(16).padStart(2, '0')).join('');
+}
+const SV_MAX = 2_000_000;   // sama dengan batas ukuran save di database
+// Buka save kiriman browser: base64 dari gzip, atau JSON biasa (browser tanpa CompressionStream). null = rusak / terlalu besar / sidik beda.
+export async function openSave(sv, hash) {
+  try {
+    if (typeof sv !== 'string' || !sv || sv.length > SV_MAX) return null;
+    let json = sv;
+    if (sv[0] !== '{') {
+      const bin = Uint8Array.from(atob(sv), c => c.charCodeAt(0));
+      const rd = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+      const parts = []; let n = 0;
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        n += value.length;
+        if (n > SV_MAX * 2) { rd.cancel().catch(() => {}); return null; }   // berkas kecil yang mengembang jadi raksasa
+        parts.push(value);
+      }
+      json = await new Blob(parts).text();
+    }
+    const data = JSON.parse(json);
+    return isObj(data) && (await saveHash(data)) === hash ? { data, json: JSON.stringify(data) } : null;
+  } catch (_) { return null; }
+}
+
 /**
- * @param {object} body  isi request: { action?: { type, ... }, actions?: [aksi BATCH], bid?: id kelompok }
+ * @param {object} body  isi request: { action?: { type, ... }, actions?: [aksi BATCH], bid?: id kelompok,
+ *                         rev?: rev save yang dipegang browser, pv?: 2 (v93: kenal patch '^' '>' & balasan need), sv?: isi save itu }
  * @param {string} uid   id pemain yang sudah diverifikasi
  * @param {object} db    { load(uid) -> {data, rev, rank} | null, insert(uid, data, rank) -> bool, update(uid, data, oldRev, rank) -> bool,
  *                         (rank = angka papan peringkat dari C.rankStats, disimpan di kolom saves.rank)
@@ -77,21 +137,22 @@ export function patch(a, p) {
  *                         contestPeek(uid, contestId) -> {cid, kind, sp, tr, lb, e} (kontes yang masih berjalan),
  *                         contestEnter(uid, data, oldRev, rank, entry) -> true | null (save berubah),
  *                         contestCancel(uid, data, oldRev, rank, contestId) -> true | null (save berubah),
- *                         rate(uid) -> 0 (boleh) | detik tunggu (opsional; v68) }
+ *                         rate(uid, {rev, sv}) -> 0 (boleh) | detik tunggu (opsional; v68) | {need} (v93: minta browser mengirim save)
+ *                           | {wait: 0, bad} (save kiriman browser ditolak) }
  *                         cache(uid, rev, json) -> void (opsional, v89: ingat save terbaru; load boleh mengembalikan json juga)
- * @returns {Promise<object>} { state | patch+from+n, rev, head?, toast?, batch?: {errs: [[index, kode]], quests, dup?}, error? }
+ * @returns {Promise<object>} { need: 1 } (v93: belum dijalankan, kirim ulang dengan sv) atau { state | patch+from+n, rev, head?, toast?, batch?: {errs: [[index, kode]], quests, dup?}, error? }
  *   (melempar Error(kode) kalau gagal; kalau aksi utama ditolak tapi kelompok aksi sudah dijalankan, kelompoknya tetap
  *   disimpan dan balasannya berisi state + error)
  */
 export async function handle(body, uid, db) {
-  const ctx = { pre: null };
+  const ctx = { pre: null, full: false };
   const res = await run(body, uid, db, ctx);
   if (res.state) {
     const post = JSON.stringify(res.state);
     if (db.cache && typeof res.rev === 'number') db.cache(uid, res.rev, post);   // v89: save terbaru diingat Edge Function
     if (body && body.quiet) delete res.state;
     else if (ctx.pre && ctx.pre.json && body && body.rev === ctx.pre.rev) {
-      const d = diff(JSON.parse(ctx.pre.json), JSON.parse(post)) || {};
+      const d = diff(JSON.parse(ctx.pre.json), JSON.parse(post), body.pv === 2) || {};
       const ds = JSON.stringify(d);
       if (ds.length < post.length * 0.7) { delete res.state; res.patch = d; res.from = ctx.pre.rev; res.n = post.length; }
     }
@@ -111,7 +172,11 @@ async function run(body, uid, db, ctx) {
   } else if (!action) throw new Error('bad_action');
   // v68: batas kecepatan aksi per akun (action_rate di schema.sql): 60/menit, 1.000/jam, 5.000/hari
   if (db.rate) {
-    const wait = await db.rate(uid);
+    const v2 = body.pv === 2 && Number.isSafeInteger(body.rev);
+    const r = await db.rate(uid, v2 ? { rev: body.rev, sv: typeof body.sv === 'string' && body.sv ? body.sv : null } : null);
+    if (r && r.need) return { need: 1 };
+    if (r && r.bad) ctx.full = true;   // salinan di browser berbeda dari server: balas dengan save penuh
+    const wait = typeof r === 'number' ? r : (r && r.wait) || 0;
     if (wait > 0) { const e = new Error('rate_limited'); e.wait = wait; throw e; }
   }
   // Data pejantan sewaan hanya boleh berasal dari database (diisi di bawah), bukan dari browser.
@@ -130,7 +195,7 @@ async function run(body, uid, db, ctx) {
     const row = await db.load(uid);
     const valid = row && C.isState(row.data);
     // v89: salinan save sebelum aksi (untuk patch), hanya kalau browser punya save dengan rev yang sama
-    ctx.pre = valid && body && body.rev === row.rev ? { rev: row.rev, json: row.json || JSON.stringify(row.data) } : null;
+    ctx.pre = valid && !ctx.full && body && body.rev === row.rev ? { rev: row.rev, json: row.json || JSON.stringify(row.data) } : null;
 
     // Buat game baru kalau pemain belum punya save (atau minta mulai ulang).
     if (action && (action.type === 'init' || action.type === 'reset')) {

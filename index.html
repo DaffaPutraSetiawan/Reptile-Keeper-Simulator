@@ -3910,9 +3910,15 @@ const Q_IDLE=10000,Q_MAX=30000,Q_N=60;
 function mlPatch(a,p){
  if(Array.isArray(p)){if(p[0]==='=')return p[1];
   if(p[0]==='#'){const A=new Map((a||[]).map(x=>[x[p[1]],x]));return p[2].map(id=>id in p[3]?mlPatch(A.get(id),p[3][id]):A.get(id))}
-  if(p[0]==='@'){const r=(a||[]).slice();for(const i in p[1])r[i]=mlPatch(r[i],p[1][i]);return r}}
+  if(p[0]==='@'){const r=(a||[]).slice();for(const i in p[1])r[i]=mlPatch(r[i],p[1][i]);return r}
+  if(p[0]==='^')return p[1].concat((a||[]).slice(0,p[2]));if(p[0]==='>')return(a||[]).slice(p[1]).concat(p[2])}   // v93
  const r={...(a||{})};for(const k in p){const v=p[k];if(Array.isArray(v)&&v[0]==='-')delete r[k];else r[k]=mlPatch(r[k],v)}return r}
-var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,base:null,   // base = {rev, json}: save terakhir dari server (v89)
+// v93: save yang dibawa ke server saat Edge Function tidak mengingatnya (hemat egress): gzip lalu base64; browser lama = JSON biasa.
+// Server hanya memakainya kalau sidiknya sama dengan yang tercatat di database, jadi ini bukan jalan untuk mengubah save.
+async function packSave(json){try{if(typeof CompressionStream==='undefined')return json;
+  const u=new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return json}}
+var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,base:null,warm:0,   // warm = sampai kapan server kira-kira masih ingat save (v93) · base = {rev, json}: save terakhir dari server (v89)
  qid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)},
  pending(){return this.q.length+(this.out?this.out.q.length:0)},
  queue(a){if(!this.q.length)this.t0=Date.now();this.q.push(a);this.arm();if(!this.busy){Cloud.status='sync';renderAcct()}},
@@ -3933,9 +3939,12 @@ var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,b
   const o=reset?null:this.out;
   Cloud.status='sync';renderAcct();
   try{
-   const body={};if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}if(this.base&&!reset)body.rev=this.base.rev;   // v89: server cukup mengirim perubahan
-   const{data,error}=await Cloud.sb.functions.invoke('game',{body});
-   if(error||!data)throw new Error('network');
+   const body={},B=this.base;if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}if(B&&!reset){body.rev=B.rev;body.pv=2;   // v89: server cukup mengirim perubahan · v93: pv 2
+    if(Date.now()>this.warm)body.sv=await packSave(B.json)}   // server hampir pasti sudah lupa: langsung sertakan save
+   let{data,error}=await Cloud.sb.functions.invoke('game',{body});
+   if(!error&&data&&data.need&&body.rev!==undefined&&!body.sv){body.sv=await packSave(B.json);({data,error}=await Cloud.sb.functions.invoke('game',{body}))}   // v93: server lupa, aksi belum dijalankan
+   if(error||!data||data.need)throw new Error('network');
+   this.warm=typeof data.k==='number'?Date.now()+data.k*1000:0;
    if(data.server)Online.server=data.server;
    if(data.state){if(o&&this.out===o)this.out=null;this.retry=0;Cloud.adopt({data:data.state,rev:data.rev})}
    else if(data.patch!==undefined){if(o&&this.out===o)this.out=null;this.retry=0;   // v89: hanya perubahan

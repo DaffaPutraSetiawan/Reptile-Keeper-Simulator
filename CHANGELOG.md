@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v93 — 2026-12-24 · hemat egress & log (dari pembacaan log 23 Des)
+Hasil ukur (21.00–22.00 WIB, 945 aksi): 36% aksi mengambil save penuh dari database karena proses Edge Function berganti-ganti (±75 detik per proses, berhenti karena menganggur), dan 836 permintaan OPTIONS.
+- **Save dibawa browser**: kolom baru `saves.chk` ("rev:sha256", `saveHash` di handler.js, ditulis bersama data). Kalau Edge Function tidak ingat save-nya dan rev browser = rev database, `_game_load(p_user, p_rev, p_have, p_sv)` membalas `need` (aksi belum dijalankan & belum dihitung di batas kecepatan) lalu browser mengirim ulang aksinya + `sv` (gzip + base64). Save itu hanya dipakai kalau sidiknya cocok; kalau tidak, save diambil dari database dan balasannya penuh. Balasan membawa `k` (sisa umur proses, detik): lewat dari itu browser langsung menyertakan `sv` tanpa menunggu diminta.
+- **Patch lebih kecil** (hanya untuk browser dengan `pv: 2`): `['^', baru, sisa]` untuk catatan breeder, `['>', buang, baru]` untuk riwayat bulanan. `S.mm` dibulatkan 4 angka di belakang koma. Balasan Lanjut bulan untuk save besar: 5,9 → 2,4 KB (gzip).
+- **CORS**: `Access-Control-Max-Age` 7200.
+- Web versi lama tetap jalan (tanpa `pv`, cara lama). Migration: `save_hash_v93`.
+
 ## v92 (web) — 2026-12-24 · kontes: spesies boleh dobel lewat admin
 - Migration `contest_same_species_by_admin`: `contests` unik per (putaran, tema), dulu (putaran, spesies). Antrean tema & tombol Ganti di tab Admin boleh memakai spesies yang sama; tema yang sama tetap ditolak (`ct_queue_dup`). Undian otomatis (`_ct_draw`) tidak berubah: hanya spesies yang belum ada di putaran itu. Tetap 2 Morph + 2 Line-bred.
 - Web: hewan yang sudah terdaftar di kontes lain ditandai "Sedang ikut kontes lain" saat memilih (dulu tidak mungkin terjadi); teks admin & panduan disesuaikan.

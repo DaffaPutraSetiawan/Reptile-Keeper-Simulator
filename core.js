@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:92,date:'2026-12-24'};
+const VERSION={v:93,date:'2026-12-24'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -1271,7 +1271,7 @@ function advance(){
  if(S.orders.filter(o=>!isBig(o)).length<MAX_SMALL&&R()<.5){const o=genOrder();S.orders.push(o);log('l_ordernew',{bi:o.bi,sx:'',n:orderLabel(o),r:money(o.reward)},'star')}
  if(repLevel(S.rep)>=BIG_LEVEL&&!S.orders.some(isBig)&&R()<.4){const o=genBigOrder();if(o){S.orders.push(o);log('l_ordernew',{bi:o.bi,sx:'',n:orderLabel(o),r:money(o.reward)},'star')}}
  // 8. pasar
- ALLT.forEach(t=>{S.mm[t]=clamp(mm(t)+(1-mm(t))*.06+(R()-.5)*.05,.5,1.6)});
+ ALLT.forEach(t=>{S.mm[t]=Math.round(clamp(mm(t)+(1-mm(t))*.06+(R()-.5)*.05,.5,1.6)*1e4)/1e4});   // v93: 4 angka di belakang koma (balasan server lebih kecil)
  ensureMarket();if(S.turn-S.marketAt>=MARKET_EVERY)refreshMarket();
  S.event=null;
  if(R()<.3){const r=R();

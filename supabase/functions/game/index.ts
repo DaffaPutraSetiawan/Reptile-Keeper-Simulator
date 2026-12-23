@@ -1,7 +1,7 @@
 // Edge Function "game": satu-satunya jalan untuk mengubah save online.
 // Browser hanya mengirim aksi; hasil acak (telur, gen, pasar) dan uang dihitung di sini.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { handle } from './handler.js';
+import { handle, openSave, saveHash } from './handler.js';
 
 const url = Deno.env.get('SUPABASE_URL')!;
 function secretKey(): string {
@@ -17,8 +17,12 @@ const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Max-Age': '7200',   // v93: browser mengingat izin ini 2 jam (dulu bertanya sebelum hampir setiap aksi)
 };
 const json = (obj: unknown) => new Response(JSON.stringify(obj), { headers: { ...CORS, 'Content-Type': 'application/json' } });
+// v93: di paket Free satu proses Edge Function hanya menerima aksi ±75 detik (diukur dari log 23 Des 2026). Sisa umurnya dikirim ke
+// browser (k, detik): kalau aksi berikutnya datang setelah itu, browser langsung menyertakan save-nya tanpa menunggu diminta.
+const BOOT = Date.now(), LIFE = 75;
 
 // v89: hemat egress. Save terbaru tiap pemain diingat di memori Edge Function (selama instance-nya hidup). Setiap aksi cukup
 // membaca kolom rev (kecil); save lengkap hanya diambil dari database kalau rev-nya berbeda (diubah trade, Pasar Pemain,
@@ -45,13 +49,21 @@ function remember(uid: string, rev: number, json: string, rank: unknown) {
 function makeDb() {
   let first: Record<string, unknown> | null = null;
   return {
-  async rate(uid: string) {
+  // v93: hint = {rev, sv} dari browser. Kalau ingatan di sini kosong/usang dan rev browser = rev database, database membalas need
+  // (browser belum menyertakan save; belum dihitung sebagai aksi) atau sidiknya saja (chk) untuk memeriksa save kiriman itu.
+  async rate(uid: string, hint: { rev: number; sv: string | null } | null) {
     const c = CACHE.get(uid);
-    const { data, error } = await admin.rpc('_game_load', { p_user: uid, p_rev: c ? c.rev : null });
+    const { data, error } = await admin.rpc('_game_load', { p_user: uid, p_rev: c ? c.rev : null, p_have: hint ? hint.rev : null, p_sv: !!(hint && hint.sv) });
     if (error || !data) throw new Error('db_error');
+    if (data.need) return { need: true };
     const wait = Number(data.wait) || 0;
-    if (wait <= 0) first = data;
-    return wait;
+    if (wait > 0) return wait;
+    if (typeof data.chk === 'string') {
+      const o = await openSave(hint && hint.sv, data.chk);
+      if (!o) return { wait: 0, bad: true };   // tidak cocok: load() mengambil save dari database
+      first = { rev: data.rev, data: o.data, rank: true, json: o.json };
+    } else first = data;
+    return 0;
   },
   async load(uid: string) {
     const r = first;
@@ -62,7 +74,7 @@ function makeDb() {
       if (r.data === undefined) {
         if (c && c.rev === r.rev) { remember(uid, c.rev, c.json, c.rank); return { data: JSON.parse(c.json), rev: c.rev, rank: c.rank, json: c.json }; }
       } else {
-        const json = JSON.stringify(r.data);
+        const json = (r.json as string) || JSON.stringify(r.data);
         remember(uid, r.rev as number, json, r.rank);
         return { data: r.data, rev: r.rev, rank: r.rank, json };
       }
@@ -83,7 +95,7 @@ function makeDb() {
   },
   cache(uid: string, rev: number, json: string) { remember(uid, rev, json, true); },
   async insert(uid: string, state: Record<string, unknown>, rank: unknown) {
-    const { error } = await admin.from('saves').insert({ user_id: uid, data: state, game_turn: state.turn, rev: 1, rank });
+    const { error } = await admin.from('saves').insert({ user_id: uid, data: state, game_turn: state.turn, rev: 1, rank, chk: '1:' + await saveHash(state) });
     if (error) { if (error.code === '23505') return false; throw new Error('db_error'); }
     return true;
   },
@@ -134,7 +146,7 @@ function makeDb() {
   },
   async update(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown) {
     const { data, error } = await admin.from('saves')
-      .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank })
+      .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank, chk: (oldRev + 1) + ':' + await saveHash(state) })
       .eq('user_id', uid).eq('rev', oldRev).select('rev');
     if (error) throw new Error('db_error');
     return !!(data && data.length);
@@ -163,7 +175,7 @@ Deno.serve(async (req: Request) => {
     const uid = await userId(jwt);
     if (!uid) return json({ error: 'not_authenticated' });
     const body = await req.json().catch(() => null);
-    return json(await handle(body, uid, makeDb()));
+    return json({ ...await handle(body, uid, makeDb()), k: Math.max(0, LIFE - Math.round((Date.now() - BOOT) / 1000)) });
   } catch (e) {
     const code = e instanceof Error ? e.message : String(e);
     const wait = Number((e as { wait?: number })?.wait) || 0;

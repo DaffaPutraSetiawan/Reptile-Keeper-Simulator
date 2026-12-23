@@ -128,19 +128,34 @@ end $$;
 revoke all on function public._rate_hit(uuid) from public, anon, authenticated;
 grant execute on function public._rate_hit(uuid) to service_role;
 
+-- v93: sidik save ("rev:sha256", ditulis Edge Function bersama data; saveHash di handler.js). Dipakai untuk memeriksa save yang dikirim
+-- balik oleh browser, supaya save penuh tidak perlu diunduh lagi dari database. Fungsi database yang mengubah data menaikkan rev tanpa
+-- mengubah chk, jadi sidik lama otomatis tidak berlaku.
+alter table public.saves add column if not exists chk text;
+
 -- v90: hemat permintaan (log ingestion). Satu panggilan dari Edge Function "game" di awal setiap aksi: catat batas kecepatan
 -- (_rate_hit) lalu baca save. p_rev = rev save yang diingat Edge Function; kalau sama, data save tidak dikirim (hemat egress).
--- Hasil: {wait} kalau terlalu cepat · {none: true} kalau belum punya save · {rev} kalau sama dengan p_rev · {rev, data, rank} kalau beda.
-create or replace function public._game_load(p_user uuid, p_rev bigint default null)
+-- v93: p_have = rev save yang dipegang browser, p_sv = browser sudah menyertakan isi save-nya.
+-- Hasil: {need: true} kalau Edge Function tidak ingat save-nya tapi browser punya yang terbaru dan belum menyertakannya (belum dihitung
+-- sebagai aksi) · {wait} kalau terlalu cepat · {none: true} kalau belum punya save · {rev} kalau sama dengan p_rev · {rev, chk: sidik}
+-- kalau save dari browser bisa diperiksa · {rev, data, rank} selain itu.
+drop function if exists public._game_load(uuid, bigint);
+create or replace function public._game_load(p_user uuid, p_rev bigint default null, p_have bigint default null, p_sv boolean default false)
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare w integer; r record;
+declare w integer; r record; h text;
 begin
+  select s.rev, s.chk into r from public.saves s where s.user_id = p_user;
+  if found and p_have = r.rev and p_rev is distinct from r.rev and starts_with(r.chk, r.rev || ':') then
+    h := split_part(r.chk, ':', 2);
+    if not coalesce(p_sv, false) then return jsonb_build_object('need', true); end if;
+  end if;
   w := public._rate_hit(p_user);
   if w > 0 then return jsonb_build_object('wait', w); end if;
+  if h is not null then return jsonb_build_object('wait', 0, 'rev', r.rev, 'chk', h); end if;
+  if r.rev is not null and p_rev = r.rev then return jsonb_build_object('wait', 0, 'rev', r.rev); end if;
   select s.rev, s.data, s.rank into r from public.saves s where s.user_id = p_user;
   if not found then return jsonb_build_object('wait', 0, 'none', true); end if;
-  if p_rev is not null and r.rev = p_rev then return jsonb_build_object('wait', 0, 'rev', r.rev); end if;
   return jsonb_build_object('wait', 0, 'rev', r.rev, 'data', r.data, 'rank', r.rank);
 end $$;
-revoke all on function public._game_load(uuid, bigint) from public, anon, authenticated;
-grant execute on function public._game_load(uuid, bigint) to service_role;
+revoke all on function public._game_load(uuid, bigint, bigint, boolean) from public, anon, authenticated;
+grant execute on function public._game_load(uuid, bigint, bigint, boolean) to service_role;
