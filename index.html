@@ -2804,23 +2804,24 @@ function vPasarNpc(sub){
   <div class="buyopt"><div><b>${SP_ICON[spOf(L)]} ${t('mk_adult')}</b><span class="kbd">${mkRange(spOf(L),sx)} · ${t('mk_pairnow')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="adult" ${S.money<pa?'disabled':''}>${money(pa)}</button></div></div>`}).join('')+'</div></section>').join('')+'</div>';
  return h}
 /* ========= PASAR PEMAIN (jual-beli antarpemain) ========= */
-const PM_TTL=90e3,PM_PTTL=600e3,PM_LIM=300,PM_KEY='ml_pm_v1',PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
+const PM_TTL=90e3,PM_PTTL=600e3,PM_LIM=600,PM_LIM1=300,PM_KEY='ml_pm_v1',PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
 var PM={view:'npc',list:null,mine:null,prices:null,loading:false,err:'',q:'',f:Object.assign({},PM_DEF),
  restore(){try{const o=JSON.parse(localStorage.getItem(PM_KEY)||'{}');for(const k in PM_DEF)if(o[k]!==undefined)this.f[k]=o[k];if(['npc','pm','stud','mine'].includes(o.view))this.view=o.view}catch(e){}},
  save(){try{localStorage.setItem(PM_KEY,JSON.stringify(Object.assign({view:this.view},this.f)))}catch(e){}},
  // v90 (web): hemat egress & permintaan. Daftar jualan disimpan PM_TTL lalu disaring & diurutkan di browser (pmList); hanya bagian
  // yang dipakai tampilan ini yang diminta. Riwayat harga (±50 KB) hanya untuk jualan sendiri, disimpan PM_PTTL. force = ambil ulang.
- // Kalau jualan aktif mencapai batas server (300), daftar diminta per spesies & urutan seperti dulu (full).
+ // v93 (web): get_market_sync: browser mengirim id jualan yang sudah ia punya, server membalas id yang masih aktif + isi yang baru saja
+ // (±26 KB → ±2 KB). Kalau jualan aktif mencapai PM_LIM (600), daftar diminta per spesies & urutan (full, get_market, maks. PM_LIM1).
  at:0,mAt:0,pAt:0,key:'',uid:'',full:false,redo:false,
  fresh(x,ttl){return x>0&&Date.now()-x<ttl},
  async load(force){if(!Cloud.user||!Cloud.sb)return;if(this.loading){if(force)this.redo=true;return}   // redo: diminta ambil ulang selagi permintaan lama jalan
   if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=this.prices=null;this.at=this.mAt=this.pAt=0}
   const f=this.f,mv=this.view==='mine',key=this.full?f.sp+'|'+f.sort:'';
   const L=!mv&&(force||!this.list||this.key!==key||!this.fresh(this.at,PM_TTL)),M=mv&&(force||!this.mine||!this.fresh(this.mAt,PM_TTL));
-  this.loading=true;let again=false;
-  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?sb.rpc('get_market',this.full?{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}:{p_sp:null,p_sort:'new'}):null,M?sb.rpc('get_my_listings'):null]);
-   if(a){this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{this.list=a.data||[];this.at=Date.now();this.key=key;
-    const n=this.list.length;if(!this.full&&n>=PM_LIM){this.full=true;again=f.sp!=='all'||f.sort!=='new';if(!again)this.key=f.sp+'|'+f.sort}else if(this.full&&f.sp==='all'&&n<PM_LIM){this.full=false;this.key=''}}}
+  this.loading=true;let again=false;const full=this.full;
+  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?(this.full?sb.rpc('get_market',{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}):sb.rpc('get_market_sync',{p_ids:(this.list||[]).map(x=>x.id)})):null,M?sb.rpc('get_my_listings'):null]);
+   if(a){this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{const D=a.data;if(full)this.list=D||[];else{const m=new Map((this.list||[]).concat(D.new).map(x=>[x.id,x]));this.list=D.ids.map(i=>m.get(i)).filter(Boolean)}this.at=Date.now();this.key=key;
+    const n=this.list.length;if(!this.full&&n>=PM_LIM){this.full=true;again=f.sp!=='all'||f.sort!=='new';if(!again)this.key=f.sp+'|'+f.sort}else if(this.full&&f.sp==='all'&&n<PM_LIM1){this.full=false;this.key=''}}}
    if(c){if(!c.error){this.mine=c.data||{active:[],history:[]};this.mAt=Date.now()}else if(!this.mine)this.mine={active:[],history:[]}}
    if((mv?this.mine.active.length:(this.list||[]).some(x=>x.mine))&&!this.fresh(this.pAt,PM_PTTL))await this.loadPrices()}
   catch(e){this.err=String(e&&e.message||e);if(!this.list)this.list=[];if(!this.mine)this.mine={active:[],history:[]}}
@@ -3133,7 +3134,7 @@ async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await P
   <div class="actions"><button class="pri" data-act="pm_sell_yes" data-id="${id}">${t('pm_sell_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmSell(id){const el=$('pmprice');if(!el)return;const price=Math.round(+el.value);
  if(!Number.isFinite(price)||price<1){toast(t('e_bad_price'));return}
- closeModal();const r=await game({type:'market_list',id,price});if(r){PM.list=null;PM.mine=null;PM.load(true)}}
+ closeModal();const r=await game({type:'market_list',id,price});if(r){PM.mine=null;PM.at=0;PM.load(true)}}
 const SP_ICON={ball:'🐍',leo:'🦎',axo:'💧',rs:'🐢',cs:'🌽',bd:'🐉'};
 const mkRange=(sp,k)=>{const M=SPECIES[sp].mk[k];const w=v=>v>=1000?(v/1000).toLocaleString(LANG==='id'?'id-ID':'en-US',{maximumFractionDigits:1})+' kg':v+' g';return `${ageTxt(M.a[0])}–${ageTxt(M.a[1])} · ${w(M.w[0])}–${w(M.w[1])}`};
 function repPanel(){const r=S.rep||0,L=repLevel(r),lo=repNeed(L),hi=repNeed(L+1),pc=Math.round((r-lo)/(hi-lo)*100);

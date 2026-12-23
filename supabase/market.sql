@@ -171,6 +171,21 @@ begin
            limit 300) l), '[]'::jsonb);
 end $$;
 
+-- v93 (web): daftar pasar hemat egress. Browser mengirim id jualan yang sudah ia punya (p_ids, kosong = pertama kali); balasannya
+-- id semua jualan aktif (terbaru dulu, maks. 600) + isi lengkap jualan yang belum ia punya saja. Isi jualan tidak pernah berubah
+-- selama aktif (harga tidak bisa diedit), jadi salinan di browser tetap benar sampai halaman dimuat ulang.
+create or replace function public.get_market_sync(p_ids bigint[] default '{}')
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare me uuid := public._me(); v_have bigint[] := coalesce(p_ids, '{}');
+begin
+  if cardinality(v_have) > 1000 then raise exception 'bad_action'; end if;
+  perform public._market_expire();
+  return (with a as materialized (select * from public.market_listings where status = 'active' order by id desc limit 600)
+    select jsonb_build_object('ids', coalesce((select jsonb_agg(a.id order by a.id desc) from a), '[]'::jsonb),
+      'new', coalesce((select jsonb_agg(public._market_row(l, me) order by l.id desc) from public.market_listings l
+                        where l.id in (select a.id from a) and l.id <> all (v_have)), '[]'::jsonb)));
+end $$;
+
 -- Jualan saya: semua yang aktif + 30 riwayat terakhir (terjual / dibatalkan / kedaluwarsa)
 create or replace function public.get_my_listings()
 returns jsonb language plpgsql security definer set search_path = '' as $$
@@ -322,7 +337,7 @@ begin
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
   end loop;
   execute 'grant execute on function public._market_list(uuid, jsonb, bigint, jsonb, jsonb, integer, integer, text, text, text) to service_role';
-  foreach f in array array['get_market(text, text)', 'get_my_listings()', 'get_market_prices(text)',
+  foreach f in array array['get_market(text, text)', 'get_market_sync(bigint[])', 'get_my_listings()', 'get_market_prices(text)',
                            'buy_listing(bigint, bigint)', 'cancel_listing(bigint)',
                            'admin_market(text, bigint)', 'admin_market_takedown(bigint, text)', 'admin_market_exclude(bigint, boolean)'] loop
     execute format('revoke all on function public.%s from public, anon', f);

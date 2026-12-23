@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v93 (web) — 2026-12-24 · Pasar Pemain: unduh yang baru saja
+Hasil ukur log (23 Des, 19.00–22.00 WIB): get_market dipanggil 150 kali oleh 22 pemain, ±26 KB (gzip) sekali panggil untuk 253 jualan.
+- Fungsi baru `get_market_sync(p_ids)` (migration `market_sync_v93`): browser mengirim id jualan yang sudah dimiliki; balasan = id semua jualan aktif (maks. 600) + isi jualan yang belum dimiliki. Tanpa perubahan: ±1,3 KB mentah.
+- Web: `PM.load` menggabungkan hasilnya; memasang jualan tidak lagi mengosongkan daftar. Mode `full` (get_market per spesies & urutan) baru dipakai mulai 600 jualan aktif (dulu 300), dan kembali di bawah 300. `get_market` tetap ada untuk mode itu & halaman lama.
+
 ## v93 — 2026-12-24 · hemat egress & log (dari pembacaan log 23 Des)
 Hasil ukur (21.00–22.00 WIB, 945 aksi): 36% aksi mengambil save penuh dari database karena proses Edge Function berganti-ganti (±75 detik per proses, berhenti karena menganggur), dan 836 permintaan OPTIONS.
 - **Save dibawa browser**: kolom baru `saves.chk` ("rev:sha256", `saveHash` di handler.js, ditulis bersama data). Kalau Edge Function tidak ingat save-nya dan rev browser = rev database, `_game_load(p_user, p_rev, p_have, p_sv)` membalas `need` (aksi belum dijalankan & belum dihitung di batas kecepatan) lalu browser mengirim ulang aksinya + `sv` (gzip + base64). Save itu hanya dipakai kalau sidiknya cocok; kalau tidak, save diambil dari database dan balasannya penuh. Balasan membawa `k` (sisa umur proses, detik): lewat dari itu browser langsung menyertakan `sv` tanpa menunggu diminta.
