@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:90,date:'2026-12-23'};
+const VERSION={v:91,date:'2026-12-24'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -1226,7 +1226,9 @@ function advance(){
    else log('l_stud_noovul',{f:code(f),m:mc},'info');
    f.stud=null;f.pairedWith=null;continue}
   const m=byId(f.pairedWith);
-  if(m&&R()<P.ovul*(1-inbOf(f))){const sm=snap(m);f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};S.stats.fert=(S.stats.fert||0)+1;log('l_ovul',{f:code(f),m:code(m),n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
+  // v91: perkawinan pertama pasti berhasil, sekali per save (dulu 43% pemain baru gagal di percobaan pertama)
+  const first=!(S.stats.fert||0)&&!(S.stats.clutches||0)&&!(S.stats.hatched||0);
+  if(m&&(first||R()<P.ovul*(1-inbOf(f)))){const sm=snap(m);f.gravid={sire:sm,layIn:P.layIn,no:1,tot:rint(P.clutches),inb:kinship(sm.ar,ancRec(f))};S.stats.fert=(S.stats.fert||0)+1;log('l_ovul',{f:code(f),m:code(m),n:P.layIn},'good');head.push(['h_gravid',{c:code(f)}])}
   else log('l_noovul',{f:code(f)},'info');
   f.pairedWith=null}
  S.snakes.forEach(s=>{if(s.sex==='M'&&s.pairs){s.w=Math.round(s.w*(1-.015*s.pairs));s.pairs=0}});

@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v91 — 2026-12-24 · pemain baru sampai ke bayi pertama
+Data 24 Des: 76 dari 188 pemain belum pernah menetaskan bayi; 29 belum mengawinkan, 16 sudah kawin tapi belum Lanjut bulan, 30 sudah lanjut tapi belum punya telur, hanya 1 yang berhenti setelah punya telur.
+- **Server** (`core.js` `advance`): perkawinan pertama per save pasti berhasil (selama `stats.fert`, `clutches`, `hatched` masih 0; hanya satu pasangan, bukan pejantan sewaan). Sebelumnya 43% pemain baru gagal di percobaan pertama.
+- **Web**: bilah perjalanan `jrnBar` di Koleksi (Kawin → Bunting → Telur → Bayi) untuk pemain yang tidak memakai tutorial; jendela `pairedModal` setelah kawin pertama dengan tombol Lanjut bulan; `firstBabies` saat bayi pertama dipilih (konfeti + 3 saran), sekaligus menutup tutorial. Semuanya hilang setelah bayi pertama.
+
 ## v90 (web) — 2026-12-23 · kolom chat di HP
 - Kolom chat Global & pesan pribadi memakai `<textarea>` satu baris, bukan `<input>`: Chrome Android memunculkan bilah kata sandi/kartu/alamat untuk setiap `<input>` walaupun `autocomplete="off"`. Tampilan sama; Enter mengirim (`chatSend`), baris baru dari keyboard tanpa tombol Enter juga mengirim, baris baru dari tempelan jadi spasi (`chatOneLine`).
 - `chatStick`: daftar pesan tetap di pesan terbaru saat keyboard dibuka/ditutup, kecuali pemain sedang membaca pesan lama.
