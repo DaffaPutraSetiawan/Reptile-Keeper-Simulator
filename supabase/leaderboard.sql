@@ -66,9 +66,9 @@ begin
   )
   select jsonb_build_object(
     'total', (select count(*) from ranked),
-    'rows', coalesce((select jsonb_agg(jsonb_build_object('pos', pos, 'user', username, 'turn', turn, 'score', score,
+    'rows', coalesce((select jsonb_agg(jsonb_build_object('pos', pos, 'user', username, 'turn', turn, 'b', r ->> 'b', 'score', score,
               'animal', animal, 'me', user_id = me) order by pos) from ranked where pos <= 50), '[]'::jsonb),
-    'me', (select jsonb_build_object('pos', pos, 'user', username, 'turn', turn, 'score', score, 'animal', animal, 'me', true)
+    'me', (select jsonb_build_object('pos', pos, 'user', username, 'turn', turn, 'b', r ->> 'b', 'score', score, 'animal', animal, 'me', true)
              from ranked where user_id = me))
     into v;
   return v;

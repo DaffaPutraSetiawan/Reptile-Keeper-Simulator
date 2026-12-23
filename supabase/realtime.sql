@@ -35,7 +35,8 @@ begin
   if tg_op = 'DELETE' then
     perform public._rt_send(jsonb_build_object('op', 'DELETE', 'id', old.id), 'g', 'global');
   else
-    perform public._rt_send(jsonb_build_object('op', tg_op, 'row', to_jsonb(new)), 'g', 'global');
+    perform public._rt_send(jsonb_build_object('op', tg_op, 'row', to_jsonb(new),
+      'b', case when tg_op = 'INSERT' then (select s.rank ->> 'b' from public.saves s where s.user_id = new.sender) end), 'g', 'global');   -- v92: b = lencana pengirim
   end if;
   return null;
 end $$;

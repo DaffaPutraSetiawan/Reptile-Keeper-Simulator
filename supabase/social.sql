@@ -615,7 +615,7 @@ end $$;
 create or replace function public.get_global_chat(p_after bigint default null, p_from bigint default null, p_before bigint default null,
                                                   p_limit int default 50, p_seen bigint default null)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare me uuid := public._me(); w0 bigint; lo bigint; rws jsonb; mn jsonb; un text; men bigint; sales jsonb;
+declare me uuid := public._me(); w0 bigint; lo bigint; rws jsonb; mn jsonb; un text; men bigint; sales jsonb; bdgs jsonb;
 begin
   select min(id) into w0 from (select id from public.global_messages order by id desc limit 200) w;
   if w0 is null then return jsonb_build_object('rows', '[]'::jsonb, 'ids', '[]'::jsonb, 'more', false, 'mine', '[]'::jsonb); end if;
@@ -625,6 +625,9 @@ begin
                          where l.seller = g.sender and l.status = 'active' and l.expires_at > now()
                            and (e.snake ->> 'id') = (g.att -> 's' ->> 'id') limit 1) l
    where g.id >= w0 and g.att is not null;
+  -- v92: lencana yang dipasang para pengirim {id pemain: 'dex2'}
+  select coalesce(jsonb_object_agg(s.user_id, s.rank ->> 'b'), '{}'::jsonb) into bdgs from public.saves s
+   where coalesce(s.rank ->> 'b', '') <> '' and s.user_id in (select g.sender from public.global_messages g where g.id >= w0);
   if p_after is not null then
     lo := greatest(w0, coalesce(p_from, w0));
     return (select jsonb_build_object(
@@ -632,7 +635,7 @@ begin
       'ids', coalesce(jsonb_agg(g.id order by g.id), '[]'::jsonb),
       'gone', coalesce(jsonb_object_agg(g.id, g.deleted_at) filter (where g.deleted_at is not null), '{}'::jsonb),
       'noq', coalesce(jsonb_agg(g.id) filter (where g.reply_to is not null and g.reply_body is null), '[]'::jsonb),
-      'sale', sales)
+      'sale', sales, 'bdg', bdgs)
       from public.global_messages g where g.id >= lo);
   end if;
   select coalesce(jsonb_agg(to_jsonb(g) order by g.id), '[]'::jsonb), min(g.id) into rws, lo
@@ -645,7 +648,7 @@ begin
      where g.id >= w0 and g.id > p_seen and g.id < lo and g.sender <> me and g.deleted_at is null
        and ((un is not null and position('@' || un in lower(g.body)) > 0) or (g.reply_to is not null and mn @> to_jsonb(g.reply_to)));
   end if;
-  return jsonb_build_object('rows', rws, 'more', coalesce(lo > w0, false), 'mine', mn, 'men', men, 'sale', sales);
+  return jsonb_build_object('rows', rws, 'more', coalesce(lo > w0, false), 'mine', mn, 'men', men, 'sale', sales, 'bdg', bdgs);
 end $$;
 revoke all on function public.get_global_chat(bigint, bigint, bigint, int, bigint) from public, anon;
 grant execute on function public.get_global_chat(bigint, bigint, bigint, int, bigint) to authenticated;
@@ -765,7 +768,7 @@ begin
     end if;
   end if;
   return jsonb_build_object(
-    'id', p.id, 'username', p.username, 'bio', p.bio, 'joined', p.created_at, 'relation', v_rel, 'fid', v_fid,
+    'id', p.id, 'username', p.username, 'bio', p.bio, 'joined', p.created_at, 'relation', v_rel, 'fid', v_fid, 'badge', coalesce(v_rank ->> 'b', ''), 'badges', coalesce(v_rank -> 'bg', '{}'::jsonb),
     'stats', jsonb_build_object(
       'turn', coalesce((v_data ->> 'turn')::int, 0),
       'snakes', jsonb_array_length(coalesce(v_data -> 'snakes', '[]'::jsonb)),
@@ -924,6 +927,13 @@ begin
         if d.log -> 'p' ? 'k' then v_data := public._ps_add(v_data, 'mp', d.log -> 'p' ->> 'k', 1, d.money); end if;
       end if;
       -- uang sewa pejantan (stud.sql, v58) ikut tercatat di statistik pribadi pemilik jantan
+      -- v92: hitungan lencana kontes (core.js BADGES 'ct'): n = ikut, t = 3 besar & mengalahkan minimal 1 peserta, w = juara 1 dengan minimal 3 peserta
+      if d.log ->> 'm' = 'l_ct_result' then
+        v_data := jsonb_set(v_data, '{stats,ct}', jsonb_build_object(
+          'n', coalesce((v_data #>> '{stats,ct,n}')::int, 0) + 1,
+          't', coalesce((v_data #>> '{stats,ct,t}')::int, 0) + case when (d.log -> 'p' ->> 'r')::int <= 3 and (d.log -> 'p' ->> 'of')::int > (d.log -> 'p' ->> 'r')::int then 1 else 0 end,
+          'w', coalesce((v_data #>> '{stats,ct,w}')::int, 0) + case when (d.log -> 'p' ->> 'r')::int = 1 and (d.log -> 'p' ->> 'of')::int >= 3 then 1 else 0 end));
+      end if;
       if d.log ->> 'm' = 'l_stud_paid' then v_data := public._ps_add(v_data, 'ch', 'stud', 1, d.money); end if;
     end if;
     update public.deliveries set claimed_at = now() where id = d.id;

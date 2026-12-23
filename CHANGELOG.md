@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v92 — 2026-12-24 · lencana breeder & harga minimal Pasar Pemain 1× nilai
+- **Lencana** (`core.js` BADGES, `checkBadges` setelah setiap aksi; save: `S.bdg = {g: tingkat, p: yang dipasang}`): Morph Dex 15/40/100, generasi hasil sendiri 15/30/50, spesies ditetaskan 2/4/6, bintang kualitas hasil sendiri ★3/★4/★5, pesanan 5/50/200, kontes (ikut 1 / 3 besar mengalahkan minimal 1 peserta / juara 1 tiga kali dengan minimal 3 peserta). Reputasi +1/+2/+5 per tingkat, sekali saja, tidak pernah turun. Keenam Emas = lencana rahasia Morph Legend. Aksi baru `badge_pick`.
+- Hitungan kontes di `stats.ct`, ditambah `claim_deliveries` saat hasil kontes diterima; hasil lama diisi sekali lewat migration `badges_ct_backfill_v92`.
+- `saves.rank` menyimpan `b` (lencana terpasang) & `bg` (tingkat), dipakai `get_profile`, `get_leaderboard`, `get_global_chat` (`bdg`), dan siaran chat realtime (`b`). Migration `badges_v92`.
+- Web: gambar SVG buatan kode (`badgeSvg` → `<img>`), bagian Lencana di profil, daftar lencana + pasang/lepas, jendela lencana baru, lencana di samping nama (chat Global, profil, papan peringkat).
+- **Pasar Pemain**: `MKT_MIN` .5 → 1 (nilai yang tertulis, termasuk het & possible het); sewa pejantan memakai `STUD_MIN` .5. Jualan lama tidak berubah.
+
 ## v91 — 2026-12-24 · pemain baru sampai ke bayi pertama
 Data 24 Des: 76 dari 188 pemain belum pernah menetaskan bayi; 29 belum mengawinkan, 16 sudah kawin tapi belum Lanjut bulan, 30 sudah lanjut tapi belum punya telur, hanya 1 yang berhenti setelah punya telur.
 - **Server** (`core.js` `advance`): perkawinan pertama per save pasti berhasil (selama `stats.fert`, `clutches`, `hatched` masih 0; hanya satu pasangan, bukan pejantan sewaan). Sebelumnya 43% pemain baru gagal di percobaan pertama.

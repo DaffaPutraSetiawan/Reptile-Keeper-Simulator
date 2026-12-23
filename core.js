@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:91,date:'2026-12-24'};
+const VERSION={v:92,date:'2026-12-24'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -995,8 +995,8 @@ function hasTrait(s,tr,t){if(tr.includes(t))return true;if(SUPER_OF[t]&&tr.inclu
 // Bayaran pesanan: hadiah tetap pesanan, atau ORDER_PREMIUM × nilai hewan yang dikirim kalau itu lebih tinggi.
 // Dengan begitu mengirim ke pembeli selalu lebih untung daripada iklan (100% nilai) dan jual cepat (60%).
 const ORDER_PREMIUM=2;   // v59: 200% (sebelumnya 125%)
-const MKT_MIN=.5,MKT_MAX=100000000,MKT_DAYS=7;   // Pasar Pemain: harga minimal 50% nilai, tayang 7 hari (v87 web: 14 → 7)
-const STUD_MAX=5;   // v58 sewa pejantan: satu penawaran bisa disewa 5 kali (biaya minimal juga 50% nilai jantan)
+const MKT_MIN=1,MKT_MAX=100000000,MKT_DAYS=7;   // Pasar Pemain: harga minimal 100% nilai yang tertulis, termasuk het & possible het (v92; dulu 50%), tayang 7 hari (v87 web: 14 → 7)
+const STUD_MAX=5,STUD_MIN=.5;   // v58 sewa pejantan: satu penawaran bisa disewa 5 kali, biaya minimal 50% nilai jantan
 const orderPay=(o,s)=>Math.max(o.reward,Math.ceil(value(s)*ORDER_PREMIUM/5)*5);   // dibulatkan ke atas: selalu ≥200%
 function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter(s=>{const tr=traitsOf(s.g);return spOf(s)===sp&&o.tr.every(t=>hasTrait(s,tr,t))&&(!o.sex||s.sex===o.sex)&&!s.gravid&&!s.listed&&!ctLocked(s)})}
 
@@ -1071,6 +1071,28 @@ function checkWeekly(){const q=wqSync(),done=[];
  if(!q.d.includes('all')&&WQ.every(m=>q.d.includes(m.k))){q.d.push('all');addRep(WQ_BONUS);log('l_wq_all',{r:WQ_BONUS},'star');done.push('w_all')}
  return done}
 
+/* ========= LENCANA BREEDER (v92) =========
+   6 lencana, masing-masing 3 tingkat (Perunggu, Perak, Emas), dicek server setelah setiap aksi. Tingkat yang sudah didapat tidak
+   pernah turun, walaupun hewannya dijual atau mati. Hadiah reputasi per tingkat (BADGE_REP), sekali saja.
+    dex = target Morph Dex yang ditemukan · gen = generasi tertinggi hewan hasil breeding sendiri · sp = spesies yang pernah menetas
+    q = bintang tertinggi (salah satu dari corak/warna/bentuk) hewan hasil breeding sendiri yang sudah terlihat · ord = pesanan
+    ct = kontes, dari S.stats.ct {n: ikut, t: 3 besar & mengalahkan minimal 1 peserta, w: juara 1 dengan minimal 3 peserta},
+         diisi claim_deliveries (social.sql) saat hasil kontes diterima.
+   Keenam Emas = lencana rahasia 'legend'. S.bdg = {g: {kunci: tingkat}, p: lencana yang dipasang di samping nama ('' = tidak ada)}. */
+const BADGES=[{k:'dex',s:[15,40,100]},{k:'gen',s:[15,30,50]},{k:'sp',s:[2,4,6]},{k:'q',s:[3,4,5]},{k:'ord',s:[5,50,200]},{k:'ct',s:[1,1,3]}],BADGE_REP=[1,2,5];
+const isBred=s=>!!(s.src&&s.src.t==='bred');
+function badgeVal(k){const ct=(S.stats&&S.stats.ct)||{};
+ return k==='dex'?dexCount(S):k==='gen'?S.snakes.reduce((a,s)=>isBred(s)?Math.max(a,s.gen||0):a,0):k==='sp'?SPECIES_LIST.filter(sp=>(ps().hs[sp]||0)>0).length
+  :k==='q'?S.snakes.reduce((a,s)=>isBred(s)&&qOf(s)&&qRevealed(s)?Math.max(a,qStars(Math.max(...s.q))):a,0):k==='ord'?(S.stats.orders||0):(ct.w||0)}
+function badgeTier(b){if(b.k==='ct'){const c=(S.stats&&S.stats.ct)||{};return (c.w||0)>=b.s[2]?3:(c.t||0)>=b.s[1]?2:(c.n||0)>=b.s[0]?1:0}
+ const v=badgeVal(b.k);return b.s.filter(x=>v>=x).length}
+function checkBadges(){let b=S.bdg;if(!b||typeof b!=='object'||!b.g||typeof b.g!=='object')b=S.bdg={g:{}};
+ for(const x of BADGES){const o=b.g[x.k]||0,n=badgeTier(x);if(n<=o)continue;b.g[x.k]=n;
+  let r=0;for(let i=o;i<n;i++)r+=BADGE_REP[i];log('l_badge',{b:x.k,t:n,r},'star');addRep(r);if(b.p===undefined)b.p=x.k}
+ if(!b.g.legend&&BADGES.every(x=>b.g[x.k]===3)){b.g.legend=3;log('l_badge',{b:'legend',t:3,r:0},'star')}}
+// lencana yang dipasang, mis. 'dex2' ('' = tidak ada)
+const badgeOn=st=>{const b=st&&st.bdg;return b&&b.p&&b.g&&b.g[b.p]?b.p+b.g[b.p]:''};
+
 /* ========= PAPAN PERINGKAT ========= */
 // Angka peringkat pemain, dihitung server setiap kali save disimpan (tidak bisa dipalsukan dari browser).
 //  nw = kekayaan (uang + nilai semua hewan) · dex = jumlah morph di Morph Dex (v88: 'hatched' tidak dikirim lagi, sudah tidak dipakai papan peringkat)
@@ -1081,7 +1103,7 @@ function rankStats(st){const prev=S;S=st;try{
  let nw=st.money;const top={};
  for(const s of st.snakes){const v=value(s),sp=spOf(s);nw+=v;
   if(!top[sp]||v>top[sp].v){top[sp]={v,n:displayName(s),c:code(s),x:s.sex,tr:traitsOf(s.g),k:s.seed,nick:s.nick||''};const L=hasLb(sp)?lbVisibleLabels(s):[];if(L.length)top[sp].l=L}}
- return{turn:st.turn,nw:Math.round(nw),dex:dexCount(st),fert:(st.stats&&st.stats.fert)||0,orders:(st.stats&&st.stats.orders)||0,rep:typeof st.rep==='number'?st.rep:((st.stats&&st.stats.orders)||0),top}
+ return{turn:st.turn,nw:Math.round(nw),dex:dexCount(st),fert:(st.stats&&st.stats.fert)||0,orders:(st.stats&&st.stats.orders)||0,rep:typeof st.rep==='number'?st.rep:((st.stats&&st.stats.orders)||0),top,b:badgeOn(st),bg:(st.bdg&&st.bdg.g)||{}}   // v92: b = lencana yang dipasang, bg = tingkat semua lencana
 }finally{S=prev}}
 
 /* ========= GAME BARU ========= */
@@ -1302,7 +1324,7 @@ const ACTIONS={
  // dihitung di sini, maks. $100.000.000). Jantan tetap di save; Edge Function menyimpan penawarannya (maks. 5 sewa).
  stud_list(a){const s=mustSnake(a.id);if(s.sex!=='M')fail('stud_male');if(s.age<SPECIES[spOf(s)].mAge)fail('stud_not_ready');if(s.listed)fail('snake_listed');
   const fee=Number(a.fee);if(!Number.isInteger(fee))fail('bad_price');
-  const v=value(s),min=Math.max(1,Math.ceil(v*MKT_MIN));if(fee<min)fail('price_too_low');if(fee>MKT_MAX)fail('price_too_high');
+  const v=value(s),min=Math.max(1,Math.ceil(v*STUD_MIN));if(fee<min)fail('price_too_low');if(fee>MKT_MAX)fail('price_too_high');
   log('l_stud_listed',{c:code(s),n:displayName(s),p:fee,k:STUD_MAX},'info');
   const sc=JSON.parse(JSON.stringify(s));delete sc.pj;   // v64: project pribadi tidak ikut
   return{toast:'t_stud_listed',stud:{snake:sc,fee,value:v,name:fullName(s),code:code(s)}}},
@@ -1319,7 +1341,7 @@ const ACTIONS={
   f.pairedWith=-Math.abs(Number(pk.id)||1);f.stud={sire:sm,o:owner,c:code(m),n:displayName(m),p:fee,lid:Number(pk.id)||0};
   log('l_stud_booked',{f:code(f),m:code(m),n:displayName(m),u:owner,p:money(fee)},'info');
   return{toast:'t_stud_booked',studBook:{lid:Number(pk.id),fee,f:code(f)}}},
- // Pasar Pemain: pasang hewan dengan harga pas. Harga minimal 50% dari nilai pasar hewan (dihitung di sini, di server),
+ // Pasar Pemain: pasang hewan dengan harga pas. Harga minimal 100% dari nilai hewan (v92; dihitung di sini, di server),
  // maksimal $100.000.000 (batas teknis). Hewan keluar dari save; Edge Function menyimpannya ke escrow & daftar jualan
  // dalam satu transaksi. Tayang 7 hari, tanpa biaya.
  market_list(a){const s=noCt(mustSnake(a.id));if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
@@ -1348,6 +1370,8 @@ const ACTIONS={
   const ids=a.ids.map(toId);if(new Set(ids).size!==ids.length)fail('bad_action');const list=ids.map(mustSnake),on=!!a.on;
   for(const s of list){const has=(s.pj||[]).includes(p.pid);if(on&&!has)s.pj=(s.pj||[]).concat(p.pid);else if(!on&&has){s.pj=s.pj.filter(x=>x!==p.pid);if(!s.pj.length)delete s.pj}}
   return{toast:on?'t_proj_tag':'t_proj_untag'}},
+ // v92: pasang lencana di samping nama (k = kunci lencana yang sudah didapat, '' = lepas)
+ badge_pick(a){const k=String(a.k==null?'':a.k),b=S.bdg||(S.bdg={g:{}});if(k&&!(b.g&&Object.prototype.hasOwnProperty.call(b.g,k)&&b.g[k]>0))fail('bad_action');b.p=k;return{toast:k?'t_badge_on':'t_badge_off'}},
  quest_hide(){if(!S.quest)S.quest={d:[]};S.quest.hide=1;return{}},
  brood(a){const b=S.broods.find(x=>x.bid===toId(a.bid));if(!b)fail('brood_gone');
   if(!Array.isArray(a.keep)||a.keep.length>SPECIES[b.sp].brood)fail('bad_action');
@@ -1392,7 +1416,7 @@ function applyAction(state,a){
  syncDex();syncProjects();trimLog();ensureMarket();ps();addLb();addQ();ctUnlock(null);wqSync();
  if(!S.fx||!S.fx.inb){repairInb();S.fx=Object.assign(S.fx||{},{inb:1})}
  const res=ACTIONS[a.type](a)||{};
- const q=checkQuests().concat(checkWeekly());if(q.length)res.quests=q;   // v69: misi mingguan selesai = 'w_order' / 'w_pair' / 'w_clutch' / 'w_all'
+ const q=checkQuests().concat(checkWeekly());checkBadges();if(q.length)res.quests=q;   // v69: misi mingguan selesai = 'w_order' / 'w_pair' / 'w_clutch' / 'w_all'
  return res;
 }
 function isState(x){return !!(x&&typeof x==='object'&&Array.isArray(x.snakes)&&typeof x.turn==='number'&&typeof x.money==='number')}
@@ -1406,12 +1430,13 @@ root.MorphCore={
  emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,raHid,raPass,raPairs,settleHp,raProve,CS_LOCI,nameCorn,isRec1,ALL_LOCI,
  OLD_WARN,maxAge,maxAgeB,lifeLeft,sizeMult,kOf,growW,
  pedNode,pedParents,labelNode,ancRec,kinship,relation,inbOf,inbFromAnc,repairInb,INB_SLUG,INB_DEAD,HATCH_DEAD,
- mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,STUD_MAX,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
+ mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,STUD_MAX,STUD_MIN,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
  LB_SD_MID,LB_MID_KEYS,LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_PRIZE_WEEK,CT_REP_JOIN,CT_LB,CT_HIDE,ctHiddenBy,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
+ BADGES,BADGE_REP,badgeVal,badgeTier,badgeOn,checkBadges,
  QUESTS,checkQuests,WQ,WQ_BONUS,wqWeek,wqEnds,wqSync,checkWeekly,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,
  newGame,advance,applyAction,syncDex,isState
 };

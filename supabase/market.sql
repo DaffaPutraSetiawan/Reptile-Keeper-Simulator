@@ -79,7 +79,7 @@ begin
   if not public._valid_snake(p_snake) then raise exception 'snake_invalid'; end if;
   if not public._tradeable(p_snake) then raise exception 'snake_not_tradeable'; end if;
   if p_price is null or p_price > 100000000 then raise exception 'price_too_high'; end if;
-  if p_price < greatest(1, ceil(coalesce(p_value, 0) * 0.5)) then raise exception 'price_too_low'; end if;
+  if p_price < greatest(1, coalesce(p_value, 0)) then raise exception 'price_too_low'; end if;
   if exists (select 1 from jsonb_array_elements(coalesce(p_data -> 'snakes', '[]'::jsonb)) e
               where (e ->> 'id')::int = (p_snake ->> 'id')::int) then raise exception 'bad_action'; end if;
   update public.saves set data = p_data, rev = p_old_rev + 1, game_turn = coalesce((p_data ->> 'turn')::int, game_turn), rank = p_rank
