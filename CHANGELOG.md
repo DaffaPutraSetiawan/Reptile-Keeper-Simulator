@@ -6,6 +6,17 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v94 — 2026-12-24 · umur menyusul di Pasar Pemain, tayang 3 hari, albino beda strain tidak bisa dikawinkan
+- **Umur menyusul:** aksi `market_list` menyimpan `mt = {t, mx, k, r}` di escrow (turn saat dipasang, umur maksimal, batas & laju tumbuh berat). Saat hewan kembali (dibatalkan, tidak laku, diturunkan admin), `_add_snakes` memanggil `_market_age`: umur + turn yang lewat, paling tua `mx − 1`, berat memakai rumus `growW`. Masa istirahat betina tidak berjalan. Dibeli = `mt` dibuang, umur tetap. Jualan yang sudah terpasang diberi `mt` dengan turn penjual saat v94 dipasang (`supabase/market.sql`, bagian v94), jadi umurnya dihitung mulai update ini.
+- `get_my_listings` mengirim `mt` ke penjual (umur kalau kembali sekarang); `preview.lf` = sisa hidup, hanya untuk hewan yang sisa hidupnya ≤ 12 bulan. Catatan `l_mkt_back` menyebut `ag` (tambahan umur) dan `lf`.
+- **Tayang 3 hari** (`MKT_DAYS`, default `expires_at`). Jualan yang sudah terpasang: paling lama 3 hari sejak v94 dipasang.
+- **Gen albino beda strain dilarang** (`albMix` / `albClash` di core.js, error `alb_clash`) untuk aksi `pair` dan `stud_book`, termasuk 100% het dan possible het (keputusan pemilik game). Memakai sifat yang terlihat dan persen het yang tertulis (≥ 1%, sama dengan yang tampil di kartu), jadi gen tersembunyi tidak bocor. Berlaku di tab Breeding, planner, kawin sekaligus banyak, dan sewa pejantan. Pasangan yang sudah dibuat tetap diteruskan. Data 24 Des: 52% dari pasangan gecko yang mungkin jadi tertutup, 227 dari 589 gecko tercatat membawa dua strain.
+- Teks lama diperbaiki: "tidak laku dalam 14 hari" dan "minimal 50% nilai" di Panduan.
+- Migration `market_age_3_days_v94`.
+
+## v93 (web) — 2026-12-24 · alasan tombol jual sesuai keadaan hewan
+- Teks umum `pm_blocked` (menyebut bunting, iklan, dan dipasangkan sekaligus, juga untuk jantan) diganti `pmWhy(s)`: jantan/betina dikawinkan, bunting (dengan nomor clutch kalau semusim beberapa clutch), atau diiklankan di toko NPC.
+
 ## v93 (web) — 2026-12-24 · pemain baru tidak tertahan di layar username
 - Log 23 Des: profil berhasil dibuat (201) tapi balasannya tidak sampai ke browser, lalu 6 percobaan username ditolak `profiles_pkey` (409) dan tampil "sudah dipakai". Sekarang setiap penolakan diikuti pengecekan profil sendiri (`Cloud.ownProfile`); kalau sudah ada, langsung dipakai. Gangguan jaringan tidak lagi dianggap username terpakai (halaman menampilkan tombol coba lagi).
 - `Cloud.fail` tidak menggambar ulang halaman masuk, jadi kegagalan memuat berhenti di "Memuat game dari server…" tanpa tombol. Sekarang tombol "Coba lagi" tampil.

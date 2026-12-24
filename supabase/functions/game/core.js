@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:93,date:'2026-12-24'};
+const VERSION={v:94,date:'2026-12-24'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -853,6 +853,16 @@ function relation(m,f){const F=kinship(ancRec(m),ancRec(f));if(F<=0)return null;
  else if(sharedG)r='rel_cousin';
  return{F,r}}
 const inbOf=s=>(s&&s.inb)||0;
+// v94 (keputusan pemilik game): leopard gecko yang membawa gen albino berbeda (Tremper, Bell, Rainwater) tidak bisa dikawinkan satu sama
+// lain, termasuk het & possible het. Yang dipakai hanya sifat yang terlihat dan persen het yang tertulis di kartu (hp), bukan genotipe asli,
+// supaya larangan ini tidak membocorkan gen tersembunyi. albMix: null = boleh; k: 'v' = sama-sama terlihat albino, 'h' = ada yang 100% het,
+// 'p' = ada yang possible het. a = strain jantan, b = strain betina.
+const LEO_ALB=['tremper','bell','rainwater'];
+function albLv(s){const o={};if(!s||spOfG(s.g)!=='leo')return o;const tr=traitsOf(s.g);for(const k of LEO_ALB){const h=(s.hp||{})[k]||0,v=tr.includes(k)?3:h>=.999?2:h>=.01?1:0;if(v)o[k]=v}return o}
+function albMix(m,f){const A=albLv(m),B=albLv(f);let best=null;
+ for(const a in A)for(const b in B){if(a===b)continue;const lv=Math.min(A[a],B[b]),sc=lv*10+A[a]+B[b];if(!best||sc>best.sc)best={a,b,lv,sc}}
+ if(best)best.k=best.lv===3?'v':best.lv===2?'h':'p';return best}
+const albClash=(m,f)=>!!albMix(m,f);
 // Leluhur hewan di posisi `top` (2 = induk jantan, 3 = induk betina) diambil dari peta leluhur anaknya.
 function recFrom(A,top,af){const a=[],gt=31-Math.clz32(top);
  for(const i in A){const c=+i;if(c<2)continue;const g=31-Math.clz32(c)-gt;if(g<1||(c>>g)!==top)continue;a[(1<<g)+(c-(top<<g))]=A[i]}
@@ -995,7 +1005,7 @@ function hasTrait(s,tr,t){if(tr.includes(t))return true;if(SUPER_OF[t]&&tr.inclu
 // Bayaran pesanan: hadiah tetap pesanan, atau ORDER_PREMIUM × nilai hewan yang dikirim kalau itu lebih tinggi.
 // Dengan begitu mengirim ke pembeli selalu lebih untung daripada iklan (100% nilai) dan jual cepat (60%).
 const ORDER_PREMIUM=2;   // v59: 200% (sebelumnya 125%)
-const MKT_MIN=1,MKT_MAX=100000000,MKT_DAYS=7;   // Pasar Pemain: harga minimal 100% nilai yang tertulis, termasuk het & possible het (v92; dulu 50%), tayang 7 hari (v87 web: 14 → 7)
+const MKT_MIN=1,MKT_MAX=100000000,MKT_DAYS=3;   // Pasar Pemain: harga minimal 100% nilai yang tertulis, termasuk het & possible het (v92; dulu 50%), tayang 3 hari (v94; v87 web: 14 → 7)
 const STUD_MAX=5,STUD_MIN=.5;   // v58 sewa pejantan: satu penawaran bisa disewa 5 kali, biaya minimal 50% nilai jantan
 const orderPay=(o,s)=>Math.max(o.reward,Math.ceil(value(s)*ORDER_PREMIUM/5)*5);   // dibulatkan ke atas: selalu ≥200%
 function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter(s=>{const tr=traitsOf(s.g);return spOf(s)===sp&&o.tr.every(t=>hasTrait(s,tr,t))&&(!o.sex||s.sex===o.sex)&&!s.gravid&&!s.listed&&!ctLocked(s)})}
@@ -1295,7 +1305,7 @@ const ACTIONS={
  advance(){return{head:advance()}},
  pair(a){const m=mustSnake(a.m),f=mustSnake(a.f);
   if(m.sex!=='M'||f.sex!=='F')fail('bad_action');
-  if(spOf(m)!==spOf(f))fail('species_mismatch');
+  if(spOf(m)!==spOf(f))fail('species_mismatch');if(albClash(m,f))fail('alb_clash');
   if(maleReady(m)||femaleReady(f))fail('not_ready');
   if(f.pairedWith)fail('already_paired');
   f.pairedWith=m.id;m.pairs++;log('l_paired',{m:code(m),f:code(f)});return{toast:'t_paired'}},
@@ -1332,7 +1342,7 @@ const ACTIONS={
  // (data dari browser dibuang). Uang sewa langsung terpotong dan tidak kembali kalau betina gagal ovulasi.
  stud_book(a){const pk=a.studData;if(!pk||typeof pk!=='object'||!pk.snake||typeof pk.snake!=='object')fail('bad_action');
   const f=mustSnake(a.f),m=pk.snake,fee=Number(pk.fee);if(f.sex!=='F')fail('bad_action');
-  if(spOf(f)!==spOf(m)||spOf(f)!==pk.sp)fail('species_mismatch');
+  if(spOf(f)!==spOf(m)||spOf(f)!==pk.sp)fail('species_mismatch');if(albClash(m,f))fail('alb_clash');
   if(m.sex!=='M'||m.age<SPECIES[spOf(m)].mAge||m.listed)fail('stud_closed');
   if(femaleReady(f))fail('not_ready');if(f.pairedWith)fail('already_paired');
   if(!Number.isInteger(fee)||fee<1)fail('bad_action');if(S.money<fee)fail('not_enough_money');
@@ -1343,11 +1353,14 @@ const ACTIONS={
   return{toast:'t_stud_booked',studBook:{lid:Number(pk.id),fee,f:code(f)}}},
  // Pasar Pemain: pasang hewan dengan harga pas. Harga minimal 100% dari nilai hewan (v92; dihitung di sini, di server),
  // maksimal $100.000.000 (batas teknis). Hewan keluar dari save; Edge Function menyimpannya ke escrow & daftar jualan
- // dalam satu transaksi. Tayang 7 hari, tanpa biaya.
+ // dalam satu transaksi. Tayang 3 hari, tanpa biaya.
+ // v94: mt = bekal untuk menyusulkan umur kalau hewannya kembali ke penjual (dihitung database, _market_age di social.sql): turn saat dipasang,
+ // umur maksimal, serta batas & laju tumbuh berat. Pembeli menerima hewan persis seperti yang tertulis (mt dibuang saat dibeli).
  market_list(a){const s=noCt(mustSnake(a.id));if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
   const price=Number(a.price);if(!Number.isInteger(price))fail('bad_price');
   const v=value(s),min=Math.max(1,Math.ceil(v*MKT_MIN));if(price<min)fail('price_too_low');if(price>MKT_MAX)fail('price_too_high');
   const snakeCopy=JSON.parse(JSON.stringify(s));delete snakeCopy.pj;snakeCopy.xferAgo=Math.max(0,S.turn-(typeof s.lastLaid==='number'?s.lastLaid:-99));
+  {const P=SPECIES[spOf(s)];snakeCopy.mt={t:S.turn,mx:maxAge(s),k:kOf(spOf(s),s.sex,s.g),r:Math.round((P.r[s.sex]||P.r.H)*(1-inbOf(s)/2)*1e6)/1e6}}
   const info={c:code(s),n:fullName(s),l:lbKey(s),d:displayName(s)};removeSnake(s);log('l_mkt_list',{c:info.c,n:info.d,p:price},'info');   // n = nama gen (riwayat harga)
   return{toast:'t_mkt_listed',market:{snake:snakeCopy,price,value:v,name:info.n,code:info.c,lbl:info.l}}},
  nick(a){const s=mustSnake(a.id);s.nick=String(a.name==null?'':a.name).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);return{}},
@@ -1430,7 +1443,7 @@ root.MorphCore={
  emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,raHid,raPass,raPairs,settleHp,raProve,CS_LOCI,nameCorn,isRec1,ALL_LOCI,
  OLD_WARN,maxAge,maxAgeB,lifeLeft,sizeMult,kOf,growW,
  pedNode,pedParents,labelNode,ancRec,kinship,relation,inbOf,inbFromAnc,repairInb,INB_SLUG,INB_DEAD,HATCH_DEAD,
- mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,STUD_MAX,STUD_MIN,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
+ mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,LEO_ALB,albMix,albClash,STUD_MAX,STUD_MIN,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,

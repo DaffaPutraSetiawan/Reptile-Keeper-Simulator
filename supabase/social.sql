@@ -291,12 +291,28 @@ begin
   return v_out;
 end $$;
 
+-- v94: hewan yang kembali dari Pasar Pemain ke penjualnya: umur disusulkan sesuai turn penjual yang lewat sejak dipasang, paling tua
+-- 1 bulan sebelum umur maksimalnya, dan beratnya ikut tumbuh (rumus growW di core.js). mt = {t: turn saat dipasang, mx: umur maksimal,
+-- k: batas berat, r: laju tumbuh}, diisi aksi market_list. Masa istirahat betina tidak ikut berjalan (xferAgo).
+create or replace function public._market_age(s jsonb, p_turn integer)
+returns jsonb language plpgsql immutable set search_path = '' as $$
+declare m jsonb := s -> 'mt'; a int := (s ->> 'age')::int; n int; w numeric := (s ->> 'w')::numeric; k numeric; r numeric;
+begin
+  if jsonb_typeof(m) is distinct from 'object' then return s - 'mt'; end if;
+  n := greatest(0, least(a + greatest(0, p_turn - (m ->> 't')::int), (m ->> 'mx')::int - 1) - a);
+  k := (m ->> 'k')::numeric; r := (m ->> 'r')::numeric;
+  if k > 0 then for i in 1..n loop w := round(w + r * w * (1 - w / k)); end loop; end if;
+  return (s - 'mt') || jsonb_build_object('age', a + n, 'w', w);
+end $$;
+revoke all on function public._market_age(jsonb, integer) from public, anon, authenticated;
+
 create or replace function public._add_snakes(p_data jsonb, p_snakes jsonb)
 returns jsonb language plpgsql set search_path = '' as $$
 declare s jsonb; v_next int := coalesce((p_data ->> 'nextId')::int, 1);
         v_turn int := coalesce((p_data ->> 'turn')::int, 0); v_list jsonb := coalesce(p_data -> 'snakes', '[]'::jsonb);
 begin
   for s in select * from jsonb_array_elements(coalesce(p_snakes, '[]'::jsonb)) loop
+    if s ? 'mt' then s := public._market_age(s, v_turn); end if;   -- v94
     if s -> 'src' ->> 't' = 'trade' and s -> 'src' -> 'turn' is null then
       s := jsonb_set(s, '{src,turn}', to_jsonb(v_turn));   -- turn penerima saat ular masuk
     end if;
@@ -919,6 +935,12 @@ begin
     v_data := public._add_snakes(v_data, d.snakes);
     v_data := public._add_money(v_data, d.money);
     v_data := public._add_rep(v_data, d.rep);   -- v67: hadiah kontes
+    -- v94: catatan hewan yang kembali dari Pasar Pemain menyebut tambahan umur (ag) dan sisa hidupnya (lf)
+    if d.log ->> 'm' = 'l_mkt_back' and d.snakes -> 0 ? 'mt' then
+      d.log := jsonb_set(d.log, '{p}', (d.log -> 'p') || jsonb_build_object(
+        'ag', (v_data #>> '{snakes,-1,age}')::int - (d.snakes #>> '{0,age}')::int,
+        'lf', (d.snakes #>> '{0,mt,mx}')::int - (v_data #>> '{snakes,-1,age}')::int));
+    end if;
     if d.log is not null then
       v_data := public._push_log(v_data, d.log ->> 'm', d.log -> 'p', 'star');
       -- uang hasil Pasar Pemain ikut tercatat di statistik pribadi penjual

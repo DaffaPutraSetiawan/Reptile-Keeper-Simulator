@@ -4,7 +4,8 @@
 --   dan menolak harga di bawah 50% nilai. Hewan keluar dari save dan dititipkan (escrow) di market_escrow.
 -- * Pembeli membeli langsung (buy_listing): uang terpotong, hewan masuk ke save pembeli, uang dikirim ke penjual
 --   lewat deliveries (diklaim otomatis seperti hasil trade).
--- * Tanpa biaya, tanpa batas jumlah jualan. Tayang 7 hari (v87; sebelumnya 14); yang tidak laku kembali ke penjual.
+-- * Tanpa biaya, tanpa batas jumlah jualan. Tayang 3 hari (v94; sebelumnya 7); yang tidak laku kembali ke penjual,
+--   dan umurnya disusulkan sesuai turn penjual yang sudah lewat (v94, _market_age di social.sql).
 -- * Riwayat harga: harga terjual per morph, kelamin & label sifat line-bred dalam 30 hari terakhir (v50),
 --   ditambah ringkasan per morph & kelamin saja sebagai cadangan.
 -- * Admin (tab Admin): daftar jualan aktif & terjual, menurunkan jualan (hewan kembali ke penjual + alasan),
@@ -27,7 +28,7 @@ create table if not exists public.market_listings (
   buyer       uuid references auth.users (id) on delete set null,
   buyer_name  text not null default '',
   created_at  timestamptz not null default now(),
-  expires_at  timestamptz not null default now() + interval '7 days',   -- v87: 14 → 7 hari
+  expires_at  timestamptz not null default now() + interval '3 days',   -- v87: 14 → 7 hari, v94: 3 hari
   resolved_at timestamptz
 );
 -- kolom tambahan (v36): penjualan yang dikeluarkan admin dari riwayat harga; status 'removed' = diturunkan admin
@@ -87,7 +88,8 @@ begin
   if not found then return null; end if;
   insert into public.market_listings (seller, seller_name, sp, name, sex, code, preview, price, value, lbl)
   values (p_user, v_name, coalesce(p_snake ->> 'sp', 'ball'), left(coalesce(p_name, ''), 80), p_snake ->> 'sex', left(coalesce(p_code, ''), 20),
-          public._public_snake(p_snake), p_price, greatest(0, coalesce(p_value, 0)),
+          public._public_snake(p_snake) || case when (p_snake #>> '{mt,mx}')::int - (p_snake ->> 'age')::int <= 12   -- v94: hewan tua: sisa hidupnya ditampilkan ke pembeli
+            then jsonb_build_object('lf', (p_snake #>> '{mt,mx}')::int - (p_snake ->> 'age')::int) else '{}'::jsonb end, p_price, greatest(0, coalesce(p_value, 0)),
           case when coalesce(p_snake ->> 'sp', 'ball') in ('leo', 'ball', 'axo', 'cs', 'bd') then left(p_lbl, 120) else '' end)
   returning id into v_id;
   insert into public.market_escrow (listing_id, snake) values (v_id, p_snake);
@@ -111,7 +113,7 @@ begin
   delete from public.market_escrow where listing_id = p_l.id;
 end $$;
 
--- Jualan yang lewat 7 hari dikembalikan ke penjual. Dipanggil di awal fungsi pasar lainnya.
+-- Jualan yang lewat masa tayangnya dikembalikan ke penjual. Dipanggil di awal fungsi pasar lainnya.
 create or replace function public._market_expire()
 returns void language plpgsql security definer set search_path = '' as $$
 declare l public.market_listings;
@@ -193,7 +195,11 @@ declare me uuid := public._me();
 begin
   perform public._market_expire();
   return jsonb_build_object(
-    'active', coalesce((select jsonb_agg(public._market_row(l, me) order by l.id desc) from public.market_listings l
+    -- v94: mt = [turn saat dipasang, umur maksimal], untuk menampilkan umur kalau hewannya kembali sekarang (hanya ke penjualnya)
+    'active', coalesce((select jsonb_agg(public._market_row(l, me)
+                           || case when e.snake ? 'mt' then jsonb_build_object('mt', jsonb_build_array(e.snake #> '{mt,t}', e.snake #> '{mt,mx}')) else '{}'::jsonb end
+                           order by l.id desc)
+                          from public.market_listings l left join public.market_escrow e on e.listing_id = l.id
                          where l.seller = me and l.status = 'active'), '[]'::jsonb),
     'history', coalesce((select jsonb_agg(public._market_row(l, me) order by l.resolved_at desc) from (
                           select * from public.market_listings where seller = me and status = 'sold'   -- v87: riwayat hanya yang terjual
@@ -241,7 +247,7 @@ begin
   select snake into v_snake from public.market_escrow where listing_id = l.id;
   if v_snake is null then raise exception 'listing_closed'; end if;
   v_turn := coalesce((v_data ->> 'turn')::int, 0);
-  v_snake := public._stamp_transfer(jsonb_build_array(v_snake), l.seller) -> 0;
+  v_snake := public._stamp_transfer(jsonb_build_array(v_snake - 'mt'), l.seller) -> 0;   -- v94: pembeli menerima umur yang tertulis
   v_snake := v_snake || jsonb_build_object('src', jsonb_build_object('t', 'pmarket', 'from', coalesce(public._username(l.seller), l.seller_name), 'turn', v_turn));
   v_data := public._add_snakes(v_data, jsonb_build_array(v_snake));
   v_data := public._push_log(v_data, 'l_mkt_bought', jsonb_build_object('n', l.name, 'u', coalesce(public._username(l.seller), l.seller_name), 'p', l.price));
@@ -351,4 +357,32 @@ update public.market_listings l set preview = public._public_snake(e.snake)
 
 -- v87: masa tayang 14 → 7 hari. Jualan aktif yang sudah ada ikut dipendekkan jadi 7 hari sejak dipasang
 -- (migration market_listing_7_days_v87; saat itu semua jualan aktif berumur kurang dari 7 hari, jadi tidak ada yang langsung berakhir).
-alter table public.market_listings alter column expires_at set default now() + interval '7 days';
+-- v94: 7 → 3 hari, hanya untuk jualan baru (jualan yang sudah terpasang tetap memakai batasnya sendiri).
+alter table public.market_listings alter column expires_at set default now() + interval '3 days';
+
+-- v94: jualan yang sudah terpasang ikut aturan baru, dihitung mulai v94 dipasang: umur menyusul dari turn penjual saat ini, dan
+-- masa tayang paling lama 3 hari lagi. Angka spesies (umur maksimal, batas & laju tumbuh berat) sama dengan SPECIES di core.js saat itu.
+-- Aman dijalankan ulang: hanya jualan aktif yang belum punya mt.
+with sp(sp, ma, km, kf, rm, rf) as (values
+  ('ball', 360, 1400, 2300, 0.18, 0.14),
+  ('leo', 240, 75, 65, 0.4, 0.4),
+  ('axo', 180, 95, 110, 0.5, 0.5),
+  ('rs', 360, 550, 1300, 0.22, 0.18),
+  ('cs', 252, 620, 560, 0.21, 0.21),
+  ('bd', 144, 480, 430, 0.45, 0.45)),
+x as (
+  select e.listing_id, coalesce((e.snake ->> 'inb')::numeric, 0) f, e.snake s, sp.*, coalesce((sv.data ->> 'turn')::int, 0) turn,
+         case when l.sp = 'leo' then case (e.snake #>> '{g,giant,0}')::int + (e.snake #>> '{g,giant,1}')::int when 2 then 1.6 when 1 then 1.25 else 1 end else 1 end gm
+    from public.market_escrow e join public.market_listings l on l.id = e.listing_id and l.status = 'active'
+    join sp on sp.sp = l.sp join public.saves sv on sv.user_id = l.seller
+   where not (e.snake ? 'mt')),
+u as (
+  update public.market_escrow e set snake = e.snake || jsonb_build_object('mt', jsonb_build_object('t', x.turn,
+      'mx', case when x.f > 0 and coalesce((x.s ->> 'la')::int, 0) = 1 then round(x.ma * (1 - x.f / 2)) else x.ma end,
+      'k', (case x.s ->> 'sex' when 'F' then x.kf else x.km end) * x.gm,
+      'r', round((case x.s ->> 'sex' when 'F' then x.rf else x.rm end) * (1 - x.f / 2), 6)))
+    from x where x.listing_id = e.listing_id returning e.listing_id, e.snake)
+update public.market_listings l set expires_at = least(l.expires_at, now() + interval '3 days'),
+       preview = l.preview || case when (u.snake #>> '{mt,mx}')::int - (u.snake ->> 'age')::int <= 12
+                                   then jsonb_build_object('lf', (u.snake #>> '{mt,mx}')::int - (u.snake ->> 'age')::int) else '{}'::jsonb end
+  from u where l.id = u.listing_id;
