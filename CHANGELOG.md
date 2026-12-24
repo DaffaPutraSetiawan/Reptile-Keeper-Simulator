@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v96 (web) — 2026-12-24 · Admin: lihat semua Morph Dex
+- *(web)* Tab Morph Dex: tombol "Lihat semua" (hanya admin) menampilkan gambar, nama & resep gen kartu yang belum ditemukan. Hanya tampilan (`DEXALL`, tidak disimpan); hitungan Dex, lencana & papan peringkat tidak berubah.
+
 ## v96 — 2026-12-24 · Lima nama kombinasi leopard gecko
 - `nameLeo`: + White Knight, Stealth, Predator, Snowflake, Super Platinum (sumber: MorphMarket Morphpedia & masterlist komunitas). Hanya nama; harga & gambar tidak berubah. Calcite tetap didahulukan dari Stealth, Banana Blizzard dari Super Platinum, Total Eclipse dari Super Platinum.
 - Vortex tidak dipakai karena Murphy Patternless menutup Enigma (sama dengan Cyclone).
