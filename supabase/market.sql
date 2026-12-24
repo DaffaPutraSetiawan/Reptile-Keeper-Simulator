@@ -229,6 +229,30 @@ returns jsonb language sql stable security definer set search_path = '' as $$
       from sold group by sp, name, sex) x;
 $$;
 
+-- v97 (web, 25 Des): riwayat harga untuk morph yang ditanyakan saja. p_q = [[spesies, nama, kelamin], …] (maks. 200). Isi barisnya sama
+-- dengan get_market_prices, yang tetap ada untuk halaman game versi lama yang belum dimuat ulang.
+create or replace function public.get_market_prices_of(p_q jsonb)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform public._me();
+  if jsonb_typeof(p_q) is distinct from 'array' or jsonb_array_length(p_q) > 200 then raise exception 'bad_action'; end if;
+  return (with q as (select distinct x ->> 0 as sp, x ->> 1 as name, x ->> 2 as sex from jsonb_array_elements(p_q) x where jsonb_typeof(x) = 'array'),
+    sold as (select l.sp, l.name, l.sex, l.lbl, l.price from public.market_listings l join q on q.sp = l.sp and q.name = l.name and q.sex = l.sex
+              where l.status = 'sold' and not l.excluded and l.resolved_at > now() - interval '30 days')
+    select coalesce(jsonb_agg(r), '[]'::jsonb) from (
+      select jsonb_build_object('sp', sp, 'name', name, 'sex', sex, 'lbl', lbl, 'n', count(*),
+               'med', round(percentile_cont(0.5) within group (order by price))::int,
+               'lo', round(percentile_cont(0.25) within group (order by price))::int,
+               'hi', round(percentile_cont(0.75) within group (order by price))::int, 'max', max(price)) r
+        from sold where lbl is not null group by sp, name, sex, lbl
+      union all
+      select jsonb_build_object('sp', sp, 'name', name, 'sex', sex, 'all', true, 'n', count(*),
+               'med', round(percentile_cont(0.5) within group (order by price))::int,
+               'lo', round(percentile_cont(0.25) within group (order by price))::int,
+               'hi', round(percentile_cont(0.75) within group (order by price))::int, 'max', max(price))
+        from sold group by sp, name, sex) x);
+end $$;
+
 -- Beli: atomik. Kalau dua pembeli bersamaan, hanya satu yang berhasil (baris jualan dikunci).
 create or replace function public.buy_listing(p_listing bigint, p_expected_rev bigint)
 returns jsonb language plpgsql security definer set search_path = '' as $$
@@ -343,7 +367,7 @@ begin
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
   end loop;
   execute 'grant execute on function public._market_list(uuid, jsonb, bigint, jsonb, jsonb, integer, integer, text, text, text) to service_role';
-  foreach f in array array['get_market(text, text)', 'get_market_sync(bigint[])', 'get_my_listings()', 'get_market_prices(text)',
+  foreach f in array array['get_market(text, text)', 'get_market_sync(bigint[])', 'get_my_listings()', 'get_market_prices(text)', 'get_market_prices_of(jsonb)',
                            'buy_listing(bigint, bigint)', 'cancel_listing(bigint)',
                            'admin_market(text, bigint)', 'admin_market_takedown(bigint, text)', 'admin_market_exclude(bigint, boolean)'] loop
     execute format('revoke all on function public.%s from public, anon', f);

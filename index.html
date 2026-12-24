@@ -820,7 +820,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  bst_planned:'Direncanakan',bst_progress:'Sedang dikerjakan',bst_done:'Selesai',
  idea_new:'Kirim saran',idea_new_h:'Kirim saran',idea_new_sub:'Ceritakan idemu: apa yang ingin ditambah atau diubah, dan kenapa itu membuat game lebih seru.',
  idea_title:'Judul saran',idea_title_ph:'mis. Tambah spesies crested gecko',idea_desc:'Penjelasan',idea_desc_ph:'Apa idenya? Bagaimana cara kerjanya di game? Kenapa itu seru?',
- idea_img:'Gambar (opsional, maks. 3 gambar, 2 MB per gambar, JPG/PNG/WebP)',idea_send:'Kirim saran',idea_sent:'💡 Saran terkirim. Terima kasih!',
+ idea_img:'Gambar (opsional, maks. 3 gambar, JPG/PNG/WebP, diperkecil otomatis)',idea_send:'Kirim saran',idea_sent:'💡 Saran terkirim. Terima kasih!',
  fb_sim_h:'Mirip dengan yang sudah ada:',fb_sim_idea:'Kalau idenya sama, dukung saja saran itu supaya lebih cepat terlihat admin.',fb_sim_bug:'Kalau bugnya sama, kamu bisa menambah info lewat komentar di laporan itu.',
  idea_vote:'Dukung',idea_votes:p=>`${p.n} dukungan`,idea_own:'Saran kamu',idea_closed:'Saran ini sudah ditutup, tidak bisa didukung lagi.',idea_dup:'Duplikat dari',
  bug_version:'Versi (untuk Diperbaiki / Selesai)',bug_version_ph:'mis. 58',bug_dupid:'ID masukan asli (untuk Duplikat)',
@@ -833,7 +833,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  bug_new_h:'Laporkan bug',bug_new_sub:'Semua kolom wajib diisi. Jelaskan apa yang terjadi, apa yang seharusnya terjadi, dan langkah untuk mengulanginya.',
  bug_title:'Judul laporan',bug_title_ph:'mis. Telur tidak menetas setelah 3 bulan',bug_cat:'Kategori',bug_cat_pick:'— pilih kategori —',
  bug_desc:'Deskripsi',bug_desc_ph:'Apa yang terjadi? Apa yang seharusnya terjadi? Bagaimana cara mengulanginya?',
- bug_img:'Gambar / screenshot (1–3 gambar, maks. 2 MB per gambar, JPG/PNG/WebP)',
+ bug_img:'Gambar / screenshot (1–3 gambar, JPG/PNG/WebP, diperkecil otomatis)',bug_show:p=>`Lihat ${p.n} gambar`,
  bug_auto:'Info yang ikut terkirim otomatis: versi game & server, turn, jumlah hewan, bahasa, serta jenis perangkat/browser. Info perangkat hanya terlihat oleh kamu dan admin.',
  bug_send:'Kirim laporan',bug_uploading:'Mengunggah gambar…',bug_sent:'🐞 Laporan terkirim. Terima kasih!',
  bug_info:'Info perangkat & game',bug_purged:'Gambar laporan ini sudah dihapus otomatis (laporan selesai lebih dari 90 hari).',
@@ -1238,7 +1238,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  bst_planned:'Planned',bst_progress:'In progress',bst_done:'Done',
  idea_new:'Send a suggestion',idea_new_h:'Send a suggestion',idea_new_sub:'Tell us your idea: what you’d like added or changed, and why it would make the game more fun.',
  idea_title:'Suggestion title',idea_title_ph:'e.g. Add crested geckos',idea_desc:'Details',idea_desc_ph:'What’s the idea? How would it work in the game? Why is it fun?',
- idea_img:'Images (optional, up to 3 images, 2 MB each, JPG/PNG/WebP)',idea_send:'Send suggestion',idea_sent:'💡 Suggestion sent. Thank you!',
+ idea_img:'Images (optional, up to 3 images, JPG/PNG/WebP, shrunk automatically)',idea_send:'Send suggestion',idea_sent:'💡 Suggestion sent. Thank you!',
  fb_sim_h:'Similar to existing ones:',fb_sim_idea:'If it’s the same idea, just support that suggestion so the admin sees it sooner.',fb_sim_bug:'If it’s the same bug, you can add details in that report’s comments.',
  idea_vote:'Support',idea_votes:p=>`${p.n} ${p.n===1?'supporter':'supporters'}`,idea_own:'Your suggestion',idea_closed:'This suggestion is closed and can’t be supported anymore.',idea_dup:'Duplicate of',
  bug_version:'Version (for Fixed / Done)',bug_version_ph:'e.g. 58',bug_dupid:'Original feedback ID (for Duplicate)',
@@ -1251,7 +1251,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  bug_new_h:'Report a bug',bug_new_sub:'All fields are required. Describe what happened, what should have happened, and the steps to reproduce it.',
  bug_title:'Report title',bug_title_ph:'e.g. Eggs never hatch after 3 months',bug_cat:'Category',bug_cat_pick:'— choose a category —',
  bug_desc:'Description',bug_desc_ph:'What happened? What should have happened? How can it be reproduced?',
- bug_img:'Images / screenshots (1–3 images, max. 2 MB each, JPG/PNG/WebP)',
+ bug_img:'Images / screenshots (1–3 images, JPG/PNG/WebP, shrunk automatically)',bug_show:p=>`Show ${p.n} image${p.n>1?'s':''}`,
  bug_auto:'Sent automatically: game & server version, turn, number of animals, language, and device/browser. Device info is only visible to you and the admin.',
  bug_send:'Send report',bug_uploading:'Uploading images…',bug_sent:'🐞 Report sent. Thank you!',
  bug_info:'Device & game info',bug_purged:'This report’s images were removed automatically (resolved more than 90 days ago).',
@@ -2823,38 +2823,52 @@ function vPasarNpc(sub){
   <div class="buyopt"><div><b>${SP_ICON[spOf(L)]} ${t('mk_adult')}</b><span class="kbd">${mkRange(spOf(L),sx)} · ${t('mk_pairnow')}</span></div><button class="pri" data-act="buy" data-id="${L.lid}" data-age="adult" ${S.money<pa?'disabled':''}>${money(pa)}</button></div></div>`}).join('')+'</div></section>').join('')+'</div>';
  return h}
 /* ========= PASAR PEMAIN (jual-beli antarpemain) ========= */
-const PM_TTL=90e3,PM_PTTL=600e3,PM_LIM=600,PM_LIM1=300,PM_KEY='ml_pm_v1',PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
-var PM={view:'npc',list:null,mine:null,prices:null,loading:false,err:'',q:'',f:Object.assign({},PM_DEF),
+const PM_TTL=90e3,PM_PTTL=600e3,PM_LIM=600,PM_LIM1=300,PM_KEY='ml_pm_v1',PM_LKEY='ml_pml_v1',PM_LMAX=1.2e6,PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
+var PM={view:'npc',list:null,mine:null,prices:{},pAsk:{},loading:false,err:'',q:'',f:Object.assign({},PM_DEF),
  restore(){try{const o=JSON.parse(localStorage.getItem(PM_KEY)||'{}');for(const k in PM_DEF)if(o[k]!==undefined)this.f[k]=o[k];if(['npc','pm','stud','mine'].includes(o.view))this.view=o.view}catch(e){}},
  save(){try{localStorage.setItem(PM_KEY,JSON.stringify(Object.assign({view:this.view},this.f)))}catch(e){}},
  // v90 (web): hemat egress & permintaan. Daftar jualan disimpan PM_TTL lalu disaring & diurutkan di browser (pmList); hanya bagian
- // yang dipakai tampilan ini yang diminta. Riwayat harga (±50 KB) hanya untuk jualan sendiri, disimpan PM_PTTL. force = ambil ulang.
+ // yang dipakai tampilan ini yang diminta. Riwayat harga hanya untuk jualan sendiri, disimpan PM_PTTL. force = ambil ulang.
  // v93 (web): get_market_sync: browser mengirim id jualan yang sudah ia punya, server membalas id yang masih aktif + isi yang baru saja
  // (±26 KB → ±2 KB). Kalau jualan aktif mencapai PM_LIM (600), daftar diminta per spesies & urutan (full, get_market, maks. PM_LIM1).
- at:0,mAt:0,pAt:0,key:'',uid:'',full:false,redo:false,
+ // v97 (web, 25 Des): daftar terakhir juga disimpan di browser, jadi setelah game dibuka ulang pun hanya jualan baru yang diunduh
+ // (±30 KB → ±2 KB). Tidak pernah ditampilkan sebelum server memastikan id mana yang masih aktif. Dibuang kalau versi game, akun
+ // (penanda "mine"), atau umurnya (>1 hari, supaya level reputasi penjual tidak basi) berbeda.
+ at:0,mAt:0,key:'',uid:'',full:false,redo:false,cT:null,
+ cached(){try{const x=localStorage.getItem(PM_LKEY);if(!x)return[];const i=x.indexOf('\n'),[v,u,at]=x.slice(0,i).split('|');
+   if(v!==String(Core.VERSION.v)||u!==this.uid||!(Date.now()-at<864e5&&Date.now()>=at))return[];
+   const L=JSON.parse(x.slice(i+1));if(!Array.isArray(L)||!L.every(o=>o&&o.id>0&&o.snake))return[];this.cAt=+at;return L}catch(e){return[]}},
+ cache(){clearTimeout(this.cT);const u=this.uid;this.cT=setTimeout(()=>{if(this.uid!==u||!this.list||this.full)return;
+   try{const j=JSON.stringify(this.list);if(j.length>PM_LMAX)throw 0;localStorage.setItem(PM_LKEY,[Core.VERSION.v,u,this.lAt].join('|')+'\n'+j)}catch(e){try{localStorage.removeItem(PM_LKEY)}catch(e){}}},1500)},
+ cAt:0,lAt:0,   // kapan isi daftar terakhir diunduh utuh (bukan sekadar disinkronkan)
  fresh(x,ttl){return x>0&&Date.now()-x<ttl},
  async load(force){if(!Cloud.user||!Cloud.sb)return;if(this.loading){if(force)this.redo=true;return}   // redo: diminta ambil ulang selagi permintaan lama jalan
-  if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=this.prices=null;this.at=this.mAt=this.pAt=0}
+  if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=null;this.prices={};this.pAsk={};this.at=this.mAt=this.lAt=0}
   const f=this.f,mv=this.view==='mine',key=this.full?f.sp+'|'+f.sort:'';
   const L=!mv&&(force||!this.list||this.key!==key||!this.fresh(this.at,PM_TTL)),M=mv&&(force||!this.mine||!this.fresh(this.mAt,PM_TTL));
   this.loading=true;let again=false;const full=this.full;
-  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?(this.full?sb.rpc('get_market',{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}):sb.rpc('get_market_sync',{p_ids:(this.list||[]).map(x=>x.id)})):null,M?sb.rpc('get_my_listings'):null]);
-   if(a){this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{const D=a.data;if(full)this.list=D||[];else{const m=new Map((this.list||[]).concat(D.new).map(x=>[x.id,x]));this.list=D.ids.map(i=>m.get(i)).filter(Boolean)}this.at=Date.now();this.key=key;
+  let have=[];if(L&&!full){have=this.list||[];if(!have.length){have=this.cached();this.lAt=have.length?this.cAt:Date.now()}}
+  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?(this.full?sb.rpc('get_market',{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}):sb.rpc('get_market_sync',{p_ids:have.map(x=>x.id)})):null,M?sb.rpc('get_my_listings'):null]);
+   if(a){this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{const D=a.data;if(full)this.list=D||[];else{const m=new Map(have.concat(D.new).map(x=>[x.id,x]));this.list=D.ids.map(i=>m.get(i)).filter(Boolean);this.cache()}this.at=Date.now();this.key=key;
     const n=this.list.length;if(!this.full&&n>=PM_LIM){this.full=true;again=f.sp!=='all'||f.sort!=='new';if(!again)this.key=f.sp+'|'+f.sort}else if(this.full&&f.sp==='all'&&n<PM_LIM1){this.full=false;this.key=''}}}
    if(c){if(!c.error){this.mine=c.data||{active:[],history:[]};this.mAt=Date.now()}else if(!this.mine)this.mine={active:[],history:[]}}
-   if((mv?this.mine.active.length:(this.list||[]).some(x=>x.mine))&&!this.fresh(this.pAt,PM_PTTL))await this.loadPrices()}
+   await this.loadPrices((mv?this.mine.active:(this.list||[]).filter(x=>x.mine)).map(x=>[x.sp,x.name,x.sex]))}
   catch(e){this.err=String(e&&e.message||e);if(!this.list)this.list=[];if(!this.mine)this.mine={active:[],history:[]}}
   finally{this.loading=false}
   if(again||this.redo){this.redo=false;return this.load(true)}
   if((L||M)&&TAB==='pasar'&&this.view!=='npc'&&!MODAL_LOCK&&!$('modal').innerHTML)render()},
  // hewan yang baru dibeli / dibatalkan langsung hilang dari daftar tanpa mengunduh ulang semuanya
  drop(id){if(this.list)this.list=this.list.filter(x=>x.id!==id)},
- setPrices(arr){const m={};arr.forEach(p=>m[p.sp+'|'+p.name+'|'+p.sex+'|'+(p.all?'*':p.lbl)]=p);this.prices=m},
+ // v97 (web, 25 Des): hanya morph yang ditanyakan (jualan sendiri / hewan di form jual) yang diunduh; dulu riwayat semua morph (±11 KB gzip).
+ // pAsk = kapan tiap spesies|nama|kelamin terakhir ditanyakan (yang belum pernah terjual juga dicatat, supaya tidak ditanya terus)
+ async loadPrices(Q){if(!Cloud.sb)return;const K=new Map((Q||[]).map(q=>[q.join('|'),q])),need=[...K].filter(([k])=>!this.fresh(this.pAsk[k]||0,PM_PTTL)).slice(0,200);if(!need.length)return;
+  const uid=this.uid;try{const{data,error}=await Cloud.sb.rpc('get_market_prices_of',{p_q:need.map(x=>x[1])});if(error||this.uid!==uid)return;const now=Date.now();
+   for(const[k]of need){this.pAsk[k]=now;for(const o in this.prices)if(o.startsWith(k+'|'))delete this.prices[o]}
+   (data||[]).forEach(p=>this.prices[p.sp+'|'+p.name+'|'+p.sex+'|'+(p.all?'*':p.lbl)]=p)}catch(e){}},
  // v50: riwayat per morph + kelamin + label sifat line-bred; kalau kombinasi itu belum pernah terjual, pakai riwayat
  // morph secara umum (fb = cadangan, belum memperhitungkan sifat line-bred; ditandai untuk spesies yang punya sifat line-bred)
- price(sp,name,sex,lbl){if(!this.prices)return null;const b=sp+'|'+name+'|'+sex,e=this.prices[b+'|'+(lbl||'')];if(e)return{ph:e};
+ price(sp,name,sex,lbl){const b=sp+'|'+name+'|'+sex,e=this.prices[b+'|'+(lbl||'')];if(e)return{ph:e};
   const a=this.prices[b+'|*'];return a?{ph:a,fb:Core.hasLb(sp)}:null},
- async loadPrices(){if((this.prices&&this.fresh(this.pAt,PM_PTTL))||!Cloud.sb)return;try{const{data,error}=await Cloud.sb.rpc('get_market_prices',{p_sp:null});if(!error){this.setPrices(data||[]);this.pAt=Date.now()}}catch(e){}},
  find(id){return (this.list||[]).concat(this.mine?this.mine.active:[]).find(x=>x.id===id)}
 };
 PM.restore();
@@ -3150,7 +3164,7 @@ function studDetail(s){if(s.sex!=='M')return '';const o=STD.offerOf(s),P=SPECIES
  if(o)return `<p class="kbd">${t('stud_offered',{p:money(o.fee),l:o.max_uses-o.uses,m:o.max_uses})}</p>`;
  const why=s.age<P.mAge?t('stud_need_age',{a:ageTxt(P.mAge)}):s.listed?t('stud_need_unlist'):'';
  return `<div class="actions" style="margin-top:6px"><button data-act="stud_offer" data-id="${s.id}" ${why?'disabled':''}>${t('stud_offer')}</button></div>${why?`<p class="kbd">${why}</p>`:''}`}
-async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await PM.loadPrices();
+async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await PM.loadPrices([[spOfG(s.g),fullName(s),s.sex]]);
  const v=value(s),min=Math.max(1,Math.ceil(v*Core.MKT_MIN)),ph=PM.price(spOfG(s.g),fullName(s),s.sex,lbKey(s));
  modal(`<h2>${t('pm_sell_h')}</h2>${miniList([s])}
   <dl><dt>${t('d_value')}</dt><dd>${money(v)}</dd><dt>${t('pm_minp')}</dt><dd><b>${money(min)}</b></dd><dt>${t('pm_hist')}</dt><dd>${ph?pmHist(ph):t('pm_hist_none')}</dd></dl>
@@ -3456,7 +3470,7 @@ function openSnake(id){const s=byId(id);if(!s)return;setTimeout(()=>{const im=do
  ${Core.ctLocked(s)?`<p class="kbd">🏆 ${t('ct_locked_note',{e:ctEnd(new Date(s.ct.e).toISOString())})}</p>`:pmBlocked(s)?`<p class="kbd">${pmWhy(s)}</p>`:''}${studDetail(s)}`)}
 
 const SOCIAL_ACTS=new Set(['openchat','fr_accept','fr_decline','fr_remove','fr_remove_yes','tr_new','tb_close','tr_send','tr_send_yes','tb_back','tr_accept','tr_accept_yes','tr_decline','tr_cancel']);
-const FREE_ACTS=new Set(['gdock','g_older','bg_all','gdock_full','uv_tog','men_pick','g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','dex_all','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
+const FREE_ACTS=new Set(['gdock','g_older','bg_all','gdock_full','uv_tog','men_pick','g_mydel','dm_del','email_fix','share_gc','share_dm','att_view','att_trade','att_sale','on_tog','anim','snd_tog','snd_reset','snd_mute','bnav_more','col_filt','wq_tog','qp_tog','share_card','share_go','share_dl','share_link','guide_go','ct_cancel','ct_reload','ct_enter','ct_list','adm_view','cta_swap','cta_q','stud_sp','stud_ask','stud_offer','stud_cancel','stud_cancel_yes','stud_go','prof_stats','st_range','pm_view','pm_sp','pm_sex','pm_refresh','pm_buy','pm_cancel','quest_go','col_sex','col_dir','col_view','col_reset','col_selnone','pl_open','pl_g','pl_clear','pl_pick','gview','rk_cat','rk_sp','rk_fr','rk_refresh','bug_new','bug_cancel','bug_open','bug_imgs','bug_mine','bug_kind','bug_voted','bug_sort','idea_new','idea_vote','patchnotes','bug_more','bug_rmimg','bug_delc','bug_del','bs_inc','bs_dec','brood_view','dex_view','dex_all','spf','brsp','dexsp','guidesp','mk_sex','settings','theme','preview','profile','profile_me','profile_lookup','prof_edit','prof_back','prof_auto','prof_clear','prof_chat','tab','lang','filter','close','login','authmode','account','acctinfo','togglepw','forgot','pickname','tobreed','reset']);
 // Jalankan aksi game: dikirim ke server (Edge Function "game") yang menghitung hasilnya.
 
 /* ========= SUARA & MUSIK (v69 web) =========
@@ -3916,6 +3930,7 @@ function act(a,id,el){
   case 'bug_kind':Bugs.setKind(el.dataset.v);return;
   case 'bug_cancel':Bugs.files.forEach(x=>URL.revokeObjectURL(x.url));Bugs.files=[];closeModal(true);return;
   case 'bug_open':Bugs.open(id);return;
+  case 'bug_imgs':Bugs.showImgs(el);return;
   case 'bug_mine':Bugs.mine=el.dataset.v==='1';Bugs.voted=el.dataset.v==='2';Bugs.loaded=false;Bugs.load();break;
   case 'bug_more':Bugs.load(true);return;
   case 'bug_rmimg':{const x=Bugs.files.splice(id,1)[0];if(x)URL.revokeObjectURL(x.url);Bugs.paintFiles();return}
@@ -4886,8 +4901,14 @@ function vAdminMod(){const M=Mod;
 const BUG_CATS=['gameplay','performance','visual','text','other'],BUG_ST=['new','review','fixed','rejected','duplicate'];
 const IDEA_CATS=['species','gameplay','economy','visual','social','other'],IDEA_ST=['new','review','planned','progress','done','rejected','duplicate'];
 const FB_ST_ALL=['new','review','planned','progress','fixed','done','rejected','duplicate'];
-const BUG_MAX_IMG=3,BUG_MAX_SIZE=2*1024*1024,BUG_TYPES=['image/jpeg','image/png','image/webp'];
+const BUG_MAX_IMG=3,BUG_MAX_SIZE=2*1024*1024,BUG_MAX_RAW=20*1024*1024,BUG_SIDE=1600,BUG_UKEY='ml_bimg_v1',BUG_TYPES=['image/jpeg','image/png','image/webp'];
 const dtm=iso=>{try{return new Date(iso).toLocaleString(LANG==='id'?'id-ID':'en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+// v97 (web, 25 Des): gambar diperkecil di perangkat pengirim (sisi terpanjang 1600 px, WebP / JPEG) sebelum diunggah. Dipakai hanya kalau hasilnya lebih kecil.
+async function bugShrink(f){try{const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await im.decode()}finally{URL.revokeObjectURL(u)}
+  const k=Math.min(1,BUG_SIDE/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
+  const mk=(ty,q)=>new Promise(ok=>c.toBlob(ok,ty,q));let b=await mk('image/webp',.8);if(!b||b.type!=='image/webp')b=await mk('image/jpeg',.82);
+  return b&&BUG_TYPES.includes(b.type)&&b.size<f.size?b:f}catch(e){return f}}
 var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,kind:'',sort:'new',st:'',cat:'',unread:0,um:0,uv:0,admin:false,files:[],cur:null,armed:null,cleaned:false,sim:[],simT:null,simQ:'',
  reset(){this.list=[];this.loaded=false;this.unread=0;this.um=0;this.uv=0;this.admin=false;this.files=[];this.cur=null;this.armed=null;this.cleaned=false;this.sim=[]},
  sb(){return Cloud.sb},
@@ -4914,9 +4935,18 @@ var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,k
   if(data.paths.length){const{error:e2}=await this.sb().storage.from('bug-reports').remove(data.paths);if(e2)return;toast(t('bug_cleaned',{n:data.paths.length}))}
   if(data.ids.length)await this.sb().rpc('admin_bug_mark_purged',{p_ids:data.ids})},
  async open(id){const{data,error}=await this.sb().rpc('get_bug_report',{p_id:id});if(error){toast(errText(error));return}
-  let urls={};if(data.images.length){const{data:u}=await this.sb().storage.from('bug-reports').createSignedUrls(data.images,3600);(u||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
-  this.cur={...data,urls};this.armed=null;this.paintDetail();
+  this.cur={...data,urls:null};this.armed=null;this.paintDetail();
   const row=this.list.find(r=>r.id===id);if(row&&row.unread){row.unread=false;this.count()}},
+ // v97 (web, 25 Des): gambar baru diunduh kalau tombolnya diketuk. Alamatnya (berlaku 1 hari) diingat di perangkat, supaya gambar yang
+ // sudah pernah dibuka diambil dari cache browser, bukan diunduh ulang.
+ async showImgs(btn){const d=this.cur;if(!d||d.urls)return;if(btn)btn.disabled=true;const now=Date.now();let M={};
+  try{const o=JSON.parse(localStorage.getItem(BUG_UKEY)||'{}')||{};for(const p in o)if(o[p]&&o[p][1]>now+6e4)M[p]=o[p]}catch(e){}
+  const miss=d.images.filter(p=>!M[p]);
+  if(miss.length){const{data:u,error}=await this.sb().storage.from('bug-reports').createSignedUrls(miss,86400);if(error){if(btn)btn.disabled=false;toast(errText(error));return}
+   (u||[]).forEach(x=>{if(x.signedUrl)M[x.path]=[x.signedUrl,now+864e5]});try{localStorage.setItem(BUG_UKEY,JSON.stringify(M))}catch(e){}}
+  const urls={};d.images.forEach(p=>{if(M[p])urls[p]=M[p][0]});d.urls=urls;if(this.cur!==d)return;const el=$('bugimgs');if(el)el.outerHTML=this.imgsHtml(d)},
+ imgsHtml(d){return d.images_purged?`<p class="kbd">🖼️ ${t('bug_purged')}</p>`:!d.images.length?'':!d.urls?`<p id="bugimgs"><button type="button" class="ghost sm" data-act="bug_imgs">🖼️ ${t('bug_show',{n:d.images.length})}</button></p>`
+  :`<div class="bugimgs" id="bugimgs">${d.images.map(p=>d.urls[p]?`<a href="${esc(d.urls[p])}" target="_blank" rel="noopener"><img src="${esc(d.urls[p])}" alt=""></a>`:'').join('')}</div>`},
  // 👍 dukung / batalkan dukungan saran (dari daftar, detail, atau daftar saran mirip di formulir)
  async vote(id,on){const{data,error}=await this.sb().rpc('vote_idea',{p_id:id,p_on:on});if(error){toast(errText(error));return}
   const up=r=>{if(r&&r.id===id){r.votes=data.votes;r.voted=data.voted}};this.list.forEach(up);this.sim.forEach(up);
@@ -4927,7 +4957,7 @@ var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,k
   return `<button type="button" class="${big?'':'sm '}ghost vbtn ${r.voted?'on':''}" data-act="idea_vote" data-id="${r.id}" data-v="${r.voted?0:1}" title="${t('idea_vote')}">👍 ${big?t('idea_vote')+' · ':''}${r.votes}</button>`},
  who(u,del){return del?`<i>${t('tr_gone')}</i>`:profLink(u)},
  paintDetail(){const d=this.cur;if(!d)return;const A=d.is_admin,I=d.kind==='idea';
-  const imgs=d.images_purged?`<p class="kbd">🖼️ ${t('bug_purged')}</p>`:d.images.length?`<div class="bugimgs">${d.images.map(p=>d.urls[p]?`<a href="${esc(d.urls[p])}" target="_blank" rel="noopener"><img src="${esc(d.urls[p])}" alt=""></a>`:'').join('')}</div>`:'';
+  const imgs=this.imgsHtml(d);
   const info=d.info&&Object.keys(d.info).length?`<details class="buginfo"><summary>${t('bug_info')}</summary><table>${Object.entries(d.info).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join('')}</table></details>`:'';
   const vote=I?`<div class="votebox">${d.mine?`<span class="tag a">💡 ${t('idea_own')}</span> <span class="kbd">👍 ${t('idea_votes',{n:d.votes})}</span>`:d.can_vote||d.voted?`${this.voteBtn(d,true)} <span class="kbd">${t('idea_votes',{n:d.votes})}</span>`:`<span class="kbd">👍 ${t('idea_votes',{n:d.votes})} · ${t('idea_closed')}</span>`}</div>`:'';
   const dup=d.dup?`<p>🔁 ${t('idea_dup')} <button type="button" class="ghost sm" data-act="bug_open" data-id="${d.dup.id}">#${d.dup.id} ${esc(d.dup.title)}</button></p>`:'';
@@ -4970,11 +5000,12 @@ var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,k
  paintSim(){const el=$('bugsim');if(!el)return;if(!this.sim.length){el.innerHTML='';el.className='';return}
   const I=this.sim[0].kind==='idea';el.className='bugsim';
   el.innerHTML=`<b>${t('fb_sim_h')}</b>${this.sim.map(r=>`<div class="sr"><span class="t">${esc(r.title)}</span>${this.stTag(r.status,r.version)}${I?this.voteBtn(r):''}</div>`).join('')}<div class="kbd" style="margin-top:4px">${t(I?'fb_sim_idea':'fb_sim_bug')}</div>`},
- addFiles(list){const msg=[];for(const f of list){if(this.files.length>=BUG_MAX_IMG){msg.push(t('e_bug_img_max'));break}
+ async addFiles(list){const msg=[];for(let f of [...list]){if(this.files.length>=BUG_MAX_IMG){msg.push(t('e_bug_img_max'));break}
    if(!BUG_TYPES.includes(f.type)){msg.push(t('e_bug_img_type',{n:f.name}));continue}
-   if(f.size>BUG_MAX_SIZE){msg.push(t('e_bug_img_size',{n:f.name}));continue}
-   this.files.push({f,url:URL.createObjectURL(f)})}
-  this.paintFiles();$('bugmsg').innerHTML=msg.length?`<div class="warn">${msg.map(esc).join('<br>')}</div>`:''},
+   const n=f.name;if(f.size<=BUG_MAX_RAW)f=await bugShrink(f);if(!$('bugprev'))return;
+   if(f.size>BUG_MAX_SIZE){msg.push(t('e_bug_img_size',{n}));continue}
+   if(this.files.length<BUG_MAX_IMG)this.files.push({f,url:URL.createObjectURL(f)})}
+  this.paintFiles();if($('bugmsg'))$('bugmsg').innerHTML=msg.length?`<div class="warn">${msg.map(esc).join('<br>')}</div>`:''},
  paintFiles(){const el=$('bugprev');if(!el)return;el.innerHTML=this.files.map((x,i)=>`<div class="bp"><img src="${x.url}" alt=""><span class="kbd">${x.f.size<1048576?Math.max(1,Math.round(x.f.size/1024))+' KB':(x.f.size/1048576).toFixed(2)+' MB'}</span><button type="button" class="ghost sm" data-act="bug_rmimg" data-id="${i}">✕</button></div>`).join('')+`<span class="kbd">${this.files.length}/${BUG_MAX_IMG}</span>`},
  async submit(f){const kind=f.kind.value,I=kind==='idea',title=f.title.value.trim(),desc=f.desc.value.trim(),cat=f.cat.value,m=$('bugmsg'),err=[];
   if(title.length<5)err.push(t('e_bug_title'));if(desc.length<10)err.push(t('e_bug_desc'));if(!cat)err.push(t('e_bug_category'));if(!I&&!this.files.length)err.push(t('e_bug_images'));
@@ -4984,7 +5015,7 @@ var Bugs={list:[],loaded:false,loading:false,more:false,mine:false,voted:false,k
   try{
    for(const [i,x] of this.files.entries()){const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[x.f.type];
     const path=`${uid}/${Date.now()}-${i}-${Math.random().toString(36).slice(2,8)}.${ext}`;
-    const{error}=await this.sb().storage.from('bug-reports').upload(path,x.f,{contentType:x.f.type,upsert:false});
+    const{error}=await this.sb().storage.from('bug-reports').upload(path,x.f,{contentType:x.f.type,upsert:false,cacheControl:'31536000'});
     if(error)throw new Error(/size|mime/i.test(error.message)?'bug_images':/security|policy/i.test(error.message)?'bug_upload_limit':error.message);
     paths.push(path)}
    const info=I?{}:{client:'v'+Core.VERSION.v,server:Online.server?'v'+Online.server.v:'',lang:LANG,ua:navigator.userAgent,screen:`${screen.width}x${screen.height}`};

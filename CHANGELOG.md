@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v97 (web) — 2026-12-25 · hemat egress (Pasar Pemain, riwayat harga, gambar masukan)
+- Latar belakang: egress 24 Des ±239 MB (sampai 03.27 WIB), sedangkan sisa kuota sampai 17 Jan ±88 MB/hari. Storage 28 MB berasal dari 2 gambar laporan bug (827 + 754 KB) yang diunduh penuh setiap kali laporannya dibuka.
+- **Pasar Pemain** (`PM.cached` / `PM.cache`, localStorage `ml_pml_v1`): daftar terakhir disimpan di browser dan dipakai sebagai `p_ids` untuk `get_market_sync` setelah game dibuka ulang (±30 KB → ±2 KB gzip). Baru tampil setelah server memastikan id yang masih aktif. Dibuang kalau versi game / akun berbeda atau isinya diunduh lebih dari 1 hari lalu.
+- **Riwayat harga**: fungsi baru `get_market_prices_of(p_q)` (market.sql, migration `market_prices_of_v97`) hanya untuk morph yang ditanyakan (jualan sendiri, hewan di form jual); dulu semua morph (996 baris, ±11 KB gzip). `get_market_prices` tetap ada untuk halaman lama.
+- **Gambar masukan**: `bugShrink` memperkecil gambar sebelum diunggah (sisi terpanjang 1600 px, WebP 0,8; browser tanpa enkoder WebP: JPEG 0,82), berkas asli sampai 20 MB diterima; `cacheControl` 1 tahun; di detail laporan gambar baru diunduh setelah tombolnya diketuk, alamat bertanda tangan (1 hari) diingat di `ml_bimg_v1` supaya cache browser terpakai.
+- Uji: `eg98.py` 22 PASS (browser), hasil `get_market_prices_of` sama dengan `get_market_prices` untuk 96 baris acak (Postgres lokal), test-weekly 13 PASS.
+
 ## v97 — 2026-12-25 · Super RADAR, Super Typhoon, BEE, Black Hole, Crystal, Aurora, Tangelo, Hybino, Snowglow, Firewater, Creamsicle & Red Panda dari semua strain albino
 - *(server)* `nameLeo`: Super RADAR (Bell + Eclipse + Super Snow) & Super Typhoon (Rainwater + Eclipse + Super Snow), BEE (Eclipse + Enigma tanpa albino), Black Hole (BEE + Mack Snow), Crystal (Rainwater + Eclipse + Mack Snow + Enigma) & Aurora (Bell + White & Yellow tanpa Eclipse). Blizzard / Murphy Patternless tetap didahulukan. Semuanya target Morph Dex (leopard gecko 55 → 65 bersama label di bawah); catatan Dex lama ikut lewat `dexRename` (sekali per save, `fx.dex97`).
 - *(server)* `lbTangelo`: Tangerine yang terlihat + albino strain apa saja = label Tangelo (satu kartu Dex); nama tampilan Tangelo / Bell Tangelo / Rainwater Tangelo, dengan kombinasi: "Tangelo RAPTOR". SHTCT, Sunglow & Red Stripe didahulukan. Sifat, harga, gambar & kontes Tangerine tidak berubah.
