@@ -6,6 +6,14 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v96 — 2026-12-24 · Lima nama kombinasi leopard gecko
+- `nameLeo`: + White Knight, Stealth, Predator, Snowflake, Super Platinum (sumber: MorphMarket Morphpedia & masterlist komunitas). Hanya nama; harga & gambar tidak berubah. Calcite tetap didahulukan dari Stealth, Banana Blizzard dari Super Platinum, Total Eclipse dari Super Platinum.
+- Vortex tidak dipakai karena Murphy Patternless menutup Enigma (sama dengan Cyclone).
+- Kontes Morph (`CT_HIDE`): Blizzard tidak lagi menutup Murphy Patternless, dan Albino ball python tidak lagi menutup Axanthic (warnanya menyatu jadi Banana Blizzard & Snow, bukan hilang). Axolotl: Albino hanya menutup Copper; Melanoid & Axanthic tertutup kalau ada Leucistic juga, dan Melanoid tertutup kalau ada Axanthic juga (kunci gabungan `a+b`). Penutup baru: Blizzard → Super Snow, BEL & Super Fire → Albino, Ivory → semua gen kecuali Piebald. Pendaftaran yang sudah masuk tidak dihitung ulang.
+- Label **Choco** = Black Night 60+ pada gecko albino (Tremper, Bell, Rainwater), menggantikan label Black Night (`lbChoco`; Red Panda didahulukan). Tanpa bonus harga; gambar cokelatnya sudah ada sejak v95.
+- `dexKey`: Blazing Blizzard & Banana Blazing Blizzard masing-masing satu kartu Dex untuk ketiga strain albino (dulu 3 + 3 kartu). Nama hewan, harga & riwayat pasar tetap per strain.
+- Morph Dex leopard gecko 53 → 55. `dexRename`: catatan Dex lama dengan nama lama (mis. "Blizzard RADAR") ikut tercatat dengan nama baru, sekali per save (`S.fx.dex96`).
+
 ## v95 (web) — 2026-12-24 · Corak hewan rusak di Opera Mini, ujung ekor Eclipse
 - *(web)* `peta.webp` menyimpan angka posisi sisik (16 bit di kanal R & G). Browser hemat data mengompres ulang gambar, jadi angkanya rusak dan corak jadi bintik acak (ball python, leopard gecko, corn snake, bearded dragon). `petaPx` (gecko-foto.js) mencocokkan hasil bacanya dengan 40 titik contoh; kalau rusak, `peta.bin` diunduh (isi sama, tidak dikenali sebagai gambar). Kalau itu juga gagal, dipakai gambar kode lama. Browser biasa tidak mengunduh apa pun tambahan.
 - *(web)* Ujung ekor putih Eclipse + Super Snow (`gfPutih`): batas .92 → ±.95 panjang badan, zona campur lebih lebar, bercak campur mengikuti sisik (bukan garis memanjang), dan tidak ada pecahan belang / bintik di area putih.
