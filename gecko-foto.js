@@ -47,6 +47,13 @@ function gfPutih(px,py,X,T,lg,seed,lv){const M=GF.M,k=seed%971,sm=(a,b,x)=>{x=cl
  if(lg>.02&&lv>=1){let v=(lg-.5)*3.4;if(px>860&&px<1330&&py<680)v=Math.min(v,(1215+40*(gfVN(py/50,2.2,k+4)-.5)-px)/42);else if(px>440&&px<=645&&py<520)v=Math.min(v,(612+16*(gfVN(py/20,7.7,k+4)-.5)-px)/30);else if(px>645&&px<860&&py<520)v=Math.min(v,(py+.25*(px-690)-408+26*(gfVN(px/40,5.2,k+4)-.5))/26);else if(px>1440&&py<640)v=Math.min(v,(px-1512)/28);q=Math.max(q,v)}
  if(X>M.Xmax*.7&&lg<.5&&lv>=1)q=Math.max(q,(X-M.Xmax*(.951+.014*(hash3(3,8,seed)-.5))+44*(gfVN(T*1.2+9,1.7,k+7)-.5))/62);   // ujung ekor: pendek, memudar panjang
  return q}
+// v97: garis Reverse Stripe = satu kurva mulus di tulang punggung seperti terlihat pada foto, tengkuk → ujung ekor (px foto). Gecko menghadap
+// serong kiri: garisnya dekat sisi atas badan & sisi atas ekor, dan di tengah pinggul. Dulu memakai θ = 0 dari peta, yang menekuk tajam di pangkal ekor.
+const GF_REV=[588,123,672,147,770,154,896,158,1008,171,1120,196,1221,241,1316,315,1383,414,1414,521,1406,616,1379,683,1323,742,1250,792,1162,832,1064,865,952,897,840,924,714,952,588,981,451,1023];
+function gfRev(){if(GF.rev)return GF.rev;const n=GF_REV.length/2,o=[],p=i=>{i=clamp(i,0,n-1);return[GF_REV[i*2],GF_REV[i*2+1]]};
+ for(let i=0;i<n-1;i++){const a=p(i-1),b=p(i),c=p(i+1),d=p(i+2),m=Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1])/5);
+  for(let j=0;j<m;j++){const t=j/m,f=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);o.push([f(0),f(1)])}}
+ return GF.rev=o}
 function gfPattern(A,seed,L){const pd=A.st.pied,pq=(px,py,X,T,lg)=>pd?gfPutih(px,py,X,T,lg,seed,pd):-9,pkeep=(q,h)=>q<-1.6||h<clamp(.52-q*.36,0,1);
  const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/AX)+2,ah=Math.ceil(4.4/AT)+2,F=new Float32Array(aw*ah).fill(-99),I=new Float32Array(L.pw*L.ph).fill(-99),fr=st.frost?new Float32Array(aw*ah).fill(-99):null;
  const R=rngSeed(seed*7+11),n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),Rx=X=>{const f=clamp(X/M.Xmax,0,1)*63,i=Math.min(62,f|0);return M.R[i]+(M.R[i+1]-M.R[i])*(f-i)};
@@ -58,17 +65,24 @@ function gfPattern(A,seed,L){const pd=A.st.pied,pq=(px,py,X,T,lg)=>pd?gfPutih(px
    const dx=(i+.5)/s-x,dy=(j+.5)/s-y,v=r*f(Math.atan2(dy,dx))-Math.hypot(dx,dy);if(v>I[q])I[q]=v}};
  if(st.frost)for(let k=0;k<(st.frost>=1?1500:620);k++){const X=120+R()*(X0-150);spot(fr,X,-1.3+R()*2.9,1.6+R()*(st.frost>=1?4.2:2.8),1)}
  if(st.pl)return{F,I,fr,aw,ah};
- const big=st.bold?1.38:1,en=st.enigma,sup=A.sup;
+ const big=st.xb?1.78:st.bold?1.38:1,en=st.enigma,sup=A.sup;
  // peluang bintik tetap ada: Hypo ±separuh, Super Hypo badan bersih (ekor & kepala ±separuh)
  const keepB=X=>st.hypo==null?1:X<tail-40?st.hypo:(st.hypoTail||(X<tail+140?st.hypo:1)),keepH=st.hypo==null?1:st.hypoHead;
  // --- badan & ekor: bintik tersebar (kisi acak), tidak saling menimpa rapi
  const tw=X=>X>tail+200?Math.max(.35,1-(X-tail-200)/(X0-tail-200)*.6):1;
+ // Reverse Stripe: garis digambar di lapisan foto; rc(X) = letak garis di atlas, supaya bintik di sekitarnya dikosongkan
+ const rcA=[];if(st.pat==='rev'){const C=gfRev(),N=C.length;for(let i=0;i<N;i++){const t=i/(N-1),[a,b]=C[i],q=((b*L.s)|0)*L.pw+((a*L.s)|0);if(L.leg[q]<.3)rcA[(L.X[q]/25)|0]=L.T[q];
+   const [c,d]=C[Math.min(N-1,i+1)],[e,g]=C[Math.max(0,i-1)],l=Math.hypot(c-e,d-g)||1,w=10*(n2(i/26)-.5)*(1-t),X=a-(d-g)/l*w,Y=b+(c-e)/l*w;
+   const hw=(25+13*(n1(i/11)-.5))*ss01(.25+t*14)*(t<.55?1:1-.86*Math.pow((t-.55)/.45,.85)),m=hw+7;
+   for(let y=Math.max(0,((Y-m)*L.s)|0);y<=Math.min(L.ph-1,((Y+m)*L.s)|0);y++)for(let x=Math.max(0,((X-m)*L.s)|0);x<=Math.min(L.pw-1,((X+m)*L.s)|0);x++){const q=y*L.pw+x;if(L.leg[q]>.3)continue;const v=hw-Math.hypot((x+.5)/L.s-X,(y+.5)/L.s-Y);if(v>I[q])I[q]=v}}
+  for(let i=0,z=rcA.find(v=>v!=null)||0;i<100;i++)rcA[i]=z=rcA[i]==null?z:rcA[i]}
+ const rc=X=>rcA[(X/25)|0]||0;
  const step=en?74:(st.bold?39:36);
  for(let X=150,row=0;X<X0-14;X+=step*(X>tail?.92:.86),row++){const rr=Rx(X),dT=step/rr;
   for(let T=-2.2+(row&1)*dT*.5;T<2;T+=dT){const x=X+(R()-.5)*step*.8,y=T+(R()-.5)*dT*.8,a=R(),b=R(),c=R(),au=Math.abs(y),tl=x>tail;
    if(a>=keepB(x))continue;if(b>(en?.5:st.wy?.5:st.bold?.97:.87))continue;
    const edge=clamp((1.62-au)/.5,0,1);if(edge<=0||c>edge*1.6)continue;   // perut bersih
-   if(st.pat==='stripe'&&au<.36)continue;if(st.pat==='rev'&&au<.42)continue;if(st.pat&&tl)continue;
+   if(st.pat==='stripe'&&au<.36)continue;if(st.pat==='rev'&&Math.abs(y-rc(x))<.42)continue;if(st.pat&&tl)continue;
    if(tl&&!en&&!st.pat&&b>.42)continue;
    if(pd&&x>M.Xmax*.7){const q=pq(9e3,9e3,x,y,0);if(q>-.7||!pkeep(q,hash3(x|0,(y*50)|0,seed)))continue}
    let r=(en?10+20*Math.pow(R(),1.6):6.2+7.2*R())*big*(st.spots>1.2&&!st.bold?1.16:1)*(st.wy?.85:1)*(.62+.38*edge);if(tl)r*=.45+.55*clamp(rr/150,0,1);
@@ -82,22 +96,21 @@ function gfPattern(A,seed,L){const pd=A.st.pied,pq=(px,py,X,T,lg)=>pd?gfPutih(px
    if(X>tail&&!en&&!st.pat)v=band(X,T);
    if(st.pat==='jungle'&&X>150){const y=T*rr,k=seed%997,w=(gfVN(X/120,y/95+40,k)-.5)*150+(gfVN(X/42,y/40+9,k+5)-.5)*46,ph=Math.sin((X+w+y*.22)/30),br=gfVN(X/88+7,y/62+3,k+9);v=(ph-.22)*17-Math.max(0,.46-br)*150-Math.max(0,au-1.05)*70}
    if(st.pat==='stripe'&&X>120){const k=tw(X),c=.56*k+.1*(n1(X/46+(T<0?20:0))-.5),hw=(17+9*(n2(X/60+(T<0?9:0))-.4))*k*clamp(rr/130,.3,1);v=hw*ss01((X-115)/130)-Math.abs(au-c)*rr;v-=16*ss01((n3(X/70+(T<0?13:0))-.84)/.1)}
-   if(st.pat==='rev'&&X>110){const k=tw(X),hw=(27+12*(n1(X/44)-.5))*k*clamp(rr/130,.3,1);v=hw*ss01((X-105)/120)-Math.abs(T+.05*(n2(X/90)-.5))*rr}
    if(v>F[q])F[q]=v}}
  // --- kepala: bintik kecil rapat di atas garis mulut, menjauhi kelopak mata
  const E=M.eye,ex=(E[0]+E[2])/2,ey=(E[1]+E[3])/2,hs=en?34:23;
  for(let y=34,row=0;y<345;y+=hs*.84,row++)for(let x=44+(row&1)*hs*.5;x<600;x+=hs){const px=x+(R()-.5)*hs*.75,py=y+(R()-.5)*hs*.75,a=R(),b=R(),c=R(),q=((py*L.s)|0)*L.pw+((px*L.s)|0);
   if(a>=keepH||b>(en?.55:st.wy?.5:.84))continue;if(!(L.al[q]>200)||L.leg[q]>.2||L.X[q]>190&&L.head[q]<.5)continue;
   const jaw=px<150?178+.25*px:px<420?212-.05*(px-150):198+.5*(px-420);if(py>jaw+14)continue;if(Math.hypot((px-ex)/84,(py-ey)/66)<1)continue;if(Math.hypot(px-80,py-181)<26)continue;
-  const r=(en?4+9*c*c:3.4+4.4*c)*(st.bold?1.35:1)*(px<150?.78:1)*(py>jaw-18?.75:1)*(st.spots>1.2&&!st.bold?1.12:1);if(pd){const w=pq(px,py,0,0,0);if(w>.55||!pkeep(w*(pd<1?3:1.5),hash3(px|0,py|0,seed)))continue}ispot(px,py,r,q=>L.leg[q]<.3)}
+  const r=(en?4+9*c*c:3.4+4.4*c)*(st.xb?1.6:st.bold?1.35:1)*(px<150?.78:1)*(py>jaw-18?.75:1)*(st.spots>1.2&&!st.bold?1.12:1);if(pd){const w=pq(px,py,0,0,0);if(w>.55||!pkeep(w*(pd<1?3:1.5),hash3(px|0,py|0,seed)))continue}ispot(px,py,r,q=>L.leg[q]<.3)}
  // --- kaki: bintik kecil, makin jarang ke telapak
  const ls=en?34:27;for(let y=350,row=0;y<800;y+=ls*.86,row++)for(let x=430+(row&1)*ls*.5;x<1720;x+=ls){const px=x+(R()-.5)*ls*.8,py=y+(R()-.5)*ls*.8,a=R(),b=R(),c=R(),q=((py*L.s)|0)*L.pw+((px*L.s)|0);
   if(!(L.leg[q]>.55)||L.al[q]<200)continue;if(a>=(st.hypo==null?1:Math.max(.3,st.hypo))||b>(st.wy?.3:st.bold?.85:.66))continue;
-  const foot=(px<700&&py>585)||(px<1000&&py>690)||(px>1620)||(px<560&&py<520);if(foot&&b>.22)continue;if(pd&&!pkeep(pq(px,py,0,0,1),hash3(px|0,py|0,seed)))continue;ispot(px,py,(foot?2.6:3.6+4*c)*(st.bold?1.25:1),q=>L.leg[q]>.4)}
+  const foot=(px<700&&py>585)||(px<1000&&py>690)||(px>1620)||(px<560&&py<520);if(foot&&b>.22)continue;if(pd&&!pkeep(pq(px,py,0,0,1),hash3(px|0,py|0,seed)))continue;ispot(px,py,(foot?2.6:3.6+4*c)*(st.xb?1.5:st.bold?1.25:1),q=>L.leg[q]>.4)}
  return{F,I,fr,aw,ah}}
 // penyesuaian warna untuk foto: sumber tetap leoLook (aturan gen & label game)
 function gfLook(tr,lb){const A=leoLook(tr,lb),s=new Set(tr),st=A.st,W=[255,252,244];A.sup=s.has('supersnow');
- const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
+ const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!L0.has('Tangelo')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
  if(st.lav)A.tail=lerp(A.tail,[214,196,222],st.lav===2?.25:.5);   // v80 (web): Lavender + Tangerine: ekor oranye tidak terlalu dicuci ungu
  const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bnA||st.bnS?.3:st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
  st.halus=s.has('murphy')||s.has('blizzard');   // Murphy Patternless & Blizzard (v73 web): bayangan di sela benjolan kulit diredam (di badan polos terlihat seperti flek hitam)

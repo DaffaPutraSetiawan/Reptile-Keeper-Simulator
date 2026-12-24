@@ -6,6 +6,20 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v97 — 2026-12-25 · Super RADAR, Super Typhoon, BEE, Black Hole, Crystal, Aurora, Tangelo, Hybino, Snowglow, Firewater, Creamsicle & Red Panda dari semua strain albino
+- *(server)* `nameLeo`: Super RADAR (Bell + Eclipse + Super Snow) & Super Typhoon (Rainwater + Eclipse + Super Snow), BEE (Eclipse + Enigma tanpa albino), Black Hole (BEE + Mack Snow), Crystal (Rainwater + Eclipse + Mack Snow + Enigma) & Aurora (Bell + White & Yellow tanpa Eclipse). Blizzard / Murphy Patternless tetap didahulukan. Semuanya target Morph Dex (leopard gecko 55 → 65 bersama label di bawah); catatan Dex lama ikut lewat `dexRename` (sekali per save, `fx.dex97`).
+- *(server)* `lbTangelo`: Tangerine yang terlihat + albino strain apa saja = label Tangelo (satu kartu Dex); nama tampilan Tangelo / Bell Tangelo / Rainwater Tangelo, dengan kombinasi: "Tangelo RAPTOR". SHTCT, Sunglow & Red Stripe didahulukan. Sifat, harga, gambar & kontes Tangerine tidak berubah.
+- *(server)* Hybino = Super Hypo + albino strain apa saja, tanpa Tangerine (Hybino / Bell Hybino / Rainwater Hybino, satu kartu Dex).
+- *(server)* Snowglow = Sunglow + Mack Snow (Snowglow / Bell Snowglow / Rainwater Snowglow, satu kartu Dex), Firewater = Rainwater Sunglow (ganti nama, kartu sendiri), Creamsicle = SHTCT + Mack Snow tanpa albino (kartu sendiri). Bonus harga & gambar tidak berubah.
+- *(server)* Morph Dex: Bell Sunglow masuk kartu Sunglow (`dexLb`); catatan lama dipindah lewat `dexRename`.
+- *(server)* `lbPanda`: Super Snow + Eclipse + Black Night + Bell / Rainwater juga berlabel Red Panda (dulu Choco). Label, kunci Dex & kontes tetap satu ("Red Panda"); `displayName` menambahkan strain: Bell Red Panda, Rainwater Red Panda. Tidak berlaku dengan Murphy Patternless. Harga & gambar tidak berubah.
+- *(database, sudah berlaku)* Tema kontes "Gecko Jungle" berganti nama jadi "Gecko Pattern" (satu sifat: Jungle, Stripe, Reverse Stripe) dan "Axolotl Dirty Leucistic" jadi "Axolotl Dark Spots" (Dirty Leucistic, Piebald). Hanya `contest_themes.name`; `spec.lb` & penilaian tidak berubah. *(web)* Syaratnya menyebut semua tingkat sifat itu.
+- *(server)* Ejaan Dreamsicle → Dreamsickle (seperti MorphMarket & Leopard Gecko Wiki); kartu Dex lama ikut lewat `dexRename`.
+- *(server)* Extreme Bold (bintik 0–14, bonus tingkat tertinggi) & Bold 15–39 (dulu 0–19): kebalikan persis dari Hypo / Super Hypo. Stripe + Extreme Bold tampil "Extreme Bold Stripe" dan mengisi kartu Extreme Bold & Bold Stripe. Sunglow corn snake tetap ≤19 (`LB_NOBORD`).
+- *(server)* Stripe mulai dari nilai pola 80 (`LB_STRIPE`, dulu 85): Jungle 60–79, Stripe 80–94, Reverse Stripe 95+. Label, tingkat perkiraan & bonus harga ikut. Belum ada gecko pemain dengan pola 60+ saat diubah.
+- *(web)* Gambar Reverse Stripe (`gecko-foto.js`, `GF_REV`): garis digambar mengikuti satu kurva mulus di tulang punggung seperti terlihat pada foto, tidak lagi menekuk tajam di pangkal ekor. Pola lain tidak berubah.
+- *(web)* Panduan diperbarui; resep lengkap kartu Choco, Panda & Red Panda di tampilan admin "Lihat semua".
+
 ## v96 (web) — 2026-12-24 · Admin: lihat semua Morph Dex
 - *(web)* Tab Morph Dex: tombol "Lihat semua" (hanya admin) menampilkan gambar, nama & resep gen kartu yang belum ditemukan. Hanya tampilan (`DEXALL`, tidak disimpan); hitungan Dex, lencana & papan peringkat tidak berubah.
 

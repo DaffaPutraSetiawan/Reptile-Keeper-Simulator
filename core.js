@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:96,date:'2026-12-24'};
+const VERSION={v:97,date:'2026-12-25'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -300,12 +300,14 @@ function nameBall(tr,g){
 // v46: Calcite = Bell + Eclipse + W&Y + Mack Snow + Enigma · Cyclone = Rainwater + Eclipse + Murphy · Banana (Blazing) Blizzard
 // v96: White Knight = Bell + Eclipse + Blizzard · Stealth = Bell + Eclipse + Mack Snow + Enigma · Predator = Bell + Eclipse + Murphy ·
 //  Snowflake = Tremper + Eclipse + Murphy + Mack Snow · Super Platinum = Super Snow + Murphy.
+// v97: Super RADAR = RADAR + Super Snow · Super Typhoon = Typhoon + Super Snow (seperti Super RAPTOR) · Black Hole = Eclipse + Mack Snow + Enigma
+//  (tanpa albino) · BEE = Eclipse + Enigma · Crystal = Rainwater + Eclipse + Mack Snow + Enigma · Aurora = Bell + White & Yellow (tanpa Eclipse & Blizzard).
 //  Vortex (Rainwater + Eclipse + Murphy + Enigma) sengaja tidak ada: Murphy menutup Enigma (CT_HIDE), jadi tampak sama dengan Cyclone (keputusan pemilik game)
 function nameLeo(tr){
  const s=new Set(tr);let combo='';
  const take=(...k)=>{if(k.every(x=>s.has(x))){k.forEach(x=>s.delete(x));return true}return false};
  if(take('tremper','eclipse')){
-  if(take('macksnow','enigma'))combo='Dreamsicle';
+  if(take('macksnow','enigma'))combo='Dreamsickle';
   else if(take('blizzard'))combo='Diablo Blanco';
   else if(take('murphy','macksnow'))combo='Snowflake';
   else if(take('murphy'))combo='Ember';
@@ -313,14 +315,17 @@ function nameLeo(tr){
   else if(take('supersnow'))combo='Super RAPTOR';
   else combo='RAPTOR';
  }
- else if(take('bell','eclipse'))combo=take('wy','macksnow','enigma')?'Calcite':take('macksnow','enigma')?'Stealth':take('blizzard')?'White Knight':take('murphy')?'Predator':'RADAR';
- else if(take('rainwater','eclipse'))combo=take('murphy')?'Cyclone':'Typhoon';
+ else if(take('bell','eclipse'))combo=take('wy','macksnow','enigma')?'Calcite':take('macksnow','enigma')?'Stealth':take('blizzard')?'White Knight':take('murphy')?'Predator':take('supersnow')?'Super RADAR':'RADAR';
+ else if(take('rainwater','eclipse'))combo=take('murphy')?'Cyclone':s.has('blizzard')?'Typhoon':take('macksnow','enigma')?'Crystal':take('supersnow')?'Super Typhoon':'Typhoon';   // Blizzard menutup Super Snow
  else if(take('supersnow','eclipse'))combo='Total Eclipse';
+ else if(!s.has('blizzard')&&!s.has('murphy')&&take('eclipse','macksnow','enigma'))combo='Black Hole';   // Blizzard & Murphy menutup Enigma
+ else if(!s.has('blizzard')&&!s.has('murphy')&&take('eclipse','enigma'))combo='BEE';
  // Blizzard + albino = Blazing Blizzard; Blizzard + Murphy = Banana Blizzard; ketiganya = Banana Blazing Blizzard
  if(!combo&&s.has('blizzard')){const a=['tremper','bell','rainwater'].find(x=>s.has(x)),ban=s.has('murphy');
   const pre=a&&a!=='tremper'?TL[a].replace(' Albino','')+' ':'';
   if(a||ban){s.delete('blizzard');if(a)s.delete(a);if(ban)s.delete('murphy');combo=pre+(ban?'Banana ':'')+(a?'Blazing ':'')+'Blizzard'}}
  if(!combo&&take('supersnow','murphy'))combo='Super Platinum';
+ if(!combo&&take('bell','wy'))combo='Aurora';
  const out=[];for(const k of LEO_ORDER)if(s.has(k))out.push(TL[k]);
  if(combo)out.push(combo);
  return out.length?out.join(' '):'Normal'}
@@ -449,11 +454,11 @@ function odds(m,f){
    Gen penutup (v49, LB_MASK): Blizzard menutup ke-7 sifat, Murphy Patternless bintik & pola, Super Snow 4 warna (v95: Black Night
      tetap terlihat: badan abu tua),
      Enigma pola. Sifat yang tertutup tampil "Tidak terlihat", tanpa label & bonus harga, tapi tetap diwariskan.
-   Bintik (1 sumbu): rendah = Bold (0–19), 40–59 normal, Hypo 60+, Super Hypo 85+. Nilai awal 44–55 (normal).
-   Pola (1 sumbu): normal (belang) → Jungle 60+ → Stripe 85+ → Reverse Stripe 95+ (varian langka).
+   Bintik (1 sumbu): rendah = Extreme Bold (0–14) & Bold (15–39), 40–59 normal, Hypo 60+, Super Hypo 85+. Nilai awal 44–55 (normal).
+   Pola (1 sumbu): normal (belang) → Jungle 60+ → Stripe 80+ → Reverse Stripe 95+ (varian langka).
    Kombinasi: Super Hypo + Tangerine = SHTCT. Kalau gecko itu juga albino (visual): Tremper = Sunglow, Bell = Bell Sunglow,
-     Rainwater = Rainwater Sunglow (menggantikan SHTCT, bonus tambahan $110 di luar pengali antar-sifat).
-   Pola Stripe (85–94) + Tangerine = Red Stripe (menggantikan label Tangerine); Stripe + Bold = Bold Stripe (menggantikan
+     Rainwater = Firewater (v97, dulu Rainwater Sunglow; menggantikan SHTCT, bonus tambahan $110 di luar pengali antar-sifat).
+   Pola Stripe (80–94) + Tangerine = Red Stripe (menggantikan label Tangerine); Stripe + Bold = Bold Stripe (menggantikan
      label Bold). Kalau keduanya, Red Stripe yang dipakai. Bonus tambahan $50 di luar pengali antar-sifat.
    Nilai awal (hewan toko NPC & gecko yang dibuka pertama kali sejak v42): acak 0–15, kecuali bintik 44–55.
    Pemain hanya melihat perkiraan 5 tingkat (pola 6 tingkat), bukan angka.
@@ -463,10 +468,11 @@ function odds(m,f){
    sampai $20 (bintik tidak, karena semua gecko mulai di sana). Jumlahnya dikali 1 + 10% untuk setiap sifat berlabel
    tambahan (maks. +50%). (Sampai v84 gen biasa juga punya pengali +35% per gen tambahan; dihapus di v85.) */
 const LB_KEYS=['yellow','orange','lav','emer','dark','spots','pattern'];
-const LB_SD=6,LB_LABEL=60,LB_SUPER=85,LB_REVERSE=95,LB_BOLD=19,LB_REVEAL=6;
+const LB_SD=6,LB_LABEL=60,LB_SUPER=85,LB_STRIPE=80,LB_REVERSE=95,LB_BOLD=39,LB_XBOLD=14,LB_NOBORD=19,LB_REVEAL=6;   // v97: Stripe mulai 80 (dulu 85, rentangnya terlalu sempit dan terlalu dekat dengan Reverse Stripe).
+// v97: Bold 15–39 (dulu 0–19) & Extreme Bold 0–14: kebalikan persis dari Hypo 60–84 & Super Hypo 85+. LB_NOBORD = batas Sunglow corn snake (tetap 19).
 const LB_INIT={spots:[44,55]},LB_INIT_DEF=[0,15];
 // batas tingkat perkiraan per sifat (jumlah batas yang dilewati = nomor tingkat)
-const LB_TIERS={def:[20,40,60,85],spots:[20,40,60,85],bord:[20,40,60,85],pattern:[20,40,60,85,95],tone:[15,30,70,85],btone:[15,30,70,85],bpat:[15,30,70,85]};
+const LB_TIERS={def:[20,40,60,85],spots:[15,40,60,85],bord:[20,40,60,85],pattern:[20,40,60,80,95],tone:[15,30,70,85],btone:[15,30,70,85],bpat:[15,30,70,85]};
 const LB_PRICE={mid:40,midMax:20,label:50,sup:110,reverse:160,sunglow:110,stripe:50,bnLabel:150,bnSup:300,step:.1,maxSteps:5};   // v80: Black Night $150 / 85+ $300 (menutup semua sifat lain, line-bred termahal di dunia nyata)
 const LB_NAME={yellow:'High Yellow',orange:'Tangerine',lav:'Lavender',emer:'Emerine',dark:'Black Night'};
 /* ---- Axolotl (v56): 3 nilai, langsung terlihat sejak menetas (tanpa masa "belum jelas") ----
@@ -506,7 +512,7 @@ const CS_MASK=['csanery','cschar','cslav','cscar','csstripe','cstess','cscinder'
 const CS_AMEL_LB=['Reverse Okeetee','Extreme Reverse Okeetee','Sunglow','Candy Cane'];   // label yang hanya ada pada Amel
 function csCover(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);for(const g of CS_MASK)if(tr.includes(g))return g;return''}
 function csLabels(s){const v=lbOf(s);if(!v||csCover(s))return[];const am=traitsOf(s.g).includes('csamel'),[b,gd]=v,o=[];
- if(am){if(b>=LB_SUPER)o.push('Extreme Reverse Okeetee');else if(b>=LB_LABEL)o.push('Reverse Okeetee');else if(b<=LB_BOLD)o.push('Sunglow')}
+ if(am){if(b>=LB_SUPER)o.push('Extreme Reverse Okeetee');else if(b>=LB_LABEL)o.push('Reverse Okeetee');else if(b<=LB_NOBORD)o.push('Sunglow')}
  else if(b>=LB_LABEL)o.push('Okeetee');
  if(gd>=LB_LABEL)o.push(am?'Candy Cane':'Miami');
  return o}
@@ -565,16 +571,20 @@ function lbShownTier(s,i){const v=lbOf(s);if(!v)return -1;const k=lbKeysOf(lbSpO
 // Tingkat harga satu sifat: 0 = belum berlabel, 1 = label, 2 = tingkat tertinggi, 3 = Reverse Stripe
 function lbGrade(k,x){
  if(k==='tone'||k==='btone'||k==='bpat')return x<AX_LIGHT||x>=AX_DARK?1:0;
- if(k==='spots'||k==='bord')return x<=LB_BOLD?1:x>=LB_SUPER?2:x>=LB_LABEL?1:0;
- if(k==='pattern'&&x>=LB_REVERSE)return 3;
+ if(k==='spots')return x<=LB_XBOLD||x>=LB_SUPER?2:x<=LB_BOLD||x>=LB_LABEL?1:0;
+ if(k==='bord')return x<=LB_NOBORD?1:x>=LB_SUPER?2:x>=LB_LABEL?1:0;
+ if(k==='pattern'&&x>=LB_STRIPE)return x>=LB_REVERSE?3:2;
  return x>=LB_SUPER?2:x>=LB_LABEL?1:0}
 const lbDark=v=>v[LBI('dark')]>=LB_LABEL;
-// v95: Black Night + Super Snow + Eclipse = Panda; + Tremper = Red Panda (nama yang dipakai breeder). Menggantikan label Black Night, tanpa
-// bonus harga tambahan. Hanya kalau nama gennya Total Eclipse / Super RAPTOR (jadi tidak dengan Murphy Patternless, Bell, atau Rainwater).
-const PANDA_OF={'Panda':'Total Eclipse','Red Panda':'Super RAPTOR'};
-function lbPanda(s){const tr=traitsOf(s.g);if(!tr.includes('supersnow')||!tr.includes('eclipse')||tr.includes('murphy'))return'';const n=nameLeo(tr);for(const k in PANDA_OF)if(n.includes(PANDA_OF[k]))return k;return''}
+// v95: Black Night + Super Snow + Eclipse = Panda; + albino = Red Panda (nama yang dipakai breeder). Menggantikan label Black Night, tanpa
+// bonus harga tambahan. Tidak berlaku dengan Murphy Patternless. v97: Red Panda dari strain albino apa saja; labelnya (Morph Dex) tetap satu, nama
+// tampilannya menyebut strain-nya: Red Panda (Tremper), Bell Red Panda, Rainwater Red Panda.
+const PANDA_OF={'Panda':'Total Eclipse','Red Panda':'Super RAPTOR'},PANDA_ALB={'Bell ':'Super RADAR','Rainwater ':'Super Typhoon'};
+function lbPanda(s){const tr=traitsOf(s.g);if(!tr.includes('supersnow')||!tr.includes('eclipse')||tr.includes('murphy'))return'';const n=nameLeo(tr);for(const k in PANDA_OF)if(n.includes(PANDA_OF[k]))return k;return Object.values(PANDA_ALB).some(x=>n.includes(x))?'Red Panda':''}
 // v96: Black Night pada gecko albino (strain apa saja) = Choco (badan cokelat). Hanya nama label, tanpa bonus harga; Red Panda didahulukan.
 const lbChoco=s=>{const tr=traitsOf(s.g);return LEO_ALB.some(k=>tr.includes(k))?'Choco':''};
+// v97: Tangerine pada gecko albino (strain apa saja) = Tangelo. Hanya nama label, tanpa bonus harga; SHTCT / Sunglow & Red Stripe didahulukan.
+const lbTangelo=s=>{const tr=traitsOf(s.g);return LEO_ALB.some(k=>tr.includes(k))?'Tangelo':''};
 // v49: gen penutup (seperti di dunia nyata). Sifat yang tertutup tidak terlihat, tidak berlabel & tidak menambah harga,
 // tapi nilainya tetap diwariskan. Urutan = gen yang disebut kalau ada lebih dari satu penutup.
 const LB_MASK={blizzard:LB_KEYS,murphy:['spots','pattern'],supersnow:['yellow','orange','lav','emer'],enigma:['pattern']};
@@ -607,8 +617,10 @@ function lbShownCover(s,k){const c=lbCover(s,k);return c==='dark'&&!lbRevealed(s
 function lbSunglow(s){const v=lbOf(s);if(!v||!s.g)return'';
  if(!(v[LBI('spots')]>=LB_SUPER&&v[LBI('orange')]>=LB_LABEL&&!lbCover(s,'orange')&&!lbCover(s,'spots')))return'';
  const tr=traitsOf(s.g);return tr.includes('tremper')?'Sunglow':tr.includes('bell')?'Bell Sunglow':tr.includes('rainwater')?'Rainwater Sunglow':''}
+// v97 (nama label saja, harga tidak berubah): Sunglow + Mack Snow = Snowglow (Bell Snowglow, Rainwater Snowglow) · Rainwater Sunglow = Firewater ·
+// SHTCT + Mack Snow tanpa albino = Creamsicle.
 // Kombinasi pola Stripe: 'red' = Red Stripe (Stripe + Tangerine terlihat), 'bold' = Bold Stripe (Stripe + Bold), '' = tidak ada
-function lbStripe(s){const v=lbOf(s);if(!v||lbCover(s,'pattern'))return'';const p=v[LBI('pattern')];if(!(p>=LB_SUPER&&p<LB_REVERSE))return'';
+function lbStripe(s){const v=lbOf(s);if(!v||lbCover(s,'pattern'))return'';const p=v[LBI('pattern')];if(!(p>=LB_STRIPE&&p<LB_REVERSE))return'';
  if(v[LBI('orange')]>=LB_LABEL&&!lbCover(s,'orange'))return'red';return v[LBI('spots')]<=LB_BOLD&&!lbCover(s,'spots')?'bold':''}
 // Label sifat line-bred yang terlihat, mis. ['High Yellow','Hypo','Jungle'], ['SHTCT'], ['Sunglow'] atau ['Red Stripe']
 // Sunburst = Golden Albino (albino tanpa Leucistic/Axanthic/Melanoid) + High Iridophore · Moonburst = Copper + High Iridophore
@@ -625,9 +637,10 @@ function axBonus(s){const v=lbOf(s);if(!v)return 0;const P=AX_PRICE;let sum=0,n=
 function lbLabels(s){const lsp=lbSpOf(s);if(lsp==='axo')return axLabels(s);if(lsp==='ball')return ballLabels(s);if(lsp==='cs')return csLabels(s);if(lsp==='bd')return bdLabels(s);const v=lbOf(s);if(!v)return[];const H=k=>v[LBI(k)],o=[],cv=k=>!!lbCover(s,k);
  const show=k=>!cv(k)&&H(k)>=LB_LABEL;
  const sh=!cv('spots')&&H('spots')>=LB_SUPER,shtct=sh&&show('orange'),sg=lbSunglow(s),st=lbStripe(s);
- for(const k of ['yellow','orange','lav','emer','dark'])if(show(k)&&!(k==='orange'&&(shtct||st==='red')))o.push(k==='dark'&&(lbPanda(s)||lbChoco(s))||LB_NAME[k]);
- if(!cv('spots')){if(sg)o.push(sg);else if(shtct)o.push('SHTCT');else if(sh)o.push('Super Hypo');else if(H('spots')>=LB_LABEL)o.push('Hypo');else if(H('spots')<=LB_BOLD&&st!=='bold')o.push('Bold')}
- const p=H('pattern');if(!cv('pattern')){if(p>=LB_REVERSE)o.push('Reverse Stripe');else if(p>=LB_SUPER)o.push(st==='red'?'Red Stripe':st==='bold'?'Bold Stripe':'Stripe');else if(p>=LB_LABEL)o.push('Jungle')}
+ for(const k of ['yellow','orange','lav','emer','dark'])if(show(k)&&!(k==='orange'&&(shtct||st==='red')))o.push(k==='dark'&&(lbPanda(s)||lbChoco(s))||k==='orange'&&lbTangelo(s)||LB_NAME[k]);
+ if(!cv('spots')){const mack=traitsOf(s.g).includes('macksnow');if(sg)o.push(mack?sg.replace('Sunglow','Snowglow'):sg==='Rainwater Sunglow'?'Firewater':sg);else if(shtct)o.push(mack?'Creamsicle':'SHTCT');else if(sh)o.push(lbTangelo(s)?'Hybino':'Super Hypo');   // v97: Super Hypo + albino strain apa saja = Hybino
+  else if(H('spots')>=LB_LABEL)o.push('Hypo');else if(H('spots')<=LB_XBOLD)o.push('Extreme Bold');else if(H('spots')<=LB_BOLD&&st!=='bold')o.push('Bold')}
+ const p=H('pattern');if(!cv('pattern')){if(p>=LB_REVERSE)o.push('Reverse Stripe');else if(p>=LB_STRIPE)o.push(st==='red'?'Red Stripe':st==='bold'?'Bold Stripe':'Stripe');else if(p>=LB_LABEL)o.push('Jungle')}
  return o}
 function lbBonus(s){const lsp=lbSpOf(s);if(lsp==='axo')return axBonus(s);if(lsp==='ball')return ballBonus(s);if(lsp==='cs')return csBonus(s);if(lsp==='bd')return bdBonus(s);const v=lbOf(s);if(!v||!lbRevealed(s))return 0;const P=LB_PRICE;let sum=0,n=0;   // bayi: belum dihitung
  LB_KEYS.forEach((k,i)=>{if(lbCover(s,k))return;const x=v[i],g=lbGrade(k,x);
@@ -647,8 +660,12 @@ function displayName(s){const n=fullName(s),sp=spOfG(s.g);if(!hasLb(sp))return n
  let g=n==='Normal'||n==='Wild Type'?'':n;if(sp==='axo'&&L.some(x=>x.includes('Leucistic')))g=g.replace(/\bLeucistic\b/,'').replace(/\s+/g,' ').trim();
  if(sp==='cs'&&L.some(x=>CS_AMEL_LB.includes(x)))g=g.replace(/\bAmel\b/,'').replace(/\s+/g,' ').trim();   // v65: "Reverse Okeetee", bukan "Reverse Okeetee Amel"
  // v80: Sunglow sudah berarti albino strain itu: "Sunglow", bukan "Sunglow Tremper Albino" (juga Bell / Rainwater Sunglow)
- if(sp==='leo'){const sg={'Sunglow':'Tremper Albino','Bell Sunglow':'Bell Albino','Rainwater Sunglow':'Rainwater Albino'};for(const x of L){const w=sg[x]||PANDA_OF[x];if(w)g=g.replace(w,'').replace(/\s+/g,' ').trim()}}   // v95: "Panda", bukan "Panda Total Eclipse"
- return L.join(' ')+(g?' '+g:'')}
+ if(sp==='leo'){const sg={'Sunglow':'Tremper Albino','Bell Sunglow':'Bell Albino','Rainwater Sunglow':'Rainwater Albino'};for(const y of L){const x=y==='Firewater'?'Rainwater Sunglow':y.replace('Snowglow','Sunglow');if(/Snowglow|Creamsicle/.test(y))g=g.replace('Mack Snow','').replace(/\s+/g,' ').trim();const w=sg[x]||PANDA_OF[x];if(w)g=g.replace(w,'').replace(/\s+/g,' ').trim()}   // v95: "Panda", bukan "Panda Total Eclipse"
+  // v97: "Bell Red Panda", bukan "Red Panda Super RADAR"
+  const i=L.indexOf('Red Panda');if(i>=0)for(const p in PANDA_ALB)if(g.includes(PANDA_ALB[p])){g=g.replace(PANDA_ALB[p],'').replace(/\s+/g,' ').trim();L[i]=p+L[i];break}
+  // v97: "Tangelo", "Bell Tangelo", "Rainwater Tangelo" (bukan "Tangelo Bell Albino"), begitu juga Hybino; nama kombinasi tetap: "Tangelo RAPTOR"
+  const j=L.findIndex(x=>x==='Tangelo'||x==='Hybino');if(j>=0)for(const [w,p] of [['Tremper Albino',''],['Bell Albino','Bell '],['Rainwater Albino','Rainwater ']])if(g.includes(w)){g=g.replace(w,'').replace(/\s+/g,' ').trim();L[j]=p+L[j];break}}
+ return L.join(' ').replace('Extreme Bold Bold Stripe','Extreme Bold Stripe')+(g?' '+g:'')}
 // Gecko tanpa nilai (save sebelum v42, termasuk susunan lama v41): beri nilai awal acak.
 const lbOk=()=>S.snakes.every(s=>!hasLb(spOf(s))||lbOf(s));
 function addLb(){let n=0;for(const s of S.snakes)if(hasLb(spOf(s))&&!lbOf(s)){s.lb=lbInit(spOf(s));n++}return n}
@@ -900,14 +917,14 @@ function removeSnake(s){if(s.sex==='M')S.snakes.forEach(f=>{if(f.pairedWith===s.
 // v96: Blazing Blizzard & Banana Blazing Blizzard masing-masing satu kartu untuk ketiga strain albino (nama hewannya tetap menyebut Bell / Rainwater)
 const dexKey=(tr,sp)=>(sp&&sp!=='ball'?sp+':':'')+nameOf(tr,null,sp||spOfTr(tr)).replace(/^(Bell|Rainwater) (?=(Banana )?Blazing Blizzard$)/,'');
 // v96: catatan Dex lama yang namanya sekarang berubah (mis. "Blizzard RADAR" → White Knight) ikut dihitung dengan nama barunya, sekali per save
-function dexRename(){let n=0;for(const k of Object.keys(S.dex)){const e=S.dex[k];if(!e||e.sp!=='leo'||!Array.isArray(e.tr))continue;const nk=dexKey(e.tr,'leo');if(!S.dex[nk]){S.dex[nk]=Object.assign({},e);n++}}return n}
+function dexRename(){let n=0;for(const k of Object.keys(S.dex)){const e=S.dex[k];if(!e||e.sp!=='leo'||!e.lb&&!Array.isArray(e.tr))continue;const nk=e.lb?dexLbKey(e.lb,'leo'):dexKey(e.tr,'leo');if(!S.dex[nk]){S.dex[nk]=Object.assign({},e,e.lb?{lb:dexLb(e.lb)}:{});n++}}return n}
 function dexAdd(tr,sp){sp=sp||spOfTr(tr);const k=dexKey(tr,sp);if(S.dex[k])return false;S.dex[k]=sp==='ball'?{tr,wt:S.turn}:{tr,wt:S.turn,sp};return true}
 // Target Morph Dex per spesies (dipakai tampilan Dex, misi Morph Dex & papan peringkat). Semua morph yang ditemukan tetap
 // tercatat di S.dex, tapi hanya morph target yang ditampilkan & dihitung (bagian "morph lain" dihapus).
 //  v62: Dex hanya berisi gen tunggal (termasuk bentuk super & Normal / Wild Type) dan kombinasi yang punya NAMA SENDIRI
 //  (keputusan pemilik game). Gabungan yang namanya hanya nama gen-gennya (mis. Pastel Albino, Copper Leucistic, Charcoal Hypo)
 //  dihapus dari target; morph itu tetap tercatat di S.dex tapi tidak ditampilkan & tidak dihitung. Label line-bred tetap jadi target.
-//  ball (v71): Normal + 27 gen + 22 combo bernama + 4 label line-bred = 54 · leo: Normal + 15 gen + 19 combo bernama + 20 label = 55 ·
+//  ball (v71): Normal + 27 gen + 22 combo bernama + 4 label line-bred = 54 · leo: Normal + 15 gen + 25 combo bernama + 24 label = 65 ·
 //  axo: Wild Type + 7 gen + White Albino & MAC + 7 label = 17 · rs: Normal + 7 gen + Snow, Lubino, Hybino = 11.
 const DEX_TARGETS={
  ball:[[],['pastel'],['superpastel'],['mojave'],['lesser'],['bel'],['enchi'],['superenchi'],['yb'],['ivory'],['cinnamon'],['supercinnamon'],['banana'],['superbanana'],['spider'],['pinstripe'],['albino'],['piebald'],['clown'],['axanthic'],['pastel','spider'],['superpastel','spider'],['pastel','pinstripe'],['spider','pinstripe'],['pastel','spider','pinstripe'],['albino','axanthic'],
@@ -917,7 +934,8 @@ const DEX_TARGETS={
  leo:[[],['tremper'],['bell'],['rainwater'],['eclipse'],['blizzard'],['murphy'],['marble'],['macksnow'],['supersnow'],['giant'],['supergiant'],['lemonfrost'],['superlemonfrost'],['enigma'],['wy'],
  ['tremper','eclipse'],['bell','eclipse'],['rainwater','eclipse'],['tremper','eclipse','blizzard'],['tremper','eclipse','murphy'],['tremper','eclipse','enigma'],['macksnow','enigma','tremper','eclipse'],['supersnow','tremper','eclipse'],['blizzard','tremper'],['supersnow','eclipse'],
   ['bell','eclipse','wy','macksnow','enigma'],['rainwater','eclipse','murphy'],['blizzard','murphy'],['blizzard','murphy','tremper'],
-  ['bell','eclipse','blizzard'],['bell','eclipse','macksnow','enigma'],['bell','eclipse','murphy'],['tremper','eclipse','murphy','macksnow'],['supersnow','murphy']],   // v96: White Knight, Stealth, Predator, Snowflake, Super Platinum
+  ['bell','eclipse','blizzard'],['bell','eclipse','macksnow','enigma'],['bell','eclipse','murphy'],['tremper','eclipse','murphy','macksnow'],['supersnow','murphy'],   // v96: White Knight, Stealth, Predator, Snowflake, Super Platinum
+  ['supersnow','bell','eclipse'],['supersnow','rainwater','eclipse'],['eclipse','macksnow','enigma'],['bell','wy'],['eclipse','enigma'],['rainwater','eclipse','macksnow','enigma']],   // v97: Super RADAR, Super Typhoon, Black Hole, Aurora, BEE, Crystal
  axo:[[],['axleu'],['axalb'],['axmel'],['axaxa'],['axcop'],['gfp'],['rfp'],
  ['axalb','axleu'],['axmel','axaxa','axcop']],   // White Albino, MAC (urutan M-A-C)
  // v60: kura-kura brazil: Normal + 7 gen + Snow, Lubino, Hybino (tanpa line-bred)
@@ -927,15 +945,17 @@ const DEX_TARGETS={
 for(const [k] of CS_COMBOS)DEX_TARGETS.cs.push(k.slice());
 // v70: bearded dragon: Normal + 7 gen + Silkback + Wero + Microscale (+ 7 label line-bred di DEX_LBS) = 18
 DEX_TARGETS.bd=[[],['bdhypo'],['bdtrans'],['bdwit'],['bdzero'],['bdleather'],['bdsilk'],['bdsmooth'],['bddunner'],['bdwit','bdzero'],['bdleather','bdsmooth']];
-// v54: 20 label (v95: + Panda & Red Panda, v96: + Choco) sifat line-bred leopard gecko ikut jadi target Morph Dex (tercatat saat labelnya terlihat pada gecko milikmu)
-const DEX_LB=['High Yellow','Tangerine','Lavender','Emerine','Black Night','Choco','Panda','Red Panda','Hypo','Super Hypo','Bold','Jungle','Stripe','Reverse Stripe','SHTCT','Sunglow','Bell Sunglow','Rainwater Sunglow','Red Stripe','Bold Stripe'];
+// v54: 24 label (v95: + Panda & Red Panda, v96: + Choco, v97: + Tangelo, Hybino, Snowglow, Creamsicle, Firewater & Extreme Bold, Bell Sunglow masuk kartu Sunglow) sifat line-bred leopard gecko ikut jadi target Morph Dex (tercatat saat labelnya terlihat pada gecko milikmu)
+const DEX_LB=['High Yellow','Tangerine','Tangelo','Lavender','Emerine','Black Night','Choco','Panda','Red Panda','Hypo','Super Hypo','Hybino','Bold','Extreme Bold','Jungle','Stripe','Reverse Stripe','SHTCT','Creamsicle','Sunglow','Firewater','Snowglow','Red Stripe','Bold Stripe'];
 // v56: 7 label line-bred axolotl ikut jadi target (tercatat saat menetas, karena sifat axolotl langsung terlihat)
 const DEX_LBS={leo:DEX_LB,axo:['High Iridophore','Sunburst','Moonburst','Dirty Leucistic','Piebald','Light Wild','Dark Wild'],
  ball:['Fader','High Intensity','Light Line','Dark Line'],   // v57: 4 label line-bred ball python
  cs:['Okeetee','Miami','Reverse Okeetee','Extreme Reverse Okeetee','Sunglow','Candy Cane'],   // v65: 6 label corn snake
  bd:['Red','Blood Red','Citrus','Sandfire','Tiger','Genetic Stripe','Blue']};   // v70: 7 label bearded dragon
-const dexLbKey=(L,sp)=>(sp||'leo')+':lb:'+L;
-function dexAddLb(L,sp){sp=sp||'leo';if(!(DEX_LBS[sp]||[]).includes(L))return false;const k=dexLbKey(L,sp);if(S.dex[k])return false;S.dex[k]={lb:L,wt:S.turn,sp};return true}
+// v97: Bell Sunglow masuk kartu Sunglow; Snowglow satu kartu untuk ketiga strain; Rainwater Sunglow = Firewater, kartu sendiri (nama hewannya tetap menyebut strain-nya)
+const dexLb=L=>L==='Rainwater Sunglow'?'Firewater':L.replace(/^(Bell|Rainwater) (?=(Sun|Snow)glow$)/,'');
+const dexLbKey=(L,sp)=>(sp||'leo')+':lb:'+dexLb(L);
+function dexAddLb(L,sp){sp=sp||'leo';L=dexLb(L);if(!(DEX_LBS[sp]||[]).includes(L))return false;const k=dexLbKey(L,sp);if(S.dex[k])return false;S.dex[k]={lb:L,wt:S.turn,sp};return true}
 const DEX_KEYS=new Set();for(const sp of SPECIES_LIST)for(const tr of DEX_TARGETS[sp])DEX_KEYS.add(dexKey(tr,sp));
 for(const sp in DEX_LBS)for(const L of DEX_LBS[sp])DEX_KEYS.add(dexLbKey(L,sp));
 const isDexTarget=k=>DEX_KEYS.has(k);
@@ -1449,7 +1469,7 @@ function applyAction(state,a){
  S=state;if(!Array.isArray(S.broods))S.broods=[];if(typeof S.rep!=='number')S.rep=(S.stats&&S.stats.orders)||0;   // save lama: reputasi = pesanan yang sudah dipenuhi
  syncDex();syncProjects();trimLog();ensureMarket();ps();addLb();addQ();ctUnlock(null);wqSync();
  if(!S.fx||!S.fx.inb){repairInb();S.fx=Object.assign(S.fx||{},{inb:1})}
- if(!S.fx.dex96){dexRename();S.fx=Object.assign({},S.fx,{dex96:1})}
+ if(!S.fx.dex97){dexRename();S.fx=Object.assign({},S.fx,{dex97:1});delete S.fx.dex96}   // v97: dijalankan lagi (Super RADAR, Super Typhoon, satu kartu Sunglow)
  const res=ACTIONS[a.type](a)||{};
  const q=checkQuests().concat(checkWeekly());checkBadges();if(q.length)res.quests=q;   // v69: misi mingguan selesai = 'w_order' / 'w_pair' / 'w_clutch' / 'w_all'
  return res;
@@ -1469,7 +1489,7 @@ root.MorphCore={
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,
- LB_SD_MID,LB_MID_KEYS,LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_REVERSE,LB_BOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_PRIZE_WEEK,CT_REP_JOIN,CT_LB,CT_HIDE,ctHiddenBy,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
+ LB_SD_MID,LB_MID_KEYS,LB_KEYS,AX_KEYS,BALL_KEYS,BALL_COLOR,BALL_PRICE,ballCover,ballLabels,CS_KEYS,CS_INIT,CS_PRICE,CS_MASK,csCover,csLabels,csBonus,CS_COMBOS,BD_KEYS,BD_INIT,BD_PRICE,bdCover,bdLabels,bdBonus,bdRev,BD_LOCI,nameBd,LB_REVEAL_SP,lbRevealAge,LB_KEYS_SP,lbKeysOf,hasLb,lbSpOf,AX_LIGHT,AX_DARK,AX_PRICE,axCover,axLabels,axBurst,LB_SD,LB_INIT,LB_LABEL,LB_SUPER,LB_STRIPE,LB_REVERSE,LB_BOLD,LB_XBOLD,LB_REVEAL,LB_TIERS,LB_PRICE,lbOf,lbInit,lbChild,lbTier,lbRevealed,lbShownTier,lbVisibleLabels,lbKey,lbGrade,lbDark,LB_MASK,lbMaskGene,lbCover,lbShownCover,lbSunglow,lbStripe,lbLabels,lbBonus,lbOk,addLb,ctLocked,Q_KEYS,Q_SD,Q_TIERS,Q_REVEAL_SP,qRevealAge,qInit,qOf,qChild,qStars,qRevealed,qOk,addQ,CT_PTS,CT_PRIZE,CT_PRIZE_WEEK,CT_REP_JOIN,CT_LB,CT_HIDE,ctHiddenBy,ctLbOpt,ctName,contestCheck,contestScore,ctAgeF,ctSnap,
  PROJ_MAX,PROJ_COLORS,PROJ_NAME,pjUnion,syncProjects,
  BADGES,BADGE_REP,badgeVal,badgeTier,badgeOn,checkBadges,
  QUESTS,checkQuests,WQ,WQ_BONUS,wqWeek,wqEnds,wqSync,checkWeekly,rankStats,HIST_MAX,MP_MAX,ps,netWorth,psKey,

@@ -114,7 +114,7 @@ insert into public.contest_themes (kind, sp, spec, name) values
   ('lb','leo','{"lb":"Hypo"}','Hypo'),
   ('lb','leo','{"lb":"Bold"}','Bold'),
   ('lb','axo','{"lb":"High Iridophore"}','High Iridophore'),
-  ('lb','axo','{"lb":"Dirty Leucistic"}','Dirty Leucistic'),
+  ('lb','axo','{"lb":"Dirty Leucistic"}','Dark Spots'),   -- sifat bintik gelap: Dirty Leucistic & Piebald (diganti 25 Des 2026)
   ('lb','axo','{"lb":"Dark Wild"}','Dark Wild'),
   ('lb','cs','{"lb":"Okeetee"}','Okeetee'),
   ('lb','cs','{"lb":"Reverse Okeetee"}','Reverse Okeetee'),
@@ -169,7 +169,7 @@ insert into public.contest_themes (kind, sp, spec, name) values
   ('lb','leo','{"lb":"Lavender"}','Lavender'),
   ('lb','leo','{"lb":"Emerine"}','Emerine'),
   ('lb','leo','{"lb":"Black Night"}','Black Night'),
-  ('lb','leo','{"lb":"Jungle"}','Jungle'),
+  ('lb','leo','{"lb":"Jungle"}','Pattern'),   -- sifat pola: Jungle, Stripe & Reverse Stripe (dulu bernama Jungle, diganti 25 Des 2026)
   ('morph','axo','{"tr":["axaxa"]}','Axanthic'),
   ('morph','axo','{"tr":["gfp"]}','GFP'),
   ('morph','axo','{"tr":["rfp"]}','RFP'),
