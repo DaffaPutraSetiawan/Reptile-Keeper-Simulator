@@ -420,28 +420,34 @@ end $$;
 drop function if exists public.contest_tick();
 
 -- Tab Kontes: kontes putaran ini (+ 3 pendaftar terbaru & pendaftaran sendiri) dan pemenang 3 putaran terakhir.
-create or replace function public.get_contests()
+-- v98 (web, 25 Des): psig = sidik hasil 3 putaran terakhir (kontes, waktu tutup, nama, jumlah peserta). Browser menyimpan hasil lama dan
+-- mengirim sidiknya (p_past); kalau masih sama, bagian 'past' tidak dihitung & tidak dikirim (hemat egress).
+drop function if exists public.get_contests();
+create or replace function public.get_contests(p_past text default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare me uuid := public._me(); v_week timestamptz;
+declare me uuid := public._me(); v_week timestamptz; v_sig text;
 begin
   perform public._ct_tick();
   v_week := public._ct_week();
   perform public._ct_sweep(c.id) from public.contests c where c.week_start = v_week and c.status = 'open';
-  return jsonb_build_object('now', now(), 'week_start', v_week, 'wk', public._ct_wk(v_week), 'ends_at', public._ct_end(v_week),
+  select md5(coalesce(string_agg(concat_ws('|', c.id, c.closed_at, c.name, (select count(*) from public.contest_entries e where e.contest_id = c.id)), ';' order by c.id), '')) into v_sig
+    from public.contests c where c.status = 'closed'
+     and c.week_start in (select distinct x.week_start from public.contests x where x.status = 'closed' order by x.week_start desc limit 3);
+  return jsonb_build_object('now', now(), 'week_start', v_week, 'wk', public._ct_wk(v_week), 'ends_at', public._ct_end(v_week), 'psig', v_sig,
     'current', coalesce((select jsonb_agg(public._ct_row(c) || jsonb_build_object(
         'recent', coalesce((select jsonb_agg(public._ct_entry(e, me, false) order by e.entered_at desc)
                      from (select * from public.contest_entries x where x.contest_id = c.id order by x.entered_at desc limit 3) e), '[]'::jsonb),
         'mine', (select public._ct_entry(e, me, true) from public.contest_entries e where e.contest_id = c.id and e.user_id = me))
       order by case c.kind when 'morph' then 0 else 1 end, c.id)
-      from public.contests c where c.week_start = v_week), '[]'::jsonb),
-    'past', coalesce((select jsonb_agg(jsonb_build_object('week_start', w.week_start, 'wk', public._ct_wk(w.week_start), 'ends_at', public._ct_end(w.week_start),
+      from public.contests c where c.week_start = v_week), '[]'::jsonb))
+    || case when p_past = v_sig then '{}'::jsonb else jsonb_build_object('past', coalesce((select jsonb_agg(jsonb_build_object('week_start', w.week_start, 'wk', public._ct_wk(w.week_start), 'ends_at', public._ct_end(w.week_start),
         'contests', (select jsonb_agg(public._ct_row(c) || jsonb_build_object(
             'top', coalesce((select jsonb_agg(public._ct_entry(e, me, true) order by e.rank)
                        from public.contest_entries e where e.contest_id = c.id and e.rank <= 3), '[]'::jsonb),
             'mine', (select public._ct_entry(e, me, true) from public.contest_entries e where e.contest_id = c.id and e.user_id = me))
           order by case c.kind when 'morph' then 0 else 1 end, c.id)
           from public.contests c where c.week_start = w.week_start and c.status = 'closed')) order by w.week_start desc)
-      from (select distinct week_start from public.contests where status = 'closed' order by week_start desc limit 3) w), '[]'::jsonb));
+      from (select distinct week_start from public.contests where status = 'closed' order by week_start desc limit 3) w), '[]'::jsonb)) end;
 end $$;
 
 -- Semua pendaftar satu kontes. Berjalan: hanya pemain, hewan & waktu daftar (terbaru dulu), skor sendiri ikut.
@@ -579,7 +585,7 @@ begin
                            '_contest_cancel(uuid, jsonb, bigint, jsonb, bigint)'] loop
     execute format('grant execute on function public.%s to service_role', f);
   end loop;
-  foreach f in array array['get_contests()', 'get_contest_entries(bigint)', 'admin_contests()',
+  foreach f in array array['get_contests(text)', 'get_contest_entries(bigint)', 'admin_contests()',
                            'admin_ct_theme_active(bigint, boolean)',
                            'admin_ct_queue_add(bigint, timestamptz)', 'admin_ct_queue_del(bigint)', 'admin_ct_replace(bigint, bigint)'] loop
     execute format('revoke all on function public.%s from public, anon', f);

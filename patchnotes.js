@@ -4,6 +4,8 @@
    v86 (web): catatan sebelum v75 dipindah ke patchnotes-arsip.js (window.PATCH_NOTES_OLD), yang baru diunduh saat
    pemain membuka "Semua catatan", supaya game lebih cepat terbuka. */
 window.PATCH_NOTES=[
+ {v:98.0001,d:'2026-12-25',label:'v98 (web)',id:['Tab Kontes lebih hemat kuota internet: hasil putaran lama disimpan di perangkatmu dan hanya diunduh lagi kalau ada putaran yang baru selesai.'],
+  en:['The Contests tab uses less data: past round results are kept on your device and only downloaded again when a new round has ended.']},
  {v:98,d:'2026-12-25',id:['Game lebih ringan: setiap aksi kini tersimpan dengan setengah permintaan ke server, dan membeli hewan atau menerima kiriman hanya mengunduh perubahannya. Hewan, uang, dan aturan main tidak berubah.'],
   en:['A lighter game: every action now saves with half as many server requests, and buying an animal or receiving a delivery only downloads what changed. Your animals, money, and the rules stay the same.']},
  {v:97.0001,d:'2026-12-25',label:'v97 (web)',id:['Pasar Pemain lebih hemat kuota internet: saat game dibuka lagi, hanya jualan baru yang diunduh.','Laporan bug & saran: gambar diperkecil otomatis sebelum dikirim, jadi screenshot besar tidak lagi ditolak. Untuk melihat gambar di sebuah laporan, ketuk tombol "Lihat gambar".'],

@@ -3007,9 +3007,16 @@ async function studCancel(id){closeModal(true);
    Tab 🏆 Kontes: 4 kontes per putaran (contest.sql), sejak v81 berganti tiap 2 hari pukul 00.00 WIB. Pendaftaran lewat Edge Function
    (aksi contest_enter): skor dihitung server dengan core.js (contestCheck / contestScore) lalu dikunci. Selama kontes
    berjalan hanya daftar pendaftar yang terlihat; peringkat & rincian poin tampil setelah ditutup. */
-var CT={d:null,loading:false,err:'',
+var CT={d:null,loading:false,err:'',pc:null,PKEY:'ml_ctp_v1',
+ // v98 (web, 25 Des): hasil 3 putaran terakhir (±70% isi balasan) disimpan di browser. Sidiknya (psig) dikirim; kalau masih sama, server tidak
+ // mengirimnya lagi. Dibuang kalau akun atau versi game berbeda, atau sudah lebih dari 1 hari (nama pemain bisa berganti).
+ past(uid){let c=this.pc;if(!c)try{c=JSON.parse(localStorage.getItem(this.PKEY)||'null')}catch(e){}
+  return c&&c.u===uid&&c.v===Core.VERSION.v&&Date.now()-c.at<864e5&&Date.now()>=c.at&&typeof c.s==='string'&&Array.isArray(c.d)?c:null},
  async load(){if(!Cloud.user||!Cloud.sb||this.loading)return;this.loading=true;
-  try{const{data,error}=await Cloud.sb.rpc('get_contests');this.err=error?error.message:'';if(!error)this.d=data}
+  try{const uid=Cloud.user.id,c=this.past(uid),{data,error}=await Cloud.sb.rpc('get_contests',c?{p_past:c.s}:{});this.err=error?error.message:'';
+   if(!error){if(data.past)try{this.pc={u:uid,v:Core.VERSION.v,at:Date.now(),s:data.psig||'',d:data.past};localStorage.setItem(this.PKEY,JSON.stringify(this.pc))}catch(e){}
+    else data.past=c?c.d:[];
+    if(Cloud.user&&Cloud.user.id===uid)this.d=data}}
   catch(e){this.err=String(e&&e.message||e)}
   finally{this.loading=false}
   if(TAB==='kontes'&&!MODAL_LOCK&&!$('modal').innerHTML)render()},

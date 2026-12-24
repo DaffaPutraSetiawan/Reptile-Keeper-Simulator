@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v98 (web) — 2026-12-25 · hasil putaran kontes lama disimpan di browser
+- Latar belakang: log 24 Des: `get_contests` dipanggil 903 kali (setiap game dibuka, untuk jendela hasil kontes, dan setiap tab Kontes dibuka); ±70% isinya hasil 3 putaran terakhir yang tidak berubah.
+- *(database)* `get_contests(p_past)` (contest.sql, migration `contests_past_v98`): balasan membawa `psig`, sidik hasil 3 putaran terakhir (kontes, waktu tutup, nama, jumlah peserta). Kalau `p_past` sama, bagian `past` tidak dihitung & tidak dikirim. Tanpa parameter (halaman lama) isinya sama seperti dulu.
+- *(web)* `CT.past` (localStorage `ml_ctp_v1`): dibuang kalau akun atau versi game berbeda, atau lebih dari 1 hari.
+- Uji: Postgres lokal (isi sama dengan fungsi lama, sidik berubah saat putaran ditutup atau akun dihapus), browser `ct99.py`.
+
 ## v98 — 2026-12-25 · satu panggilan database per aksi, beli & klaim berupa perubahan saja
 - *(server)* **`_game_save`** (schema.sql, migration `game_save_v98`): batas kecepatan + cek rev + simpan dalam satu panggilan; dulu `_game_load` lalu `update` (2 panggilan, 2 catatan log gateway). `handler.js` menjalankan aksi lebih dulu (`db.ahead` → `plain` → `db.commit`) di save yang diingat Edge Function atau save bersegel kiriman browser. Rev berubah = hasilnya dibuang, isi terbaru ikut dalam balasan, aksi diulang lewat jalur biasa. Aksi yang ditolak juga diulang lewat jalur biasa (bisa jadi hanya karena ingatannya usang). `market_list`, `stud_*`, `contest_*`, `init`, `reset` tetap jalur lama.
 - *(server)* **Segel save** (`sg` = HMAC-SHA-256 dengan kunci server atas pemain + rev + sidik): Edge Function bisa memastikan save kiriman browser buatannya sendiri tanpa bertanya ke database, dan membalas `need` tanpa panggilan database. Segel tidak membuktikan save itu terbaru; itu selalu dicek `_game_save` (rev + `chk`). Halaman versi lama (tanpa `sg`) tetap jalan.
