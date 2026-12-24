@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v98 (web) — 2026-12-25 · perbaikan filter Koleksi yang tersangkut
+- Laporan pemain: Koleksi "0 dari 39 hewan" dengan "Filter (1)", padahal semua pilihan filter tampil "Semua". Penyebab: `COL.pj` (disimpan per perangkat, bukan per akun) menunjuk project yang sudah tidak ada, jadi pilihannya tampil "Semua project" tapi tetap menyaring. `vKoleksi` kini mengosongkannya.
+- `col_reset` tidak mereset `pj` & `qm`, jadi tombol Reset filter tidak menolong. Diperbaiki.
+
 ## v98 (web) — 2026-12-25 · hasil putaran kontes lama disimpan di browser
 - Latar belakang: log 24 Des: `get_contests` dipanggil 903 kali (setiap game dibuka, untuk jendela hasil kontes, dan setiap tab Kontes dibuka); ±70% isinya hasil 3 putaran terakhir yang tidak berubah.
 - *(database)* `get_contests(p_past)` (contest.sql, migration `contests_past_v98`): balasan membawa `psig`, sidik hasil 3 putaran terakhir (kontes, waktu tutup, nama, jumlah peserta). Kalau `p_past` sama, bagian `past` tidak dihitung & tidak dikirim. Tanpa parameter (halaman lama) isinya sama seperti dulu.

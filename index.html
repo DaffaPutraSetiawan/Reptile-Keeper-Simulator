@@ -2600,6 +2600,8 @@ function firstBabies(){const k=S.snakes.filter(x=>x.src&&x.src.t==='bred').slice
 function vKoleksi(){
  const total=S.snakes.reduce((a,s)=>a+value(s),0),gsp=SPF==='all'?SPECIES_LIST:[SPF];
  if(COL.gene&&!gsp.some(sp=>colGenes(sp).includes(COL.gene)))COL.gene='';
+ // v98 (web): project di filter yang sudah tidak ada (dihapus di perangkat lain, akun lain, mulai ulang) dulu tetap menyaring diam-diam: koleksi tampak kosong
+ if(COL.pj&&!projList().some(p=>COL.pj==='none'||String(p.pid)===String(COL.pj))){COL.pj='';colSave()}
  const opt=(v,cur,l)=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`;
  return `${jrnBar()}<h2>${t('tab_koleksi')}</h2><p class="sub">${t('col_sub',{n:S.snakes.length,v:money(total)})}</p>
  ${spChips(SPF,'spf',true)}
@@ -3897,7 +3899,7 @@ function act(a,id,el){
   case 'col_sex':COL.sex=el.dataset.v;colSave();render();return;
   case 'col_dir':COL.dir=-(COL.dir||COL_SORT[COL.sort][1]);colSave();render();return;
   case 'col_view':COL.view=el.dataset.v;colSave();render();return;
-  case 'col_reset':Object.assign(COL,{sex:'all',st:'all',src:'all',gene:'',q:''});SPF='all';colSave();render();return;
+  case 'col_reset':Object.assign(COL,{sex:'all',st:'all',src:'all',gene:'',pj:'',qm:'0',q:''});SPF='all';colSave();render();return;
   case 'col_selnone':COL.sel.clear();paintCol();return;
   case 'col_bulk':colBulk(el.dataset.v);return;
   case 'col_sell_yes':{const ids=COL._go;COL._go=null;closeModal(true);if(!ids)return;game({type:'bulk',op:'quicksell',ids}).then(r=>{if(r){COL.sel.clear();paintCol()}});return}
