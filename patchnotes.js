@@ -4,6 +4,8 @@
    v86 (web): catatan sebelum v75 dipindah ke patchnotes-arsip.js (window.PATCH_NOTES_OLD), yang baru diunduh saat
    pemain membuka "Semua catatan", supaya game lebih cepat terbuka. */
 window.PATCH_NOTES=[
+ {v:98.0003,d:'2026-12-25',label:'v98 (web)',id:['Tab Teman di HP: mengetuk nama teman kini langsung menampilkan chat-nya tanpa membuka keyboard. Keyboard baru muncul saat kamu mengetuk kotak pesan.'],
+  en:['Friends tab on phones: tapping a friend now takes you straight to the chat without opening the keyboard. The keyboard only appears when you tap the message box.']},
  {v:98.0002,d:'2026-12-25',label:'v98 (web)',id:['Perbaikan: Koleksi bisa tampak kosong kalau project yang dipakai di filter sudah tidak ada, padahal hewannya tetap aman. Filternya sekarang kembali ke "Semua project" sendiri.','Perbaikan: tombol Reset filter kini juga mereset filter project dan kualitas.'],
   en:['Fixed: the Collection could look empty when the project used in the filter no longer existed, even though your animals were safe. The filter now goes back to "All projects" by itself.','Fixed: the Reset filters button now also resets the project and quality filters.']},
  {v:98.0001,d:'2026-12-25',label:'v98 (web)',id:['Tab Kontes lebih hemat kuota internet: hasil putaran lama disimpan di perangkatmu dan hanya diunduh lagi kalau ada putaran yang baru selesai.'],

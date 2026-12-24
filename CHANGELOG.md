@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v98 (web) — 2026-12-25 · chat teman tidak langsung membuka keyboard di HP
+- `Social.openChat`: di layar sentuh (`isTouch`) kotak pesan tidak difokuskan otomatis; di PC tetap. `Social.showChat` menggeser layar ke panel chat (≤760 px, panelnya di bawah daftar teman); dulu yang terlihat malah daftar teman karena tertutup keyboard. Balas (↩) & setelah mengirim pesan tetap membuka keyboard.
+
 ## v98 (web) — 2026-12-25 · perbaikan filter Koleksi yang tersangkut
 - Laporan pemain: Koleksi "0 dari 39 hewan" dengan "Filter (1)", padahal semua pilihan filter tampil "Semua". Penyebab: `COL.pj` (disimpan per perangkat, bukan per akun) menunjuk project yang sudah tidak ada, jadi pilihannya tampil "Semua project" tapi tetap menyaring. `vKoleksi` kini mengosongkannya.
 - `col_reset` tidak mereset `pj` & `qm`, jadi tombol Reset filter tidak menolong. Diperbaiki.

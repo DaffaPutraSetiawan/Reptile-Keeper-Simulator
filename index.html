@@ -5141,6 +5141,7 @@ document.addEventListener('touchstart',e=>{GDock.ty=e.target.closest&&e.target.c
 document.addEventListener('touchmove',e=>{if(GDock.ty!=null&&e.touches[0].clientY-GDock.ty>70){GDock.ty=null;GDock.close()}},{passive:true});
 // kolom chat satu baris (textarea): Enter = kirim. Sebagian keyboard HP tidak mengirim tombol Enter, hanya baris baru, jadi baris baru
 // yang diketik juga berarti kirim; baris baru dari tempelan jadi spasi.
+const isTouch=()=>!!(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches);
 const isChatIn=el=>!!el&&(el.id==='gchatin'||el.id==='chatin');
 function chatSend(el){const b=el.form&&el.form.querySelector('button[type=submit]');if(b)b.click()}
 function chatOneLine(el,e){if(!/[\r\n]/.test(el.value))return;const typed=e.inputType==='insertLineBreak'||e.inputType==='insertParagraph'||(e.inputType==='insertText'&&(e.data==null||e.data==='\n'));
@@ -5232,11 +5233,16 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
   catch(e){console.warn('claim',e)}
   this.claiming=false;
  },
- async openChat(id){
-  this.open=id;this.msgs=[];this.draft='';this.reply=null;this.paint();
+ // v98 (web): di layar sentuh keyboard tidak langsung terbuka (baru setelah kotak pesan diketuk); layar digeser ke chat, yang di HP ada di bawah daftar teman
+ async openChat(id){const touch=isTouch();
+  this.open=id;this.msgs=[];this.draft='';this.reply=null;this.chatFocus=false;this.paint();this.showChat();
   const{data,error}=await Cloud.sb.rpc('get_messages',{p_friend:id,p_before:null,p_limit:80});
-  if(!error&&this.open===id){this.msgs=data||[];this.markRead(id);this.chatFocus=true;this.paint()}
+  if(!error&&this.open===id){this.msgs=data||[];this.markRead(id);this.chatFocus=!touch;this.paint();this.showChat()}
  },
+ // satu kolom (≤760 px): kotak pesan tepat di atas bilah bawah; kalau panelnya muat, seluruh chat terlihat
+ showChat(){if(innerWidth>760||TAB!=='teman')return;const c=document.querySelector('.social .col-right');if(!c)return;
+  const top=(document.querySelector('header')||c).getBoundingClientRect().bottom,bot=Math.min(innerHeight,...['fab','gdock','bnav'].map(i=>{const e=$(i),b=e&&e.getBoundingClientRect();return b&&b.height&&getComputedStyle(e).position==='fixed'&&b.top>innerHeight/2?b.top:innerHeight}));
+  const b=c.getBoundingClientRect(),dy=b.height<=bot-top-16?b.top-top-8:b.bottom-bot+8;if(Math.abs(dy)>4)scrollBy({top:dy,behavior:FX.on()?'smooth':'auto'})},
  async markRead(id){const f=this.friend(id);if(f)f.unread=0;await Cloud.sb.rpc('mark_read',{p_friend:id});renderTabs()},
  onUpd(m){if(!m||!Cloud.user)return;const i=this.msgs.findIndex(x=>x.id===m.id);if(i<0)return;const o=this.msgs[i];
   if(o.deleted_at===m.deleted_at&&o.reply_body===m.reply_body)return;this.msgs[i]=Object.assign({},o,m);
