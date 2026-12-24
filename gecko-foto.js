@@ -7,11 +7,19 @@
 const GF_SRC={kulit:'assets/gecko/kulit.webp',area:'assets/gecko/area.webp',mata:'assets/gecko/mata.png',peta:'assets/gecko/peta.webp',bayang:'assets/gecko/bayang.webp'};
 const GF_META={"W":1750,"H":1060,"q":4,"w4":438,"h4":266,"Xmax":2204.9,"R":[143.6,140.2,137.5,135.8,135.9,138.2,142.4,147.5,152.2,155.9,158.6,160.9,163.3,166.2,169.4,172.6,175.1,176.1,175.5,173.2,169.3,164.2,158.0,151.2,144.2,137.3,131.1,126.2,123.0,121.5,122.0,125.0,131.0,139.5,149.3,157.9,163.0,163.5,160.5,155.4,149.1,141.6,133.1,124.2,115.2,106.4,98.0,90.3,83.3,76.9,70.7,64.8,59.0,53.5,48.3,43.3,38.7,34.3,30.0,26.0,22.1,18.3,14.6,11.1],"eye":[192,104,320,206],"x_neck":0.042617170864007466,"x_tail":0.5067423185345616,"x_base":0.4339105113558551};
 const GF={ok:false,im:{},cache:new Map(),M:null};
+// v95 (web): peta sisik berisi angka (16 bit di kanal R & G), jadi rusak kalau browser hemat data (Opera Mini, dll.) mengompres ulang gambarnya.
+// Hasil bacanya dicocokkan dengan titik contoh; kalau rusak, salinan yang tidak dikenali sebagai gambar (peta.bin) diunduh. Kalau itu juga
+// gagal, promise ditolak dan fotoSp memakai gambar lama (bukan foto) yang tetap bersih. Berkas & titik contoh dibuat scripts/peta-bin.py.
+const PETA_CEK={"assets/ball/peta.webp":[7315,46736,8147,43424,13915,43416,16503,44392,25861,56560,50746,25496,59928,5816,67657,27664,68635,28088,78891,29504,85261,29144,93836,2784,96627,61568,108708,26176,109094,45536,112201,47840,117730,34688,118321,26592,153591,62496,167172,62624,169442,58528,183960,59672,202784,38936,215356,56560,215417,16808,221150,16536,223542,36760,231177,10992,233818,34280,236603,9520,281164,61888,295629,8800,304631,62816,307527,3040,316779,62304,317301,2912,317762,2656,318378,62304,322745,2912,340024,3104],"assets/gecko/peta.webp":[5021,11046,11071,811,17209,1758,32207,14962,41351,8809,48369,10104,52425,25326,57701,29368,66702,5997,66877,29173,68693,34381,71981,8115,72253,33803,89319,35975,95641,59296,96667,44362,113656,55153,119877,22917,123695,26055,127298,23642,128587,24536,129993,20906,157583,26124,163035,64150,167250,16464,167990,57036,170030,64150,178002,62524,185707,14368,187170,62752,187284,60093,189386,62502,192814,47829,195057,47822,195513,47822,200296,47822,220357,47822,224251,12507,226253,11297,230741,11400],"assets/corn/peta.webp":[7115,9072,16733,9080,26001,10880,48393,14456,62906,13784,74137,61856,80823,5056,89533,61792,104437,61632,107873,61056,113360,62176,113934,44576,162865,7384,165068,6024,198501,58688,210629,61024,218922,60640,226685,30528,229458,61824,289479,28792,300751,17856,309424,58696,310983,44696,315076,16096,331454,61984,351315,48352,355812,20384,363185,3296,368093,3424,369093,61824,379670,11360,421400,19872,429162,27632,433164,24024,442237,23448,455431,25952,462203,19888,468283,4800,469105,61760,503243,4448],"assets/bearded/peta.webp":[5486,63617,12310,65447,19195,65447,34361,36625,43215,27742,49905,1953,53767,30125,58814,2882,67062,21301,67289,810,68957,6001,71878,16114,72199,6490,96717,29450,97758,12276,114102,22180,119676,17022,123750,40249,127286,28292,128501,28292,129832,15745,156282,15775,161925,16840,166287,21924,167046,23652,169119,22072,177205,30021,184860,37436,186327,64913,186434,42811,188514,39200,191964,52635,194307,54660,194777,52946,199847,46252,220649,54889,224632,58729,226673,58262,231292,62051,237802,61484]};
+function petaPx(im,src,w,h,px){const C=PETA_CEK[src],ok=p=>{let bad=0;for(let i=0;i<C.length;i+=2){const q=C[i]*4;if(Math.abs(p[q]-(C[i+1]>>8))>2||Math.abs(p[q+1]-(C[i+1]&255))>2)bad++}return bad<=2};
+ const p=px(im,w,h);if(ok(p))return Promise.resolve(p);
+ return fetch(src.replace('.webp','.bin')).then(r=>{if(!r.ok)throw new Error('peta '+r.status);return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>{
+  const u=URL.createObjectURL(new Blob([b.slice(4)],{type:'image/webp'})),i=new Image();i.onload=()=>{const q=px(i,w,h);URL.revokeObjectURL(u);ok(q)?res(q):rej(new Error('peta rusak'))};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('peta'))};i.src=u}))}
 function gfLoad(src,meta){GF.M=meta;return Promise.all(Object.entries(src).map(([k,u])=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{GF.im[k]=i;res()};i.onerror=()=>rej(new Error('lapisan '+k));i.src=u}))).then(()=>{
  const M=GF.M,px=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h).data};
- const p=px(GF.im.peta,M.w4,M.h4*2),n=M.w4*M.h4;GF.X=new Float32Array(n);GF.T=new Float32Array(n);
+ return petaPx(GF.im.peta,src.peta,M.w4,M.h4*2,px).then(p=>{const n=M.w4*M.h4;GF.X=new Float32Array(n);GF.T=new Float32Array(n);
  for(let i=0;i<n;i++){GF.X[i]=(p[i*4]*256+p[i*4+1])/65535*M.Xmax;const j=i+n;GF.T[i]=((p[j*4]*256+p[j*4+1])/65535-.5)*5}
- const ew=M.eye[2]-M.eye[0],eh=M.eye[3]-M.eye[1];GF.E={w:ew,h:eh,d:px(GF.im.mata,ew,eh*2)};GF.px=px;GF.ok=true})}
+ const ew=M.eye[2]-M.eye[0],eh=M.eye[3]-M.eye[1];GF.E={w:ew,h:eh,d:px(GF.im.mata,ew,eh*2)};GF.px=px;GF.ok=true})})}
 // lapisan pada ukuran tertentu (disimpan per ukuran, dipakai semua hewan)
 function gfLayers(pw){if(GF.cache.has(pw))return GF.cache.get(pw);const M=GF.M,s=pw/M.W,ph=Math.round(M.H*s),n=pw*ph;
  const k=GF.px(GF.im.kulit,pw,ph),a=GF.px(GF.im.area,pw,ph),S=new Float32Array(n),al=new Uint8Array(n),hole=new Float32Array(n),head=new Float32Array(n),leg=new Float32Array(n),X=new Float32Array(n),T=new Float32Array(n);
@@ -37,7 +45,7 @@ function gfPutih(px,py,X,T,lg,seed,lv){const M=GF.M,k=seed%971,sm=(a,b,x)=>{x=cl
   q=((1-Math.hypot((px-46)/(L1?46:62),(py-192)/(L1?70:92)))*(L1?58:74)+16*(gfVN(a*2.4+7,3.1,k)-.5)+10*(gfVN(a*6+2,8.3,k)-.5))/(L1?20:31+6*jaw)+(L1?.25:.6)*lip}
  if(lv<1&&lg>.3)return Math.max(q,px>1440?(py-590+.35*(px-1620))/24:px<=645&&py<520?(552-px)/24:px<780?(py-598)/26:(py-694)/26);   // sedikit: hanya telapak & jari kaki
  if(lg>.02&&lv>=1){let v=(lg-.5)*3.4;if(px>860&&px<1330&&py<680)v=Math.min(v,(1215+40*(gfVN(py/50,2.2,k+4)-.5)-px)/42);else if(px>440&&px<=645&&py<520)v=Math.min(v,(612+16*(gfVN(py/20,7.7,k+4)-.5)-px)/30);else if(px>645&&px<860&&py<520)v=Math.min(v,(py+.25*(px-690)-408+26*(gfVN(px/40,5.2,k+4)-.5))/26);else if(px>1440&&py<640)v=Math.min(v,(px-1512)/28);q=Math.max(q,v)}
- if(X>M.Xmax*.7&&lg<.5&&lv>=1)q=Math.max(q,(X-M.Xmax*(.92+.025*(hash3(3,8,seed)-.5))+50*(gfVN(T*1.5+9,1.7,k+7)-.5))/50);
+ if(X>M.Xmax*.7&&lg<.5&&lv>=1)q=Math.max(q,(X-M.Xmax*(.951+.014*(hash3(3,8,seed)-.5))+44*(gfVN(T*1.2+9,1.7,k+7)-.5))/62);   // ujung ekor: pendek, memudar panjang
  return q}
 function gfPattern(A,seed,L){const pd=A.st.pied,pq=(px,py,X,T,lg)=>pd?gfPutih(px,py,X,T,lg,seed,pd):-9,pkeep=(q,h)=>q<-1.6||h<clamp(.52-q*.36,0,1);
  const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/AX)+2,ah=Math.ceil(4.4/AT)+2,F=new Float32Array(aw*ah).fill(-99),I=new Float32Array(L.pw*L.ph).fill(-99),fr=st.frost?new Float32Array(aw*ah).fill(-99):null;
@@ -62,13 +70,13 @@ function gfPattern(A,seed,L){const pd=A.st.pied,pq=(px,py,X,T,lg)=>pd?gfPutih(px
    const edge=clamp((1.62-au)/.5,0,1);if(edge<=0||c>edge*1.6)continue;   // perut bersih
    if(st.pat==='stripe'&&au<.36)continue;if(st.pat==='rev'&&au<.42)continue;if(st.pat&&tl)continue;
    if(tl&&!en&&!st.pat&&b>.42)continue;
-   if(pd&&x>M.Xmax*.7){const q=pq(9e3,9e3,x,y,0);if(!pkeep(q,hash3(x|0,(y*50)|0,seed)))continue}
+   if(pd&&x>M.Xmax*.7){const q=pq(9e3,9e3,x,y,0);if(q>-.7||!pkeep(q,hash3(x|0,(y*50)|0,seed)))continue}
    let r=(en?10+20*Math.pow(R(),1.6):6.2+7.2*R())*big*(st.spots>1.2&&!st.bold?1.16:1)*(st.wy?.85:1)*(.62+.38*edge);if(tl)r*=.45+.55*clamp(rr/150,0,1);
    spot(F,x,y,r,en?1:1+.25*R());if(en)for(let q=0;q<2;q++)if(R()<.6)spot(F,x+(R()-.5)*r*2.4,y+(R()-.5)*r*2.4/rr,r*(.35+.4*R()),1)}}
  if(en)for(let k=0;k<330;k++)spot(F,130+R()*(X0-160),-1.2+R()*2.7,1.8+R()*2.6,1);
  // --- pola memanjang / belang
  const band=(X,T)=>{const g=(X-tail-34)/118,i=Math.round(g);if(i<0)return -99;const c=i+.16*(hash3(i,3,seed)-.5),hw=(25+9*(hash3(i,5,seed)-.5))*clamp(1.15-.5*(X-tail)/(X0-tail),.5,1),wob=15*(n2(T*1.7+i*5)-.5)+8*(n1(T*4+i*9)-.5);
-  const au=Math.abs(T),gap=-46*Math.pow(clamp((n3(T*1.9+i*7.3)-.62)/.3,0,1),2);const qb=pd?pq(9e3,9e3,X,T,0):-9;return hw*(1-.85*ss01((qb+1.5)/2.2))-(qb>0?14*qb:0)+gap+9*(n1(T*3.1+i*3)-.5)-Math.abs(X-tail-34-c*118-wob)-Math.max(0,au-1.5)*90};
+  const au=Math.abs(T),gap=-46*Math.pow(clamp((n3(T*1.9+i*7.3)-.62)/.3,0,1),2);const qb=pd?pq(9e3,9e3,X,T,0):-9;return hw*(1-.5*ss01((qb+2.6)/1.6))-(qb>-1.3?46*(qb+1.3):0)+gap+9*(n1(T*3.1+i*3)-.5)-Math.abs(X-tail-34-c*118-wob)-Math.max(0,au-1.5)*90};
  for(let j=0;j<ah;j++){const T=GF_T0+j*AT,au=Math.abs(T);if(au>2.1)continue;
   for(let i=Math.ceil(105/AX);i<aw;i++){const X=i*AX,rr=Rx(X),q=j*aw+i;let v=-99;
    if(X>tail&&!en&&!st.pat)v=band(X,T);
@@ -100,7 +108,7 @@ function gfRender(pw,tr,seed,lb){const L=gfLayers(pw),M=GF.M,A=gfLook(tr,lb),st=
  const tail=M.x_tail*M.Xmax,soft=Math.max(2.5,1/L.s),bump=17,g=A.g,tc=A.tail,be=A.under,lc=A.legc,p=A.p,lum=(g[0]*.3+g[1]*.59+g[2]*.11)/255,spec=26+46*(1-lum),CAR=[250,96,18],EM=[134,156,58],LAV=[192,158,226],WY=[252,250,246],pat=!st.pl&&!st.bn,hal=st.halus;
  const plum=(p[0]*.3+p[1]*.59+p[2]*.11)/255;
  const pk=seed%971,PWC=st.alb&&!st.bn?[250,243,235]:[247,243,240],pwht=!st.pied?null:(i,X,T,D,lg)=>{const px=(i%L.pw+.5)/L.s,py=((i/L.pw|0)+.5)/L.s,q=gfPutih(px,py,X,T,lg,seed,st.pied);if(q<-3.4)return 0;
-  const N=X>M.Xmax*.7&&lg<.5?1.1*(gfVN(X/34,T*3+4,pk+8)-.5)+.8*(gfVN(X/13+T*3,T*8-X/40,pk+9)-.5):1.1*(gfVN(px/27+py/60,py/25-px/70,pk+1)-.5)+.8*(gfVN(px/11+py/19,py/11-px/23,pk+2)-.5);return ss(-1.25,1.05,q+N*1.15+D*2.6)};
+  const N=X>M.Xmax*.7&&lg<.5?.8*(gfVN(px/24,py/22,pk+8)-.5)+.6*(gfVN(px/10+py/21,py/10,pk+9)-.5):1.1*(gfVN(px/27+py/60,py/25-px/70,pk+1)-.5)+.8*(gfVN(px/11+py/19,py/11-px/23,pk+2)-.5);return ss(-1.25,1.05,q+N*1.15+D*2.6)};
  for(let i=0,k=0;i<n;i++,k+=4){const al=L.al[i];if(al<3)continue;const X=L.X[i],T=L.T[i],au=Math.abs(T),D=L.D[i],lg=L.leg[i],hd=L.head[i];let S=L.S[i];if(hal){const w=(1-.75*hd)*(1-.6*lg)*(1-ss(tail-60,tail+60,X));if(w>0){const B=S-D,b=B<.93?B+(.93-B)*.82:B,d=D<0?-.042*Math.tanh(-D/.06):D*.72;S+=(b+d-S)*w}}
   // warna dasar per area
   const kt=ss(tail-150,tail+90,X)*(1-lg);let r=g[0]+(tc[0]-g[0])*kt,gg=g[1]+(tc[1]-g[1])*kt,b=g[2]+(tc[2]-g[2])*kt,c;

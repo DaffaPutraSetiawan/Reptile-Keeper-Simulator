@@ -9,8 +9,8 @@ const CF={ok:false,im:{},cache:new Map(),M:null};
 const cfHyp=(a,b)=>Math.sqrt(a*a+b*b);
 function cfLoad(src,meta){CF.M=meta;return Promise.all(Object.entries(src).map(([k,u])=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{CF.im[k]=i;res()};i.onerror=()=>rej(new Error('lapisan '+k));i.src=u}))).then(()=>{
  const M=meta,px=(im,w,h,tajam)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=!tajam;x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h).data};
- const p=px(CF.im.peta,M.w4,M.h4*8),n=M.w4*M.h4,rd=(pg,lo,hi)=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const j=(i+n*pg)*4;o[i]=lo+(p[j]*256+p[j+1])/65535*(hi-lo)}return o};
- CF.pa=[0,1,2,3].map(i=>rd(i*2,-1,M.Amax));CF.pb=[0,1,2,3].map(i=>rd(i*2+1,-1,M.ROW+1));CF.px=px;CF.ok=true})}
+ return (typeof petaPx==='function'?petaPx(CF.im.peta,src.peta,M.w4,M.h4*8,px):Promise.resolve(px(CF.im.peta,M.w4,M.h4*8))).then(p=>{const n=M.w4*M.h4,rd=(pg,lo,hi)=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const j=(i+n*pg)*4;o[i]=lo+(p[j]*256+p[j+1])/65535*(hi-lo)}return o};
+ CF.pa=[0,1,2,3].map(i=>rd(i*2,-1,M.Amax));CF.pb=[0,1,2,3].map(i=>rd(i*2+1,-1,M.ROW+1));CF.px=px;CF.ok=true})})}
 function cfLayers(pw){if(CF.cache.has(pw))return CF.cache.get(pw);const M=CF.M,s=pw/M.W,ph=Math.round(M.H*s),n=pw*ph,F=()=>new Float32Array(n);
  const k=CF.px(CF.im.kulit,pw,ph),a=CF.px(CF.im.area,pw,ph),h=CF.px(CF.im.hal,pw,ph,true),L={s,pw,ph,S:F(),al:new Uint8Array(n),head:F(),sd:F(),bib:F(),hd:new Uint8Array(n),a:F(),b:F(),ia:F(),ib:F(),e:F()};
  for(let y=0,i=0;y<ph;y++){const fy=clamp((y+.5)/s/M.q-.5,0,M.h4-1.001),y0=fy|0,wy=fy-y0;for(let x=0;x<pw;x++,i++){const q=i*4;L.al[i]=k[q+3];if(!k[q+3])continue;L.S[i]=k[q]/255*1.15;L.head[i]=a[q]/255;L.sd[i]=(a[q+1]/255-.5)*24;L.bib[i]=a[q+2]/255;

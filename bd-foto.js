@@ -8,9 +8,9 @@ const BF_META={"W":2020,"H":1480,"q":5,"w4":405,"h4":297,"Xmax":2847.5,"R":[186.
 const BF={ok:false,im:{},cache:new Map(),M:null};
 function bfLoad(src,meta){BF.M=meta;return Promise.all(Object.entries(src).map(([k,u])=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{BF.im[k]=i;res()};i.onerror=()=>rej(new Error('lapisan '+k));i.src=u}))).then(()=>{
  const M=meta,px=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h).data};
- const p=px(BF.im.peta,M.w4,M.h4*2),n=M.w4*M.h4;BF.X=new Float32Array(n);BF.T=new Float32Array(n);
+ return (typeof petaPx==='function'?petaPx(BF.im.peta,src.peta,M.w4,M.h4*2,px):Promise.resolve(px(BF.im.peta,M.w4,M.h4*2))).then(p=>{const n=M.w4*M.h4;BF.X=new Float32Array(n);BF.T=new Float32Array(n);
  for(let i=0;i<n;i++){const j=i+n;BF.X[i]=(p[i*4]*256+p[i*4+1])/65535*M.Xmax;BF.T[i]=((p[j*4]*256+p[j*4+1])/65535-.5)*5}
- const ew=M.eye[2]-M.eye[0],eh=M.eye[3]-M.eye[1];BF.E={w:ew,h:eh,d:px(BF.im.mata,ew,eh*2)};BF.px=px;BF.ok=true})}
+ const ew=M.eye[2]-M.eye[0],eh=M.eye[3]-M.eye[1];BF.E={w:ew,h:eh,d:px(BF.im.mata,ew,eh*2)};BF.px=px;BF.ok=true})})}
 function bfLayers(pw){if(BF.cache.has(pw))return BF.cache.get(pw);const M=BF.M,s=pw/M.W,ph=Math.round(M.H*s),n=pw*ph,F=()=>new Float32Array(n);
  const k=BF.px(BF.im.kulit,pw,ph),a=BF.px(BF.im.area,pw,ph),h=BF.px(BF.im.bantu,pw,ph),f=BF.px(BF.im.kaki,pw,ph),L={s,pw,ph,S:F(),D:F(),al:new Uint8Array(n),al2:new Uint8Array(n),hal:F(),duri:F(),hole:F(),head:F(),leg:F(),kk:F(),cakar:F(),X:F(),T:F()};
  for(let y=0,i=0;y<ph;y++){const fy=Math.min(M.h4-1.001,(y+.5)/s/M.q),y0=fy|0,wy=fy-y0;for(let x=0;x<pw;x++,i++){const q=i*4;L.al[i]=k[q+3];L.S[i]=k[q]/255*1.5;L.leg[i]=a[q]/255;L.head[i]=a[q+1]/255;L.hole[i]=a[q+2]/255;L.al2[i]=Math.min(h[q],k[q+3]);L.duri[i]=h[q+1]/255;L.hal[i]=h[q+2]/255*1.5;L.kk[i]=f[q]/255*900;L.cakar[i]=f[q+1]/255;

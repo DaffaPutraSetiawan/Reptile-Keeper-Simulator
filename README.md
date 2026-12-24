@@ -108,6 +108,7 @@ Game **wajib login**. Setiap aksi dikirim ke server (Edge Function `game`), yang
 | `bd-foto.js` | Gambar 2D bearded dragon dari foto berlapis (lapisan di `assets/bearded/`, dibuat `scripts/bd-lapisan.py`) |
 | `ball-foto.js` | Gambar 2D ball python dari foto berlapis (lapisan di `assets/ball/`, dibuat `scripts/ball-lapisan.py`) |
 | `corn-foto.js` | Gambar 2D corn snake dari foto berlapis (lapisan di `assets/corn/`, dibuat `scripts/corn-lapisan.py`) |
+| `scripts/peta-bin.py` | Membuat `assets/<spesies>/peta.bin` (cadangan peta sisik untuk browser yang mengompres ulang gambar, mis. Opera Mini) & `PETA_CEK` di `gecko-foto.js`. Jalankan setiap kali `peta.webp` berubah |
 | `axo-foto.js` | Gambar 2D axolotl dari foto berlapis (lapisan di `assets/axolotl/`, dibuat `scripts/axo-lapisan.py`) |
 | `rs-foto.js` | Gambar 2D kura-kura brazil dari foto berlapis (lapisan di `assets/turtle/`, dibuat `scripts/rs-lapisan.py`) |
 | `foto-gerak.js` | Gerakan halus di detail hewan untuk gambar dari foto (insang axolotl, kepala kura-kura) |

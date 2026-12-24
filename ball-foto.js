@@ -10,8 +10,8 @@ const hyp=(a,b)=>Math.sqrt(a*a+b*b);
 const PF={ok:false,im:{},cache:new Map(),M:null};
 function pfLoad(src,meta){PF.M=meta;return Promise.all(Object.entries(src).map(([k,u])=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>{PF.im[k]=i;res()};i.onerror=()=>rej(new Error('lapisan '+k));i.src=u}))).then(()=>{
  const M=meta,px=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h).data};
- const p=px(PF.im.peta,M.w4,M.h4*4),n=M.w4*M.h4,rd=(pg,lo,hi)=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const j=(i+n*pg)*4;o[i]=lo+(p[j]*256+p[j+1])/65535*(hi-lo)}return o};
- PF.pa=[rd(0,-1,M.Amax),rd(2,-1,M.Amax)];PF.pb=[rd(1,-1,M.ROW+1),rd(3,-1,M.ROW+1)];PF.px=px;PF.ok=true})}
+ return (typeof petaPx==='function'?petaPx(PF.im.peta,src.peta,M.w4,M.h4*4,px):Promise.resolve(px(PF.im.peta,M.w4,M.h4*4))).then(p=>{const n=M.w4*M.h4,rd=(pg,lo,hi)=>{const o=new Float32Array(n);for(let i=0;i<n;i++){const j=(i+n*pg)*4;o[i]=lo+(p[j]*256+p[j+1])/65535*(hi-lo)}return o};
+ PF.pa=[rd(0,-1,M.Amax),rd(2,-1,M.Amax)];PF.pb=[rd(1,-1,M.ROW+1),rd(3,-1,M.ROW+1)];PF.px=px;PF.ok=true})})}
 function pfLayers(pw){if(PF.cache.has(pw))return PF.cache.get(pw);const M=PF.M,s=pw/M.W,ph=Math.round(M.H*s),n=pw*ph,F=()=>new Float32Array(n);
  const k=PF.px(PF.im.kulit,pw,ph),a=PF.px(PF.im.area,pw,ph),h=PF.px(PF.im.hal,pw,ph),L={s,pw,ph,S:F(),al:new Uint8Array(n),head:F(),st:F(),bib:F(),a:F(),b:F(),ia:F(),ib:F(),e:F()};
  for(let y=0,i=0;y<ph;y++){const fy=clamp((y+.5)/s/M.q-.5,0,M.h4-1.001),y0=fy|0,wy=fy-y0;for(let x=0;x<pw;x++,i++){const q=i*4;L.al[i]=k[q+3];L.S[i]=k[q]/255*1.15;L.head[i]=a[q]/255;L.st[i]=a[q+1]/255;L.bib[i]=a[q+2]/255;

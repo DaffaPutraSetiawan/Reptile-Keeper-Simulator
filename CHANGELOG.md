@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v95 (web) — 2026-12-24 · Corak hewan rusak di Opera Mini, ujung ekor Eclipse
+- *(web)* `peta.webp` menyimpan angka posisi sisik (16 bit di kanal R & G). Browser hemat data mengompres ulang gambar, jadi angkanya rusak dan corak jadi bintik acak (ball python, leopard gecko, corn snake, bearded dragon). `petaPx` (gecko-foto.js) mencocokkan hasil bacanya dengan 40 titik contoh; kalau rusak, `peta.bin` diunduh (isi sama, tidak dikenali sebagai gambar). Kalau itu juga gagal, dipakai gambar kode lama. Browser biasa tidak mengunduh apa pun tambahan.
+- *(web)* Ujung ekor putih Eclipse + Super Snow (`gfPutih`): batas .92 → ±.95 panjang badan, zona campur lebih lebar, bercak campur mengikuti sisik (bukan garis memanjang), dan tidak ada pecahan belang / bintik di area putih.
+- Skrip baru `scripts/peta-bin.py`: membuat `peta.bin` & `PETA_CEK`. Jalankan setiap kali `peta.webp` berubah.
+
 ## v95 (web) — 2026-12-24 · Simulator admin: gambar bayi
 - *(web)* Simulator visual (admin): pilihan Bayi sekarang digambar seperti di game (30% lebih kecil & sedikit lebih cerah). Kodenya dipisah dari `thumb` ke `juvFit` dan dipakai bersama; gambar di game tidak berubah.
 
