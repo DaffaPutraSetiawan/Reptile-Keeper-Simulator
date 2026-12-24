@@ -6,6 +6,9 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v95 (web) — 2026-12-24 · Simulator admin: gambar bayi
+- *(web)* Simulator visual (admin): pilihan Bayi sekarang digambar seperti di game (30% lebih kecil & sedikit lebih cerah). Kodenya dipisah dari `thumb` ke `juvFit` dan dipakai bersama; gambar di game tidak berubah.
+
 ## v95 — 2026-12-24 · Black Night pada albino & Super Snow, Panda, ciri putih Eclipse
 - Masukan pemain: Black Night + albino digambar hitam pekat; sekarang cokelat per strain (`leoLook`: `st.bnA`).
 - `LB_MASK.supersnow` tidak lagi memuat `dark`: Black Night terlihat pada Super Snow (`st.bnS`, badan abu tua), jadi label, bonus harga ($150 / 85+ $300), dan Kontes Line-bred berlaku. Seperti biasa Black Night menutup sifat lain (bintik & pola).

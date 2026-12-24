@@ -2304,13 +2304,16 @@ function uvChip(c,tr,sp,big){if(sp!=='axo'||tr.includes('uv'))return;const L=[tr
 const UVS=new Set(),uvAble=s=>!!s&&spOfG(s.g)==='axo'&&traitsOf(s.g).some(t=>t==='gfp'||t==='rfp'),uvOn=s=>uvAble(s)&&UVS.has(s.seed),
  uvTr=(s,big)=>{const tr=traitsOf(s.g);return big&&uvOn(s)?tr.concat('uv'):tr},
  uvBtn=(s,re)=>uvAble(s)?`<div class="uvrow"><button type="button" class="ghost sm${uvOn(s)?' on':''}" data-act="uv_tog" data-seed="${s.seed}" data-re="${esc(re)}">💡 ${t(uvOn(s)?'uv_off':'uv_on')}</button></div>`:'';
+// salin gambar dewasa d ke kanvas c sebagai bayi / remaja: lebih kecil & sedikit lebih cerah (juv 0 = tidak ada yang disalin). Dipakai thumb & simulator admin
+function juvFit(c,d,juv){const W=c.width,H=c.height,sc=1-.3*juv,ox=(W-W*sc)/2,oy=(H-H*sc)/2+H*.04*juv;
+ if(juv){const x=c.getContext('2d');x.drawImage(d,ox,oy,W*sc,H*sc);const im=x.getImageData(0,0,W,H),p=im.data,bs=1+.07*juv,sat=1+.16*juv;
+  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const m=(p[i]+p[i+1]+p[i+2])/3;for(let q=0;q<3;q++)p[i+q]=clamp((m+(p[i+q]-m)*sat)*bs,0,255)}x.putImageData(im,0,0)}
+ return{sc,ox,oy}}
 function thumb(tr,seed,big,sp,lb,juv,anim){sp=sp||spOfTr(tr);lb=Core.hasLb(sp)&&lb&&lb.length?lb:null;juv=juv||0;const k=sp+':'+tr.join('|')+'#'+seed+(big?'B':'')+(lb?'~'+lb.join('|'):'')+(juv?'j'+juv:'')+(anim?'A':'');if(TH.has(k))return TH.get(k);
  const FT=FOTO[sp];if(FT)FT.init();const gw=FT&&FT.st!=='foto'&&[tr,seed,big,sp,lb,juv,anim];if(gw&&FT.st==='wait'){const u=FT.hold(gw,'',k);TH.set(k,u);return u}
  const q=big?TH_Q.b:TH_Q.s,c=document.createElement('canvas');c.width=Math.round((big?640:320)*q);c.height=Math.round((big?296:148)*q);const W=c.width,H=c.height,d=juv?document.createElement('canvas'):c;if(juv){d.width=W;d.height=H}
  (FT?FT.draw.bind(FT):drawTurtle)(d,tr,seed,lb,{juv,anim});uvChip(d,tr,sp,big);
- const sc=1-.3*juv,ox=(W-W*sc)/2,oy=(H-H*sc)/2+H*.04*juv;
- if(juv){const x=c.getContext('2d');x.drawImage(d,ox,oy,W*sc,H*sc);const im=x.getImageData(0,0,W,H),p=im.data,bs=1+.07*juv,sat=1+.16*juv;
-  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const m=(p[i]+p[i+1]+p[i+2])/3;for(let q=0;q<3;q++)p[i+q]=clamp((m+(p[i+q]-m)*sat)*bs,0,255)}x.putImageData(im,0,0)}
+ const{sc,ox,oy}=juvFit(c,d,juv);
  if(anim&&d._fx)TH_FX.set(k,Object.assign({s:sc,ox,oy,W,H},d._fx));
  const u=c.toDataURL();TH.set(k,u);if(gw)FT.hold(gw,u,k);return u}
 // v73 (web): latar habitat di balik gambar hewan (kartu, daftar, Morph Dex, detail, kartu bagikan). Gambar jadi di assets/latar/ (scripts/latar.py):
@@ -5532,7 +5535,8 @@ const Lab={sp:'ball',g:{},lb:{},sex:'F',adult:1,seed:12345,
   else if(x.id.startsWith('lab_lb_')){const k=x.id.slice(7);this.lb[sp+':'+k]=+x.value;const o=$('lab_lv_'+k);if(o)o.textContent=x.value}
   if(!this.q)this.q=requestAnimationFrame(()=>{this.q=0;this.draw()})},   // gambar foto berat: digambar sekali per frame saat slider digeser
  draw(){const cv=$('lab_cv');if(!cv)return;const s=this.snake(),sp=this.sp,tr=Core.traitsOf(s.g),L=Core.hasLb(sp)&&!(s.age<Core.lbRevealAge(sp))?Core.lbLabels(s):[];
-  const FT=FOTO[sp];cv.getContext('2d').clearRect(0,0,cv.width,cv.height);(FT?FT.draw.bind(FT):drawTurtle)(cv,tr,this.seed,L.length?L:null,{});
+  const FT=FOTO[sp];cv.getContext('2d').clearRect(0,0,cv.width,cv.height);const jv=juvOf(s),d=jv?document.createElement('canvas'):cv;if(jv){d.width=cv.width;d.height=cv.height}
+  (FT?FT.draw.bind(FT):drawTurtle)(d,tr,this.seed,L.length?L:null,{juv:jv});juvFit(cv,d,jv);   // v95 (web): bayi digambar seperti di game
   const prev=Core.state();Core.use(S||{mm:{}});let v=0,nm='';try{v=Core.value(s);nm=Core.displayName(s)}catch(e){nm=Core.nameOf(tr,s.g,sp)}finally{if(prev)Core.use(prev)}
   const het=Core.hetText(s),ID=this.id();
   $('lab_info').innerHTML=`<div class="nm">${esc(nm)}</div>${het?`<div class="ln">${esc(het)}</div>`:''}${L.length?`<div class="ln">✨ ${esc(L.join(' · '))}</div>`:''}<div class="val">${ID?'Perkiraan nilai':'Estimated value'} <b>${money(v)}</b></div>`}
