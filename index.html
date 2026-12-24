@@ -2929,7 +2929,7 @@ function pmBuyAsk(id){const L=PM.find(id);if(!L)return;const n=S.snakes.length+1
   ${w.length?warnBlock({w},t('pm_buy_final',{p:money(L.price),u:esc(L.seller_name),n:esc(dispName(L.snake))})):`<p class="sub">${t('pm_buy_final',{p:money(L.price),u:esc(L.seller_name),n:esc(dispName(L.snake))})}</p>`}
   <div class="actions"><button class="pri" data-act="pm_buy_yes" data-id="${id}">${t('pm_buy_yes',{p:money(L.price)})}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmBuy(id){const L=PM.find(id);if(!L)return;
- try{await Cloud.rpcSave('buy_listing',{p_listing:id});PM.drop(id);closeModal(true);toast(t('t_mkt_bought',{n:esc(dispName(L.snake))}));render()}
+ try{await Cloud.rpcSave('buy_listing',{p_listing:id,p_pv:1});PM.drop(id);closeModal(true);toast(t('t_mkt_bought',{n:esc(dispName(L.snake))}));render()}
  catch(e){closeModal(true);toast(errText(e));PM.load(true)}}
 function pmCancelAsk(id){const L=PM.find(id);if(!L)return;const b=pmBack(L.mt?L:((PM.mine||{}).active||[]).find(x=>x.id===id));
  modal(`<h2>${t('pm_cancel_h')}</h2><p class="sub">${t('pm_cancel_q',{n:esc(L.code+' '+dispName(L.snake)),a:b&&b.n?ageTxt(b.a):''})}</p><div class="actions"><button class="danger" data-act="pm_cancel_yes" data-id="${id}">${t('pm_cancel_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
@@ -3991,7 +3991,7 @@ function mlPatch(a,p){
 async function packSave(json){try{if(typeof CompressionStream==='undefined')return json;
   const u=new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
   let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}catch(e){return json}}
-var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,base:null,warm:0,   // warm = sampai kapan server kira-kira masih ingat save (v93) · base = {rev, json}: save terakhir dari server (v89)
+var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,base:null,warm:0,   // base.sg = segel save itu (v98) · warm = sampai kapan server kira-kira masih ingat save (v93) · base = {rev, json}: save terakhir dari server (v89)
  qid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36)},
  pending(){return this.q.length+(this.out?this.out.q.length:0)},
  queue(a){if(!this.q.length)this.t0=Date.now();this.q.push(a);this.arm();if(!this.busy){Cloud.status='sync';renderAcct()}},
@@ -4012,17 +4012,17 @@ var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,b
   const o=reset?null:this.out;
   Cloud.status='sync';renderAcct();
   try{
-   const body={},B=this.base;if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}if(B&&!reset){body.rev=B.rev;body.pv=2;   // v89: server cukup mengirim perubahan · v93: pv 2
+   const body={},B=this.base;if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}if(B&&!reset){body.rev=B.rev;body.pv=2;if(B.sg)body.sg=B.sg;   // v89: server cukup mengirim perubahan · v93: pv 2 · v98: sg = segel save dari server
     if(Date.now()>this.warm)body.sv=await packSave(B.json)}   // server hampir pasti sudah lupa: langsung sertakan save
    let{data,error}=await Cloud.sb.functions.invoke('game',{body});
    if(!error&&data&&data.need&&body.rev!==undefined&&!body.sv){body.sv=await packSave(B.json);({data,error}=await Cloud.sb.functions.invoke('game',{body}))}   // v93: server lupa, aksi belum dijalankan
    if(error||!data||data.need)throw new Error('network');
    this.warm=typeof data.k==='number'?Date.now()+data.k*1000:0;
    if(data.server){Online.server=data.server;Upd.srv(data.server.v)}
-   if(data.state){if(o&&this.out===o)this.out=null;this.retry=0;Cloud.adopt({data:data.state,rev:data.rev})}
+   if(data.state){if(o&&this.out===o)this.out=null;this.retry=0;Cloud.adopt({data:data.state,rev:data.rev,sg:data.sg})}
    else if(data.patch!==undefined){if(o&&this.out===o)this.out=null;this.retry=0;   // v89: hanya perubahan
     let ns=null,js='';try{if(this.base&&this.base.rev===data.from){ns=mlPatch(JSON.parse(this.base.json),data.patch);js=JSON.stringify(ns)}}catch(e){ns=null}
-    if(ns&&js.length===data.n)Cloud.adopt({data:ns,rev:data.rev},js);else{this.base=null;Cloud.reload().catch(e=>Cloud.fail(e))}}
+    if(ns&&js.length===data.n)Cloud.adopt({data:ns,rev:data.rev,sg:data.sg},js);else{this.base=null;Cloud.reload().catch(e=>Cloud.fail(e))}}
    if(data.batch&&data.batch.errs&&data.batch.errs.length)toast(t('e_batch',{n:data.batch.errs.length,e:errText(new Error(data.batch.errs[0][1]))}));
    if(data.error){if(data.error==='not_authenticated')Cloud.expired();
     // kelompok ditolak seluruhnya (mis. format salah): buang supaya tidak dikirim terus
@@ -4150,20 +4150,20 @@ const Captcha={key:'',tok:null,wid:null,p:null,
    Server tetap satu-satunya sumber: browser tidak pernah mengirim isi save. Satu salinan per browser, dihapus saat keluar akun, dan
    tidak dipakai kalau versi game berubah (init di server mungkin perlu memperbaiki save lama). Rusak / diblokir / penuh = unduh penuh. */
 const SaveCache={KEY:'ml_save_v1',MAX:1.5e6,t:null,last:'',
- get(uid){try{const x=localStorage.getItem(this.KEY);if(!x)return null;const i=x.indexOf('\n'),[v,u,rev,n]=x.slice(0,i).split('|'),json=x.slice(i+1);
+ get(uid){try{const x=localStorage.getItem(this.KEY);if(!x)return null;const i=x.indexOf('\n'),[v,u,rev,n,sg]=x.slice(0,i).split('|'),json=x.slice(i+1);
    if(v!==String(Core.VERSION.v)||u!==uid||json.length!==+n){return null}
    const d=JSON.parse(json);if(!Core.isState(d)||!(+rev>0))return null;
    Core.use(d);const ok=Core.marketOk()&&d.fx&&d.fx.inb&&Core.lbOk()&&Core.qOk();if(S)Core.use(S);   // syarat sama dengan init di handler.js
-   return ok?{data:d,rev:+rev,json}:null}catch(e){return null}},
+   return ok?{data:d,rev:+rev,json,sg:sg||''}:null}catch(e){return null}},
  later(){if(!this.t)this.t=setTimeout(()=>this.put(),5000)},
- put(){clearTimeout(this.t);this.t=null;const b=Online.base,u=Cloud.user;if(!b||!u)return;const h=[Core.VERSION.v,u.id,b.rev,b.json.length].join('|');if(h===this.last)return;
+ put(){clearTimeout(this.t);this.t=null;const b=Online.base,u=Cloud.user;if(!b||!u)return;const h=[Core.VERSION.v,u.id,b.rev,b.json.length,b.sg||''].join('|');if(h===this.last)return;
   try{if(b.json.length>this.MAX)throw 0;localStorage.setItem(this.KEY,h+'\n'+b.json);this.last=h}catch(e){this.drop()}},
  drop(){clearTimeout(this.t);this.t=null;this.last='';try{localStorage.removeItem(this.KEY)}catch(e){}},
  // true = save di server masih sama dengan salinan, langsung dipakai
  async open(){const c=this.get(Cloud.user.id);if(!c)return false;const uid=Cloud.user.id;
   try{const{data,error}=await Cloud.sb.from('saves').select('rev').eq('user_id',uid).maybeSingle();
    if(error||!data||data.rev!==c.rev||!Cloud.user||Cloud.user.id!==uid)return false}catch(e){return false}
-  Cloud.adopt({data:c.data,rev:c.rev},c.json);return true}
+  Cloud.adopt({data:c.data,rev:c.rev,sg:c.sg},c.json);return true}
 };
 var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,rpcBusy:false,
  init(){
@@ -4230,11 +4230,14 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
   try{for(let i=0;i<2;i++){
     const{data,error}=await this.sb.rpc(fn,{...args,p_expected_rev:S.rev});
     if(error){if(/stale_save/.test(error.message)&&i===0){await this.reload();continue}throw new Error(error.message)}
-    if(data&&data.data)this.adopt(data);
+    // v98: beli & klaim dibalas perubahannya saja (from = rev awal). Hanya diterapkan ke salinan save dengan rev itu; selain itu ambil ulang.
+    if(data&&data.patch){const B=Online.base;let ns=null;try{if(B&&B.rev===data.from)ns=mlPatch(JSON.parse(B.json),data.patch)}catch(e){ns=null}
+     if(ns&&ns.rev===data.rev&&Core.isState(ns))this.adopt({data:ns,rev:data.rev});else await this.reload()}
+    else if(data&&data.data)this.adopt(data);
     return data}}
   finally{this.rpcBusy=false}},
  adopt(r,js){
-  Online.base={rev:r.rev,json:js||JSON.stringify(r.data)};   // v89: dasar untuk patch dari server (sebelum antrean dijalankan ulang)
+  Online.base={rev:r.rev,json:js||JSON.stringify(r.data),sg:r.sg||''};   // v89: dasar untuk patch dari server (sebelum antrean dijalankan ulang)
   SaveCache.later();
   setS(r.data);S.rev=r.rev;Online.replay();S.snakes.forEach(s=>{s.hp=s.hp||{};dexAdd(traitsOf(s.g),spOf(s))});
   this.status=Online.pending()?'sync':'saved';this.err='';this.lastSaved=Date.now();render()},
@@ -5216,7 +5219,7 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  paint(){if(TAB==='teman'&&!MODAL_LOCK)render();else renderTabs()},
  async claim(){
   if(this.claiming||!Cloud.user)return;this.claiming=true;
-  try{for(let i=0;i<3;i++){const r=await Cloud.rpcSave('claim_deliveries',{});if(r&&r.count>0){PM.mAt=0;Snd.play('coin');toast(t('t_claimed',{n:r.count}));if(S&&(S.log||[]).some(l=>l.m==='l_ct_result')){CT.d=null;CT.load().then(()=>ctResultsCheck(),()=>{})}break}if(r)break}}
+  try{for(let i=0;i<3;i++){const r=await Cloud.rpcSave('claim_deliveries',{p_pv:1});if(r&&r.count>0){PM.mAt=0;Snd.play('coin');toast(t('t_claimed',{n:r.count}));if(S&&(S.log||[]).some(l=>l.m==='l_ct_result')){CT.d=null;CT.load().then(()=>ctResultsCheck(),()=>{})}break}if(r)break}}
   catch(e){console.warn('claim',e)}
   this.claiming=false;
  },

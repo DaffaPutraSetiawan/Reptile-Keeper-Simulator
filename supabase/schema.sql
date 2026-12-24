@@ -159,3 +159,25 @@ begin
 end $$;
 revoke all on function public._game_load(uuid, bigint, bigint, boolean) from public, anon, authenticated;
 grant execute on function public._game_load(uuid, bigint, bigint, boolean) to service_role;
+
+-- v98: hemat egress & log. Batas kecepatan + cek rev + simpan dalam SATU panggilan. Edge Function menjalankan aksinya lebih dulu di save
+-- yang ia ingat (atau save kiriman browser yang bersegel, lihat index.ts), lalu menyimpan di sini. Hanya disimpan kalau p_rev masih rev
+-- terakhir (dan, untuk save kiriman browser, sidiknya p_hash sama dengan yang tercatat di chk). Dulu: _game_load + update = dua panggilan.
+-- Hasil: {ok: true} tersimpan sebagai rev p_rev + 1 · {wait} terlalu cepat, tidak disimpan · selain itu save sudah berubah: isi yang
+-- sama dengan _game_load (sudah dihitung satu aksi), supaya aksinya bisa dijalankan ulang tanpa panggilan tambahan.
+create or replace function public._game_save(p_user uuid, p_rev bigint, p_hash text, p_data jsonb, p_rank jsonb, p_chk text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare w integer; r record;
+begin
+  select s.rev, s.chk into r from public.saves s where s.user_id = p_user for update;
+  if found and r.rev = p_rev and (p_hash is null or r.chk is not distinct from p_rev || ':' || p_hash) then
+    if (p_data ->> 'rev')::bigint is distinct from p_rev + 1 then raise exception 'bad_action'; end if;
+    w := public._rate_hit(p_user);
+    if w > 0 then return jsonb_build_object('wait', w); end if;
+    update public.saves set data = p_data, game_turn = (p_data ->> 'turn')::integer, rev = p_rev + 1, rank = p_rank, chk = p_chk where user_id = p_user;
+    return jsonb_build_object('ok', true);
+  end if;
+  return public._game_load(p_user);
+end $$;
+revoke all on function public._game_save(uuid, bigint, text, jsonb, jsonb, text) from public, anon, authenticated;
+grant execute on function public._game_save(uuid, bigint, text, jsonb, jsonb, text) to service_role;

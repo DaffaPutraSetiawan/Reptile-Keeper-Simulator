@@ -12,6 +12,10 @@ const MAX_RETRY = 4;
 export const BATCH = new Set(['pair', 'unpair', 'incubate', 'brood', 'list', 'quicksell', 'bulk', 'nick', 'project_edit', 'project_del',
   'project_tag', 'quest_hide', 'clearlog', 'fulfill', 'rack', 'rack_sell']);
 const BATCH_MAX = 60;
+// v98: aksi yang memakai fungsi database sendiri (atau memulai game) tetap lewat jalur biasa: baca dulu (rate + load), lalu simpan.
+// Semua aksi lain dijalankan lebih dulu di save yang diingat Edge Function / save bersegel kiriman browser, lalu dicek & disimpan
+// dalam satu panggilan database (db.ahead + db.commit).
+const SPECIAL = new Set(['init', 'reset', 'market_list', 'stud_list', 'stud_book', 'contest_enter', 'contest_cancel']);
 
 // v89: hemat egress. Browser mengirim body.rev = rev save terakhir yang ia terima dari server. Kalau sama dengan rev save
 // sebelum aksi, balasannya berisi PERUBAHAN saja (patch, lihat diff di bawah) + from (rev awal) + n (panjang JSON save baru,
@@ -101,7 +105,8 @@ export async function saveHash(state) {
 }
 const SV_MAX = 2_000_000;   // sama dengan batas ukuran save di database
 // Buka save kiriman browser: base64 dari gzip, atau JSON biasa (browser tanpa CompressionStream). null = rusak / terlalu besar / sidik beda.
-export async function openSave(sv, hash) {
+// check = sidik yang seharusnya, atau fungsi (sidik) -> boleh / tidak (v98: pemeriksa segel)
+export async function openSave(sv, check) {
   try {
     if (typeof sv !== 'string' || !sv || sv.length > SV_MAX) return null;
     let json = sv;
@@ -119,13 +124,16 @@ export async function openSave(sv, hash) {
       json = await new Blob(parts).text();
     }
     const data = JSON.parse(json);
-    return isObj(data) && (await saveHash(data)) === hash ? { data, json: JSON.stringify(data) } : null;
+    if (!isObj(data)) return null;
+    const hash = await saveHash(data);
+    return (typeof check === 'function' ? await check(hash) : hash === check) ? { data, json: JSON.stringify(data), hash } : null;
   } catch (_) { return null; }
 }
 
 /**
  * @param {object} body  isi request: { action?: { type, ... }, actions?: [aksi BATCH], bid?: id kelompok,
- *                         rev?: rev save yang dipegang browser, pv?: 2 (v93: kenal patch '^' '>' & balasan need), sv?: isi save itu }
+ *                         rev?: rev save yang dipegang browser, pv?: 2 (v93: kenal patch '^' '>' & balasan need), sv?: isi save itu,
+ *                         sg?: segel save itu (v98, dari balasan sebelumnya) }
  * @param {string} uid   id pemain yang sudah diverifikasi
  * @param {object} db    { load(uid) -> {data, rev, rank} | null, insert(uid, data, rank) -> bool, update(uid, data, oldRev, rank) -> bool,
  *                         (rank = angka papan peringkat dari C.rankStats, disimpan di kolom saves.rank)
@@ -139,10 +147,13 @@ export async function openSave(sv, hash) {
  *                         contestCancel(uid, data, oldRev, rank, contestId) -> true | null (save berubah),
  *                         rate(uid, {rev, sv}) -> 0 (boleh) | detik tunggu (opsional; v68) | {need} (v93: minta browser mengirim save)
  *                           | {wait: 0, bad} (save kiriman browser ditolak) }
+ *                         ahead(uid, {rev, sv, sg}) -> {data, rev, rank, json, hash?} | {need} | null (opsional, v98: save tepercaya tanpa membaca database),
+ *                         commit(uid, data, oldRev, rank, hash) -> true | detik tunggu | false (v98: save sudah berubah; load() berikutnya memakai isi terbarunya),
+ *                         seal(uid, rev) -> string | null (opsional, v98: segel save yang baru saja disimpan di request ini)
  *                         cache(uid, rev, json) -> void (opsional, v89: ingat save terbaru; load boleh mengembalikan json juga)
  * @returns {Promise<object>} { need: 1 } (v93: belum dijalankan, kirim ulang dengan sv) atau { state | patch+from+n, rev, head?, toast?, batch?: {errs: [[index, kode]], quests, dup?}, error? }
  *   (melempar Error(kode) kalau gagal; kalau aksi utama ditolak tapi kelompok aksi sudah dijalankan, kelompoknya tetap
- *   disimpan dan balasannya berisi state + error)
+ *   disimpan dan balasannya berisi state + error). v98: + sg (segel) kalau save baru saja disimpan & isinya dikirim ke browser.
  */
 export async function handle(body, uid, db) {
   const ctx = { pre: null, full: false };
@@ -157,6 +168,7 @@ export async function handle(body, uid, db) {
       if (ds.length < post.length * 0.7) { delete res.state; res.patch = d; res.from = ctx.pre.rev; res.n = post.length; }
     }
   }
+  if ((res.state || res.patch) && db.seal) { const sg = await db.seal(uid, res.rev); if (sg) res.sg = sg; }
   // Setiap balasan menyertakan versi server supaya browser bisa menampilkannya di Pengaturan.
   return { ...res, server: C.VERSION };
 }
@@ -170,19 +182,40 @@ async function run(body, uid, db, ctx) {
     if (typeof body.bid !== 'string' || !/^[a-z0-9]{6,32}$/.test(body.bid)) throw new Error('bad_action');
     if (action && (action.type === 'init' || action.type === 'reset')) throw new Error('bad_action');
   } else if (!action) throw new Error('bad_action');
-  // v68: batas kecepatan aksi per akun (action_rate di schema.sql): 60/menit, 1.000/jam, 5.000/hari
-  if (db.rate) {
-    const v2 = body.pv === 2 && Number.isSafeInteger(body.rev);
-    const r = await db.rate(uid, v2 ? { rev: body.rev, sv: typeof body.sv === 'string' && body.sv ? body.sv : null } : null);
-    if (r && r.need) return { need: 1 };
-    if (r && r.bad) ctx.full = true;   // salinan di browser berbeda dari server: balas dengan save penuh
-    const wait = typeof r === 'number' ? r : (r && r.wait) || 0;
-    if (wait > 0) { const e = new Error('rate_limited'); e.wait = wait; throw e; }
-  }
+  const str = x => (typeof x === 'string' && x ? x : null);
+  const hint = body.pv === 2 && Number.isSafeInteger(body.rev) ? { rev: body.rev, sv: str(body.sv), sg: str(body.sg) } : null;
+  const limited = wait => { const e = new Error('rate_limited'); e.wait = wait; return e; };
   // Data pejantan sewaan hanya boleh berasal dari database (diisi di bawah), bukan dari browser.
   for (const q of action ? [action, ...list] : list) {
     delete q.studData;
     delete q.ctData;     // v67: tema kontes juga hanya dari database
+  }
+  // v98: jalur cepat. Hasilnya baru berlaku kalau db.commit memastikan save-nya masih yang terbaru; kalau tidak (atau aksinya ditolak,
+  // yang bisa saja karena save di sini sudah usang), semuanya dibuang dan aksinya diulang lewat jalur biasa.
+  let counted = false;
+  if (db.ahead && !(action && SPECIAL.has(action.type))) {
+    const row = await db.ahead(uid, hint);
+    if (row && row.need) return { need: 1 };
+    if (row && C.isState(row.data)) {
+      ctx.pre = body.rev === row.rev ? { rev: row.rev, json: row.json } : null;
+      const p = plain(row, action, list, body.bid);
+      if (p) {
+        const r = await db.commit(uid, p.state, row.rev, C.rankStats(p.state), row.hash || null);
+        if (r === true) return p;
+        if (typeof r === 'number' && r > 0) throw limited(r);
+        counted = true;
+        if (row.hash) ctx.full = true;   // save kiriman browser bukan yang terbaru: balas dengan save penuh
+      }
+      ctx.pre = null;
+    }
+  }
+  // v68: batas kecepatan aksi per akun (action_rate di schema.sql): 60/menit, 1.000/jam, 5.000/hari
+  if (db.rate && !counted) {
+    const r = await db.rate(uid, hint);
+    if (r && r.need) return { need: 1 };
+    if (r && r.bad) ctx.full = true;   // salinan di browser berbeda dari server: balas dengan save penuh
+    const wait = typeof r === 'number' ? r : (r && r.wait) || 0;
+    if (wait > 0) throw limited(wait);
   }
   if (action && action.type === 'reset') {
     // Mulai ulang akun hanya kalau pemain mengetik RESET.
@@ -232,16 +265,7 @@ async function run(body, uid, db, ctx) {
     // v87: kelompok aksi dari browser, dijalankan berurutan. Aksi yang ditolak dilewati (kodenya dikembalikan), sisanya tetap jalan.
     let batch = null;
     if (list.length) {
-      if (state.bid === body.bid) batch = { errs: [], quests: [], dup: 1 };   // kelompok ini sudah pernah disimpan
-      else {
-        const errs = [], quests = [];
-        list.forEach((q, i) => {
-          try { const r = C.applyAction(state, JSON.parse(JSON.stringify(q))); if (r && r.quests) quests.push(...r.quests); }
-          catch (e) { errs.push([i, codeOf(e)]); }
-        });
-        state.bid = body.bid;
-        batch = { errs, quests };
-      }
+      batch = runBatch(state, list, body.bid);
       if (!action) {
         if (batch.dup) return { state, rev: row.rev, batch };
         state.rev = row.rev + 1;
@@ -306,6 +330,38 @@ async function run(body, uid, db, ctx) {
     // save berubah di tengah jalan (mis. trade diterima): baca ulang dan ulangi aksinya
   }
   throw new Error('busy_retry');
+}
+
+// Kelompok aksi dari browser. dup = kelompok ini sudah pernah disimpan, tidak dijalankan lagi.
+function runBatch(state, list, bid) {
+  if (state.bid === bid) return { errs: [], quests: [], dup: 1 };
+  const errs = [], quests = [];
+  list.forEach((q, i) => {
+    try { const r = C.applyAction(state, JSON.parse(JSON.stringify(q))); if (r && r.quests) quests.push(...r.quests); }
+    catch (e) { errs.push([i, codeOf(e)]); }
+  });
+  state.bid = bid;
+  return { errs, quests };
+}
+// v98: jalankan aksi biasa di salinan save (jalur cepat), tanpa menyentuh database. Balasannya sama dengan jalur biasa di run().
+// null = serahkan ke jalur biasa (kelompok yang sudah pernah disimpan, aksi utama ditolak, atau butuh fungsi database sendiri).
+function plain(row, action, list, bid) {
+  const state = row.data;
+  let batch = null, result = {}, error = null;
+  if (list.length) {
+    batch = runBatch(state, list, bid);
+    if (batch.dup) return null;
+  }
+  if (action) {
+    try { result = C.applyAction(state, JSON.parse(JSON.stringify(action))); }
+    catch (e) { if (!batch) return null; error = codeOf(e); }
+    if (!error && (result.market || result.stud || result.studBook || result.contest || result.contestCancel)) return null;
+  }
+  state.rev = row.rev + 1;
+  const base = { state, rev: state.rev };
+  if (error) return { ...base, batch, error };
+  if (!action) return { ...base, batch };
+  return { ...base, head: result.head || null, toast: result.toast || null, quests: result.quests || null, ...(batch ? { batch } : {}) };
 }
 
 // Kode error game: huruf kecil + garis bawah; selain itu 'server_error'

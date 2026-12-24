@@ -43,12 +43,43 @@ function remember(uid: string, rev: number, json: string, rank: unknown) {
   }
 }
 
+// v98: segel save. Balasan yang berisi save baru membawa sg = HMAC(kunci server, pemain + rev + sidik save). Browser mengirimnya kembali
+// bersama save-nya, jadi Edge Function bisa memastikan save itu memang buatannya sendiri (bukan diubah pemain) tanpa bertanya ke database.
+// Segel hanya membuktikan isinya asli; apakah masih yang TERBARU selalu dicek database saat menyimpan (_game_save: rev + sidik).
+const SEAL = crypto.subtle.importKey('raw', new TextEncoder().encode('ml-save-v1|' + secretKey()), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+async function sealOf(uid: string, rev: number, hash: string) {
+  const b = new Uint8Array(await crypto.subtle.sign('HMAC', await SEAL, new TextEncoder().encode(uid + '|' + rev + '|' + hash)));
+  return btoa(String.fromCharCode(...b));
+}
+
 // Akses database dengan kunci server. Hanya baris milik pemain yang memanggil yang disentuh.
 // v90: dibuat per request. rate() memanggil _game_load (batas kecepatan + baca save sekaligus, satu permintaan); hasilnya
 // dipakai load() pertama di request yang sama. load() berikutnya (ulang karena save berubah di tengah jalan) membaca biasa.
 function makeDb() {
   let first: Record<string, unknown> | null = null;
+  let saved: { rev: number; hash: string } | null = null;   // v98: save yang ditulis di request ini (untuk segel)
   return {
+  // v98: save tepercaya tanpa membaca database: ingatan di sini, atau save kiriman browser yang segelnya benar. need = browser punya
+  // segel tapi belum menyertakan save-nya (dijawab tanpa menyentuh database). null = lewat jalur biasa (rate + load).
+  async ahead(uid: string, hint: { rev: number; sv: string | null; sg: string | null } | null) {
+    const c = CACHE.get(uid);
+    if (c && !(hint && hint.rev > c.rev)) return { data: JSON.parse(c.json), rev: c.rev, rank: c.rank, json: c.json };
+    if (!hint || !hint.sg) return null;
+    if (!hint.sv) return { need: true };
+    const o = await openSave(hint.sv, async (h: string) => (await sealOf(uid, hint.rev, h)) === hint.sg);
+    return o ? { data: o.data, rev: hint.rev, rank: true, json: o.json, hash: o.hash } : null;
+  },
+  async commit(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown, hash: string | null) {
+    const h = await saveHash(state);
+    const { data, error } = await admin.rpc('_game_save', { p_user: uid, p_rev: oldRev, p_hash: hash, p_data: state, p_rank: rank, p_chk: (oldRev + 1) + ':' + h });
+    if (error || !data) throw new Error('db_error');
+    if (data.ok) { saved = { rev: oldRev + 1, hash: h }; return true; }
+    const wait = Number(data.wait) || 0;
+    if (wait > 0) return wait;
+    first = data;   // save sudah berubah: isi terbarunya langsung dipakai load()
+    return false;
+  },
+  async seal(uid: string, rev: number) { return saved && saved.rev === rev ? await sealOf(uid, rev, saved.hash) : null; },
   // v93: hint = {rev, sv} dari browser. Kalau ingatan di sini kosong/usang dan rev browser = rev database, database membalas need
   // (browser belum menyertakan save; belum dihitung sebagai aksi) atau sidiknya saja (chk) untuk memeriksa save kiriman itu.
   async rate(uid: string, hint: { rev: number; sv: string | null } | null) {
@@ -95,8 +126,10 @@ function makeDb() {
   },
   cache(uid: string, rev: number, json: string) { remember(uid, rev, json, true); },
   async insert(uid: string, state: Record<string, unknown>, rank: unknown) {
-    const { error } = await admin.from('saves').insert({ user_id: uid, data: state, game_turn: state.turn, rev: 1, rank, chk: '1:' + await saveHash(state) });
+    const h = await saveHash(state);
+    const { error } = await admin.from('saves').insert({ user_id: uid, data: state, game_turn: state.turn, rev: 1, rank, chk: '1:' + h });
     if (error) { if (error.code === '23505') return false; throw new Error('db_error'); }
+    saved = { rev: 1, hash: h };
     return true;
   },
   async beforeReset(uid: string) {
@@ -145,11 +178,14 @@ function makeDb() {
     return data || null;
   },
   async update(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown) {
+    const h = await saveHash(state);
     const { data, error } = await admin.from('saves')
-      .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank, chk: (oldRev + 1) + ':' + await saveHash(state) })
+      .update({ data: state, game_turn: state.turn, rev: oldRev + 1, rank, chk: (oldRev + 1) + ':' + h })
       .eq('user_id', uid).eq('rev', oldRev).select('rev');
     if (error) throw new Error('db_error');
-    return !!(data && data.length);
+    if (!data || !data.length) return false;
+    saved = { rev: oldRev + 1, hash: h };
+    return true;
   },
   };
 }

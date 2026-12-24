@@ -6,6 +6,13 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v98 — 2026-12-25 · satu panggilan database per aksi, beli & klaim berupa perubahan saja
+- *(server)* **`_game_save`** (schema.sql, migration `game_save_v98`): batas kecepatan + cek rev + simpan dalam satu panggilan; dulu `_game_load` lalu `update` (2 panggilan, 2 catatan log gateway). `handler.js` menjalankan aksi lebih dulu (`db.ahead` → `plain` → `db.commit`) di save yang diingat Edge Function atau save bersegel kiriman browser. Rev berubah = hasilnya dibuang, isi terbaru ikut dalam balasan, aksi diulang lewat jalur biasa. Aksi yang ditolak juga diulang lewat jalur biasa (bisa jadi hanya karena ingatannya usang). `market_list`, `stud_*`, `contest_*`, `init`, `reset` tetap jalur lama.
+- *(server)* **Segel save** (`sg` = HMAC-SHA-256 dengan kunci server atas pemain + rev + sidik): Edge Function bisa memastikan save kiriman browser buatannya sendiri tanpa bertanya ke database, dan membalas `need` tanpa panggilan database. Segel tidak membuktikan save itu terbaru; itu selalu dicek `_game_save` (rev + `chk`). Halaman versi lama (tanpa `sg`) tetap jalan.
+- *(database)* **`_save_diff`** + `p_pv` di `buy_listing` & `claim_deliveries`: halaman baru menerima patch (format `mlPatch`) + `from`, halaman lama tetap save penuh. Trade tetap penuh (jarang).
+- *(web)* `Online.base.sg`, disimpan juga di `SaveCache`; `Cloud.rpcSave` menerapkan patch hanya kalau `from` = rev salinannya, selain itu ambil ulang.
+- Uji: server asli di Deno dengan database palsu 481 PASS (save dipalsukan, segel pemain/rev lain, `__proto__`, dua perangkat, 3 aksi bersamaan, batas kecepatan, kelompok dobel) + 200 PASS uji lama; Postgres lokal 82 PASS (termasuk 3.000 patch acak); halaman game melawan server lokal 13 PASS.
+
 ## v97 (web) — 2026-12-25 · hemat egress (Pasar Pemain, riwayat harga, gambar masukan)
 - Latar belakang: egress 24 Des ±239 MB (sampai 03.27 WIB), sedangkan sisa kuota sampai 17 Jan ±88 MB/hari. Storage 28 MB berasal dari 2 gambar laporan bug (827 + 754 KB) yang diunduh penuh setiap kali laporannya dibuka.
 - **Pasar Pemain** (`PM.cached` / `PM.cache`, localStorage `ml_pml_v1`): daftar terakhir disimpan di browser dan dipakai sebagai `p_ids` untuk `get_market_sync` setelah game dibuka ulang (±30 KB → ±2 KB gzip). Baru tampil setelah server memastikan id yang masih aktif. Dibuang kalau versi game / akun berbeda atau isinya diunduh lebih dari 1 hari lalu.

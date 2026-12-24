@@ -254,7 +254,8 @@ begin
 end $$;
 
 -- Beli: atomik. Kalau dua pembeli bersamaan, hanya satu yang berhasil (baris jualan dikunci).
-create or replace function public.buy_listing(p_listing bigint, p_expected_rev bigint)
+drop function if exists public.buy_listing(bigint, bigint);   -- v98: + p_pv (balasan berupa perubahan saja)
+create or replace function public.buy_listing(p_listing bigint, p_expected_rev bigint, p_pv integer default 0)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := public._me(); l public.market_listings; v_save public.saves; v_data jsonb; v_snake jsonb; v_turn int; v_me text;
 begin
@@ -283,7 +284,7 @@ begin
   end if;
   update public.market_listings set status = 'sold', buyer = me, buyer_name = v_me, resolved_at = now() where id = l.id;
   delete from public.market_escrow where listing_id = l.id;
-  return public._write_save(me, v_data);
+  return public._write_save_pv(v_save, v_data, p_pv);
 end $$;
 
 -- Batalkan jualan sendiri: hewan kembali lewat kiriman
@@ -368,7 +369,7 @@ begin
   end loop;
   execute 'grant execute on function public._market_list(uuid, jsonb, bigint, jsonb, jsonb, integer, integer, text, text, text) to service_role';
   foreach f in array array['get_market(text, text)', 'get_market_sync(bigint[])', 'get_my_listings()', 'get_market_prices(text)', 'get_market_prices_of(jsonb)',
-                           'buy_listing(bigint, bigint)', 'cancel_listing(bigint)',
+                           'buy_listing(bigint, bigint, integer)', 'cancel_listing(bigint)',
                            'admin_market(text, bigint)', 'admin_market_takedown(bigint, text)', 'admin_market_exclude(bigint, boolean)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);

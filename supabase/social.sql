@@ -379,6 +379,51 @@ begin
   return jsonb_build_object('rev', v_rev, 'data', p_data || jsonb_build_object('rev', v_rev));
 end $$;
 
+-- v98: hemat egress. Perubahan save dalam bentuk patch yang sama dengan diff di handler.js (diterapkan mlPatch di index.html):
+-- objek {kunci: patch}, ['-'] = kunci dihapus, ['=', nilai] = ganti, ['>', 0, [baru]] = ditambah di belakang (hewan), ['^', [baru], sisa] =
+-- ditambah di depan + sekian isi lama (catatan breeder). null = tidak ada perubahan.
+create or replace function public._save_diff(a jsonb, b jsonb)
+returns jsonb language plpgsql immutable set search_path = '' as $$
+declare p jsonb := '{}'::jsonb; k text; v jsonb; d jsonb; na int; nb int;
+begin
+  if a is not distinct from b then return null; end if;
+  if jsonb_typeof(a) = 'object' and jsonb_typeof(b) = 'object' then
+    for k, v in select * from jsonb_each(b) loop
+      d := case when a ? k then public._save_diff(a -> k, v) else jsonb_build_array('=', v) end;
+      if d is not null then p := p || jsonb_build_object(k, d); end if;
+    end loop;
+    for k in select jsonb_object_keys(a) loop
+      if not b ? k then p := p || jsonb_build_object(k, '["-"]'::jsonb); end if;
+    end loop;
+    return p;
+  end if;
+  if jsonb_typeof(a) = 'array' and jsonb_typeof(b) = 'array' then
+    na := jsonb_array_length(a); nb := jsonb_array_length(b);
+    if na > 0 and nb > na and a = (select jsonb_agg(e order by o) from jsonb_array_elements(b) with ordinality t(e, o) where o <= na) then
+      return jsonb_build_array('>', 0, (select jsonb_agg(e order by o) from jsonb_array_elements(b) with ordinality t(e, o) where o > na));
+    end if;
+    for c in 1 .. least(nb - 1, 50) loop
+      if b -> c = a -> 0 and nb - c <= na
+         and (select jsonb_agg(e order by o) from jsonb_array_elements(b) with ordinality t(e, o) where o > c)
+           = (select jsonb_agg(e order by o) from jsonb_array_elements(a) with ordinality t(e, o) where o <= nb - c) then
+        return jsonb_build_array('^', (select jsonb_agg(e order by o) from jsonb_array_elements(b) with ordinality t(e, o) where o <= c), nb - c);
+      end if;
+    end loop;
+  end if;
+  return jsonb_build_array('=', b);
+end $$;
+revoke all on function public._save_diff(jsonb, jsonb) from public, anon, authenticated;
+
+-- Simpan save lalu balas: halaman versi baru (p_pv >= 1) cukup menerima perubahannya + rev awalnya (from), versi lama tetap save penuh.
+create or replace function public._write_save_pv(p_old public.saves, p_data jsonb, p_pv integer)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare r jsonb := public._write_save(p_old.user_id, p_data);
+begin
+  if coalesce(p_pv, 0) < 1 then return r; end if;
+  return jsonb_build_object('rev', r -> 'rev', 'from', p_old.rev, 'patch', coalesce(public._save_diff(p_old.data, r -> 'data'), '{}'::jsonb));
+end $$;
+revoke all on function public._write_save_pv(public.saves, jsonb, integer) from public, anon, authenticated;
+
 -- Batalkan trade & kirim isi escrow kembali ke penawar.
 create or replace function public._refund_trade(p_trade public.trades, p_status text, p_by uuid)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -922,7 +967,8 @@ begin
 end $$;
 
 -- Klaim semua kiriman (hasil trade / escrow yang kembali) ke save sendiri.
-create or replace function public.claim_deliveries(p_expected_rev bigint)
+drop function if exists public.claim_deliveries(bigint);   -- v98: + p_pv (balasan berupa perubahan saja)
+create or replace function public.claim_deliveries(p_expected_rev bigint, p_pv integer default 0)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := public._me(); v_save public.saves; v_data jsonb; d public.deliveries; n int := 0;
 begin
@@ -961,7 +1007,7 @@ begin
     update public.deliveries set claimed_at = now() where id = d.id;
     n := n + 1;
   end loop;
-  return public._write_save(me, v_data) || jsonb_build_object('count', n);
+  return public._write_save_pv(v_save, v_data, p_pv) || jsonb_build_object('count', n);
 end $$;
 
 -- ---------------------------------------------------------------------
@@ -1057,7 +1103,7 @@ begin
     'send_message(uuid, text, bigint)', 'get_messages(uuid, bigint, integer)', 'mark_read(uuid)',
     'get_social()', 'get_friend_collection(uuid)',
     'create_trade(uuid, integer[], integer, integer[], integer, text, bigint)',
-    'accept_trade(bigint, bigint)', 'decline_trade(bigint)', 'cancel_trade(bigint)', 'claim_deliveries(bigint)', 'delete_my_account(text)',
+    'accept_trade(bigint, bigint)', 'decline_trade(bigint)', 'cancel_trade(bigint)', 'claim_deliveries(bigint, integer)', 'delete_my_account(text)',
     'get_profile(text)', 'update_profile(text, integer[])',
     'send_global_message(text, bigint)', 'get_global_messages()',
     'share_snake_global(integer, text)', 'share_snake_dm(uuid, integer, text)',
