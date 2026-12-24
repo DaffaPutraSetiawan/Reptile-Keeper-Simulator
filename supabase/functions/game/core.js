@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:94,date:'2026-12-24'};
+const VERSION={v:95,date:'2026-12-24'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -441,7 +441,8 @@ function odds(m,f){
    Warna (5 nilai): yellow = High Yellow · orange = Tangerine (dianggap sudah termasuk Carrot Tail) · lav = Lavender ·
      emer = Emerine · dark = Black Night. Label di 60+ (LB_LABEL), tingkat tertinggi di 85+ (LB_SUPER).
      Black Night 60+ menutupi semua sifat lain (v80; dulu hanya warna): labelnya tidak tampil & tidak menambah harga (nilainya tetap diwariskan).
-   Gen penutup (v49, LB_MASK): Blizzard menutup ke-7 sifat, Murphy Patternless bintik & pola, Super Snow 5 warna,
+   Gen penutup (v49, LB_MASK): Blizzard menutup ke-7 sifat, Murphy Patternless bintik & pola, Super Snow 4 warna (v95: Black Night
+     tetap terlihat: badan abu tua),
      Enigma pola. Sifat yang tertutup tampil "Tidak terlihat", tanpa label & bonus harga, tapi tetap diwariskan.
    Bintik (1 sumbu): rendah = Bold (0–19), 40–59 normal, Hypo 60+, Super Hypo 85+. Nilai awal 44–55 (normal).
    Pola (1 sumbu): normal (belang) → Jungle 60+ → Stripe 85+ → Reverse Stripe 95+ (varian langka).
@@ -563,9 +564,13 @@ function lbGrade(k,x){
  if(k==='pattern'&&x>=LB_REVERSE)return 3;
  return x>=LB_SUPER?2:x>=LB_LABEL?1:0}
 const lbDark=v=>v[LBI('dark')]>=LB_LABEL;
+// v95: Black Night + Super Snow + Eclipse = Panda; + Tremper = Red Panda (nama yang dipakai breeder). Menggantikan label Black Night, tanpa
+// bonus harga tambahan. Hanya kalau nama gennya Total Eclipse / Super RAPTOR (jadi tidak dengan Murphy Patternless, Bell, atau Rainwater).
+const PANDA_OF={'Panda':'Total Eclipse','Red Panda':'Super RAPTOR'};
+function lbPanda(s){const tr=traitsOf(s.g);if(!tr.includes('supersnow')||!tr.includes('eclipse')||tr.includes('murphy'))return'';const n=nameLeo(tr);for(const k in PANDA_OF)if(n.includes(PANDA_OF[k]))return k;return''}
 // v49: gen penutup (seperti di dunia nyata). Sifat yang tertutup tidak terlihat, tidak berlabel & tidak menambah harga,
 // tapi nilainya tetap diwariskan. Urutan = gen yang disebut kalau ada lebih dari satu penutup.
-const LB_MASK={blizzard:LB_KEYS,murphy:['spots','pattern'],supersnow:['yellow','orange','lav','emer','dark'],enigma:['pattern']};
+const LB_MASK={blizzard:LB_KEYS,murphy:['spots','pattern'],supersnow:['yellow','orange','lav','emer'],enigma:['pattern']};
 // gen visual yang menutup sifat k ('' kalau tidak ada)
 function lbMaskGene(s,k){if(!s||!s.g)return'';const tr=traitsOf(s.g);for(const g in LB_MASK)if(tr.includes(g)&&LB_MASK[g].includes(k))return g;return''}
 // penutup sifat k: kunci gen, 'dark' (Black Night menutup semua sifat lain, v80; dulu hanya 4 warna), atau ''
@@ -613,7 +618,7 @@ function axBonus(s){const v=lbOf(s);if(!v)return 0;const P=AX_PRICE;let sum=0,n=
 function lbLabels(s){const lsp=lbSpOf(s);if(lsp==='axo')return axLabels(s);if(lsp==='ball')return ballLabels(s);if(lsp==='cs')return csLabels(s);if(lsp==='bd')return bdLabels(s);const v=lbOf(s);if(!v)return[];const H=k=>v[LBI(k)],o=[],cv=k=>!!lbCover(s,k);
  const show=k=>!cv(k)&&H(k)>=LB_LABEL;
  const sh=!cv('spots')&&H('spots')>=LB_SUPER,shtct=sh&&show('orange'),sg=lbSunglow(s),st=lbStripe(s);
- for(const k of ['yellow','orange','lav','emer','dark'])if(show(k)&&!(k==='orange'&&(shtct||st==='red')))o.push(LB_NAME[k]);
+ for(const k of ['yellow','orange','lav','emer','dark'])if(show(k)&&!(k==='orange'&&(shtct||st==='red')))o.push(k==='dark'&&lbPanda(s)||LB_NAME[k]);
  if(!cv('spots')){if(sg)o.push(sg);else if(shtct)o.push('SHTCT');else if(sh)o.push('Super Hypo');else if(H('spots')>=LB_LABEL)o.push('Hypo');else if(H('spots')<=LB_BOLD&&st!=='bold')o.push('Bold')}
  const p=H('pattern');if(!cv('pattern')){if(p>=LB_REVERSE)o.push('Reverse Stripe');else if(p>=LB_SUPER)o.push(st==='red'?'Red Stripe':st==='bold'?'Bold Stripe':'Stripe');else if(p>=LB_LABEL)o.push('Jungle')}
  return o}
@@ -635,7 +640,7 @@ function displayName(s){const n=fullName(s),sp=spOfG(s.g);if(!hasLb(sp))return n
  let g=n==='Normal'||n==='Wild Type'?'':n;if(sp==='axo'&&L.some(x=>x.includes('Leucistic')))g=g.replace(/\bLeucistic\b/,'').replace(/\s+/g,' ').trim();
  if(sp==='cs'&&L.some(x=>CS_AMEL_LB.includes(x)))g=g.replace(/\bAmel\b/,'').replace(/\s+/g,' ').trim();   // v65: "Reverse Okeetee", bukan "Reverse Okeetee Amel"
  // v80: Sunglow sudah berarti albino strain itu: "Sunglow", bukan "Sunglow Tremper Albino" (juga Bell / Rainwater Sunglow)
- if(sp==='leo'){const sg={'Sunglow':'Tremper Albino','Bell Sunglow':'Bell Albino','Rainwater Sunglow':'Rainwater Albino'};for(const x of L)if(sg[x])g=g.replace(sg[x],'').replace(/\s+/g,' ').trim()}
+ if(sp==='leo'){const sg={'Sunglow':'Tremper Albino','Bell Sunglow':'Bell Albino','Rainwater Sunglow':'Rainwater Albino'};for(const x of L){const w=sg[x]||PANDA_OF[x];if(w)g=g.replace(w,'').replace(/\s+/g,' ').trim()}}   // v95: "Panda", bukan "Panda Total Eclipse"
  return L.join(' ')+(g?' '+g:'')}
 // Gecko tanpa nilai (save sebelum v42, termasuk susunan lama v41): beri nilai awal acak.
 const lbOk=()=>S.snakes.every(s=>!hasLb(spOf(s))||lbOf(s));
@@ -886,7 +891,7 @@ function dexAdd(tr,sp){sp=sp||spOfTr(tr);const k=dexKey(tr,sp);if(S.dex[k])retur
 //  v62: Dex hanya berisi gen tunggal (termasuk bentuk super & Normal / Wild Type) dan kombinasi yang punya NAMA SENDIRI
 //  (keputusan pemilik game). Gabungan yang namanya hanya nama gen-gennya (mis. Pastel Albino, Copper Leucistic, Charcoal Hypo)
 //  dihapus dari target; morph itu tetap tercatat di S.dex tapi tidak ditampilkan & tidak dihitung. Label line-bred tetap jadi target.
-//  ball (v71): Normal + 27 gen + 22 combo bernama + 4 label line-bred = 54 · leo: Normal + 15 gen + 18 combo bernama + 17 label = 51 ·
+//  ball (v71): Normal + 27 gen + 22 combo bernama + 4 label line-bred = 54 · leo: Normal + 15 gen + 18 combo bernama + 19 label = 53 ·
 //  axo: Wild Type + 7 gen + White Albino & MAC + 7 label = 17 · rs: Normal + 7 gen + Snow, Lubino, Hybino = 11.
 const DEX_TARGETS={
  ball:[[],['pastel'],['superpastel'],['mojave'],['lesser'],['bel'],['enchi'],['superenchi'],['yb'],['ivory'],['cinnamon'],['supercinnamon'],['banana'],['superbanana'],['spider'],['pinstripe'],['albino'],['piebald'],['clown'],['axanthic'],['pastel','spider'],['superpastel','spider'],['pastel','pinstripe'],['spider','pinstripe'],['pastel','spider','pinstripe'],['albino','axanthic'],
@@ -906,8 +911,8 @@ const DEX_TARGETS={
 for(const [k] of CS_COMBOS)DEX_TARGETS.cs.push(k.slice());
 // v70: bearded dragon: Normal + 7 gen + Silkback + Wero + Microscale (+ 7 label line-bred di DEX_LBS) = 18
 DEX_TARGETS.bd=[[],['bdhypo'],['bdtrans'],['bdwit'],['bdzero'],['bdleather'],['bdsilk'],['bdsmooth'],['bddunner'],['bdwit','bdzero'],['bdleather','bdsmooth']];
-// v54: 17 label sifat line-bred leopard gecko ikut jadi target Morph Dex (tercatat saat labelnya terlihat pada gecko milikmu)
-const DEX_LB=['High Yellow','Tangerine','Lavender','Emerine','Black Night','Hypo','Super Hypo','Bold','Jungle','Stripe','Reverse Stripe','SHTCT','Sunglow','Bell Sunglow','Rainwater Sunglow','Red Stripe','Bold Stripe'];
+// v54: 19 label (v95: + Panda & Red Panda) sifat line-bred leopard gecko ikut jadi target Morph Dex (tercatat saat labelnya terlihat pada gecko milikmu)
+const DEX_LB=['High Yellow','Tangerine','Lavender','Emerine','Black Night','Panda','Red Panda','Hypo','Super Hypo','Bold','Jungle','Stripe','Reverse Stripe','SHTCT','Sunglow','Bell Sunglow','Rainwater Sunglow','Red Stripe','Bold Stripe'];
 // v56: 7 label line-bred axolotl ikut jadi target (tercatat saat menetas, karena sifat axolotl langsung terlihat)
 const DEX_LBS={leo:DEX_LB,axo:['High Iridophore','Sunburst','Moonburst','Dirty Leucistic','Piebald','Light Wild','Dark Wild'],
  ball:['Fader','High Intensity','Light Line','Dark Line'],   // v57: 4 label line-bred ball python

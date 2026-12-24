@@ -29,7 +29,18 @@ const gfVN=(x,y,k)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-
 const ss01=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const GF_T0=-2.2;   // sudut awal atlas pola (radian dari punggung)
 // pola: bidang jarak bertanda dalam px foto (positif = di dalam bintik). atlas (badan+ekor) + img (kepala & kaki)
-function gfPattern(A,seed,L){const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/AX)+2,ah=Math.ceil(4.4/AT)+2,F=new Float32Array(aw*ah).fill(-99),I=new Float32Array(L.pw*L.ph).fill(-99),fr=st.frost?new Float32Array(aw*ah).fill(-99):null;
+// Panda (Super Snow + Eclipse + Black Night): moncong, kaki & ujung ekor putih. Nilai = jarak ke batas dibagi lebar zona campuran
+// (positif = putih). Dipakai warna dasar (memudar halus mengikuti sisik) dan bintik (tetap utuh, makin jarang ke arah putih).
+function gfPutih(px,py,X,T,lg,seed,lv){const M=GF.M,k=seed%971,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};let q=-9;
+ // moncong: penuh putih hanya sampai lubang hidung, lalu memudar panjang; sisik bibir sedikit lebih terang ke belakang
+ if(px<340&&py<340&&lg<.3){const a=Math.atan2(py-188,px-66),L1=lv<1,jaw=sm(205,250,py),lip=Math.exp(-(((py-(186+.17*px))/13)**2))*(1-sm(120,205,px));
+  q=((1-Math.hypot((px-46)/(L1?46:62),(py-192)/(L1?70:92)))*(L1?58:74)+16*(gfVN(a*2.4+7,3.1,k)-.5)+10*(gfVN(a*6+2,8.3,k)-.5))/(L1?20:31+6*jaw)+(L1?.25:.6)*lip}
+ if(lv<1&&lg>.3)return Math.max(q,px>1440?(py-590+.35*(px-1620))/24:px<=645&&py<520?(552-px)/24:px<780?(py-598)/26:(py-694)/26);   // sedikit: hanya telapak & jari kaki
+ if(lg>.02&&lv>=1){let v=(lg-.5)*3.4;if(px>860&&px<1330&&py<680)v=Math.min(v,(1215+40*(gfVN(py/50,2.2,k+4)-.5)-px)/42);else if(px>440&&px<=645&&py<520)v=Math.min(v,(612+16*(gfVN(py/20,7.7,k+4)-.5)-px)/30);else if(px>645&&px<860&&py<520)v=Math.min(v,(py+.25*(px-690)-408+26*(gfVN(px/40,5.2,k+4)-.5))/26);else if(px>1440&&py<640)v=Math.min(v,(px-1512)/28);q=Math.max(q,v)}
+ if(X>M.Xmax*.7&&lg<.5&&lv>=1)q=Math.max(q,(X-M.Xmax*(.92+.025*(hash3(3,8,seed)-.5))+50*(gfVN(T*1.5+9,1.7,k+7)-.5))/50);
+ return q}
+function gfPattern(A,seed,L){const pd=A.st.pied,pq=(px,py,X,T,lg)=>pd?gfPutih(px,py,X,T,lg,seed,pd):-9,pkeep=(q,h)=>q<-1.6||h<clamp(.52-q*.36,0,1);
+ const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/AX)+2,ah=Math.ceil(4.4/AT)+2,F=new Float32Array(aw*ah).fill(-99),I=new Float32Array(L.pw*L.ph).fill(-99),fr=st.frost?new Float32Array(aw*ah).fill(-99):null;
  const R=rngSeed(seed*7+11),n1=noise(seed+1),n2=noise(seed+2),n3=noise(seed+3),Rx=X=>{const f=clamp(X/M.Xmax,0,1)*63,i=Math.min(62,f|0);return M.R[i]+(M.R[i+1]-M.R[i])*(f-i)};
  const tail=M.x_tail*M.Xmax,X0=M.Xmax;
  const lobes=R=>{const a=R()*6.283,b=R()*6.283,c=R()*6.283,k=.05+.11*R();return an=>1+k*Math.sin(2*an+a)+k*.7*Math.sin(3*an+b)+k*.4*Math.sin(5*an+c)};
@@ -51,12 +62,13 @@ function gfPattern(A,seed,L){const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/
    const edge=clamp((1.62-au)/.5,0,1);if(edge<=0||c>edge*1.6)continue;   // perut bersih
    if(st.pat==='stripe'&&au<.36)continue;if(st.pat==='rev'&&au<.42)continue;if(st.pat&&tl)continue;
    if(tl&&!en&&!st.pat&&b>.42)continue;
+   if(pd&&x>M.Xmax*.7){const q=pq(9e3,9e3,x,y,0);if(!pkeep(q,hash3(x|0,(y*50)|0,seed)))continue}
    let r=(en?10+20*Math.pow(R(),1.6):6.2+7.2*R())*big*(st.spots>1.2&&!st.bold?1.16:1)*(st.wy?.85:1)*(.62+.38*edge);if(tl)r*=.45+.55*clamp(rr/150,0,1);
    spot(F,x,y,r,en?1:1+.25*R());if(en)for(let q=0;q<2;q++)if(R()<.6)spot(F,x+(R()-.5)*r*2.4,y+(R()-.5)*r*2.4/rr,r*(.35+.4*R()),1)}}
  if(en)for(let k=0;k<330;k++)spot(F,130+R()*(X0-160),-1.2+R()*2.7,1.8+R()*2.6,1);
  // --- pola memanjang / belang
  const band=(X,T)=>{const g=(X-tail-34)/118,i=Math.round(g);if(i<0)return -99;const c=i+.16*(hash3(i,3,seed)-.5),hw=(25+9*(hash3(i,5,seed)-.5))*clamp(1.15-.5*(X-tail)/(X0-tail),.5,1),wob=15*(n2(T*1.7+i*5)-.5)+8*(n1(T*4+i*9)-.5);
-  const au=Math.abs(T),gap=-46*Math.pow(clamp((n3(T*1.9+i*7.3)-.62)/.3,0,1),2);return hw+gap+9*(n1(T*3.1+i*3)-.5)-Math.abs(X-tail-34-c*118-wob)-Math.max(0,au-1.5)*90};
+  const au=Math.abs(T),gap=-46*Math.pow(clamp((n3(T*1.9+i*7.3)-.62)/.3,0,1),2);const qb=pd?pq(9e3,9e3,X,T,0):-9;return hw*(1-.85*ss01((qb+1.5)/2.2))-(qb>0?14*qb:0)+gap+9*(n1(T*3.1+i*3)-.5)-Math.abs(X-tail-34-c*118-wob)-Math.max(0,au-1.5)*90};
  for(let j=0;j<ah;j++){const T=GF_T0+j*AT,au=Math.abs(T);if(au>2.1)continue;
   for(let i=Math.ceil(105/AX);i<aw;i++){const X=i*AX,rr=Rx(X),q=j*aw+i;let v=-99;
    if(X>tail&&!en&&!st.pat)v=band(X,T);
@@ -69,24 +81,26 @@ function gfPattern(A,seed,L){const M=GF.M,st=A.st,{AX,AT}=L,aw=Math.ceil(M.Xmax/
  for(let y=34,row=0;y<345;y+=hs*.84,row++)for(let x=44+(row&1)*hs*.5;x<600;x+=hs){const px=x+(R()-.5)*hs*.75,py=y+(R()-.5)*hs*.75,a=R(),b=R(),c=R(),q=((py*L.s)|0)*L.pw+((px*L.s)|0);
   if(a>=keepH||b>(en?.55:st.wy?.5:.84))continue;if(!(L.al[q]>200)||L.leg[q]>.2||L.X[q]>190&&L.head[q]<.5)continue;
   const jaw=px<150?178+.25*px:px<420?212-.05*(px-150):198+.5*(px-420);if(py>jaw+14)continue;if(Math.hypot((px-ex)/84,(py-ey)/66)<1)continue;if(Math.hypot(px-80,py-181)<26)continue;
-  const r=(en?4+9*c*c:3.4+4.4*c)*(st.bold?1.35:1)*(px<150?.78:1)*(py>jaw-18?.75:1)*(st.spots>1.2&&!st.bold?1.12:1);ispot(px,py,r,q=>L.leg[q]<.3)}
+  const r=(en?4+9*c*c:3.4+4.4*c)*(st.bold?1.35:1)*(px<150?.78:1)*(py>jaw-18?.75:1)*(st.spots>1.2&&!st.bold?1.12:1);if(pd){const w=pq(px,py,0,0,0);if(w>.55||!pkeep(w*(pd<1?3:1.5),hash3(px|0,py|0,seed)))continue}ispot(px,py,r,q=>L.leg[q]<.3)}
  // --- kaki: bintik kecil, makin jarang ke telapak
  const ls=en?34:27;for(let y=350,row=0;y<800;y+=ls*.86,row++)for(let x=430+(row&1)*ls*.5;x<1720;x+=ls){const px=x+(R()-.5)*ls*.8,py=y+(R()-.5)*ls*.8,a=R(),b=R(),c=R(),q=((py*L.s)|0)*L.pw+((px*L.s)|0);
   if(!(L.leg[q]>.55)||L.al[q]<200)continue;if(a>=(st.hypo==null?1:Math.max(.3,st.hypo))||b>(st.wy?.3:st.bold?.85:.66))continue;
-  const foot=(px<700&&py>585)||(px<1000&&py>690)||(px>1620)||(px<560&&py<520);if(foot&&b>.22)continue;ispot(px,py,(foot?2.6:3.6+4*c)*(st.bold?1.25:1),q=>L.leg[q]>.4)}
+  const foot=(px<700&&py>585)||(px<1000&&py>690)||(px>1620)||(px<560&&py<520);if(foot&&b>.22)continue;if(pd&&!pkeep(pq(px,py,0,0,1),hash3(px|0,py|0,seed)))continue;ispot(px,py,(foot?2.6:3.6+4*c)*(st.bold?1.25:1),q=>L.leg[q]>.4)}
  return{F,I,fr,aw,ah}}
 // penyesuaian warna untuk foto: sumber tetap leoLook (aturan gen & label game)
 function gfLook(tr,lb){const A=leoLook(tr,lb),s=new Set(tr),st=A.st,W=[255,252,244];A.sup=s.has('supersnow');
  const L0=new Set(lb||[]);if(!L0.has('High Yellow')&&!L0.has('Tangerine')&&!s.has('lemonfrost')&&!s.has('superlemonfrost')&&!s.has('supersnow')&&!s.has('blizzard')&&!st.bn){const m=c=>{const l=c[0]*.3+c[1]*.59+c[2]*.11;return lerp(c,[l*1.12,l*.98,l*.74],.3)};A.g=m(A.g);if(!s.has('murphy'))A.tail=lerp(m(A.tail),[238,226,204],.3)}   // Murphy: ekor putih dari leoLook
  if(st.lav)A.tail=lerp(A.tail,[214,196,222],st.lav===2?.25:.5);   // v80 (web): Lavender + Tangerine: ekor oranye tidak terlalu dicuci ungu
- const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
+ const bl=s.has('blizzard'),alb=st.alb;if(st.carrot&&alb)A.p=lerp(A.p,A.tail.map(v=>v*.74),.8);A.legc=lerp(A.g,A.belly,st.bnA||st.bnS?.3:st.bn?.12:bl?.2:st.pl?.35:.6);A.under=lerp(A.belly,st.bn?A.belly:[250,238,228],.5);
  st.halus=s.has('murphy')||s.has('blizzard');   // Murphy Patternless & Blizzard (v73 web): bayangan di sela benjolan kulit diredam (di badan polos terlihat seperti flek hitam)
- A.lid=st.bn?(st.alb?[120,108,98]:[35,32,32]):bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);
+ A.lid=st.bn?(st.bnA?lerp(A.g,[190,150,126],.25):st.bnS?[74,72,78]:[35,32,32]):bl?lerp(A.g,W,.5):lerp([248,236,212],A.g,.2);
  A.holeC=alb||bl?[176,100,96]:st.bn?[22,16,16]:[74,44,40];
  A.iris=st.eyeBn?[45,39,36]:st.solidEye?A.eye:alb||bl?A.eye:[150,138,116];return A}
 function gfRender(pw,tr,seed,lb){const L=gfLayers(pw),M=GF.M,A=gfLook(tr,lb),st=A.st,P=gfPattern(A,seed,L),{F,I,fr,aw,ah}=P,n=L.pw*L.ph,{AX,AT}=L,out=new ImageData(L.pw,L.ph),o=out.data,n1=noise(seed+21),n2=noise(seed+22),ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
  const tail=M.x_tail*M.Xmax,soft=Math.max(2.5,1/L.s),bump=17,g=A.g,tc=A.tail,be=A.under,lc=A.legc,p=A.p,lum=(g[0]*.3+g[1]*.59+g[2]*.11)/255,spec=26+46*(1-lum),CAR=[250,96,18],EM=[134,156,58],LAV=[192,158,226],WY=[252,250,246],pat=!st.pl&&!st.bn,hal=st.halus;
  const plum=(p[0]*.3+p[1]*.59+p[2]*.11)/255;
+ const pk=seed%971,PWC=st.alb&&!st.bn?[250,243,235]:[247,243,240],pwht=!st.pied?null:(i,X,T,D,lg)=>{const px=(i%L.pw+.5)/L.s,py=((i/L.pw|0)+.5)/L.s,q=gfPutih(px,py,X,T,lg,seed,st.pied);if(q<-3.4)return 0;
+  const N=X>M.Xmax*.7&&lg<.5?1.1*(gfVN(X/34,T*3+4,pk+8)-.5)+.8*(gfVN(X/13+T*3,T*8-X/40,pk+9)-.5):1.1*(gfVN(px/27+py/60,py/25-px/70,pk+1)-.5)+.8*(gfVN(px/11+py/19,py/11-px/23,pk+2)-.5);return ss(-1.25,1.05,q+N*1.15+D*2.6)};
  for(let i=0,k=0;i<n;i++,k+=4){const al=L.al[i];if(al<3)continue;const X=L.X[i],T=L.T[i],au=Math.abs(T),D=L.D[i],lg=L.leg[i],hd=L.head[i];let S=L.S[i];if(hal){const w=(1-.75*hd)*(1-.6*lg)*(1-ss(tail-60,tail+60,X));if(w>0){const B=S-D,b=B<.93?B+(.93-B)*.82:B,d=D<0?-.042*Math.tanh(-D/.06):D*.72;S+=(b+d-S)*w}}
   // warna dasar per area
   const kt=ss(tail-150,tail+90,X)*(1-lg);let r=g[0]+(tc[0]-g[0])*kt,gg=g[1]+(tc[1]-g[1])*kt,b=g[2]+(tc[2]-g[2])*kt,c;
@@ -99,7 +113,9 @@ function gfRender(pw,tr,seed,lb){const L=gfLayers(pw),M=GF.M,A=gfLook(tr,lb),st=
    else mix(EM,clamp(Math.max((.4+.02*Math.max(1-ss(400,700,X),sd))*(1-ss(tail-60,tail+260,X)),.4*sd)*(1+(n1(X/80+9)+n2(X/33+T*1.6)*.5-.75)*.12),0,1)*(1-lg*.5))}   // v90 (web): tanpa Tangerine: hijau rata dari kepala sampai pangkal ekor
   if(st.lav===2&&!st.bn)mix(LAV,.62*clamp((au-.35)/.45,0,1)*(1-lg*.4)*(1-hd*.6));   // v80 (web): Lavender + Tangerine: ungu muda di sisi badan
   mix(lc,lg);
+  const wp=pwht?pwht(i,X,T,D,lg,hd):0;
   const bw=ss(.92,1.5,T<0&&X<tail+150?0:au)*(1-lg);mix(be,bw*(st.bn?.5:.82));
+  if(wp>0)mix(PWC,wp*(.97-.1*bw));
   if(st.wy)mix(WY,clamp((au-.5)*.9,0,.72)*(1-lg)+.5*lg);
   // pigmen bintik/belang, tepinya mengikuti benjolan kulit
   let f=I[i];if(lg<.5){const ax=X/AX,ay=(T-GF_T0)/AT,x0=ax|0,y0=ay|0;if(X>2&&x0<aw-1&&y0>=0&&y0<ah-1){const wx=ax-x0,wy=ay-y0,q=y0*aw+x0,fa=(F[q]*(1-wx)+F[q+1]*wx)*(1-wy)+(F[q+aw]*(1-wx)+F[q+aw+1]*wx)*wy-Math.max(0,lg-.08)*(L.al[i]>250?34:0);if(fa>f)f=fa;

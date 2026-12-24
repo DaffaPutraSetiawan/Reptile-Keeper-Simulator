@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v95 — 2026-12-24 · Black Night pada albino & Super Snow, Panda, ciri putih Eclipse
+- Masukan pemain: Black Night + albino digambar hitam pekat; sekarang cokelat per strain (`leoLook`: `st.bnA`).
+- `LB_MASK.supersnow` tidak lagi memuat `dark`: Black Night terlihat pada Super Snow (`st.bnS`, badan abu tua), jadi label, bonus harga ($150 / 85+ $300), dan Kontes Line-bred berlaku. Seperti biasa Black Night menutup sifat lain (bintik & pola).
+- `lbPanda`: Black Night + Total Eclipse = label **Panda**, Black Night + Super RAPTOR = **Red Panda** (menggantikan label Black Night & nama gennya di `displayName`, tanpa bonus tambahan). Morph Dex leopard gecko 51 → 53.
+- Ciri putih gen Eclipse (`st.pied`, `gfPutih` di gecko-foto.js): penuh untuk Super Snow + Eclipse, sedikit untuk Black Night + Eclipse. Warna dasar memudar mengikuti sisik; bintik & belang utuh, makin jarang ke arah putih.
+
 ## v94 — 2026-12-24 · umur menyusul di Pasar Pemain, tayang 3 hari, albino beda strain tidak bisa dikawinkan
 - **Umur menyusul:** aksi `market_list` menyimpan `mt = {t, mx, k, r}` di escrow (turn saat dipasang, umur maksimal, batas & laju tumbuh berat). Saat hewan kembali (dibatalkan, tidak laku, diturunkan admin), `_add_snakes` memanggil `_market_age`: umur + turn yang lewat, paling tua `mx − 1`, berat memakai rumus `growW`. Masa istirahat betina tidak berjalan. Dibeli = `mt` dibuang, umur tetap. Jualan yang sudah terpasang diberi `mt` dengan turn penjual saat v94 dipasang (`supabase/market.sql`, bagian v94), jadi umurnya dihitung mulai update ini.
 - `get_my_listings` mengirim `mt` ke penjual (umur kalau kembali sekarang); `preview.lf` = sisa hidup, hanya untuk hewan yang sisa hidupnya ≤ 12 bulan. Catatan `l_mkt_back` menyebut `ag` (tambahan umur) dan `lf`.
