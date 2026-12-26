@@ -1268,8 +1268,9 @@ function checkWeekly(){const q=wqSync(),done=[];
     q = bintang tertinggi (salah satu dari corak/warna/bentuk) hewan hasil breeding sendiri yang sudah terlihat · ord = pesanan
     ct = kontes, dari S.stats.ct {n: ikut, t: 3 besar & mengalahkan minimal 1 peserta, w: juara 1 dengan minimal 3 peserta},
          diisi claim_deliveries (social.sql) saat hasil kontes diterima.
+   v101: Emas Spesies 6 → 8 (keputusan pemilik game: Emas = semua spesies; saat v92 baru ada 6). Yang sudah punya Emas tetap punya.
    Keenam Emas = lencana rahasia 'legend'. S.bdg = {g: {kunci: tingkat}, p: lencana yang dipasang di samping nama ('' = tidak ada)}. */
-const BADGES=[{k:'dex',s:[15,40,100]},{k:'gen',s:[15,30,50]},{k:'sp',s:[2,4,6]},{k:'q',s:[3,4,5]},{k:'ord',s:[5,50,200]},{k:'ct',s:[1,1,3]}],BADGE_REP=[1,2,5];
+const BADGES=[{k:'dex',s:[15,40,100]},{k:'gen',s:[15,30,50]},{k:'sp',s:[2,4,8]},{k:'q',s:[3,4,5]},{k:'ord',s:[5,50,200]},{k:'ct',s:[1,1,3]}],BADGE_REP=[1,2,5];
 const isBred=s=>!!(s.src&&s.src.t==='bred');
 function badgeVal(k){const ct=(S.stats&&S.stats.ct)||{};
  return k==='dex'?dexCount(S):k==='gen'?S.snakes.reduce((a,s)=>isBred(s)?Math.max(a,s.gen||0):a,0):k==='sp'?SPECIES_LIST.filter(sp=>(ps().hs[sp]||0)>0).length

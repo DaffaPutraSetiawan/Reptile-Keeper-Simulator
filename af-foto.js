@@ -69,7 +69,8 @@ function afRender(pw,tr,seed,lb){const L=afLayers(pw),A=afLook(tr,lb),st=A.st,P=
 function afEye(o,L,A){const M=AFF.M,E=AFF.E,[x0,y0,x1,y1]=M.eye,s=L.s,d=E.d,sub=s<.6?3:2,at=(x,y,c)=>{x=clamp(x,0,E.w-1.001);y=clamp(y,0,E.h-1.001);const i=x|0,j=y|0,u=x-i,v=y-j,f=(a,b)=>d[(b*E.w+a)*4+c];return((f(i,j)*(1-u)+f(i+1,j)*u)*(1-v)+(f(i,j+1)*(1-u)+f(i+1,j+1)*u)*v)/255};
  for(let y=Math.floor(y0*s);y<=Math.ceil(y1*s)&&y<L.ph;y++)for(let x=Math.floor(x0*s);x<=Math.ceil(x1*s);x++){let v=0,c=0,op=0;for(let a=0;a<sub;a++)for(let b=0;b<sub;b++){const X=(x+(a+.5)/sub)/s-x0-.5,Y=(y+(b+.5)/sub)/s-y0-.5;if(X<0||Y<0||X>E.w-1||Y>E.h-1)continue;v+=at(X,Y,0);c+=at(X,Y,1);op+=at(X,Y,2)}
   const q=sub*sub;v/=q;c/=q;op/=q;if(c<.01)continue;const k=(y*L.pw+x)*4,w=clamp((v-.22)*1.45,0,1.12);   // kelopak
-  const lid=A.lid.map((z,i)=>z*w**(1+.12*i)),gl=clamp((v-.13)/.22,0,1),ey=A.eye.map((z,i)=>z*(.55+1.7*v)+gl*26);
+  // tepi kelopak (terang di foto) berwarna krem; sisi atas kelopak mengikuti warna kulit kepala, hanya sedikit lebih gelap (dulu tampak hitam)
+  const rim=clamp((v-.47)/.13,0,1),sh=clamp(.70+(v-.30)*1.1,.62,.96),lid=A.lid.map((z,i)=>z*w**(1+.12*i)*rim+o[k+i]*sh*(1-rim)),gl=clamp((v-.13)/.22,0,1),ey=A.eye.map((z,i)=>z*(.55+1.7*v)+gl*26);
   for(let i=0;i<3;i++){const C=lid[i]+(ey[i]-lid[i])*op;o[k+i]+=(C-o[k+i])*clamp(c*1.15,0,1)}}}
 function drawFatFoto(cv,tr,seed,lb,o){o=o||{};const W=cv.width,H=cv.height,x=cv.getContext('2d');x.clearRect(0,0,W,H);
  const M=AFF.M,fit=Math.min(W/M.W*.97,H/M.H*.93),tw=M.W*fit,pw=Math.min(M.W,Math.round(tw*(tw<560?1.5:1.1))),r=afRender(pw,tr,seed,lb),c=document.createElement('canvas');c.width=r.L.pw;c.height=r.L.ph;c.getContext('2d').putImageData(r.img,0,0);
