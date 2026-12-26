@@ -6,6 +6,15 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v101 — 2026-12-27 · spesies baru: African fat-tailed gecko
+
+- Spesies baru **African fat-tailed gecko** (`af`, kode FT): 9 gen di 8 lokus, 5 kombinasi bernama, 4 sifat line-bred, 20 kartu Morph Dex.
+- Dua jenis lokus baru di `core.js`: `cr` (satu alel resesif + satu alel co-dominan: Patternless / Stinger, `alHid`) dan `lt` (dominan yang mati di telur kalau dua salinan: White Out, `isLethal`, `lethalP`). Peluang di Kawinkan dan planner dihitung dari bayi yang menetas, dan ada peringatan untuk White Out × White Out.
+- Super Stinger yang membawa Patternless ditulis "pos het Patternless". Di data untuk pemain lain, alel tersembunyinya tidak ikut dikirim.
+- Biologi: betina siap 10 bulan, jantan 8 bulan, ovulasi 70%, 3–5 clutch isi 1–2 telur, istirahat 4 bulan, telur menetas 2 bulan, simpan 1 bayi. Suhu ≤ 28 °C 80% betina, 30 °C 50:50, ≥ 32 °C 80% jantan.
+- Gambar dari foto berlapis (`af-foto.js`, `assets/fattail/`, `scripts/af-lapisan/`) dan latar habitat sendiri. Gambar cadangan memakai bentuk leopard gecko.
+- Kontes, Pasar Pemain, sewa pejantan, trade, papan peringkat, dan misi mendukung fat-tailed gecko. SQL: daftar spesies di 5 fungsi dan 4 constraint, `_public_snake` untuk lokus baru, 14 tema kontes baru.
+
 ## v100 — 2026-12-27 · spesies baru: Hognose, skala titik & tebakan bintang
 
 - Spesies baru **Hognose** (`hg`): 11 gen, 32 kombinasi bernama, 4 sifat line-bred, 52 kartu Morph Dex. Kombinasi yang gennya tertutup gen lain tidak diberi nama (Albino menutup Evans Hypo, Caramel, Pink Pastel; Leucistic menutup semuanya).

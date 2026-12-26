@@ -16,7 +16,7 @@
 create table if not exists public.stud_listings (
   id          bigint generated always as identity primary key,
   owner       uuid not null references auth.users (id) on delete cascade,
-  sp          text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg')),
+  sp          text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg', 'af')),
   snake_id    integer not null,                      -- id jantan di save pemilik
   seed        bigint not null,                       -- seed jantan: memastikan hewannya masih sama
   code        text not null default '',
@@ -33,7 +33,7 @@ create table if not exists public.stud_listings (
 );
 -- v60: spesies kura-kura brazil (rs)
 alter table public.stud_listings drop constraint if exists stud_listings_sp_check;
-alter table public.stud_listings add constraint stud_listings_sp_check check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg'));
+alter table public.stud_listings add constraint stud_listings_sp_check check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg', 'af'));
 -- v100: penawaran tayang maksimal 7 hari. Penawaran yang sudah ada saat migrasi mendapat 7 hari sejak migrasi.
 alter table public.stud_listings add column if not exists expires_at timestamptz not null default now() + interval '7 days';
 alter table public.stud_listings drop constraint if exists stud_listings_status_check;
@@ -178,7 +178,7 @@ create or replace function public.get_studs(p_sp text default null, p_sort text 
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := public._me();
 begin
-  if p_sp is not null and p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg') then raise exception 'bad_species'; end if;
+  if p_sp is not null and p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg', 'af') then raise exception 'bad_species'; end if;
   if coalesce(p_sort, 'new') not in ('new', 'cheap') then raise exception 'bad_sort'; end if;
   perform public._stud_sweep();
   return coalesce((select jsonb_agg(public._stud_row(l, me) order by case when p_sort = 'cheap' then l.fee end asc, l.id desc)
