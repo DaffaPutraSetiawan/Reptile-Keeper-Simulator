@@ -1,5 +1,6 @@
 // Edge Function "game": satu-satunya jalan untuk mengubah save online.
 // Browser hanya mengirim aksi; hasil acak (telur, gen, pasar) dan uang dihitung di sini.
+import { gzipSync } from 'node:zlib';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { handle, openSave, saveHash } from './handler.js';
 
@@ -19,7 +20,15 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
   'Access-Control-Max-Age': '7200',   // v93: browser mengingat izin ini 2 jam (dulu bertanya sebelum hampir setiap aksi)
 };
-const json = (obj: unknown) => new Response(JSON.stringify(obj), { headers: { ...CORS, 'Content-Type': 'application/json' } });
+// v99: balasan dikompres (gzip) kalau browser memintanya (body.gz = 1). Dulu selalu mentah: ±42 MB per hari. Browser hanya meminta setelah
+// uji coba {ping:'gz'} terbaca di perangkat itu, jadi web lama dan perangkat yang bermasalah tetap mendapat balasan biasa.
+const GZ_MIN = 700;   // balasan kecil tidak dikompres (tidak ada untungnya)
+const PING = { ok: 1, pad: 'morphlab '.repeat(120) };
+const json = (obj: unknown, gz = false) => {
+  const s = JSON.stringify(obj), headers: Record<string, string> = { ...CORS, 'Content-Type': 'application/json' };
+  if (!gz || s.length < GZ_MIN) return new Response(s, { headers });
+  return new Response(gzipSync(s), { headers: { ...headers, 'Content-Encoding': 'gzip' } });
+};
 // v93: di paket Free satu proses Edge Function hanya menerima aksi ±75 detik (diukur dari log 23 Des 2026). Sisa umurnya dikirim ke
 // browser (k, detik): kalau aksi berikutnya datang setelah itu, browser langsung menyertakan save-nya tanpa menunggu diminta.
 const BOOT = Date.now(), LIFE = 75;
@@ -206,12 +215,15 @@ async function userId(jwt: string): Promise<string | null> {
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'bad_request' });
+  let gz = false;
   try {
     const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
     const uid = await userId(jwt);
     if (!uid) return json({ error: 'not_authenticated' });
     const body = await req.json().catch(() => null);
-    return json({ ...await handle(body, uid, makeDb()), k: Math.max(0, LIFE - Math.round((Date.now() - BOOT) / 1000)) });
+    if (body && body.ping === 'gz') return json(PING, true);
+    gz = !!body && body.gz === 1;
+    return json({ ...await handle(body, uid, makeDb()), k: Math.max(0, LIFE - Math.round((Date.now() - BOOT) / 1000)) }, gz);
   } catch (e) {
     const code = e instanceof Error ? e.message : String(e);
     const wait = Number((e as { wait?: number })?.wait) || 0;

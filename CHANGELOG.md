@@ -6,6 +6,24 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v99 — 2026-12-26 · balasan server game dikompres (hemat egress)
+
+- **Edge Function `game`:** balasan JSON ≥ 700 huruf dikirim gzip (`Content-Encoding: gzip`) kalau browser meminta `body.gz = 1`. Dulu selalu mentah: ±16.000 balasan / ±42 MB per hari (25 Des), sama dengan angka Functions Egress. Balasan asli mengecil jadi ±1/3; perkiraan ±15 MB per hari.
+- **Web (`Gz`):** tiap perangkat mencoba dulu sekali (`{ping:'gz'}`, 6 detik setelah masuk) dan baru memintanya kalau terbaca (`ml_gz_v1`). Tidak terbaca = tetap balasan biasa, dicoba lagi seminggu kemudian; dua balasan rusak berturut-turut = dimatikan, aksinya diulang (id kelompok sama, tidak dobel). Gangguan jaringan / server (error `Functions*`) tidak dihitung.
+- Web lama tidak terpengaruh. Database dan aturan main tidak berubah.
+
+## v99 (web) — 2026-12-26 · tampilan HP lebih ringkas, tanda BARU saat pilih bayi, suara & kilau lencana
+
+- **HP:** pilihan spesies jadi satu baris yang bisa digeser (posisi diingat), kotak cari sejajar dengan Filter, jantan & betina di Kawinkan berdampingan dengan tombol "Pasangkan" selebar layar, Morph Dex dua kolom. Tata letak PC tidak berubah.
+- Ikon tab "Pasar Pemain" tidak dobel lagi (emoji gabungan 🧑‍🤝‍🧑 dulu hanya terbaca sebagian).
+- **Suara baru:** beli di Pasar Pemain (`pbuy`, disusul suara khas spesies; gagal = bunyi error) dan lencana baru (`badge1`–`badge3`, makin megah per tingkat).
+- **Jendela lencana baru:** lencana berputar masuk, sinar dan kilau sesuai tingkat (perunggu/perak/emas, ungu untuk Morph Legend), warna dan jumlah konfeti mengikuti tingkat. Animasi Sedikit/Mati tetap dihormati.
+- Hati saat kawin muncul tepat di tengah pasangan di HP.
+- **Pilih bayi:** morph (atau label line-bred) yang pertama kali didapat diberi tanda BARU (`S.dex[..].wt === S.turn`), barisnya paling atas, kelompok clutch-nya juga naik ke atas, dan ada pengingat kalau belum dipilih. Saran pemain (id 8). Tanpa perubahan server.
+
+## v99 (web) — 2026-12-26 · nama lengkap di Admin → Pasar Pemain
+- Baris jualan & jendela turunkan jualan memakai `dispName` (gen + label line-bred, mis. "Black Night Mack Snow"), sama seperti yang dilihat pembeli; dulu hanya nama gen (`market_listings.name`). Riwayat harga tetap memakai nama gen + label.
+
 ## v98 (web) — 2026-12-25 · chat teman tidak langsung membuka keyboard di HP
 - `Social.openChat`: di layar sentuh (`isTouch`) kotak pesan tidak difokuskan otomatis; di PC tetap. `Social.showChat` menggeser layar ke panel chat (≤760 px, panelnya di bawah daftar teman); dulu yang terlihat malah daftar teman karena tertutup keyboard. Balas (↩) & setelah mengirim pesan tetap membuka keyboard.
 

@@ -190,6 +190,13 @@ dl{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;margin:12px 0;font-
 .bdg{display:inline-block;flex:none;vertical-align:middle;object-fit:contain}h2 .bdg{margin-left:4px}.gwho{display:inline-flex;align-items:center;gap:5px;min-width:0}.gwho .bdg{margin:-4px 0}.rank td .bdg{margin:-4px 0 -4px 5px}
 .bgh{display:flex;justify-content:space-between;align-items:center}.bgg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bgc{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--panel3);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;color:var(--text);min-width:0}.bgc.on{border-color:var(--acc)}.bgc b{font-size:12px;line-height:1.2}.bgc.off b{color:var(--mut)}.bgb{display:block;width:88%;height:4px;border-radius:4px;background:var(--line);margin-top:auto}.bgb i{display:block;height:4px;border-radius:4px;background:var(--acc)}.bgx{font-size:11px;color:var(--mut);font-weight:400}.bgall{margin-top:8px}
 .bgr{border-top:1px solid var(--line);padding:10px 0}.bgrh{display:flex;justify-content:space-between;align-items:center;min-height:32px;margin-bottom:6px}.bgg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bgg3>div{grid-column:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;position:relative}.bgg3>div:only-child{grid-column:1/-1}.bgg3 b{font-size:12px;line-height:1.2}.bgg3 span{font-size:11px;color:var(--mut);line-height:1.3}.bgg3 .off img{filter:grayscale(1);opacity:.35}.bgg3 .off b{color:var(--mut)}.bgg3 .ok{position:absolute;top:0;right:8px;color:var(--good);font-weight:700;font-size:13px}
+.bgw{position:relative;display:grid;place-items:center;isolation:isolate;--tc:#e0935a;--dl:calc(var(--i)*.12s)}.bgw.t2{--tc:#cdd8e4}.bgw.t3{--tc:#f6c445}.bgw.lg{--tc:#d59bff}
+.bgw::before{content:'';position:absolute;z-index:-1;inset:-34px;border-radius:50%;background:repeating-conic-gradient(var(--tc) 0 7deg,transparent 7deg 22.5deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);opacity:.22;animation:bgray 24s linear infinite}.bgw.t2::before{opacity:.34}.bgw.t3::before{opacity:.5}.bgnew.many .bgw::before{inset:-12px}
+.bgw .bdg{animation:bgpop .75s cubic-bezier(.2,.9,.3,1.25) var(--dl) both;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--tc) 55%,transparent))}
+.bgw::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#fffd 50%,transparent 58%) no-repeat 160% 0/260% 100%;-webkit-mask:var(--bi) center/contain no-repeat;mask:var(--bi) center/contain no-repeat;animation:bgshine 1s ease-in-out calc(var(--dl) + .65s) both}.bgw.t2::after{animation-iteration-count:2}.bgw.t3::after{animation:bgshine 2.4s ease-in-out calc(var(--dl) + .65s) infinite both}
+@keyframes bgpop{0%{opacity:0;transform:perspective(500px) scale(.25) rotateY(-200deg)}100%{opacity:1;transform:perspective(500px)}}@keyframes bgray{to{transform:rotate(360deg)}}@keyframes bgshine{0%{background-position:160% 0}45%,100%{background-position:-60% 0}}
+html.anim-lite .bgw::before,html.anim-lite .bgw::after{animation:none}
+.bnew{display:inline-block;background:linear-gradient(100deg,#f0c45a,#ffe9a8 50%,#f0c45a);color:#3a2703;font-weight:800;font-size:10.5px;letter-spacing:.04em;padding:2px 7px;border-radius:99px;white-space:nowrap;vertical-align:1px}.brood tr.isnew td{background:color-mix(in srgb,#f0c45a 11%,transparent)}.brood tr.isnew td:first-child{box-shadow:inset 3px 0 #f0c45a}.bmiss{margin:8px 0 0;font-size:13px;color:var(--acc)}
 .bgnew{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;width:100%}.bgnew>div{display:flex;flex-direction:column;align-items:center;gap:2px}.bgnew.many>div{width:104px}.bgnew span{font-size:12px;color:var(--mut);line-height:1.3}
 .bugform{display:flex;flex-direction:column;gap:10px}.bugform label,.bugadm label{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .bugprev{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.bp{display:flex;flex-direction:column;align-items:center;gap:2px}.bp img{width:96px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
@@ -541,8 +548,15 @@ html.anim-lite .pod,html.anim-lite .pmedal{animation:none}
  main{padding-bottom:130px}
  body:not(.tab-misi) aside{display:none}body.tab-misi aside .panel{max-height:none}
  .colgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.colgrid .qbars{gap:2px 5px}.colgrid .qbars .pips{gap:1px}.colgrid .qbars .pips i{width:5px;height:5px}.colgrid .tags{min-height:18px}.colgrid .card{padding:7px;border-radius:12px}.colgrid .snk{border-radius:8px}.colgrid .nm{font-size:13.5px;margin-top:5px}.colgrid .het{font-size:11px}.colgrid .meta{font-size:10.5px;margin-bottom:3px}.colgrid .tag{font-size:10.5px;padding:1px 6px}.colgrid .val{font-size:14px;margin:4px 0 2px}
- .colfbtn{display:inline-flex}.colbar #colq{flex:1 1 auto;min-width:0}.colbar:not(.open) .colx{display:none}
+ .colfbtn{display:inline-flex}.colbar #colq{flex:1 1 0;width:0;min-width:0}.colbar:not(.open) .colx{display:none}
  .colbar.open .colx{display:flex;flex-wrap:wrap;gap:8px;width:100%}.colbar:not(.open)+.coltb{display:none}
+ /* pilihan spesies satu baris (geser), pasangan berdampingan, Morph Dex dua kolom: isi halaman terlihat lebih cepat */
+ .spchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-12px;margin-right:-12px;padding:0 12px;overscroll-behavior-x:contain;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+ .spchips::-webkit-scrollbar{display:none}.spchips.l{--fl:28px}.spchips.r{--fr:28px}.spchips .chip{flex:none;white-space:nowrap}
+ .brtop{display:flex;flex-direction:column}.brtop .brstud{order:9;margin:0 0 4px}.brtop>.toolbar>.pri{flex:1 1 auto}.brtop>.toolbar>button{padding-top:11px;padding-bottom:11px}.planner.shut{padding:8px 12px;margin-bottom:10px}.planner.shut>.kbd{display:none}
+ .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair .panel{padding:8px;min-width:0}.pair select{padding:7px 6px;font-size:13px;text-overflow:ellipsis}.pair .snk{margin-top:8px!important}
+ .pair .nm{font-size:14px}.pair .het{font-size:11.5px;overflow-wrap:anywhere}.pair .meta{font-size:11px}.pair .warn,.pair .ok{font-size:12px}
+ .dexhead{flex-wrap:nowrap;gap:10px}.dexhead>div:nth-child(2){min-width:0}.dexhead>div:nth-child(2)>.kbd{display:none}.dexhead .dexring.big{width:64px;height:64px}.dexhead .dexring:not(.big){width:44px;height:44px}
 }
 /* v79 (web): bilah chat (usulan pemain). HP: satu baris tetap di atas navigasi bawah; diketuk → chat Global naik dari bawah.
    PC: kotak chat kecil di pojok kanan bawah */
@@ -708,7 +722,7 @@ guide_cs:`<h3>1. Resesif: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender, 
 <li>Keduanya hanya terlihat pada corn bersadel merah: tertutup Anery, Charcoal, Lavender, Caramel, Stripe, Tessera, Cinder, dan Palmetto (Het Palmetto tidak menutup; nilainya tetap diwariskan).</li></ul>
 <h3>5. Siklus breeding</h3><ul><li>Jantan siap di umur 18 bulan, betina di umur 24 bulan.</li><li>Peluang bertelur ±70%. Betina bertelur sebulan setelah kawin, 6–24 telur (makin berat makin banyak). Kalau berat betina setelah bertelur masih di atas 330 g, ia bisa bertelur <b>clutch kedua</b> sebulan kemudian.</li><li>Telur menetas <b>2 bulan</b> kemudian. Betina istirahat 6 bulan sebelum bisa dikawinkan lagi.</li><li><b>Memilih bayi</b>: pilih sampai <b>2 ekor</b> dari tiap clutch yang menetas; sisanya otomatis dijual cepat (60% nilainya).</li></ul>
 <h3>6. Suhu &amp; ekonomi</h3><p>Jenis kelamin corn snake ditentukan kromosom, bukan suhu, jadi selalu sekitar 50:50 dan suhu inkubatornya tidak bisa diatur. Corn snake spesies murah untuk pemula: harga indukan di toko rendah, telurnya banyak, dan gen termahalnya Palmetto, Tessera, Lava, dan Lavender.</p>`,r_fage_rs:'Umur belum cukup (min. 36 bulan)',r_mage_rs:'Umur belum cukup (min. 24 bulan)',gd_eggs_rs:'6–20 per clutch tergantung berat betina, 2–4 clutch dari sekali kawin',br_sub_rs:'Pilih pasangan kura-kura brazil (jantan ≥24 bulan, betina ≥36 bulan). Peluang bertelur ±65%; sekali kawin, betina bertelur 2–4 clutch berturut-turut (6–20 telur per clutch, makin berat makin banyak), lalu istirahat 6 bulan. Dari tiap clutch yang menetas, pilih 1 bayi; sisanya dijual otomatis. Suhu inkubator: dingin lebih banyak jantan, panas lebih banyak betina.',r_fage_axo:'Umur belum cukup (min. 18 bulan)',r_mage_axo:'Umur belum cukup (min. 12 bulan)',e_brood_gone:'Kelompok bayi ini sudah diproses.',inc_notemp:'Tidak mengatur kelamin (50:50)',
-brood_h:'Pilih bayi',brood_n:p=>`${p.n} bayi · simpan maks. ${p.k}`,brood_th_n:'Jumlah',brood_th_v:'Nilai/ekor',brood_th_keep:'Simpan',brood_ea:'ekor',brood_sum:p=>`Disimpan ${p.k}/${p.max} · ${p.n} ekor sisanya dijual otomatis ≈ ${p.v}`,brood_go:p=>p.k?`Simpan ${p.k} & jual sisanya`:'Jual semua',brood_note:p=>`Wajib dipilih sebelum “Lanjut bulan”. Bayi yang tidak disimpan dijual otomatis (60% nilainya).`,t_brood:'🫧 Bayi dipilih, sisanya sudah terjual.',
+brood_h:'Pilih bayi',brood_new:'BARU',brood_new_tip:'Pertama kali ada di Morph Dex-mu',brood_new_n:p=>`${p.n} morph baru`,brood_new_w:p=>`✨ Belum dipilih: <b>${p.l}</b>. Kalau tidak disimpan, bayinya ikut dijual.`,brood_n:p=>`${p.n} bayi · simpan maks. ${p.k}`,brood_th_n:'Jumlah',brood_th_v:'Nilai/ekor',brood_th_keep:'Simpan',brood_ea:'ekor',brood_sum:p=>`Disimpan ${p.k}/${p.max} · ${p.n} ekor sisanya dijual otomatis ≈ ${p.v}`,brood_go:p=>p.k?`Simpan ${p.k} & jual sisanya`:'Jual semua',brood_note:p=>`Wajib dipilih sebelum “Lanjut bulan”. Bayi yang tidak disimpan dijual otomatis (60% nilainya).`,t_brood:'🫧 Bayi dipilih, sisanya sudah terjual.',
 l_brood:p=>`🫧 ${p.born} bayi menetas dari ${p.dam} × ${p.sire} (♀ ${p.nf} · ♂ ${p.nm}${p.dead?`, ${p.dead} telur gagal`:''}). Pilih sampai ${p.k} ekor di tab Inkubator; sisanya dijual otomatis.`,l_brood_done:p=>`🫧 Bayi dari ${p.d}: ${p.k} disimpan, ${p.n} dijual seharga ${p.v}.`,l_brood_auto:p=>`🫧 Bayi dari ${p.d} belum dipilih: ${p.k} yang paling bernilai disimpan otomatis, ${p.n} dijual seharga ${p.v}.`,h_brood:p=>`${p.n} bayi menetas, pilih ${p.k}`,
 br_sub_axo:'Pilih pasangan axolotl (jantan ≥12 bulan, betina ≥18 bulan). Peluang bertelur ±60%; betina bertelur sebulan kemudian sampai 100 butir (makin berat makin banyak), lalu istirahat 4 bulan. Setelah menetas, pilih sampai 3 bayi dan sisanya dijual otomatis.',
 gd_eggs_axo:'30–100 per clutch, tergantung berat betina',gd_brood:'Bayi yang disimpan',gd_brood_v:p=>`maks. ${p.k} per clutch, sisanya dijual otomatis (60% nilai)`,gd_temp_none:'Tidak memengaruhi jenis kelamin (selalu ±50:50)',
@@ -1131,7 +1145,7 @@ guide_cs:`<h3>1. Recessive: Amel, Anery, Charcoal, Caramel, Hypo, Lava, Lavender
 <li>Both only show on red-saddled corns: hidden by Anery, Charcoal, Lavender, Caramel, Stripe, Tessera, Cinder and Palmetto (Het Palmetto doesn’t hide them; the values are still passed on).</li></ul>
 <h3>5. Breeding cycle</h3><ul><li>Males are ready at 18 months, females at 24 months.</li><li>~70% chance to ovulate. The female lays a month after pairing, 6–24 eggs (more when she’s heavier). If she still weighs over 330 g after laying, she can lay a <b>second clutch</b> a month later.</li><li>Eggs hatch <b>2 months</b> later. The female rests 6 months before she can be paired again.</li><li><b>Picking babies</b>: keep up to <b>2</b> from each hatched clutch; the rest are quick-sold automatically (60% of value).</li></ul>
 <h3>6. Temperature &amp; economy</h3><p>Corn snake sex is set by chromosomes, not temperature, so it’s always about 50:50 and the incubator temperature can’t be changed. Corn snakes are a cheap starter species: low shop prices for breeders, lots of eggs, and the priciest genes are Palmetto, Tessera, Lava and Lavender.</p>`,r_fage_rs:'Too young (min. 36 months)',r_mage_rs:'Too young (min. 24 months)',gd_eggs_rs:'6–20 per clutch depending on the female’s weight, 2–4 clutches from one pairing',br_sub_rs:'Pick a red-eared slider pair (males ≥24 months, females ≥36 months). A paired female has a ~65% chance to ovulate; one pairing gives 2–4 clutches in a row (6–20 eggs each, more when she’s heavier), then she rests for 6 months. From each hatched clutch, keep 1 baby; the rest are sold automatically. Incubator temperature: cool gives more males, warm gives more females.',r_fage_axo:'Too young (min. 18 months)',r_mage_axo:'Too young (min. 12 months)',e_brood_gone:'This group of babies has already been handled.',inc_notemp:'Doesn’t set sex (50:50)',
-brood_h:'Pick babies',brood_n:p=>`${p.n} babies · keep up to ${p.k}`,brood_th_n:'Count',brood_th_v:'Value each',brood_th_keep:'Keep',brood_ea:'each',brood_sum:p=>`Keeping ${p.k}/${p.max} · the other ${p.n} are sold automatically ≈ ${p.v}`,brood_go:p=>p.k?`Keep ${p.k} & sell the rest`:'Sell them all',brood_note:p=>`You must pick before “Next month”. Babies you don’t keep are sold automatically (60% of their value).`,t_brood:'🫧 Babies picked; the rest have been sold.',
+brood_h:'Pick babies',brood_new:'NEW',brood_new_tip:'First time in your Morph Dex',brood_new_n:p=>`${p.n} new ${p.n===1?'morph':'morphs'}`,brood_new_w:p=>`✨ Not picked: <b>${p.l}</b>. If you don’t keep any, these babies are sold.`,brood_n:p=>`${p.n} babies · keep up to ${p.k}`,brood_th_n:'Count',brood_th_v:'Value each',brood_th_keep:'Keep',brood_ea:'each',brood_sum:p=>`Keeping ${p.k}/${p.max} · the other ${p.n} are sold automatically ≈ ${p.v}`,brood_go:p=>p.k?`Keep ${p.k} & sell the rest`:'Sell them all',brood_note:p=>`You must pick before “Next month”. Babies you don’t keep are sold automatically (60% of their value).`,t_brood:'🫧 Babies picked; the rest have been sold.',
 l_brood:p=>`🫧 ${p.born} babies hatched from ${p.dam} × ${p.sire} (♀ ${p.nf} · ♂ ${p.nm}${p.dead?`, ${p.dead} failed eggs`:''}). Pick up to ${p.k} in the Incubator tab; the rest are sold automatically.`,l_brood_done:p=>`🫧 Babies from ${p.d}: kept ${p.k}, sold ${p.n} for ${p.v}.`,l_brood_auto:p=>`🫧 Babies from ${p.d} weren’t picked: the ${p.k} most valuable were kept automatically and ${p.n} sold for ${p.v}.`,h_brood:p=>`${p.n} babies hatched, pick ${p.k}`,
 br_sub_axo:'Pick an axolotl pair (males ≥12 months, females ≥18 months). A paired female has a ~60% chance to spawn; she lays a month later, up to 100 eggs (more when she’s heavier), then rests for 4 months. After hatching, keep up to 3 babies and the rest are sold automatically.',
 gd_eggs_axo:'30–100 per clutch, depending on the female’s weight',gd_brood:'Babies kept',gd_brood_v:p=>`up to ${p.k} per clutch, the rest are sold automatically (60% of value)`,gd_temp_none:'Doesn’t affect sex (always ~50:50)',
@@ -1612,7 +1626,7 @@ function buyerName(o){return o.bi!=null?t('buyers')[o.bi]:(o.buyer||o.b||'')}
 let S=null, TAB='koleksi', SEL={m:null,f:null}, SPF='all', BRSP='ball', DEXSP='ball', DEXALL=false;   // DEXALL: admin melihat semua kartu Morph Dex (hanya tampilan)
 // v64 (web): filter project di tab Kawinkan ('' = semua hewan); disimpan di perangkat
 let BRPJ=(()=>{try{return localStorage.getItem('ml_brpj')||''}catch(e){return''}})();
-const spChips=(cur,act,all)=>`<div class="toolbar">${(all?['all']:[]).concat(SPECIES_LIST).map(k=>`<button class="chip ${cur===k?'on':''}" data-act="${act}" data-v="${k}">${k==='all'?t('sp_all'):t('sp_'+k)}</button>`).join('')}</div>`;
+const spChips=(cur,act,all)=>`<div class="toolbar spchips" data-spx="${act}">${(all?['all']:[]).concat(SPECIES_LIST).map(k=>`<button class="chip ${cur===k?'on':''}" data-act="${act}" data-v="${k}">${k==='all'?t('sp_all'):t('sp_'+k)}</button>`).join('')}</div>`;
 const dateOf=w=>t('turn_n',{n:w});
 const dateTxt=()=>dateOf(S.turn);
 // Game hanya bisa dimainkan setelah login; save ada di server (lihat Online & Cloud).
@@ -2688,7 +2702,7 @@ function planHatch(f,F){const P=SPECIES[BRSP],dead=1-Math.min(.95,HATCH_DEAD+INB
  return{n:eggs*sl(0)*dead,eggs}}
 function vPlanner(){
  const sp=BRSP,T=planTr(),loci=SPECIES[sp].loci;
- let h=`<div class="panel planner"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🎯 ${t('pl_h')}</b><button class="ghost sm" data-act="pl_open">${PLAN.open?t('pl_close'):t('pl_open')}</button></div>`;
+ let h=`<div class="panel planner${PLAN.open?'':' shut'}"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🎯 ${t('pl_h')}</b><button class="ghost sm" data-act="pl_open">${PLAN.open?t('pl_close'):t('pl_open')}</button></div>`;
  if(!PLAN.open)return h+`<div class="kbd">${t('pl_sub')}</div></div>`;
  h+=`<p class="kbd" style="margin:4px 0 8px">${t('pl_sub')}</p><div class="lbl">${t('pl_genes')}</div><div class="plgenes">${loci.map(l=>planOpts(l).map(k=>`<button class="chip ${T.includes(k)?'on':''}" data-act="pl_g" data-v="${k}">${esc(TL[k])}</button>`).join('')).join('<span class="plsep"></span>')}</div>
  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${T.length?`<button class="ghost sm" data-act="pl_clear" style="margin-left:auto">${t('pl_clear')}</button>`:''}</div>`;
@@ -2721,15 +2735,15 @@ function vBreeding(){
  if(!M.find(s=>s.id===SEL.m))SEL.m=(M.find(s=>!maleReady(s))||M[0]||{}).id||null;
  if(!F.find(s=>s.id===SEL.f))SEL.f=(F.find(s=>!femaleReady(s)&&!s.pairedWith&&!albClash(byId(SEL.m),s))||F.find(s=>!femaleReady(s)&&!s.pairedWith)||F[0]||{}).id||null;
  const m=byId(SEL.m),f=byId(SEL.f);
- let html=`<h2>${t('tab_breeding')}</h2><p class="sub subs">${t('br_short')}</p>${howTo(t('br_sub_'+BRSP))}${spChips(BRSP,'brsp')}${brPjChips()}${vPlanner()}<p class="kbd">🧬 ${t('br_stud_hint')} <button class="ghost sm" data-act="stud_go">${t('br_stud_go')}</button></p>`;
- if(!m||!f)return html+`<div class="empty">${brPj()?t('br_pj_need',{n:esc(brPj().n),sp:t('sp_'+BRSP)}):t('br_need')}</div>`;
+ let html=`<h2>${t('tab_breeding')}</h2><p class="sub subs">${t('br_short')}</p>${howTo(t('br_sub_'+BRSP))}${spChips(BRSP,'brsp')}${brPjChips()}<div class="brtop">${vPlanner()}<p class="kbd brstud">🧬 ${t('br_stud_hint')} <button class="ghost sm" data-act="stud_go">${t('br_stud_go')}</button></p>`;
+ if(!m||!f)return html+`</div><div class="empty">${brPj()?t('br_pj_need',{n:esc(brPj().n),sp:t('sp_'+BRSP)}):t('br_need')}</div>`;
  const rm=maleReady(m),rf=femaleReady(f);
  const can=!rm&&!rf&&!f.pairedWith&&!albClash(m,f);
  const box=(s,list,id,r,o)=>`<div class="panel"><select id="${id}">${snakeOpts(list,o)}</select><img class="snk" style="${ltv(spOfG(s.g),s.seed,true)};margin-top:10px" src="${sThumb(s,true)}"><div class="nm">${sexIcon(s.sex)} ${esc(dispName(s))}</div><div class="het">${esc(hetText(s))}</div><div class="meta">${s.nick?`<b>${esc(s.nick)}</b> · `:''}${code(s)} · ${ageTxt(s.age)} · ${fmt(s.w)} g</div>${r?`<div class="warn">⏳ ${t(r)}</div>`:`<div class="ok">${t('ready_ok')}</div>`}</div>`;
  const rel=relation(m,f);
  html+=`<div class="pair">${box(m,M,'selM',rm,f)}<div class="x">×</div>${box(f,F,'selF',rf||(f.pairedWith?'r_paired':''),m)}</div>
  ${rel?`<div class="inbwarn" id="inbwarn">⚠️ <b>${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</b><div>${inbEff(rel.F)}</div></div>`:''}${albWarn(m,f)}
- <div class="toolbar" style="margin-top:12px"><button class="pri" data-act="pair" ${can?'':'disabled'}>${t('pair_btn')}</button>${!rm&&pmReady(m).length>=2?`<button class="ghost" data-act="pairmany">💞 ${t('pm2_btn',{n:4-(m.pairs||0)})}</button>`:''}</div>`;
+ <div class="toolbar" style="margin-top:12px"><button class="pri" data-act="pair" ${can?'':'disabled'}>${t('pair_btn')}</button>${!rm&&pmReady(m).length>=2?`<button class="ghost" data-act="pairmany">💞 ${t('pm2_btn',{n:4-(m.pairs||0)})}</button>`:''}</div></div>`;
  const od=odds(m,f);const hp=childHp(m,f);
  const ev=od.reduce((a,o)=>a+o.p*baseValue(o.tr,BRSP),0)*1.175,LC=lociOf(f.g);
  const hn=LC.filter(l=>l.t==='rec'&&hp[l.k]>0.001&&hp[l.k]<.999).map(l=>Math.round(hp[l.k]*100)+'% pos het '+l.a).concat(LC.filter(l=>l.t==='rec'&&hp[l.k]>=.999&&!od.every(o=>o.tr.includes(l.k))).map(l=>'100% het '+l.a))
@@ -2755,29 +2769,32 @@ function tempCell(c){const sp=spOf(c),T=tempRange(sp);if(!T)return `<div class="
  return `<div class="tcell" data-tempctl="${c.cid}"><div class="trow"><span class="tval">🌡️</span><select data-temp="${c.cid}" aria-label="${t('th_temp')}">${opts.join('')}</select></div>${sexBar(f)}<div class="kbd">🔓 ${t('inc_open',{n:tempMonthsLeft(c)})}</div></div>`}
 // Brood (axolotl, ball python, kura-kura): bayi dikelompokkan per morph & jenis kelamin; pemain memilih sampai SPECIES.brood ekor.
 const BSEL={};
+// Morph (atau label line-bred) yang baru tercatat di Morph Dex bulan ini = pertama kali didapat. Bayi harus dipilih sebelum lanjut bulan, jadi turn-nya pasti sama
+const broodIsNew=(sp,tr,lb)=>{const D=k=>{const e=S.dex[k];return!!e&&e.wt===S.turn&&S.turn>0};return D(dexKey(tr,sp))||(lb||[]).some(L=>D(Core.dexLbKey(L,sp)))};
+const broodNews=b=>[...new Set(broodGroups(b).filter(g=>g.nw).map(g=>g.n))];
 // v56: sifat line-bred axolotl langsung terlihat, jadi kelompoknya juga dibedakan per tingkat sifat yang terlihat
 function broodGroups(b){const G=new Map();b.items.forEach((it,i)=>{const s=broodSnake(b,it),tr=traitsOf(it.g),n=dispName(s);
  const lt=lbOf(s)?LBK(s).map((kk,j)=>lbShownCover(s,kk)?'':t('lbn_'+kk)+': '+lbTierTxt(s,j)).filter(Boolean).join(' · '):'';
  // v67 (web): bintang kualitas yang sudah terlihat (saat menetas hanya axolotl) ikut memisah kelompok, seperti tingkat line-bred
  const q=Core.qRevealed(s)&&Core.qOf(s),qs=q?q.map(x=>Core.qStars(x)).join(''):'',qn=q?q.reduce((a,x)=>a+Core.qStars(x),0):0;
  const k=n+'|'+it.sex+'|'+lt+'|'+qs,v=broodValue(b,i);let x=G.get(k);
- if(!x){x={k,n,s,tr,lb:lbVisibleLabels(s),lt,qm:q?qMini(s):'',qn,sex:it.sex,idx:[],v,het:hetText(s)};G.set(k,x)}x.idx.push(i);if(v>x.v)x.v=v});
+ if(!x){x={k,n,s,tr,lb:lbVisibleLabels(s),lt,qm:q?qMini(s):'',qn,sex:it.sex,idx:[],v,het:hetText(s),nw:broodIsNew(b.sp,tr,lbVisibleLabels(s))};G.set(k,x)}x.idx.push(i);if(v>x.v)x.v=v});
  for(const x of G.values())x.idx.sort((a,c)=>broodValue(b,c)-broodValue(b,a));
- return[...G.values()].sort((a,c)=>c.v-a.v||a.n.localeCompare(c.n)||a.lt.localeCompare(c.lt)||c.qn-a.qn)}
+ return[...G.values()].sort((a,c)=>(c.nw?1:0)-(a.nw?1:0)||c.v-a.v||a.n.localeCompare(c.n)||a.lt.localeCompare(c.lt)||c.qn-a.qn)}
 function broodKeep(b){const sel=BSEL[b.bid]||{},keep=[];broodGroups(b).forEach(g=>g.idx.slice(0,sel[g.k]||0).forEach(i=>keep.push(i)));return keep}
-function broodPanel(b){const P=SPECIES[b.sp],sel=BSEL[b.bid]||(BSEL[b.bid]={}),gs=broodGroups(b),keep=new Set(broodKeep(b)),picked=keep.size;
+function broodPanel(b){const P=SPECIES[b.sp],sel=BSEL[b.bid]||(BSEL[b.bid]={}),gs=broodGroups(b),keep=new Set(broodKeep(b)),picked=keep.size,top=Math.max(...gs.map(g=>g.v)),best=gs.find(g=>g.v===top),nws=broodNews(b),miss=nws.filter(n=>!gs.some(g=>g.n===n&&sel[g.k]));
  const sale=b.items.reduce((a,_,i)=>a+(keep.has(i)?0:Math.round(broodValue(b,i)*.6)),0);
- return `<div class="panel brood" data-bid="${b.bid}" data-sp="${b.sp}"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${SP_ICON[b.sp]} ${esc(b.damLabel)} × ${esc(b.sireLabel)}</b><span class="kbd">${t('brood_n',{n:b.items.length,k:P.brood})}</span></div>${pjBadges(b.pj)?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 0"><span class="kbd">${t('pj_kids')}:</span>${pjBadges(b.pj)}</div>`:''}
+ return `<div class="panel brood" data-bid="${b.bid}" data-sp="${b.sp}"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>${SP_ICON[b.sp]} ${esc(b.damLabel)} × ${esc(b.sireLabel)}</b>${nws.length?`<span class="bnew">${t('brood_new_n',{n:nws.length})}</span>`:''}<span class="kbd">${t('brood_n',{n:b.items.length,k:P.brood})}</span></div>${pjBadges(b.pj)?`<div class="row" style="gap:6px;flex-wrap:wrap;margin:4px 0"><span class="kbd">${t('pj_kids')}:</span>${pjBadges(b.pj)}</div>`:''}
  <table><tr><th></th><th>${t('th_morph')}</th><th class="num">${t('brood_th_n')}</th><th class="num">${t('brood_th_v')}</th><th class="num">${t('brood_th_keep')}</th></tr>
- ${gs.map((g,gi)=>{const c=sel[g.k]||0;return `<tr><td style="width:110px"><img class="mini bview"${ltA(b.sp,strHash(g.n))} src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt="${esc(g.n)}" title="${t('bv_tip')}" data-act="brood_view" data-id="${b.bid}" data-k="${esc(g.k)}" role="button" tabindex="0"></td><td>${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.idx.length>1?` <b class="bcount">×${g.idx.length}</b>`:''}${gi===0&&gs.length>1?` <span class="tag a">${t('brood_best')}</span>`:''}${g.lt?lbBars(g.s):''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}<div class="bvm">${money(g.v)} <span class="kbd">/ ${t('brood_ea')}</span></div></td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
+ ${gs.map((g,gi)=>{const c=sel[g.k]||0;return `<tr${g.nw?' class="isnew"':''}><td style="width:110px"><img class="mini bview"${ltA(b.sp,strHash(g.n))} src="${thumb(g.tr,strHash(g.n),false,b.sp,g.lb)}" alt="${esc(g.n)}" title="${t('bv_tip')}" data-act="brood_view" data-id="${b.bid}" data-k="${esc(g.k)}" role="button" tabindex="0"></td><td>${g.nw?`<span class="bnew" title="${t('brood_new_tip')}">${t('brood_new')}</span> `:''}${sexIcon(g.sex)} ${esc(g.n)}${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.idx.length>1?` <b class="bcount">×${g.idx.length}</b>`:''}${g===best&&gs.length>1?` <span class="tag a">${t('brood_best')}</span>`:''}${g.lt?lbBars(g.s):''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}<div class="bvm">${money(g.v)} <span class="kbd">/ ${t('brood_ea')}</span></div></td><td class="num">${g.idx.length}</td><td class="num">${money(g.v)}</td>
  <td class="num" style="white-space:nowrap"><button class="ghost" data-act="bs_dec" data-id="${b.bid}" data-k="${esc(g.k)}" ${c?'':'disabled'} aria-label="−">−</button> <b>${c}</b> <button class="ghost" data-act="bs_inc" data-id="${b.bid}" data-k="${esc(g.k)}" ${picked>=P.brood||c>=g.idx.length?'disabled':''} aria-label="+">+</button></td></tr>`}).join('')}</table>
- <div class="toolbar" style="margin-top:10px"><span>${t('brood_sum',{k:picked,max:P.brood,n:b.items.length-picked,v:money(sale)})}</span><button class="pri" data-act="brood_go" data-id="${b.bid}">${t('brood_go',{k:picked})}</button></div>
+ <div class="toolbar" style="margin-top:10px"><span>${t('brood_sum',{k:picked,max:P.brood,n:b.items.length-picked,v:money(sale)})}</span><button class="pri" data-act="brood_go" data-id="${b.bid}">${t('brood_go',{k:picked})}</button></div>${miss.length?`<p class="bmiss">${t('brood_new_w',{l:miss.map(esc).join(', ')})}</p>`:''}
  <p class="kbd">${t('brood_note',{k:P.brood})}</p></div>`}
 /* v69 (web): lihat bayi yang baru menetas dalam ukuran besar sebelum memilih. Bayi belum punya id, jadi memakai bid + kelompok */
 function broodView(b,k){const g=broodGroups(b).find(x=>x.k===k);if(!g)return;const s={...g.s,id:'b'+b.bid+'_'+g.idx[0]};if(typeof s.seed!=='number')s.seed=strHash(g.n+g.idx[0]);
  const sp=spOfG(s.g),fresh=!$('modal').querySelector(`img.big[data-sid="${s.id}"]`);
  modal(`<img${ltS(s,true)} class="big" src="${sThumb(s,true)}" data-sp="${sp}" data-sid="${s.id}">
-  <h2 style="margin-top:12px">${sexIcon(s.sex)} ${esc(g.n)}${g.idx.length>1?` <b class="bcount">×${g.idx.length}</b>`:''}</h2>${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.lt?lbBars(g.s):''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}
+  <h2 style="margin-top:12px">${sexIcon(s.sex)} ${esc(g.n)}${g.nw?` <span class="bnew">${t('brood_new')}</span>`:''}${g.idx.length>1?` <b class="bcount">×${g.idx.length}</b>`:''}</h2>${g.het?`<div class="het">${esc(g.het)}</div>`:''}${g.lt?lbBars(g.s):''}${g.qm?`<div class="kbd qline">${g.qm}</div>`:''}
   <p class="kbd">🥚 ${t('bv_sub',{d:esc(b.damLabel),s:esc(b.sireLabel)})}</p><div class="actions"><button class="ghost" data-act="close">${t('bv_back')}</button></div>`);
  if(fresh){Snd.play('hatch');Snd.spec(sp)}
  setTimeout(()=>{const im=document.querySelector(`#modal img.big[data-sid="${s.id}"]`);if(!im)return;Snd.ambSet(sp);
@@ -2794,7 +2811,7 @@ function vInkubator(){
  if(soon)sum.push(`<span class="tag g">🐣 ${t('inc_sum_soon',{e:soon})}</span>`);
  if(Gv.length)sum.push(`<span class="tag p">🤰 ${t('inc_sum_gravid',{n:Gv.length})}</span>`);
  h+=`<div class="incsum">${sum.join('')}</div><details class="incinfo"><summary>ℹ️ ${t('inc_info')}</summary><p class="sub">${t('inc_sub')}</p></details>`;
- if(B.length)h+=`<h3>${t('brood_h')}</h3>`+B.map(broodPanel).join('');
+ if(B.length)h+=`<h3>${t('brood_h')}</h3>`+B.slice().sort((a,c)=>(broodNews(c).length?1:0)-(broodNews(a).length?1:0)).map(broodPanel).join('');
  h+=`<h3>${t('inc_clutch_h')}</h3>`+(C.length?`<div class="cgrid">${C.map(clutchCard).join('')}</div>`:`<div class="empty">${t('inc_empty')}</div>`);
  h+=`<h3>${t('inc_gravid_h')}</h3>`+(Gv.length?`<div class="panel glist">${Gv.map(s=>`<div class="grow click" data-open="${s.id}"><img${ltS(s)} class="mini" src="${sThumb(s)}" alt=""><div class="gtx"><b>${sexIcon(s.sex)} ${esc(dispName(s))}</b><div class="kbd">${code(s)} · ${ageTxt(s.age)} · ${fmt(s.w)} g</div></div><div class="tags">${tags(s)}</div></div>`).join('')}</div>`:`<div class="empty">${t('inc_gravid_empty')}</div>`);
  return h}
@@ -2931,8 +2948,8 @@ function pmBuyAsk(id){const L=PM.find(id);if(!L)return;const n=S.snakes.length+1
   ${w.length?warnBlock({w},t('pm_buy_final',{p:money(L.price),u:esc(L.seller_name),n:esc(dispName(L.snake))})):`<p class="sub">${t('pm_buy_final',{p:money(L.price),u:esc(L.seller_name),n:esc(dispName(L.snake))})}</p>`}
   <div class="actions"><button class="pri" data-act="pm_buy_yes" data-id="${id}">${t('pm_buy_yes',{p:money(L.price)})}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmBuy(id){const L=PM.find(id);if(!L)return;
- try{await Cloud.rpcSave('buy_listing',{p_listing:id,p_pv:1});PM.drop(id);closeModal(true);toast(t('t_mkt_bought',{n:esc(dispName(L.snake))}));render()}
- catch(e){closeModal(true);toast(errText(e));PM.load(true)}}
+ try{await Cloud.rpcSave('buy_listing',{p_listing:id,p_pv:1});PM.drop(id);closeModal(true);Snd.play('pbuy');Snd.last.spx=performance.now();Snd.play('sp_'+spOfG(L.snake.g),.55);toast(t('t_mkt_bought',{n:esc(dispName(L.snake))}));render()}
+ catch(e){closeModal(true);Snd.play('err');toast(errText(e));PM.load(true)}}
 function pmCancelAsk(id){const L=PM.find(id);if(!L)return;const b=pmBack(L.mt?L:((PM.mine||{}).active||[]).find(x=>x.id===id));
  modal(`<h2>${t('pm_cancel_h')}</h2><p class="sub">${t('pm_cancel_q',{n:esc(L.code+' '+dispName(L.snake)),a:b&&b.n?ageTxt(b.a):''})}</p><div class="actions"><button class="danger" data-act="pm_cancel_yes" data-id="${id}">${t('pm_cancel_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pmCancel(id){closeModal(true);
@@ -3236,7 +3253,7 @@ function vDex(){
  const dn=found>=TG.length+LBT.length;   // v73 (web): Morph Dex spesies ini lengkap: cincin emas + tanda Lengkap!
  const dexHead=`<div class="dexhead${dn?' done':''}">${ring(found,TG.length+LBT.length,true)}<div><b>${SP_ICON[sp]} ${t('sp_'+sp)}</b>${dn?` <span class="dexdone">🏆 ${t('dex_done')}</span>`:''}<div class="kbd">${t('dex_ring',{f:found,n:TG.length+LBT.length})}</div></div><div class="dextot">${ring(totF,tot,false)}<div><b>${t('dex_all')}</b><div class="kbd">${totF}/${tot}</div></div></div></div>`;
  return `<h2>Morph Dex</h2>${spChips(sp,'dexsp')}${dexHead}<p class="sub">${t('dex_sub',{f:found,t:TG.length+LBT.length,c:S.stats.clutches,h:S.stats.hatched,s:S.stats.sold,e:money(S.stats.earned)})}</p>${Bugs.admin?`<div class="toolbar"><button data-act="dex_all" aria-pressed="${all}">${t(all?'dexa_off':'dexa_on')}</button><span class="tag a">Admin</span><span class="kbd">${t('dexa_note')}</span></div>`:''}
- <div class="grid">${TG.map(x=>cell(x,S.dex[dexKey(x,sp)])).join('')}${LBT.map(L=>lbCell(L,S.dex[Core.dexLbKey(L,sp)])).join('')}</div>
+ <div class="grid colgrid dexgrid">${TG.map(x=>cell(x,S.dex[dexKey(x,sp)])).join('')}${LBT.map(L=>lbCell(L,S.dex[Core.dexLbKey(L,sp)])).join('')}</div>
  <h3>${t('save_h')}</h3><div class="toolbar"><button data-act="reset">${t('newgame')}</button><span class="kbd">${t('save_cloud')}</span></div>`}
 // Panduan per spesies: tabel angka diambil langsung dari SPECIES di core.js supaya selalu cocok dengan game.
 let GUIDESP='play';   // v67 (web): 'play' = Cara bermain, 'contest' = Kontes & Kualitas, selain itu kode spesies
@@ -3342,7 +3359,7 @@ const IC_P={gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.
  tools:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5zM4 4l5 5"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
  grad:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v5"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
  x:'<path d="M6 6l12 12M18 6 6 18"/>',vol:'<path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7" r="1.1"/><circle cx="14.5" cy="7" r="1.1"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
-const IC_E={'⚙️':'gear','🗑️':'trash','🏷️':'tag','🗓️':'cal','🎯':'target','🔄':'refresh','↻':'refresh','📤':'share','🛒':'cart','🏪':'store','🏬':'store','👥':'users','👤':'user','🧑':'user',
+const IC_E={'⚙️':'gear','🗑️':'trash','🏷️':'tag','🗓️':'cal','🎯':'target','🔄':'refresh','↻':'refresh','📤':'share','🛒':'cart','🏪':'store','🏬':'store','👥':'users','🧑‍🤝‍🧑':'users','👤':'user','🧑':'user',
  '🌐':'globe','📊':'chart','🔇':'mute','💬':'chat','🧬':'dna','🏆':'trophy','⚠️':'warn','⚠':'warn','💰':'coins','💵':'coins','💡':'bulb','✨':'spark','🥚':'egg','🐣':'hatch','🫧':'hatch','🤰':'fem',
  '📦':'box','☁️':'cloud','🤝':'hand','🏅':'medal','🛡️':'shield','🗄️':'archive','📜':'book','📖':'book','🐞':'bug','🎉':'party','✅':'check','✓':'check','🔁':'repeat','↩️':'undo','↩':'undo',
  '🌡️':'thermo','🔒':'lock','🔓':'unlock','ℹ️':'info','📢':'mega','📣':'mega','🧾':'receipt','📬':'inbox','📋':'clip','🧹':'broom','💻':'laptop','📱':'phone','✏️':'edit','🖼️':'image',
@@ -3360,7 +3377,14 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
  icon(el){if(el.closest('.noic,#toast,.gmsg,.chatlog'))return;for(const n of el.childNodes){if(n.nodeType===3){if(!n.data.trim())continue;const m=n.data.match(FX.re);if(!m)return;
    const rest=n.data.slice(m[0].length),w=document.createElement('span');w.innerHTML=ic(IC_E[m[1]]||IC_E[m[1].replace('️','')]);const sv=w.firstChild;if(!rest.trim()&&!n.nextSibling)sv.classList.add('solo');
    el.insertBefore(sv,n);n.data=rest;return}if(n.nodeType===1&&n.tagName!=='svg')return}},
+ spx:{},
+ // HP: pilihan spesies satu baris yang bisa digeser. Posisi geser diingat antar-render; begitu pilihannya berganti, yang aktif digeser sampai terlihat
+ spRow(el){const k=el.dataset.spx,on=el.querySelector('.on'),end=()=>{el.classList.toggle('l',el.scrollLeft>4);el.classList.toggle('r',el.scrollLeft+el.clientWidth<el.scrollWidth-4)};
+  if(el.scrollWidth>el.clientWidth+4){const m=FX.spx[k]||{x:0};el.scrollLeft=m.x;
+   if(on&&m.v!==on.dataset.v){const a=on.offsetLeft-el.offsetLeft,b=a+on.offsetWidth;if(a<el.scrollLeft+24||b>el.scrollLeft+el.clientWidth-24)el.scrollLeft=a-(el.clientWidth-on.offsetWidth)/2}}
+  const sv=()=>{FX.spx[k]={x:el.scrollLeft,v:on&&on.dataset.v};end()};sv();el.addEventListener('scroll',sv,{passive:true})},
  scan(root){if(root.nodeType!==1)return;if(root.matches(FX.SEL))FX.icon(root);root.querySelectorAll(FX.SEL).forEach(FX.icon);
+  if(root.matches('.spchips'))FX.spRow(root);root.querySelectorAll('.spchips').forEach(FX.spRow);
   if(!FX.on())return;
   if(FX.seen){const cs=root.matches('.card[data-open]')?[root]:root.querySelectorAll('.card[data-open]');for(const c of cs){const id=+c.dataset.open;if(!FX.seen.has(id)){FX.seen.add(id);if(c.closest('#view'))c.classList.add('fxpop')}}}
   const bs=root.matches('.brood[data-bid]')?[root]:root.querySelectorAll('.brood[data-bid]');for(const b of bs)if(!FX.seenB.has(b.dataset.bid)){FX.seenB.add(b.dataset.bid);
@@ -3386,7 +3410,7 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
  bars(el){if(!el||!FX.on())return;el.querySelectorAll('.qbar i').forEach((b,i)=>{const k=el.id+i,w=b.style.width,o=FX.bw[k];FX.bw[k]=w;if(o==null||o===w)return;
   b.style.transition='none';b.style.width=o;void b.offsetWidth;b.style.transition='width .8s cubic-bezier(.3,.9,.3,1)';b.style.width=w})},
  // konfeti kecil dari titik tertentu (misi selesai, naik level)
- confetti(n,x,y){if(!FX.full())return;const C=['var(--acc)','var(--good)','var(--pink)','var(--blue)','#f6e27a'];
+ confetti(n,x,y,C){if(!FX.full())return;C=C||['var(--acc)','var(--good)','var(--pink)','var(--blue)','#f6e27a'];
   for(let i=0;i<n;i++){const p=document.createElement('i'),a=Math.random()*Math.PI*2,v=60+Math.random()*130;p.className='fxconf';
    p.style.cssText=`left:${x}px;top:${y}px;background:${C[i%C.length]};--dx:${Math.cos(a)*v}px;--dy:${Math.sin(a)*v*.7-60}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.08}s`;
    document.body.appendChild(p);setTimeout(()=>p.remove(),1600)}},
@@ -3406,7 +3430,7 @@ const FX={money:null,seen:null,seenB:new Set(),seenD:null,bw:{},
     c.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:`translate(${mx*.3}px,${my*.3}px) scale(1)`,opacity:1,offset:.2},{transform:`translate(${mx}px,${my}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.5)`,opacity:.3}],
      {duration:800,delay:d+120+k*60,easing:'ease-in',fill:'forwards'}).onfinish=()=>c.remove()}})},
  // dipasangkan: hati berdenyut di antara jantan & betina, hati kecil melayang
- heart(){const x0=[...document.querySelectorAll('#view .pair .x')].find(e=>e.getClientRects().length),r=x0?x0.getBoundingClientRect():{left:innerWidth/2-10,top:innerHeight/2-10,width:20,height:20},cx=r.left+r.width/2,cy=r.top+r.height/2;
+ heart(){const x0=[...document.querySelectorAll('#view .pair .x,#view .pair')].filter(e=>e.getClientRects().length).pop(),r=x0?x0.getBoundingClientRect():{left:innerWidth/2-10,top:innerHeight/2-10,width:20,height:20},cx=r.left+r.width/2,cy=r.top+r.height/2;
   const H='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>';
   const big=document.createElement('div');big.className='fxheart';big.innerHTML=H;big.style.cssText=`left:${cx-28}px;top:${cy-28}px`;document.body.appendChild(big);setTimeout(()=>big.remove(),1500);
   for(let i=0;i<6;i++){const h=document.createElement('div');h.className='fxheart sm';h.innerHTML=H;h.style.cssText=`left:${cx-8}px;top:${cy-8}px;--dx:${Math.random()*90-45}px;--dy:${-60-Math.random()*70}px;animation-delay:${.15+i*.08}s`;document.body.appendChild(h);setTimeout(()=>h.remove(),1900)}},
@@ -3521,6 +3545,14 @@ const Snd={DEF:SND_DEF,cfg:Object.assign({},SND_DEF,(()=>{try{return JSON.parse(
   hatch(n){Snd.noise(n,.05,{f:3200,q:2,v:.35});Snd.noise(n+.11,.06,{f:2600,q:2,v:.3});[0,1].forEach(i=>Snd.tone(1900,n+.26+i*.13,.11,{v:.13,to:2700,slide:.08,wet:.2}))},
   coin(n){Snd.tone(988,n,.09,{v:.16,type:'square'});Snd.tone(1319,n+.08,.35,{v:.14,type:'square'})},
   buy(n){Snd.tone(520,n,.12,{v:.2,type:'triangle',to:780,slide:.1})},
+  // beli dari pemain lain: denting kasir + dua nada naik (suara khas spesiesnya menyusul, lihat pmBuy)
+  pbuy(n){Snd.tone(988,n,.08,{v:.13,type:'square'});Snd.tone(1319,n+.07,.26,{v:.11,type:'square'});[659,784,1047].forEach((f,i)=>Snd.tone(f,n+.16+i*.08,.5,{v:.13,type:'triangle',wet:.4}))},
+  // lencana baru: denting logam yang makin megah per tingkat (1 perunggu, 2 perak, 3 emas / Morph Legend)
+  badge1(n){Snd.noise(n,.05,{f:2600,q:3,v:.22,a:.002});[[587,0],[880,.13]].forEach(([f,d])=>{Snd.tone(f,n+d,.8,{v:.17,type:'triangle',wet:.4});Snd.tone(f*2.76,n+d,.3,{v:.035,wet:.4})})},
+  badge2(n){Snd.noise(n,.05,{f:3400,q:3,v:.22,a:.002});[[659,0],[880,.12],[1319,.24]].forEach(([f,d])=>{Snd.tone(f,n+d,1,{v:.15,type:'triangle',wet:.5});Snd.tone(f*2.76,n+d,.35,{v:.035,wet:.5})});
+   for(let i=0;i<6;i++)Snd.tone(2600+Math.random()*1600,n+.45+i*.07,.35,{v:.04,wet:.7})},
+  badge3(n){Snd.noise(n,.06,{f:4200,q:3,v:.24,a:.002});[[523,0,.15],[659,.15,.15],[784,.3,.15]].forEach(([f,d,l])=>Snd.brass([f],n+d,l+.05,.042));Snd.brass([523,659,784,1047],n+.47,1.7,.026);Snd.tone(131,n+.47,1.2,{v:.16,type:'triangle',wet:.3});
+   Snd.claps(n+.6,2,50);for(let i=0;i<10;i++)Snd.tone(2400+Math.random()*2200,n+.55+i*.1,.4,{v:.045,wet:.75})},
   quest(n){[523,659,784,1047].forEach((f,i)=>Snd.tone(f,n+i*.09,.45,{v:.17,type:'triangle',wet:.35}))},
   level(n){[392,523,659,784,1047].forEach((f,i)=>Snd.tone(f,n+i*.08,.5,{v:.16,type:'triangle',wet:.4}));[523,659,784].forEach(f=>Snd.tone(f*2,n+.45,1.1,{v:.09,wet:.6}))},
   morph(n){for(let i=0;i<7;i++)Snd.tone(1400+Math.random()*1800,n+i*.055,.35,{v:.09,wet:.6});Snd.tone(2093,n+.4,.9,{v:.08,wet:.7})},
@@ -3553,12 +3585,12 @@ const Snd={DEF:SND_DEF,cfg:Object.assign({},SND_DEF,(()=>{try{return JSON.parse(
    Snd.claps(n+1.3,3,90);for(let i=0;i<12;i++)Snd.tone(2400+Math.random()*2400,n+1.4+i*.11,.4,{v:.04,wet:.75})},
   jackpot(n){[523,659,784,1047,1319].forEach((f,i)=>Snd.tone(f,n+i*.07,.6,{v:.15,type:'triangle',wet:.45}));for(let i=0;i<9;i++)Snd.tone(1800+Math.random()*2200,n+.35+i*.05,.4,{v:.07,wet:.7});Snd.tone(1568,n+.35,1.3,{v:.1,wet:.7})}},
  // efek penting membuat musik & suara lingkungan mengecil sebentar
- DUCK:{dexdone:4.2,reveal:1.1,ct_enter:.6,ct_pod:2.4,ct_win:2.6,coin:.8,quest:1.1,level:1.6,morph:1.2,hatch:.9,jackpot:1.8,pair:.7,laid:.6},
+ DUCK:{pbuy:.8,badge1:1,badge2:1.4,badge3:2.6,dexdone:4.2,reveal:1.1,ct_enter:.6,ct_pod:2.4,ct_win:2.6,coin:.8,quest:1.1,level:1.6,morph:1.2,hatch:.9,jackpot:1.8,pair:.7,laid:.6},
  duck(d){const g=this.db.gain,n=this.ctx.currentTime;g.cancelScheduledValues(n);g.setTargetAtTime(.3,n,.04);g.setTargetAtTime(1,n+d,.35)},
- VIB:{dexdone:[40,60,40,60,40,60,120],reveal:[20,30,20,30,50],ct_enter:[15,30,25],ct_win:[30,40,30,40,30,40,80],msg:15,trade:[20,40,20],friend:[15,30,15],coin:15,hatch:[25,40,25],quest:[30,50,30],level:[40,60,40,60,90],morph:[20,30,20,30,20],jackpot:[30,40,30,40,30,40,80],err:[60]},
+ VIB:{pbuy:[15,30,15],badge1:[25,40,30],badge2:[25,40,25,40,45],badge3:[30,40,30,40,30,40,90],dexdone:[40,60,40,60,40,60,120],reveal:[20,30,20,30,50],ct_enter:[15,30,25],ct_win:[30,40,30,40,30,40,80],msg:15,trade:[20,40,20],friend:[15,30,15],coin:15,hatch:[25,40,25],quest:[30,50,30],level:[40,60,40,60,90],morph:[20,30,20,30,20],jackpot:[30,40,30,40,30,40,80],err:[60]},
  vib(k){if(!this.cfg.vib||!navigator.vibrate||!this.VIB[k])return;try{navigator.vibrate(this.VIB[k])}catch(e){}},
  spec(sp){const k='sp_'+(SPECIES[sp]?sp:'ball'),now=performance.now();if(now-(this.last['spx']||0)<2500)return;this.last['spx']=now;this.play(k)},
- play(k,delay){this.vib(k);if(k==='level'||k==='quest'||k==='jackpot'||k==='dexdone')this.lift();if(!this.cfg.sfx||this.cfg.mute||(k==='tick'&&!this.cfg.clk))return;this.unlock();if(!this.ctx||this.ctx.state!=='running')return;const now=performance.now();if(now-(this.last[k]||0)<120)return;this.last[k]=now;
+ play(k,delay){this.vib(k);if(k==='level'||k==='quest'||k==='jackpot'||k==='dexdone'||k==='badge3')this.lift();if(!this.cfg.sfx||this.cfg.mute||(k==='tick'&&!this.cfg.clk))return;this.unlock();if(!this.ctx||this.ctx.state!=='running')return;const now=performance.now();if(now-(this.last[k]||0)<120)return;this.last[k]=now;
   try{this.FX[k](this.ctx.currentTime+.01+(delay||0));if(this.DUCK[k])this.duck(this.DUCK[k]+(delay||0))}catch(e){}},
  // satu suara utama untuk hasil sebuah aksi (banyak kejadian dalam sebulan tetap satu suara)
  after(a,r,rep0){const H=new Set(((r&&r.head)||[]).map(h=>h[0])),lv=rep0!=null&&S&&repLevel(S.rep)>repLevel(rep0),q=r&&r.quests&&r.quests.length;
@@ -4021,11 +4053,11 @@ var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,b
   const o=reset?null:this.out;
   Cloud.status='sync';renderAcct();
   try{
-   const body={},B=this.base;if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}if(B&&!reset){body.rev=B.rev;body.pv=2;if(B.sg)body.sg=B.sg;   // v89: server cukup mengirim perubahan · v93: pv 2 · v98: sg = segel save dari server
+   const body={},B=this.base;if(Gz.on)body.gz=1;if(action)body.action=action;if(o){body.actions=o.q;body.bid=o.bid}if(B&&!reset){body.rev=B.rev;body.pv=2;if(B.sg)body.sg=B.sg;   // v89: server cukup mengirim perubahan · v93: pv 2 · v98: sg = segel save dari server
     if(Date.now()>this.warm)body.sv=await packSave(B.json)}   // server hampir pasti sudah lupa: langsung sertakan save
    let{data,error}=await Cloud.sb.functions.invoke('game',{body});
    if(!error&&data&&data.need&&body.rev!==undefined&&!body.sv){body.sv=await packSave(B.json);({data,error}=await Cloud.sb.functions.invoke('game',{body}))}   // v93: server lupa, aksi belum dijalankan
-   if(error||!data||data.need)throw new Error('network');
+   if(error||!data||data.need){if(!data||!data.need)Gz.fail(error);throw new Error('network')}Gz.bad=0;
    this.warm=typeof data.k==='number'?Date.now()+data.k*1000:0;
    if(data.server){Online.server=data.server;Upd.srv(data.server.v)}
    if(data.state){if(o&&this.out===o)this.out=null;this.retry=0;Cloud.adopt({data:data.state,rev:data.rev,sg:data.sg})}
@@ -4056,6 +4088,17 @@ var Online={busy:false,bg:false,server:null,q:[],out:null,t0:0,tq:null,retry:0,b
   for(const a of L)try{Core.applyAction(S,JSON.parse(JSON.stringify(a)))}catch(e){}}
 };
 document.addEventListener('scroll',e=>{const g=e.target;if(g&&g.id==='glog'&&g.scrollTop<60&&Global.more&&Global.loaded)Global.older()},true);   // v90 (web): chat Global digulir ke atas
+// v99: balasan server game dikompres (hemat kuota). Dicoba dulu sekali per perangkat dengan balasan kecil; kalau tidak terbaca, tetap memakai
+// balasan biasa dan dicoba lagi seminggu kemudian. Dua kegagalan berturut-turut saat dipakai = dimatikan, aksinya diulang tanpa kompres.
+const Gz={KEY:'ml_gz_v1',on:false,bad:0,
+ get(){try{return JSON.parse(localStorage.getItem(this.KEY))||{}}catch(e){return{}}},
+ set(ok){this.on=ok;this.bad=0;try{localStorage.setItem(this.KEY,JSON.stringify({ok:ok?1:0,at:Date.now()}))}catch(e){}},
+ init(){this.on=this.get().ok===1},
+ async probe(){const g=this.get();if(this.on||!Cloud.user||!Cloud.sb||(g.at&&Date.now()-g.at<6048e5))return;
+  try{const{data,error}=await Cloud.sb.functions.invoke('game',{body:{ping:'gz'}});if(this.net(error))return;this.set(!error&&!!data&&data.ok===1&&typeof data.pad==='string'&&data.pad.length===1080)}catch(e){}},
+ net(e){return!!e&&/^Functions/.test(e.name||'')},   // gangguan jaringan / server, bukan balasan yang tidak terbaca
+ fail(e){if(this.on&&!this.net(e)&&++this.bad>=2)this.set(false)}};
+Gz.init();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Online.pending()){if(Online.busy)return;Online.flush().catch(()=>{})}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)SaveCache.put()});
 window.addEventListener('pagehide',ev=>{SaveCache.put();Online.beacon(ev)});
@@ -4197,6 +4240,7 @@ var Cloud={sb:null,user:null,profile:null,status:'checking',err:'',lastSaved:0,r
    await this.ensureProfile();
    if(!await SaveCache.open())await Online.act({type:'init'});
    SEL={m:null,f:null};Upd.tab();render();toast(t('t_online'));
+   setTimeout(()=>Gz.probe(),6000);
    setTimeout(()=>{PN.maybeShow().catch(e=>console.warn('pn',e))},400);
    try{Social.start()}catch(e){console.warn('social',e)}
    // v67: pergantian minggu kontes berjalan "malas" di database; dipicu juga saat pemain membuka game
@@ -4436,6 +4480,7 @@ function srcTxt(s){const r=srcOf(s);if(!r)return t('og_got_unknown');const tn=r.
    Aturan & perhitungan di core.js (BADGES). Gambarnya SVG buatan kode, dijadikan <img> sekali per lencana + tingkat (badgeUrl).
    t = 0 terkunci, 1 Perunggu, 2 Perak, 3 Emas. Nama tingkat berbahasa Inggris di kedua bahasa (keputusan pemilik game). */
 const BG_NAME={dex:['Gene Hunter','Morph Seeker','Morph Archivist'],gen:['Bloodline','Pure Lineage','Eternal Dynasty'],sp:['Multi-Keeper','Wild Curator','Apex Keeper'],q:['Fine Scale','Show Grade','Living Masterpiece'],ord:['Trusted Breeder','Elite Supplier','Black Label'],ct:['Challenger','Podium Beast','Grand Champion'],legend:['','','Morph Legend']};
+const BG_CONF=[null,['#e0935a','#ffd9b0','#b0642c'],['#cdd8e4','#ffffff','#8fa3b8'],['#f6c445','#fff3b0','#ffffff','#d98a1f']];
 const BG_HUE={dex:'#2f8f83',gen:'#a5283a',sp:'#4d8a2f',q:'#6a45b5',ord:'#30343c',ct:'#1f5fa8',legend:'#7a1fa0'};
 const BG_T=[{a:'#3a3832',b:'#2a2824',c:'#55524a',e:'#6b675d'},{a:'#f0b27a',b:'#7a3f16',c:'#c9793a',e:'#ffd9b0'},{a:'#ffffff',b:'#5d6a78',c:'#b4c0cc',e:'#ffffff'},{a:'#fff3b0',b:'#8a5a00',c:'#f0b429',e:'#fff9d8'}];
 const bgMix=h=>'#'+[1,3,5].map((i,j)=>Math.round(parseInt(h.substr(i,2),16)*.32+[11,10,8][j]*.68).toString(16).padStart(2,'0')).join('');
@@ -4482,8 +4527,10 @@ function badgeAll(){const g=(S.bdg&&S.bdg.g)||{},on=(S.bdg&&S.bdg.p)||'';
 // lencana baru: dibandingkan sebelum & sesudah aksi (game)
 function badgeNew(o){const g=(S&&S.bdg&&S.bdg.g)||{},l=Object.keys(g).filter(k=>g[k]>(o[k]||0)&&BG_NAME[k]);if(!l.length)return;
  const show=(n=0)=>{if(n<40&&(!$('modal').classList.contains('hidden')||Tut.cur)){setTimeout(()=>show(n+1),1500);return}
-  modal(`<div class="fstm"><h2>🎖️ ${t(l.length>1?'bg_new_n':'bg_new')}</h2><div class="bgnew${l.length>1?' many':''}">${l.map(k=>`<div>${badgeImg(k,g[k],l.length>1?84:132)}<b>${esc(badgeName(k,g[k]))}</b><span>${badgeReq(k,g[k])}</span></div>`).join('')}</div><button class="pri fstb" data-act="bg_all">${t('bg_seeall')}</button><button class="ghost sm" data-act="close">${t('close')}</button></div>`);
-  FX.confetti(50,innerWidth/2,innerHeight*.3);if(FX.full())Snd.sparkle()};setTimeout(()=>show(),700)}
+  modal(`<div class="fstm"><h2>🎖️ ${t(l.length>1?'bg_new_n':'bg_new')}</h2><div class="bgnew${l.length>1?' many':''}">${l.map((k,i)=>`<div><div class="bgw t${g[k]}${k==='legend'?' lg':''}" style="--i:${i};--bi:url(&quot;${badgeUrl(k,g[k])}&quot;)">${badgeImg(k,g[k],l.length>1?84:132)}</div><b>${esc(badgeName(k,g[k]))}</b><span>${badgeReq(k,g[k])}</span></div>`).join('')}</div><button class="pri fstb" data-act="bg_all">${t('bg_seeall')}</button><button class="ghost sm" data-act="close">${t('close')}</button></div>`);
+  // tingkat tertinggi yang baru didapat menentukan suara, warna, dan banyaknya konfeti
+  const T=Math.max(...l.map(k=>g[k]));Snd.play('badge'+T);const w=document.querySelector('#modal .bgnew'),R=w&&w.getBoundingClientRect();
+  FX.confetti([0,22,40,84][T],innerWidth/2,R?R.top+R.height*.4:innerHeight*.3,BG_CONF[T]);if(FX.full()&&T>1)Snd.sparkle()};setTimeout(()=>show(),700)}
 
 /* ========= PROFIL ========= */
 const Profile={cur:null,edit:null};const BIO_MAX=160,SHOW_MAX=6;
@@ -4852,7 +4899,7 @@ var Mod={sum:null,reports:[],hist:false,mutes:[],log:[],logMore:false,loaded:fal
   const{data,error}=await this.sb().rpc('admin_market',{p_kind:this.mk.kind,p_before:last.id});if(error){toast(errText(error));return}
   this.mk.rows=this.mk.rows.concat(data.rows||[]);this.mk.more=(data.rows||[]).length===30;render()},
  mktDownForm(id){const r=this.mk.rows.find(x=>x.id===id);if(!r)return;
-  modal(`<h2>${t('mkt_down_h',{n:esc(r.code+' '+r.name)})}</h2><p class="sub">${t('mkt_down_sub',{u:esc(r.seller_name)})}</p>${miniList([r.snake])}
+  modal(`<h2>${t('mkt_down_h',{n:esc(r.code+' '+dispName(r.snake))})}</h2><p class="sub">${t('mkt_down_sub',{u:esc(r.seller_name)})}</p>${miniList([r.snake])}
   <form data-form="mktdown" class="bugform" novalidate><input type="hidden" name="id" value="${r.id}">
    <label>${t('mkt_reason')}<textarea name="reason" rows="2" maxlength="300" placeholder="${t('mkt_reason_ph')}"></textarea></label>
    <div class="msg" id="mkmsg"></div>
@@ -4864,7 +4911,7 @@ var Mod={sum:null,reports:[],hist:false,mutes:[],log:[],logMore:false,loaded:fal
   btn.disabled=false;if(error){$('mkmsg').innerHTML=`<div class="warn">${errText(error)}</div>`;return}
   closeModal(true);toast(t('t_mkt_down'));this.load()},
  mktRow(r){const s=r.snake,sold=this.mk.kind==='sold',tags=[r.hi&&'mkt_hi',r.pair&&'mkt_pair',r.fr&&'mkt_fr',r.excluded&&'mkt_ex'].filter(Boolean).map(k=>`<span class="tag a">${t(k)}</span>`).join(' ');
-  return `<div class="panel modrep"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="row" style="gap:8px"><img${ltS(s)} class="mini" src="${sThumb(s)}" alt=""><span><span class="tbid">${esc(r.code)}</span> ${sexIcon(r.sex)} ${esc(r.name)} · <b>${money(r.price)}</b> <span class="kbd">(${t('mkt_val',{v:money(r.value)})})</span></span></span><span>${tags}</span></div>
+  return `<div class="panel modrep"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="row" style="gap:8px"><img${ltS(s)} class="mini" src="${sThumb(s)}" alt=""><span><span class="tbid">${esc(r.code)}</span> ${sexIcon(r.sex)} ${esc(dispName(s))} · <b>${money(r.price)}</b> <span class="kbd">(${t('mkt_val',{v:money(r.value)})})</span></span></span><span>${tags}</span></div>
    <div class="kbd">${r.seller_name?profLink(r.seller_name):`<i>${t('tr_gone')}</i>`}${sold?` → ${r.buyer_name?profLink(r.buyer_name):`<i>${t('tr_gone')}</i>`} · ${dtm(r.resolved_at)}`:` · ${dtm(r.created_at)} · ⏳ ${pmLeft(r.expires_at)}`}</div>
    <div class="actions">${sold?`<button class="ghost sm" data-act="mkt_ex" data-id="${r.id}" data-v="${r.excluded?0:1}">${t(r.excluded?'mkt_include':'mkt_exclude')}</button>`:`<button class="ghost danger sm" data-act="mkt_down" data-id="${r.id}">${t('mkt_down')}</button>`}</div></div>`},
  untilTxt(u){return u?t('mu_until',{d:dtm(u)}):t('mu_forever')},
