@@ -24,7 +24,7 @@ const AF_BANDS=[[6.75,8.55],[9.95,12.05],[14.0,15.95],[17.9,20.1],[22.1,24.2],[2
 function afPattern(A,seed){const st=A.st,k0=seed%997,H=(i,j)=>gfH(i,j,k0)-.5,B=AF_BANDS.map(([a,b],i)=>{const m=(a+b)/2+H(i,3)*(i<2?.36:.5),h=(b-a)/2*(1+H(i,5)*.26)*(st.pat==='zulu'?.62:1);return[m,h,i<2?1.05+.7*H(i,8):0]});
  return(t,u,D,lod)=>{const au=Math.abs(u);if(st.pat==='none')return -9;
   const w1=gfVN(u*2.2+9,t*.55,k0+1)-.5,w2=gfVN(u*6.5+3,t*1.9,k0+2)-.5,w3=gfVN(u*15,t*4.6,k0+3)-.5,wob=(t>14?.42:.55)*w1+.28*w2+.07*w3+D*(lod?.35:.6);let d=-9;
-  if(st.pat==='sstinger'){const c=t<4.9?-9:(.47-.03*(t-6))*(1-ss01((t-11.6)/2.5))-au+wob*.16;return Math.max(c*2.2,t>14.2?-9:-9)}
+  if(st.pat==='sstinger'){const c=t<4.9?-9:(.47-.03*(t-6))*(1-ss01((t-11.6)/2.5))-au+wob*.16;return t>13.9?-9:c*2.2}
   for(let i=0;i<B.length;i++){const[m,h,sl]=B[i],bd=i<2;let tc=m-sl*u,hh=h;
    if(bd){hh*=1-.30*ss01((au-.35)/.5)}
    if(st.pat==='zulu'){tc=m-sl*u*.55+(.30-au)*(bd?2.3:1.1);hh*=.80+.3*(gfVN(t*.9,u*3,k0+7)-.2)}
