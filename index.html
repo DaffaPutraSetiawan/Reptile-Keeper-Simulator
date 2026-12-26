@@ -614,6 +614,7 @@ body.gated #updb{display:none}
 <script src="corn-foto.js"></script>
 <script src="hg-peta.js"></script>
 <script src="hg-foto.js"></script>
+<script src="af-foto.js"></script>
 <script src="axo-foto.js"></script>
 <script src="rs-foto.js"></script>
 <script src="foto-gerak.js"></script>
@@ -2178,6 +2179,26 @@ function cornColor(t,u,A,n1,n2,seed){const st=A.st,au=Math.abs(u);let c=A.g.slic
  if(st.flat)c=lerp(c,[150,150,156],.15);
  const f=1.1-.32*au*au;return[clamp(c[0]*f,0,255),clamp(c[1]*f,0,255),clamp(c[2]*f,0,255)]}
 
+// v101: warna & pola fat-tailed gecko per gen + label line-bred. g = dasar, p = belang, ed = tepi belang, head = tudung kepala, w = titik/garis putih
+function afLook(tr,lb){const S=new Set(tr),B=new Set(lb||[]),h=k=>S.has('af'+k),am=h('amel'),ca=!am&&h('car'),gh=!am&&h('gho'),or=h('oreo'),no=h('pat'),ss=h('sstg'),st={pat:no?'none':ss?'sstinger':h('zul')?'zulu':h('stg')?'stinger':'band',stripe:h('str'),wo:h('wo'),jungle:!no&&!ss&&B.has('Jungle'),granite:!no&&!ss&&B.has('Granite'),blush:!or&&B.has('Starburst')};
+ let g=[216,172,130],p=[98,64,46],ed=[58,36,27],eye=[24,20,20],belly=[244,226,212],w=[246,236,220],back=[186,120,72],woC=[248,241,232];
+ if(am){g=[250,222,200];p=[242,158,104];ed=[230,128,76];eye=[150,44,54];belly=[252,238,230];w=[255,250,246];back=[248,178,122];woC=[255,250,245]}
+ else if(ca&&gh){g=[236,204,178];p=[190,154,138];ed=[164,128,116];eye=[62,34,34];belly=[250,236,226];back=[218,170,134]}
+ else if(ca){g=[238,192,146];p=[184,128,96];ed=[152,98,72];eye=[74,28,28];belly=[250,232,218];back=[220,154,102]}
+ else if(gh){g=[226,190,160];p=[152,126,124];ed=[124,100,102];eye=[34,31,33];belly=[248,234,224];back=[202,164,136]}
+ if(or){if(am){g=[252,243,238];p=[242,206,198];ed=[234,184,176];belly=[255,249,246];w=[255,255,253];back=[248,226,218]}
+  else if(ca&&gh){g=[242,234,228];p=[202,188,186];ed=[180,164,164];back=[222,210,206]}
+  else if(ca){g=[240,230,222];p=[186,166,158];ed=[156,134,130];belly=[250,246,242];back=[216,200,190]}
+  else if(gh){g=[216,210,210];p=[142,134,142];ed=[114,106,116];belly=[240,236,236];back=[178,170,178];if(no){g=[200,192,202];back=[168,158,172];belly=[230,224,230]}}
+  else{g=[214,208,202];p=[62,58,60];ed=[30,28,31];belly=[244,241,238];w=[252,251,249];back=[128,123,124]}}
+ let head=lerp(p,g,.12),tbase=null,hw=1;
+ if(!or&&B.has('Tangerine')){const T=am?[252,152,74]:ca?[246,150,74]:gh?[240,152,88]:[240,138,58];g=lerp(g,T,.8);back=lerp(back,T,.6);if(am){p=lerp(p,[244,112,44],.6);ed=lerp(ed,[226,88,34],.6)}else{p=lerp(p,[136,72,40],.35)}head=lerp(p,g,.22)}
+ if(st.blush){g=lerp(g,[250,226,196],.42);head=lerp(lerp(p,g,.5),[240,150,84],.55);tbase=[242,150,72];ed=lerp(ed,p,.2)}
+ if(no||ss){head=lerp(back,p,.18);hw=.8}
+ const A={g,p,ed,belly,w,eye,st,head,hw,woC,tbase,back:no?back:ss?null:null,backT:.8,cw:no?0:ss?.25:.85,edw:st.wo?.3:.8,wd:no||ss?0:.8,wt:no?.45:.62,lm:no||ss?0:st.wo?.12:.30,sw:h('sstg')?.125:h('stg')?.105:.082,sc:lerp(w,g,.12),gr:lerp(lerp(g,w,.3),p,.18),hole:am?[196,96,92]:[58,34,32]};
+ if(st.wo)A.g=lerp(g,or?g:[244,190,140],.35);
+ if(ss){A.p=lerp(p,back,.45);A.ed=lerp(ed,p,.5);A.edw=.5}
+ A.leg=lerp(g,belly,.16);if(st.wo)A.head=lerp(head,woC,.35);A.lid=lerp([250,236,214],g,.22);st.woC=st.woC||woC;return A}
 // v100: warna hognose per gen & label line-bred. g = dasar, sd = bercak, bd = tepi bercak; dipakai hog-foto (hg-foto.js) dan gambar cadangan (drawCorn).
 function hogLook(tr,lb){const S=new Set(tr),B=new Set(lb||[]),h=k=>S.has('hg'+k);
  let g=[204,176,132],sd=[112,80,50],bd=[62,42,28],eye=[92,58,30],pu=[12,10,10];const al=h('alb'),ax=h('axa'),lv=h('lav'),tf=h('tof'),sb=h('sab'),hy=h('hyp');
@@ -2351,7 +2372,7 @@ const fotoSp=(load,foto,kode)=>({st:'',n:0,by:new Map(),keys:[],
  init(){if(this.st)return;this.st='wait';const w=setTimeout(()=>this.swap('kode'),5000),end=st=>{clearTimeout(w);this.swap(st)};
   try{load().then(()=>end('foto'),()=>end('kode'))}catch(e){clearTimeout(w);this.st='kode'}},
  draw(cv,...a){if(this.st==='foto')try{return foto(cv,...a)}catch(e){console.warn('gambar foto',e)}kode(cv,...a)}});
-const FOTO={leo:fotoSp(()=>gfLoad(GF_SRC,GF_META),(...a)=>drawGeckoFoto(...a),drawGecko),bd:fotoSp(()=>bfLoad(BF_SRC,BF_META),(...a)=>drawBeardieFoto(...a),drawBeardie),ball:fotoSp(()=>pfLoad(PF_SRC,PF_META),(...a)=>drawSnakeFoto(...a),drawSnake),cs:fotoSp(()=>cfLoad(CF_SRC,CF_META),(...a)=>drawCornFoto(...a),drawCorn),axo:fotoSp(()=>xfLoad(XF_SRC,XF_META),(...a)=>drawAxoFoto(...a),drawAxo),rs:fotoSp(()=>tfLoad(TF_SRC,TF_META),(...a)=>drawTurtleFoto(...a),drawTurtle),hg:fotoSp(()=>hfLoad(HF_SRC,HF_META),(...a)=>drawHogFoto(...a),(cv,tr,seed,lb,o)=>drawCorn(cv,tr,seed,lb,{...o,look:(a,b)=>{const L=hogLook(a,b);L.st.pat=L.st.pat==='none'||L.st.pat==='super'?'none':'saddle';L.st.round=1;return L}}))};
+const FOTO={leo:fotoSp(()=>gfLoad(GF_SRC,GF_META),(...a)=>drawGeckoFoto(...a),drawGecko),bd:fotoSp(()=>bfLoad(BF_SRC,BF_META),(...a)=>drawBeardieFoto(...a),drawBeardie),ball:fotoSp(()=>pfLoad(PF_SRC,PF_META),(...a)=>drawSnakeFoto(...a),drawSnake),cs:fotoSp(()=>cfLoad(CF_SRC,CF_META),(...a)=>drawCornFoto(...a),drawCorn),axo:fotoSp(()=>xfLoad(XF_SRC,XF_META),(...a)=>drawAxoFoto(...a),drawAxo),rs:fotoSp(()=>tfLoad(TF_SRC,TF_META),(...a)=>drawTurtleFoto(...a),drawTurtle),hg:fotoSp(()=>hfLoad(HF_SRC,HF_META),(...a)=>drawHogFoto(...a),(cv,tr,seed,lb,o)=>drawCorn(cv,tr,seed,lb,{...o,look:(a,b)=>{const L=hogLook(a,b);L.st.pat=L.st.pat==='none'||L.st.pat==='super'?'none':'saddle';L.st.round=1;return L}})),af:fotoSp(()=>afLoad(AF_SRC,AF_META),(...a)=>drawFatFoto(...a),(cv,tr,seed,lb,o)=>drawGecko(cv,tr.includes('afpat')?['murphy']:tr.includes('afamel')?['tremper']:tr.includes('aforeo')?['macksnow']:[],seed,[],o))};
 // v74 (web): lencana GFP / RFP di pojok kiri atas gambar axolotl (gambar cahaya biasa), supaya tetap mudah dikenali di koleksi, pasar, chat, dll.
 function uvChip(c,tr,sp,big){if(sp!=='axo'||tr.includes('uv'))return;const L=[tr.includes('gfp')&&['GFP','#7dff86'],tr.includes('rfp')&&['RFP','#ff6f9c']].filter(Boolean);if(!L.length)return;
  const x=c.getContext('2d'),H=c.height,h=Math.round(H*(big?.09:.15)),f=Math.round(h*.6),pad=Math.round(h*.42),m=Math.round(H*.06);let px=m;x.save();x.font=`700 ${f}px 'DM Sans',system-ui,sans-serif`;x.textBaseline='middle';
