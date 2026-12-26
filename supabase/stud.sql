@@ -2,7 +2,8 @@
 -- Morph Lab — SEWA PEJANTAN (stud service, v58)
 -- * Pemilik menawarkan jantan lewat Edge Function "game" (aksi stud_list): server menghitung nilai jantan dan
 --   menolak biaya di bawah 50% nilai. Jantan TETAP di save pemilik (tidak dititipkan) dan tetap bisa dipakai sendiri.
--- * Satu penawaran bisa disewa total 5 kali, tanpa batas waktu. Selesai setelah 5 sewa atau dibatalkan pemilik.
+-- * Satu penawaran bisa disewa total 5 kali dan tayang maksimal 7 hari (v100; dulu tanpa batas waktu). Selesai setelah 5 sewa,
+--   lewat 7 hari, atau dibatalkan pemilik.
 --   Penawaran otomatis batal kalau jantannya sudah tidak ada di save pemilik (dijual, di-trade, mati, akun di-reset)
 --   atau sedang diiklankan.
 -- * Penyewa menyewa lewat Edge Function (aksi stud_book): server membaca jantan asli dari save pemilik (_stud_peek),
@@ -24,14 +25,19 @@ create table if not exists public.stud_listings (
   value       integer not null default 0,            -- nilai jantan saat ditawarkan
   uses        integer not null default 0,
   max_uses    integer not null default 5 check (max_uses between 1 and 5),
-  status      text not null default 'active' check (status in ('active', 'done', 'cancelled', 'gone')),
+  status      text not null default 'active' check (status in ('active', 'done', 'cancelled', 'gone', 'expired')),
   created_at  timestamptz not null default now(),
+  expires_at  timestamptz not null default now() + interval '7 days',   -- v100
   resolved_at timestamptz,
   check (uses between 0 and max_uses)
 );
 -- v60: spesies kura-kura brazil (rs)
 alter table public.stud_listings drop constraint if exists stud_listings_sp_check;
 alter table public.stud_listings add constraint stud_listings_sp_check check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg'));
+-- v100: penawaran tayang maksimal 7 hari. Penawaran yang sudah ada saat migrasi mendapat 7 hari sejak migrasi.
+alter table public.stud_listings add column if not exists expires_at timestamptz not null default now() + interval '7 days';
+alter table public.stud_listings drop constraint if exists stud_listings_status_check;
+alter table public.stud_listings add constraint stud_listings_status_check check (status in ('active', 'done', 'cancelled', 'gone', 'expired'));
 create index if not exists stud_active_idx on public.stud_listings (status, sp, id desc) where status = 'active';
 create index if not exists stud_owner_idx on public.stud_listings (owner, id desc);
 -- satu penawaran aktif per jantan
@@ -64,10 +70,12 @@ returns jsonb language sql stable security definer set search_path = '' as $$
    limit 1;
 $$;
 
--- Tutup penawaran aktif yang jantannya sudah tidak ada / sedang diiklankan.
+-- Tutup penawaran aktif yang sudah lewat 7 hari (v100), lalu yang jantannya sudah tidak ada / sedang diiklankan.
 create or replace function public._stud_sweep(p_owner uuid default null)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
+  update public.stud_listings l set status = 'expired', resolved_at = l.expires_at
+   where l.status = 'active' and l.expires_at <= now() and (p_owner is null or l.owner = p_owner);
   update public.stud_listings l set status = 'gone', resolved_at = now()
    where l.status = 'active' and (p_owner is null or l.owner = p_owner) and public._stud_male(l) is null;
 end $$;
@@ -82,7 +90,7 @@ begin
   return jsonb_build_object('id', l.id, 'owner_name', public._username(l.owner), 'mine', l.owner = me,
     'rep', (select coalesce((s.rank ->> 'rep')::int, (s.rank ->> 'orders')::int, 0) from public.saves s where s.user_id = l.owner),
     'sp', l.sp, 'code', l.code, 'name', l.name, 'fee', l.fee, 'value', l.value, 'uses', l.uses, 'max_uses', l.max_uses,
-    'status', l.status, 'created_at', l.created_at, 'resolved_at', l.resolved_at,
+    'status', l.status, 'created_at', l.created_at, 'resolved_at', l.resolved_at, 'expires_at', l.expires_at,
     'snake', case when m is null then null else public._public_snake(m) ||
       jsonb_build_object('anc', m -> 'anc', 'inb', m -> 'inb', 'af', m -> 'af', 'ped', m -> 'ped', 'lastLaid', m -> 'lastLaid') end);
 end $$;
@@ -125,7 +133,7 @@ begin
   select * into l from public.stud_listings where id = p_listing;
   if not found then raise exception 'stud_not_found'; end if;
   if l.owner = p_user then raise exception 'own_stud'; end if;
-  if l.status <> 'active' or l.uses >= l.max_uses then raise exception 'stud_closed'; end if;
+  if l.status <> 'active' or l.uses >= l.max_uses or l.expires_at <= now() then raise exception 'stud_closed'; end if;
   m := public._stud_male(l);
   if m is null then raise exception 'stud_closed'; end if;   -- penawarannya ditutup oleh _stud_sweep berikutnya
   return jsonb_build_object('id', l.id, 'sp', l.sp, 'fee', l.fee, 'owner', coalesce(public._username(l.owner), ''),
@@ -144,7 +152,7 @@ begin
   select * into l from public.stud_listings where id = p_listing for update;
   if not found then raise exception 'stud_not_found'; end if;
   if l.owner = p_user then raise exception 'own_stud'; end if;
-  if l.status <> 'active' or l.uses >= l.max_uses or l.fee <> p_fee then raise exception 'stud_closed'; end if;
+  if l.status <> 'active' or l.uses >= l.max_uses or l.fee <> p_fee or l.expires_at <= now() then raise exception 'stud_closed'; end if;
   if public._stud_male(l) is null then raise exception 'stud_closed'; end if;
   update public.saves set data = p_data, rev = p_old_rev + 1, game_turn = coalesce((p_data ->> 'turn')::int, game_turn), rank = p_rank
    where user_id = p_user and rev = p_old_rev;

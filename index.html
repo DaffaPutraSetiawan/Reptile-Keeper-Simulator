@@ -764,10 +764,10 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  stud_norel:'✓ Bukan kerabat (inbreeding 0%)',stud_fee:'Biaya sewa',stud_money_now:'Saldo sekarang',stud_money_after:'Saldo sesudah',
  stud_warn:p=>`⚠ Biaya tidak dikembalikan kalau betina gagal ovulasi bulan depan (peluang ovulasi ${p.sp} ${p.o}%).`,stud_yes:'Ya, sewa & pasangkan',
  stud_offer:'🧬 Tawarkan sebagai pejantan',stud_offer_h:'Tawarkan sebagai pejantan',stud_fee_l:'Biaya sewa per kawin ($)',stud_fee_min:p=>`Minimal ${p.m} (50% dari nilai jantan ${p.v}), tanpa batas atas.`,
- stud_rules:p=>`<li>Bisa disewa pemain lain <b>maksimal ${p.n} kali</b>. Penawaran tidak punya batas waktu: berakhir setelah ${p.n} sewa terpakai atau kamu batalkan.</li><li>Jantan tetap di koleksimu dan tetap bisa kamu kawinkan sendiri.</li><li>Uang sewa masuk ke saldomu setiap kali disewa (lewat kiriman), dan tidak dikembalikan ke penyewa kalau betinanya gagal ovulasi.</li><li>Penawaran otomatis batal kalau jantan ini kamu jual, trade, iklankan, atau mati.</li>`,
+ stud_rules:p=>`<li>Bisa disewa pemain lain <b>maksimal ${p.n} kali</b>. Penawaran tayang <b>maksimal ${p.d} hari</b>, dan berakhir lebih cepat kalau ${p.n} sewa sudah terpakai atau kamu batalkan. Setelah itu jantannya bisa ditawarkan lagi.</li><li>Jantan tetap di koleksimu dan tetap bisa kamu kawinkan sendiri.</li><li>Uang sewa masuk ke saldomu setiap kali disewa (lewat kiriman), dan tidak dikembalikan ke penyewa kalau betinanya gagal ovulasi.</li><li>Penawaran otomatis batal kalau jantan ini kamu jual, trade, iklankan, atau mati.</li>`,
  stud_offer_yes:'Tawarkan',stud_offered:p=>`🧬 Sedang ditawarkan sebagai pejantan · ${p.p} per kawin · sisa sewa ${p.l} dari ${p.m}`,stud_need_age:p=>`Bisa ditawarkan sebagai pejantan mulai umur ${p.a}.`,stud_need_unlist:'Batalkan iklan dulu untuk menawarkan sebagai pejantan.',
  stud_mine_h:p=>`🧬 Penawaran pejantan aktif (${p.n})`,stud_hist_h:'🧬 Riwayat penawaran pejantan',stud_renters:'Penyewa',stud_no_renters:'Belum ada yang menyewa.',
- studs_done:p=>`Selesai (${p.n} sewa)`,studs_cancelled:'Dibatalkan',studs_gone:'Batal otomatis (jantan dijual, di-trade, diiklankan, atau mati)',
+ studs_done:p=>`Selesai (${p.n} sewa)`,studs_cancelled:'Dibatalkan',studs_expired:p=>`Waktu habis (${p.n} sewa)`,studs_gone:'Batal otomatis (jantan dijual, di-trade, diiklankan, atau mati)',
  stud_cancel_h:'Batalkan penawaran pejantan?',stud_cancel_b:'Penawaran hilang dari daftar Pejantan. Sewa yang sudah terjadi tetap berlaku.',stud_cancel_yes:'Ya, batalkan',
  tag_studw:p=>`Kawin sewa dgn ${p.c} (${p.u})`,stud_pair_row:p=>`🧬 sewa dari ${p.u} · ${p.p} · tidak bisa dibatalkan`,br_stud_hint:'Tidak punya jantan yang cocok? Sewa pejantan milik pemain lain.',br_stud_go:'🧬 Cari pejantan',
  t_stud_listed:'🧬 Jantan ditawarkan sebagai pejantan.',t_stud_booked:'🧬 Pejantan disewa. Betina dipasangkan bulan ini.',t_stud_cancelled:'Penawaran pejantan dibatalkan.',
@@ -1193,10 +1193,10 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  stud_norel:'✓ Not related (inbreeding 0%)',stud_fee:'Stud fee',stud_money_now:'Balance now',stud_money_after:'Balance after',
  stud_warn:p=>`⚠ The fee isn’t refunded if the female doesn’t ovulate next month (${p.sp} ovulation chance ${p.o}%).`,stud_yes:'Yes, rent & pair',
  stud_offer:'🧬 Offer as stud',stud_offer_h:'Offer as stud',stud_fee_l:'Stud fee per pairing ($)',stud_fee_min:p=>`At least ${p.m} (50% of the male’s value ${p.v}), no upper limit.`,
- stud_rules:p=>`<li>Other players can rent him <b>up to ${p.n} times</b>. The offer has no time limit: it ends after ${p.n} rentals or when you cancel it.</li><li>The male stays in your collection and you can still breed him yourself.</li><li>The fee reaches your balance each time he is rented (as a delivery) and isn’t refunded to the renter if their female doesn’t ovulate.</li><li>The offer is cancelled automatically if you sell, trade, advertise this male, or he dies.</li>`,
+ stud_rules:p=>`<li>Other players can rent him <b>up to ${p.n} times</b>. The offer stays up for <b>at most ${p.d} days</b> and ends sooner after ${p.n} rentals or when you cancel it. You can offer him again afterwards.</li><li>The male stays in your collection and you can still breed him yourself.</li><li>The fee reaches your balance each time he is rented (as a delivery) and isn’t refunded to the renter if their female doesn’t ovulate.</li><li>The offer is cancelled automatically if you sell, trade, advertise this male, or he dies.</li>`,
  stud_offer_yes:'Offer',stud_offered:p=>`🧬 Offered as stud · ${p.p} per pairing · ${p.l} of ${p.m} rentals left`,stud_need_age:p=>`Can be offered as a stud from ${p.a} old.`,stud_need_unlist:'Cancel the ad first to offer him as a stud.',
  stud_mine_h:p=>`🧬 Active stud offers (${p.n})`,stud_hist_h:'🧬 Stud offer history',stud_renters:'Renters',stud_no_renters:'Nobody has rented yet.',
- studs_done:p=>`Done (${p.n} rentals)`,studs_cancelled:'Cancelled',studs_gone:'Cancelled automatically (male sold, traded, advertised or died)',
+ studs_done:p=>`Done (${p.n} rentals)`,studs_cancelled:'Cancelled',studs_expired:p=>`Time ran out (${p.n} ${p.n===1?'rental':'rentals'})`,studs_gone:'Cancelled automatically (male sold, traded, advertised or died)',
  stud_cancel_h:'Cancel this stud offer?',stud_cancel_b:'The offer disappears from the Studs list. Rentals that already happened still count.',stud_cancel_yes:'Yes, cancel',
  tag_studw:p=>`Stud rental with ${p.c} (${p.u})`,stud_pair_row:p=>`🧬 rented from ${p.u} · ${p.p} · can’t be cancelled`,br_stud_hint:'No suitable male? Rent another player’s stud.',br_stud_go:'🧬 Find a stud',
  t_stud_listed:'🧬 Male offered as stud.',t_stud_booked:'🧬 Stud rented. Your female is paired this month.',t_stud_cancelled:'Stud offer cancelled.',
@@ -3019,7 +3019,7 @@ var STD={list:null,mine:null,loading:false,err:'',sp:'all',sort:'new',q:'',
   if(TAB==='pasar'&&(PM.view==='stud'||PM.view==='mine')&&!MODAL_LOCK&&!$('modal').innerHTML)render()},
  find(id){return (this.list||[]).concat(this.mine?this.mine.active:[]).find(x=>x.id===id)},
  offerOf(s){return this.mine&&this.mine.active.find(L=>L.snake&&L.snake.seed===s.seed)},
- filtered(){const q=this.q.toLowerCase().trim();return (this.list||[]).filter(L=>L.snake&&(!q||[L.name,dispName(L.snake),L.code,L.owner_name,hetText(L.snake),lbVisibleLabels(L.snake).join(' ')].some(x=>String(x||'').toLowerCase().includes(q))))}
+ filtered(){const q=this.q.toLowerCase().trim();return (this.list||[]).filter(L=>L.snake&&!(Date.parse(L.expires_at)<=Date.now())&&(!q||[L.name,dispName(L.snake),L.code,L.owner_name,hetText(L.snake),lbVisibleLabels(L.snake).join(' ')].some(x=>String(x||'').toLowerCase().includes(q))))}
 };
 // betina penyewa yang bisa dipasangkan dengan pejantan spesies sp
 const studFemales=sp=>S.snakes.filter(f=>f.sex==='F'&&spOf(f)===sp&&!femaleReady(f)&&!f.pairedWith);
@@ -3027,7 +3027,8 @@ function studCard(L){const s=L.snake,ht=hetText(s),left=L.max_uses-L.uses;
  return `<div class="card pm${L.mine?' mine':''}"><img${ltS(s)} class="snk" src="${sThumbP(s)}" alt="${esc(dispName(s))}"><div class="nm">${sexIcon('M')} ${esc(dispName(s))}</div>${ht?`<div class="het">${esc(ht)}</div>`:''}${lbLine(s)}${lbViewBtn(s,'st'+L.id)}
   <div class="meta"><span class="tbid">${esc(L.code)}</span> · ${ageTxt(s.age)} · ${fmt(s.w)} g</div>
   <div class="meta">${t('stud_owner')}: ${L.mine?t('og_you'):profLink(L.owner_name)} · ⭐ Lv ${repLevel(L.rep||0)}</div>
-  <div class="meta">${t('stud_left',{n:left,m:L.max_uses})} · ${t('stud_val',{v:money(value(s))})}</div>
+  <div class="meta">${t('stud_left',{n:left,m:L.max_uses})} · ${t('stud_val',{v:money(value(s))})}</div>${L.expires_at?`
+  <div class="meta">⏳ ${pmLeft(L.expires_at)}</div>`:''}
   <div class="val">${money(L.fee)} <span class="kbd" style="font-size:12px">${t('stud_per')}</span></div>
   ${L.mine?`<button class="ghost" style="width:100%" data-act="stud_cancel" data-id="${L.id}">${t('stud_cancel')}</button>`:`<button class="pri" style="width:100%" data-act="stud_ask" data-id="${L.id}" ${S.money<L.fee?'disabled':''}>${t('stud_rent',{p:money(L.fee)})}</button>`}</div>`}
 function vStud(head,rf){const D=STD;if(D.list===null&&!D.loading)setTimeout(()=>D.load(),0);
@@ -3042,7 +3043,7 @@ function studMineHtml(){const M=STD.mine;if(!M||(!M.active.length&&!M.history.le
  const bk=L=>L.bookings&&L.bookings.length?L.bookings.map(b=>`${b.deleted_user?`<i>${t('tr_gone')}</i>`:profLink(b.u)} (${esc(b.f)}, ${money(b.p)})`).join(', '):t('stud_no_renters');
  let h='';
  if(M.active.length)h+=`<h3>${t('stud_mine_h',{n:M.active.length})}</h3><div class="grid">${M.active.filter(L=>L.snake).map(L=>studCard(L).replace(/<\/div>$/,`<div class="meta">${t('stud_renters')}: ${bk(L)}</div></div>`)).join('')}</div>`;
- if(M.history.length)h+=`<h3>${t('stud_hist_h')}</h3><div class="panel pmhist">${M.history.map(L=>`<div class="mini-row">${L.snake?`<img${ltS(L.snake)} class="mini" src="${sThumbP(L.snake)}" alt="">`:'<span class="mini"></span>'}<div><div><span class="tbid">${esc(L.code)}</span> ♂ ${esc(L.snake?dispName(L.snake):L.name)} · <b>${money(L.fee)}</b> ${t('stud_per')}</div><div class="meta">${L.status==='done'?t('studs_done',{n:L.uses}):t('studs_'+L.status)} · ${esc(new Date(L.resolved_at||L.created_at).toLocaleDateString(LANG==='id'?'id-ID':'en-US'))}</div><div class="meta">${t('stud_renters')}: ${bk(L)}</div></div></div>`).join('')}</div>`;
+ if(M.history.length)h+=`<h3>${t('stud_hist_h')}</h3><div class="panel pmhist">${M.history.map(L=>`<div class="mini-row">${L.snake?`<img${ltS(L.snake)} class="mini" src="${sThumbP(L.snake)}" alt="">`:'<span class="mini"></span>'}<div><div><span class="tbid">${esc(L.code)}</span> ♂ ${esc(L.snake?dispName(L.snake):L.name)} · <b>${money(L.fee)}</b> ${t('stud_per')}</div><div class="meta">${L.status==='done'||L.status==='expired'?t('studs_'+L.status,{n:L.uses}):t('studs_'+L.status)} · ${esc(new Date(L.resolved_at||L.created_at).toLocaleDateString(LANG==='id'?'id-ID':'en-US'))}</div><div class="meta">${t('stud_renters')}: ${bk(L)}</div></div></div>`).join('')}</div>`;
  return h}
 // Penyewa: pilih betina, lihat peluang anak & biaya, lalu sewa
 function studAsk(id,fid){const L=STD.find(id);if(!L||!L.snake)return;const m=L.snake,sp=L.sp,F=studFemales(sp);
@@ -3063,7 +3064,7 @@ function studOfferAsk(id){const s=byId(id);if(!s||s.sex!=='M')return;const v=val
  modal(`<h2>🧬 ${t('stud_offer_h')}</h2>${miniList([s])}
   <label style="display:flex;flex-direction:column;gap:4px;margin-top:8px">${t('stud_fee_l')}<input id="studfee" type="number" min="${min}" max="${Core.MKT_MAX}" step="1" value="" autocomplete="off"></label>
   <p class="kbd">${t('stud_fee_min',{m:money(min),v:money(v)})}</p>
-  <ul class="kbd" style="margin:8px 0;padding-left:18px;line-height:1.6">${t('stud_rules',{n:Core.STUD_MAX})}</ul>
+  <ul class="kbd" style="margin:8px 0;padding-left:18px;line-height:1.6">${t('stud_rules',{n:Core.STUD_MAX,d:Core.STUD_DAYS})}</ul>
   <div class="actions"><button class="pri" data-act="stud_offer_yes" data-id="${id}">${t('stud_offer_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function studOffer(id){const el=$('studfee');if(!el)return;const fee=Math.round(+el.value);
  if(!Number.isFinite(fee)||fee<1){toast(t('e_bad_price'));return}
@@ -3237,7 +3238,7 @@ function ctaAct(a,id,el){const A=CTA;
  }}
 // tombol & status di detail hewan jantan
 function studDetail(s){if(s.sex!=='M')return '';const o=STD.offerOf(s),P=SPECIES[spOf(s)];
- if(o)return `<p class="kbd">${t('stud_offered',{p:money(o.fee),l:o.max_uses-o.uses,m:o.max_uses})}</p>`;
+ if(o)return `<p class="kbd">${t('stud_offered',{p:money(o.fee),l:o.max_uses-o.uses,m:o.max_uses})}${o.expires_at?' · ⏳ '+pmLeft(o.expires_at):''}</p>`;
  const why=s.age<P.mAge?t('stud_need_age',{a:ageTxt(P.mAge)}):s.listed?t('stud_need_unlist'):'';
  return `<div class="actions" style="margin-top:6px"><button data-act="stud_offer" data-id="${s.id}" ${why?'disabled':''}>${t('stud_offer')}</button></div>${why?`<p class="kbd">${why}</p>`:''}`}
 async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await PM.loadPrices([[spOfG(s.g),fullName(s),s.sex]]);
