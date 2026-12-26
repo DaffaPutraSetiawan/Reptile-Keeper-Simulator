@@ -1323,9 +1323,9 @@ const tempRange=sp=>SPECIES[sp||'ball'].temp;
 //  bedanya; telurnya semua ZZ, jadi di suhu normal anaknya jantan semua.
 const bdRev=x=>clamp((x-31.5)/2.5,0,1);
 function femaleChance(temp,sp){sp=sp||'ball';if(!tempRange(sp))return .5;const x=temp==null?tempRange(sp).mid:temp;
- if(sp==='af')return clamp(.5+(30-x)*.15,.2,.8);   // v101: dingin = betina, hangat = jantan
  if(sp==='leo')return x>33?clamp(0.2+(x-33)*0.6,0.2,0.8):clamp(0.5+(30-x)*0.1,0.2,0.8);
  if(sp==='rs')return clamp(0.5+(x-29)*0.1,0.2,0.8);   // v60: kura-kura brazil: 26 °C kebanyakan jantan, 29 °C 50:50, 32 °C kebanyakan betina
+ if(sp==='af')return clamp(.5+(30-x)*.15,.2,.8);   // v101: dingin = betina, hangat = jantan
  if(sp==='bd')return .5+.5*bdRev(x);   // v70: separuh telur ZW (betina) + embrio ZZ yang berbalik jadi betina
  return clamp(0.5+(TEMP_MID-x)*0.15,0.2,0.8)}
 const incTotal=c=>c.incTotal||INC_MONTHS;
