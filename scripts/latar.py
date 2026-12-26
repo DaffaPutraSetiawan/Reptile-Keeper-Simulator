@@ -102,14 +102,13 @@ def leo(v=0):
     for _ in range(12):
         x=r.random()*W;q=60+r.random()*130;k=.6+r.random()*.5;cv2.ellipse(b,(int(x),int(H*(.12+r.random()*.12))),(int(q),int(q*.45)),r.random()*20-10,0,360,(112*k,88*k,62*k),-1)
     b=cv2.GaussianBlur(b,(0,0),13);return cahaya(kabur(jauh(g,b,.10,.16)),(1.,.93,.80)),70
-def af(v=0):   # v101: fat-tailed gecko: savana kering Afrika Barat: tanah laterit kemerahan dengan serasah daun, sudut pandang sama dengan leopard gecko
-    r=np.random.default_rng(29+v*101);F=Lantai(r,pasir(r,(128,96,72)));sebar(F,700,batu,[(120,78,56),(98,66,50),(146,102,74),(88,62,48)],.06,.2,0,2.);sebar(F,150,daun,[(126,92,52),(104,72,42),(146,112,66),(88,62,38)],.3,.62,0,1.3);sebar(F,16,batu,[(112,80,62),(96,70,56),(128,96,74)],.7,1.4,0,1.5)
-    g=ambil(F.c,-.28,1.05,.62);b=latbel(r,(58,50,34),(104,78,50))
-    for _ in range(9):
-        x=r.random()*W;q=70+r.random()*130;k=.6+r.random()*.5;cv2.ellipse(b,(int(x),int(H*(.10+r.random()*.12))),(int(q),int(q*.5)),r.random()*20-10,0,360,(78*k,72*k,42*k),-1)
-    for _ in range(9):
-        x=r.random()*W;cv2.line(b,(int(x),int(H*.27)),(int(x+r.normal()*30),-10),(62,48,32),int(8+r.random()*16))
-    b=cv2.GaussianBlur(b,(0,0),13);return cahaya(kabur(jauh(g,b,.10,.16)),(1.,.93,.84)),66
+def af(v=0):   # v101: fat-tailed gecko: savana kering Afrika Barat: tanah cokelat berbatu dengan serasah daun & ranting. Fotonya diambil agak dari atas, jadi
+    # lantainya memenuhi gambar (tanpa cakrawala), sama seperti bearded dragon; kalau tidak, tangan yang jauh tampak melayang di latar kabur
+    r=np.random.default_rng(29+v*101);F=Lantai(r,pasir(r,(122,90,64),1.4));sebar(F,1400,batu,[(116,86,62),(96,72,54),(140,108,78),(84,66,52)],.04,.14,0,1.8)
+    sebar(F,90,kulit,[(98,74,54),(80,62,46),(116,90,66)],.4,1.2,0,1.2);sebar(F,300,daun,[(112,82,52),(98,70,44),(126,96,62),(84,62,42),(106,86,56)],.42,.86,0,.62);sebar(F,170,jarum,[(136,112,72),(112,90,58),(154,130,88)],.9,1.7,0,.8,.4);sebar(F,34,batu,[(122,96,74),(102,82,66),(138,112,88)],.2,.5,0,1.5)
+    for k in range(3):   # batu besar hanya di pinggir
+        h,a,c=batu(r,[(118,92,72),(98,80,66),(134,108,86)][k]);F.stamp(h,a,c,N/2+(-1)**k*(500+r.random()*170),N/2+(r.random()-.5)*620,r.random()*360,.6+r.random()*.7,1.3)
+    return cahaya(tepikabur(atas(F.c,1.,-1.7,.82)),(1.,.95,.86),lv=(.42,1.12)),58
 def bd(v=0):   # difoto agak dari atas: lantai dari atas, sedikit lebih miring daripada ular
     r=np.random.default_rng(11+v*101);F=Lantai(r,pasir(r,(150,90,60),3.2));sebar(F,1500,batu,[(132,76,52),(108,64,46),(158,102,70),(92,60,48)],.04,.15,0,1.8);sebar(F,70,batu,[(126,74,52),(142,88,62),(104,68,52)],.2,.5,0,1.5)
     
