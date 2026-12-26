@@ -1,5 +1,5 @@
 # Latar habitat di balik gambar hewan, 3 variasi per spesies → assets/latar/{sp}{0-2}.webp (640x296) & ...b.webp (1280x592).
-# Jalankan: python3 scripts/latar.py [ball cs leo bd axo rs]
+# Jalankan: python3 scripts/latar.py [ball cs leo bd axo rs hg]
 # Latar kartu per spesies: lantai habitat dalam perspektif, belakang kabur (seperti foto), cahaya lampu di tengah.
 import numpy as np,cv2,sys,os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../assets/latar')
@@ -109,6 +109,8 @@ def bd(v=0):   # difoto agak dari atas: lantai dari atas, sedikit lebih miring d
         h,a,c=batu(r,[(128,78,56),(144,92,66),(112,74,58)][k%3]);F.stamp(h,a,c,N/2+(-1)**k*(450+r.random()*190),N/2+(r.random()-.5)*640,r.random()*360,.7+r.random()*.8,1.3)
     sebar(F,60,kulit,[(122,98,74),(98,78,60),(138,114,88)],.35,.95,0,1.2);sebar(F,110,jarum,[(134,112,78),(112,92,62),(150,128,92)],.9,1.7,0,.8,.4)
     return cahaya(tepikabur(atas(F.c,1.,-1.7,.82)),(1.,.96,.90),lv=(.42,1.12)),60
+def hg(v=0):   # v100: hognose: padang rumput berpasir, sudut pandang sama dengan bearded dragon; pasirnya cokelat pucat
+    im,l=bd(v+3);g=im.mean(2,keepdims=True);im=(g+(im-g)*.62)*.86+np.array((206,178,128),'float32')*.14;return im,l+4
 def air(im,r,n,a,y0=0.,y1=1.):
     yy,xx=np.mgrid[:H,:W].astype('float32');q=np.abs(np.sin(xx*.011/(.35+yy/H)+nz(r,1280,5,3)[:H,:W]*13)+np.sin(yy*.05/(.25+yy/H)+nz(r,1280,6,3)[:H,:W]*11));c=np.exp(-(q/.16)**1.2);c=cv2.GaussianBlur(c,(0,0),2.4);w=np.clip((yy/H-y0)/(y1-y0),0,1);return im+(c*w)[...,None]*np.array(a,'float32')
 def axo(v=0):
@@ -131,5 +133,5 @@ def rs(v=0):
         x=r.random()*W;cv2.line(b,(int(x),int(H*.28)),(int(x+r.normal()*50),-10),(44,84,36),int(6+r.random()*16))
     b=cv2.GaussianBlur(b,(0,0),9);bokeh(b,r,24,[(170,200,110),(140,190,150)],-.05,.2,10,32,.22);return cahaya(kabur(jauh(g,b,.14,.12)),(.95,.99,.95)),56
 if __name__=='__main__':
-    for n in(sys.argv[1:] or ['ball','cs','leo','bd','axo','rs']):
+    for n in(sys.argv[1:] or ['ball','cs','leo','bd','axo','rs','hg']):
         for v in range(3):im,l=globals()[n](v);simpan(im,f'{n}{v}',l)

@@ -6,6 +6,16 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v100 — 2026-12-27 · spesies baru: Hognose, skala titik & tebakan bintang
+
+- Spesies baru **Hognose** (`hg`): 11 gen, 32 kombinasi bernama, 4 sifat line-bred, 52 kartu Morph Dex. Kombinasi yang gennya tertutup gen lain tidak diberi nama (Albino menutup Evans Hypo, Caramel, Pink Pastel; Leucistic menutup semuanya).
+- Biologi: betina siap 24 bulan, jantan 12 bulan, peluang bertelur 65%, 4–22 telur, kadang clutch kedua, telur menetas 2 bulan, istirahat 6 bulan, simpan 2 bayi, suhu tidak memengaruhi jenis kelamin.
+- Gambar dari foto berlapis (`hg-foto.js`, `hg-peta.js`, `assets/hognose/`, `scripts/hg-lapisan.py`) dengan latar habitat sendiri; gambar cadangan memakai bentuk corn snake berwarna hognose.
+- Kontes, Pasar Pemain, sewa pejantan, trade, papan peringkat, dan misi mendukung hognose. SQL: daftar spesies di 6 fungsi dan 4 constraint, 18 tema kontes baru.
+- Detail hewan, "Lihat sifat" di Pasar Pemain & trade, dan perbandingan induk di planner Kawinkan kini memakai skala titik di samping tulisannya (`lbPips`), sama dengan layar pilih bayi. Titik = tingkat yang sudah terlihat, angka aslinya tetap tersembunyi. Saran pemain.
+- Layar pilih bayi menampilkan tebakan bintang kualitas (Corak, Warna, Bentuk) untuk semua spesies, bertanda "?" dan bisa meleset satu bintang (25/50/25%, tetap dari seed hewan, `qShown`/`qBars`). Bayi dipisah per tebakan supaya bisa dipilih. Detail bayi menampilkan tebakan yang sama. Kontes, filter, dan urutan Koleksi tetap menunggu bintang asli.
+- Perbaikan: di HP, halaman pesan teman melebar keluar layar saat membalas pesan panjang atau ada tautan panjang (`.social` memakai `minmax(0,1fr)`). Tabel peluang di Kawinkan juga tidak lagi melebar di layar 320–350 px.
+
 ## v99 — 2026-12-26 · balasan server game dikompres (hemat egress)
 
 - **Edge Function `game`:** balasan JSON ≥ 700 huruf dikirim gzip (`Content-Encoding: gzip`) kalau browser meminta `body.gz = 1`. Dulu selalu mentah: ±16.000 balasan / ±42 MB per hari (25 Des), sama dengan angka Functions Egress. Balasan asli mengecil jadi ±1/3; perkiraan ±15 MB per hari.

@@ -27,7 +27,7 @@
 create table if not exists public.contest_themes (
   id         bigint generated always as identity primary key,
   kind       text not null check (kind in ('morph', 'lb')),
-  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd')),
+  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg')),
   spec       jsonb not null,                  -- morph: {"tr": [gen]} · lb: {"lb": nama sifat (CT_LB di core.js)}
   name       text not null check (char_length(name) between 1 and 60),   -- tanpa nama spesies, mis. "Ultramel"
   active     boolean not null default true,
@@ -42,7 +42,7 @@ create table if not exists public.contests (
   ends_at    timestamptz not null,
   theme_id   bigint references public.contest_themes (id) on delete set null,
   kind       text not null check (kind in ('morph', 'lb')),
-  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd')),
+  sp         text not null check (sp in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg')),
   spec       jsonb not null,
   name       text not null,
   status     text not null default 'open' check (status in ('open', 'closed')),
@@ -195,7 +195,26 @@ insert into public.contest_themes (kind, sp, spec, name) values
   ('morph','bd','{"tr":["bdsilk"]}','Silkback'),
   ('morph','bd','{"tr":["bdsmooth"]}','American Smoothie'),
   ('morph','bd','{"tr":["bddunner"]}','Dunner'),
-  ('lb','bd','{"lb":"Blue"}','Blue')
+  ('lb','bd','{"lb":"Blue"}','Blue'),
+  -- v100: hognose
+  ('morph','hg','{"tr":["hgalb"]}','Albino'),
+  ('morph','hg','{"tr":["hgaxa"]}','Axanthic'),
+  ('morph','hg','{"tr":["hglav"]}','Lavender'),
+  ('morph','hg','{"tr":["hgtof"]}','Toffee Belly'),
+  ('morph','hg','{"tr":["hghyp"]}','Evans Hypo'),
+  ('morph','hg','{"tr":["hgcar"]}','Caramel'),
+  ('morph','hg','{"tr":["hgpink"]}','Pink Pastel'),
+  ('morph','hg','{"tr":["hgsab"]}','Sable'),
+  ('morph','hg','{"tr":["hgleu"]}','Leucistic'),
+  ('morph','hg','{"tr":["hgconda"]}','Conda'),
+  ('morph','hg','{"tr":["hgsconda"]}','Superconda'),
+  ('morph','hg','{"tr":["hgarc"]}','Arctic'),
+  ('morph','hg','{"tr":["hgsarc"]}','Super Arctic'),
+  ('lb','hg','{"lb":"Red Line"}','Red Line'),
+  ('lb','hg','{"lb":"Purple Line"}','Purple Line'),
+  ('lb','hg','{"lb":"Lemon Ghost"}','Lemon Ghost'),
+  ('lb','hg','{"lb":"Tiger"}','Tiger'),
+  ('lb','hg','{"lb":"Twinspot"}','Twinspot')
 on conflict (kind, sp, name) do nothing;
 -- v86 (keputusan pemilik game): tidak ada tema kombinasi; Kontes Morph hanya untuk satu gen (termasuk bentuk super).
 delete from public.contest_themes where kind = 'morph' and jsonb_array_length(spec -> 'tr') > 1;
