@@ -6,6 +6,12 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v100 (web) — 2026-12-27 · lencana digambar ulang, latar hognose
+
+- **Lencana** (`badgeSvg`, `bgGlyph`): bingkai logam bersegi dengan arah cahaya, lambang timbul, dan hiasan yang bertambah per tingkat: Perunggu polos + 1 permata, Perak + laurel & 2 permata, Emas + mahkota, laurel penuh, sinar & 3 permata, Morph Legend + sayap, bingkai pelangi & permata ungu. Lambang Spesies kini siluet gecko (dulu telapak kaki). Ukuran ≤ 30 px memakai versi sederhana. Gambarnya jadi `blob:` (alamat pendek di HTML), kilau pelan di Emas & Legend (mati di animasi Sedikit/Mati).
+- **Latar hognose** (`scripts/latar.py hg`): pasir cokelat muda, kerikil, dan rumput kering (dulu hasil ubah warna latar bearded dragon, jadi tampak cokelat keunguan).
+- Aturan, syarat, dan hadiah lencana tidak berubah.
+
 ## v100 — 2026-12-27 · spesies baru: Hognose, skala titik & tebakan bintang
 
 - Spesies baru **Hognose** (`hg`): 11 gen, 32 kombinasi bernama, 4 sifat line-bred, 52 kartu Morph Dex. Kombinasi yang gennya tertutup gen lain tidak diberi nama (Albino menutup Evans Hypo, Caramel, Pink Pastel; Leucistic menutup semuanya).

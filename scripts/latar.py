@@ -109,8 +109,12 @@ def bd(v=0):   # difoto agak dari atas: lantai dari atas, sedikit lebih miring d
         h,a,c=batu(r,[(128,78,56),(144,92,66),(112,74,58)][k%3]);F.stamp(h,a,c,N/2+(-1)**k*(450+r.random()*190),N/2+(r.random()-.5)*640,r.random()*360,.7+r.random()*.8,1.3)
     sebar(F,60,kulit,[(122,98,74),(98,78,60),(138,114,88)],.35,.95,0,1.2);sebar(F,110,jarum,[(134,112,78),(112,92,62),(150,128,92)],.9,1.7,0,.8,.4)
     return cahaya(tepikabur(atas(F.c,1.,-1.7,.82)),(1.,.96,.90),lv=(.42,1.12)),60
-def hg(v=0):   # v100: hognose: padang rumput berpasir, sudut pandang sama dengan bearded dragon; pasirnya cokelat pucat
-    im,l=bd(v+3);g=im.mean(2,keepdims=True);im=(g+(im-g)*.62)*.86+np.array((206,178,128),'float32')*.14;return im,l+4
+def hg(v=0):   # v100: hognose: padang rumput pendek berpasir (prairie): pasir cokelat muda, kerikil, rumput kering & tambalan rumput hijau keabu-abuan
+    r=np.random.default_rng(23+v*101);F=Lantai(r,pasir(r,(160,132,94),1.6));sebar(F,1900,batu,[(150,136,110),(118,106,86),(172,156,126),(98,92,80)],.03,.12,0,1.7);lumut(F,6,(84,88,54),.70,.60)
+    sebar(F,560,jarum,[(168,150,104),(138,124,82),(118,114,72),(184,168,122),(98,100,62)],.8,1.8,0,.8,.45);sebar(F,60,batu,[(136,124,102),(112,104,90),(156,142,116)],.16,.36,0,1.5)
+    for k in range(3):
+        h,a,c=batu(r,[(132,122,104),(112,104,92),(148,136,112)][k]);F.stamp(h,a,c,N/2+(-1)**k*(520+r.random()*160),N/2+(r.random()-.5)*600,r.random()*360,.5+r.random()*.5,1.3)
+    return cahaya(tepikabur(atas(F.c,1.,-1.7,.82)),(1.,.955,.87),lv=(.42,1.12)),63
 def air(im,r,n,a,y0=0.,y1=1.):
     yy,xx=np.mgrid[:H,:W].astype('float32');q=np.abs(np.sin(xx*.011/(.35+yy/H)+nz(r,1280,5,3)[:H,:W]*13)+np.sin(yy*.05/(.25+yy/H)+nz(r,1280,6,3)[:H,:W]*11));c=np.exp(-(q/.16)**1.2);c=cv2.GaussianBlur(c,(0,0),2.4);w=np.clip((yy/H-y0)/(y1-y0),0,1);return im+(c*w)[...,None]*np.array(a,'float32')
 def axo(v=0):
