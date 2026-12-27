@@ -6,9 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
-## v102 (web) — 2026-12-27 · jari bearded dragon
+## v102 (web) — 2026-12-27 · jari bearded dragon & noda Wero
 
 - Kaki belakang jauh (kanan) bearded dragon dirapikan: jari terbawah dipanjangkan, semua jari punya cakar seragam, sambungannya tanpa celah (`scripts/bd-jari.py`).
+- Wero (`bd-foto.js`, `WR`): noda bahu digeser ke belakang dan dihitung dari garis punggung; 4 bentuk noda bahu × 4 bentuk noda pangkal ekor, ukuran & pekatnya dari seed hewan.
 
 ## v102 — 2026-12-27 · jual sekaligus & gambar baru
 

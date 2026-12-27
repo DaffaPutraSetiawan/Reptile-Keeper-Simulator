@@ -31,6 +31,16 @@ function bfPattern(A,seed){const st=A.st,M=BF.M,tail=M.x_tail*M.Xmax,X0=M.Xmax,n
  const pit=118,ss=(a,b,x)=>ss01((x-a)/(b-a));
  const ring=(X,T,duty,wob)=>{const tl=X-tail,w=(gfVN(T*1.6+9,X/240,k0)-.5)*wob+(gfVN(T*4.5,X/60,k0+4)-.5)*wob*.45,v=(tl+w)/(pit*(1-.22*tl/(X0-tail)))+ph,f=Math.abs(v-Math.floor(v)-.5)*2;return 1-f/duty};   // >0 di dalam cincin
  const spots=(X,T,R)=>{const c=46,y=T*R,ci=Math.floor(X/c),cj=Math.floor(y/c);let m=-9;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const i=ci+a,j=cj+b;if(gfH(i,j,k0+11)>.72)continue;const r=9+11*gfH(i,j,k0+12),dx=X-(i+.15+.7*gfH(i,j,k0+13))*c,dy=y-(j+.15+.7*gfH(i,j,k0+14))*c,d=1-Math.hypot(dx,dy*(1+.3*gfH(i,j,k0+15)))/r;if(d>m)m=d}return m};
+ // v102 (web): noda Wero [x, t, rx, rt, pekat, lengkung], beda tiap hewan. t = 0 di garis punggung, jadi noda bahu terbagi ke dua sisi badan (sudut pandang agak dari atas).
+ const WR=[];if(st.wero){const h=i=>hash3(i,29,seed),q=(i,a,b)=>a+(b-a)*h(i),add=(x,t,rx,rt,a,c)=>WR.push([x,t,rx,rt,a,c||0]),a1=q(1,.5,.72),a2=q(2,.5,.72),x0=q(3,435,500),f=h(4),e=h(5);
+  if(f<.34)add(x0,q(6,-.1,.15),q(7,62,105),q(8,.6,.95),a1,q(9,-20,25));                                                   // satu noda pelana di atas bahu
+  else if(f<.64){add(x0+q(6,-18,18),q(7,.5,.72),q(8,52,88),q(9,.3,.42),a1);add(x0+q(10,-18,18),-q(11,.45,.62),q(12,48,78),q(13,.28,.4),a1*q(14,.8,1))}   // dua noda, kiri & kanan punggung
+  else if(f<.86){add(x0-10,q(6,0,.3),q(7,50,75),q(8,.45,.65),a1);const m=2+Math.floor(q(9,0,2.99));for(let i=0;i<m;i++)add(x0+q(20+i,85,260),q(25+i,-.45,.8),q(30+i,20,38),q(35+i,.13,.24),a1*q(40+i,.6,.95))}   // noda kecil + percikan ke belakang
+  else add(x0,h(6)<.6?q(7,.45,.7):-q(7,.4,.55),q(8,50,80),q(9,.3,.45),a1*.85);                                          // satu sisi saja
+  if(e<.36)add(tail+q(50,20,60),0,q(51,75,125),1.1,a2,q(52,-15,20));                                                       // pita di pangkal ekor
+  else if(e<.62){add(tail+q(50,0,30),q(51,-.15,.25),q(52,50,75),q(53,.6,1),a2);add(tail+q(54,150,205),q(55,-.2,.25),q(56,32,55),q(57,.5,.9),a2*.8)}   // dua noda berurutan
+  else if(e<.85)add(tail+q(50,30,90),q(51,-.1,.15),q(52,120,175),q(53,.38,.55),a2);                                      // memanjang di punggung ekor
+  else add(tail+q(50,10,60),q(51,.2,.55),q(52,42,65),q(53,.35,.5),a2*.8)}                                                 // kecil di satu sisi
  return(X,T,D)=>{const au=Math.abs(T),b=D*1.1;if(P==='none'&&!st.wero)return 0;
   const fr=clamp(X/M.Xmax,0,1)*63,fi=Math.min(62,fr|0),R=M.R[fi]+(M.R[fi+1]-M.R[fi])*(fr-fi),in0=ss(150,260,X),side=1-ss(1.2,1.5,au),toT=ss(tail-70,tail+50,X);let d=0;
   if(P==='classic'||P==='tiger'){const tg=P==='tiger',w=(gfVN(X/150,T*1.5+3,k0+1)-.5)*(tg?56:40)+(gfVN(X/40,T*5,k0+2)-.5)*22,v=(X+w+T*(tg?16:10))/(pit*1.12)+ph,f=Math.abs(v-Math.floor(v)-.5)*2;
@@ -41,7 +51,7 @@ function bfPattern(A,seed){const st=A.st,M=BF.M,tail=M.x_tail*M.Xmax,X0=M.Xmax,n
   else if(P==='stripe'){const k=clamp(1-.45*(X-tail)/(X0-tail),.5,1),c=(.44+.05*(n1(X/70+(T<0?20:0))-.5))*(X>tail?k:1),hw=(21+8*(n2(X/80+(T<0?9:0))-.5))*clamp(R/170,.22,1),v=(hw-Math.abs(au-c)*R)/Math.max(6,hw*.5);
    d=ss(-.15,.5,v-b*1.2)*.92*ss(110,240,X)*(1-.5*ss(X0*.7,X0*.95,X))}
   else if(P==='dunner'||P==='dunfaint'){const sc=P==='dunfaint'?.28:.9,sp=ss(-.02,.35,spots(X,T,R)-b*.5)*in0*side*(1-toT),v=(X-tail+(gfVN(T*3,X/70,k0)-.5)*46)/58,f=Math.abs(v-Math.floor(v)-.5)*2,t2=ss(0,.3,.38+.3*(gfVN(X/60,T*2.2,k0+8)-.5)-f-b*.4)*.85*toT;d=Math.max(sp,t2)*sc}
-  if(st.wero){const e1=((X-330)/120)**2+((T-.5)/.95)**2,e2=((X-tail-40)/110)**2+(T/1.1)**2,e=Math.min(e1,e2)+(gfVN(X/42,T*4,k0)-.5)*1.1+(gfVN(X/15,T*12,k0+2)-.5)*.5;d=Math.max(d,.66*ss(-.25,1.05,1-e-b*.9))}
+  if(st.wero){const n=(gfVN(X/42,T*4,k0)-.5)*1.1+(gfVN(X/15,T*12,k0+2)-.5)*.5;for(const w of WR){const e=((X-w[0]-w[5]*Math.abs(T))/w[2])**2+((T-w[1])/w[3])**2;if(e<2.2)d=Math.max(d,w[4]*ss(-.25,1.05,1-e-n-b*.9))}}
   return d}}
 function bfRender(pw,tr,seed,lb){const L=bfLayers(pw),M=BF.M,A=bfLook(tr,lb),st=A.st,pat=bfPattern(A,seed),n=L.pw*L.ph,out=new ImageData(L.pw,L.ph),o=out.data,k0=seed%983,ss=(a,b,x)=>ss01((x-a)/(b-a)),s=L.s;
  const smooth=A.silk||A.micro||A.leather,al_=smooth?L.al2:L.al,g=A.g,hd=A.head,li=A.light,p=A.p,be=A.belly,du=A.duri,lum=(g[0]*.3+g[1]*.59+g[2]*.11)/255,spec=(A.silk?70:A.micro?52:30)+30*(1-lum),none=st.pat==='none';
