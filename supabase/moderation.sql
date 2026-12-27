@@ -354,15 +354,17 @@ end $$;
 
 -- v90: satu permintaan untuk cek berkala browser (dulu get_social + get_chat_mute + feedback_unread + is_admin + admin_list_chat_reports).
 -- rep = jumlah laporan chat terbuka, hanya untuk admin. Fungsi lamanya tetap dipakai saat ada kabar realtime.
-create or replace function public.get_status()
+-- v102: p_th diteruskan ke get_social (trade yang tidak berubah tidak dikirim lagi).
+drop function if exists public.get_status();
+create or replace function public.get_status(p_th text default null)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare me uuid := public._me(); adm boolean := public.is_admin();
 begin
-  return jsonb_build_object('social', public.get_social(), 'mute', public.get_chat_mute(), 'fb', public.feedback_unread(), 'admin', adm,
+  return jsonb_build_object('social', public.get_social(p_th), 'mute', public.get_chat_mute(), 'fb', public.feedback_unread(), 'admin', adm,
     'rep', case when adm then (select count(*) from (select 1 from public.chat_reports where status = 'open' group by message_id limit 50) r) end);
 end $$;
-revoke all on function public.get_status() from public, anon;
-grant execute on function public.get_status() to authenticated;
+revoke all on function public.get_status(text) from public, anon;
+grant execute on function public.get_status(text) to authenticated;
 
 -- REALTIME: pemain langsung tahu saat dibisukan (status bisu sendiri), dan pesan yang dihapus admin
 -- hilang dari layar semua pemain (global_messages sudah ada di publikasi lewat social.sql).

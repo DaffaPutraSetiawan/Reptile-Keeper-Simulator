@@ -15,6 +15,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 - *(web)* Hognose: peta sisik baru dan aturan corak baru (`hfPola`); bercak mulai di belakang tengkuk, makin rapat ke ekor, dua baris bintik samping.
 - *(web)* Bearded dragon: jari kaki belakang dilengkapi (`scripts/bd-jari.py`). Bayangan semua spesies dihaluskan (`scripts/bayang-halus.py`).
 - *(web)* Simulator admin: semua tab spesies terlihat, dua kolom di PC, satu bilah gulir.
+- **Hemat egress**: `get_social` / `get_status` menerima `p_th`, `get_my_listings` menerima `p_ah`, `p_hh` (sidik md5; bagian yang sama tidak dikirim lagi), dan `get_studs` menerima `p_have` {id: sidik} (hanya baris baru/berubah; spesies & urutan dihitung di browser, disimpan di `ml_std_v1`). Tanpa parameter = balasan lama, jadi web versi lama tetap jalan. Simpanan daftar Pasar Pemain berlaku 3 hari (dulu 1). Uji: `eg102` 34 PASS (Postgres lokal, dibandingkan dengan fungsi v101) + 19 PASS (browser).
 
 ## v101 — 2026-12-27 · spesies baru: African fat-tailed gecko
 

@@ -225,12 +225,14 @@ begin
 end $$;
 
 -- Jualan saya: semua yang aktif + 30 riwayat terakhir (terjual / dibatalkan / kedaluwarsa)
-create or replace function public.get_my_listings()
+-- v102 (hemat egress): p_ah / p_hh = sidik daftar aktif / riwayat yang sudah dipunyai browser; bagian yang masih sama tidak dikirim lagi.
+drop function if exists public.get_my_listings();
+create or replace function public.get_my_listings(p_ah text default null, p_hh text default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare me uuid := public._me();
+declare me uuid := public._me(); v jsonb; a text; h text;
 begin
   perform public._market_expire();
-  return jsonb_build_object(
+  v := jsonb_build_object(
     -- v94: mt = [turn saat dipasang, umur maksimal], untuk menampilkan umur kalau hewannya kembali sekarang (hanya ke penjualnya)
     'active', coalesce((select jsonb_agg(public._market_row(l, me)
                            || case when e.snake ? 'mt' then jsonb_build_object('mt', jsonb_build_array(e.snake #> '{mt,t}', e.snake #> '{mt,mx}')) else '{}'::jsonb end
@@ -240,6 +242,10 @@ begin
     'history', coalesce((select jsonb_agg(public._market_row(l, me) order by l.resolved_at desc) from (
                           select * from public.market_listings where seller = me and status = 'sold'   -- v87: riwayat hanya yang terjual
                            order by resolved_at desc limit 30) l), '[]'::jsonb));
+  a := md5((v -> 'active')::text); h := md5((v -> 'history')::text);
+  if p_ah = a then v := v - 'active'; end if;
+  if p_hh = h then v := v - 'history'; end if;
+  return v || jsonb_build_object('ah', a, 'hh', h);
 end $$;
 
 -- Riwayat harga dalam 30 hari terakhir:
@@ -404,7 +410,7 @@ begin
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
   end loop;
   execute 'grant execute on function public._market_list(uuid, jsonb, bigint, jsonb, jsonb, integer, integer, text, text, text) to service_role';
-  foreach f in array array['get_market(text, text)', 'get_market_sync(bigint[])', 'get_my_listings()', 'get_market_prices(text)', 'get_market_prices_of(jsonb)',
+  foreach f in array array['get_market(text, text)', 'get_market_sync(bigint[])', 'get_my_listings(text, text)', 'get_market_prices(text)', 'get_market_prices_of(jsonb)',
                            'buy_listing(bigint, bigint, integer)', 'cancel_listing(bigint)',
                            'admin_market(text, bigint)', 'admin_market_takedown(bigint, text)', 'admin_market_exclude(bigint, boolean)'] loop
     execute format('revoke all on function public.%s from public, anon', f);

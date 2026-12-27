@@ -174,13 +174,25 @@ end $$;
 -- UNTUK PEMAIN
 -- ---------------------------------------------------------------------
 -- Penawaran aktif (maks. 300). p_sp: null = semua spesies. p_sort: new | cheap
-create or replace function public.get_studs(p_sp text default null, p_sort text default 'new')
+-- v102 (hemat egress): p_have = {id: sidik} penawaran yang sudah dipunyai browser. Balasannya {ids: semua yang aktif, new: hanya baris
+-- yang baru atau berubah, masing-masing dengan sidik 'h'}; spesies & urutan dihitung di browser. Tanpa p_have (web lama) = daftar biasa.
+drop function if exists public.get_studs(text, text);
+create or replace function public.get_studs(p_sp text default null, p_sort text default 'new', p_have jsonb default null)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me uuid := public._me();
 begin
   if p_sp is not null and p_sp not in ('ball', 'leo', 'axo', 'rs', 'cs', 'bd', 'hg', 'af') then raise exception 'bad_species'; end if;
   if coalesce(p_sort, 'new') not in ('new', 'cheap') then raise exception 'bad_sort'; end if;
+  if p_have is not null and (jsonb_typeof(p_have) <> 'object' or length(p_have::text) > 40000) then raise exception 'bad_action'; end if;
   perform public._stud_sweep();
+  if p_have is not null then
+    return (with r as materialized (select l.id, public._stud_row(l, me) j
+                from (select * from public.stud_listings where status = 'active' order by id desc limit 300) l),
+                 k as materialized (select r.id, r.j, left(md5(r.j::text), 12) h from r)
+      select jsonb_build_object('ids', coalesce(jsonb_agg(k.id order by k.id desc), '[]'::jsonb),
+               'new', coalesce(jsonb_agg(k.j || jsonb_build_object('h', k.h) order by k.id desc)
+                                 filter (where p_have ->> k.id::text is distinct from k.h), '[]'::jsonb)) from k);
+  end if;
   return coalesce((select jsonb_agg(public._stud_row(l, me) order by case when p_sort = 'cheap' then l.fee end asc, l.id desc)
     from (select * from public.stud_listings where status = 'active' and (p_sp is null or sp = p_sp)
            order by case when p_sort = 'cheap' then fee end asc, id desc limit 300) l), '[]'::jsonb);
@@ -233,7 +245,7 @@ begin
                            '_stud_peek(uuid, bigint)', '_stud_book(uuid, jsonb, bigint, jsonb, bigint, integer, text)'] loop
     execute format('grant execute on function public.%s to service_role', f);
   end loop;
-  foreach f in array array['get_studs(text, text)', 'get_my_studs()', 'cancel_stud(bigint)'] loop
+  foreach f in array array['get_studs(text, text, jsonb)', 'get_my_studs()', 'cancel_stud(bigint)'] loop
     execute format('revoke all on function public.%s from public, anon', f);
     execute format('grant execute on function public.%s to authenticated', f);
   end loop;

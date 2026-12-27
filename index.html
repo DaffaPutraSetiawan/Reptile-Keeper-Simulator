@@ -2952,7 +2952,7 @@ function vPasarNpc(sub){
  return h}
 /* ========= PASAR PEMAIN (jual-beli antarpemain) ========= */
 const PM_TTL=90e3,PM_PTTL=600e3,PM_LIM=600,PM_LIM1=300,PM_KEY='ml_pm_v1',PM_LKEY='ml_pml_v1',PM_LMAX=1.2e6,PM_DEF={sp:'all',sex:'all',gene:'',gm:'any',min:'',max:'',adult:false,sort:'new'};
-var PM={view:'npc',list:null,mine:null,prices:{},pAsk:{},loading:false,err:'',q:'',f:Object.assign({},PM_DEF),
+var PM={view:'npc',list:null,mine:null,mr:null,prices:{},pAsk:{},loading:false,err:'',q:'',f:Object.assign({},PM_DEF),
  restore(){try{const o=JSON.parse(localStorage.getItem(PM_KEY)||'{}');for(const k in PM_DEF)if(o[k]!==undefined)this.f[k]=o[k];if(['npc','pm','stud','mine'].includes(o.view))this.view=o.view}catch(e){}},
  save(){try{localStorage.setItem(PM_KEY,JSON.stringify(Object.assign({view:this.view},this.f)))}catch(e){}},
  // v90 (web): hemat egress & permintaan. Daftar jualan disimpan PM_TTL lalu disaring & diurutkan di browser (pmList); hanya bagian
@@ -2961,25 +2961,25 @@ var PM={view:'npc',list:null,mine:null,prices:{},pAsk:{},loading:false,err:'',q:
  // (±26 KB → ±2 KB). Kalau jualan aktif mencapai PM_LIM (600), daftar diminta per spesies & urutan (full, get_market, maks. PM_LIM1).
  // v97 (web, 25 Des): daftar terakhir juga disimpan di browser, jadi setelah game dibuka ulang pun hanya jualan baru yang diunduh
  // (±30 KB → ±2 KB). Tidak pernah ditampilkan sebelum server memastikan id mana yang masih aktif. Dibuang kalau versi game, akun
- // (penanda "mine"), atau umurnya (>1 hari, supaya level reputasi penjual tidak basi) berbeda.
+ // (penanda "mine"), atau umurnya (>3 hari, v102; dulu 1, supaya level reputasi penjual tidak basi) berbeda.
  at:0,mAt:0,key:'',uid:'',full:false,redo:false,cT:null,
  cached(){try{const x=localStorage.getItem(PM_LKEY);if(!x)return[];const i=x.indexOf('\n'),[v,u,at]=x.slice(0,i).split('|');
-   if(v!==String(Core.VERSION.v)||u!==this.uid||!(Date.now()-at<864e5&&Date.now()>=at))return[];
+   if(v!==String(Core.VERSION.v)||u!==this.uid||!(Date.now()-at<2592e5&&Date.now()>=at))return[];
    const L=JSON.parse(x.slice(i+1));if(!Array.isArray(L)||!L.every(o=>o&&o.id>0&&o.snake))return[];this.cAt=+at;return L}catch(e){return[]}},
  cache(){clearTimeout(this.cT);const u=this.uid;this.cT=setTimeout(()=>{if(this.uid!==u||!this.list||this.full)return;
    try{const j=JSON.stringify(this.list);if(j.length>PM_LMAX)throw 0;localStorage.setItem(PM_LKEY,[Core.VERSION.v,u,this.lAt].join('|')+'\n'+j)}catch(e){try{localStorage.removeItem(PM_LKEY)}catch(e){}}},1500)},
  cAt:0,lAt:0,   // kapan isi daftar terakhir diunduh utuh (bukan sekadar disinkronkan)
  fresh(x,ttl){return x>0&&Date.now()-x<ttl},
  async load(force){if(!Cloud.user||!Cloud.sb)return;if(this.loading){if(force)this.redo=true;return}   // redo: diminta ambil ulang selagi permintaan lama jalan
-  if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=null;this.prices={};this.pAsk={};this.at=this.mAt=this.lAt=0}
+  if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=this.mr=null;this.prices={};this.pAsk={};this.at=this.mAt=this.lAt=0}
   const f=this.f,mv=this.view==='mine',key=this.full?f.sp+'|'+f.sort:'';
   const L=!mv&&(force||!this.list||this.key!==key||!this.fresh(this.at,PM_TTL)),M=mv&&(force||!this.mine||!this.fresh(this.mAt,PM_TTL));
   this.loading=true;let again=false;const full=this.full;
   let have=[];if(L&&!full){have=this.list||[];if(!have.length){have=this.cached();this.lAt=have.length?this.cAt:Date.now()}}
-  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?(this.full?sb.rpc('get_market',{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}):sb.rpc('get_market_sync',{p_ids:have.map(x=>x.id)})):null,M?sb.rpc('get_my_listings'):null]);
+  try{const sb=Cloud.sb,[a,c]=await Promise.all([L?(this.full?sb.rpc('get_market',{p_sp:f.sp==='all'?null:f.sp,p_sort:f.sort}):sb.rpc('get_market_sync',{p_ids:have.map(x=>x.id)})):null,M?sb.rpc('get_my_listings',{p_ah:this.mr?this.mr.ah:null,p_hh:this.mr?this.mr.hh:null}):null]);
    if(a){this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{const D=a.data;if(full)this.list=D||[];else{const m=new Map(have.concat(D.new).map(x=>[x.id,x]));this.list=D.ids.map(i=>m.get(i)).filter(Boolean);this.cache()}this.at=Date.now();this.key=key;
     const n=this.list.length;if(!this.full&&n>=PM_LIM){this.full=true;again=f.sp!=='all'||f.sort!=='new';if(!again)this.key=f.sp+'|'+f.sort}else if(this.full&&f.sp==='all'&&n<PM_LIM1){this.full=false;this.key=''}}}
-   if(c){if(!c.error){this.mine=c.data||{active:[],history:[]};this.mAt=Date.now()}else if(!this.mine)this.mine={active:[],history:[]}}
+   if(c){if(!c.error){const d=c.data||{},o=this.mr||{};this.mr={active:d.active||o.active||[],history:d.history||o.history||[],ah:d.ah||null,hh:d.hh||null};this.mine=this.mr;this.mAt=Date.now()}else if(!this.mine)this.mine={active:[],history:[]}}
    await this.loadPrices((mv?this.mine.active:(this.list||[]).filter(x=>x.mine)).map(x=>[x.sp,x.name,x.sex]))}
   catch(e){this.err=String(e&&e.message||e);if(!this.list)this.list=[];if(!this.mine)this.mine={active:[],history:[]}}
   finally{this.loading=false}
@@ -3068,17 +3068,24 @@ async function pmCancel(id){closeModal(true);
 /* ========= SEWA PEJANTAN (v58) =========
    Tab Pasar → 🧬 Pejantan: jantan milik pemain lain yang bisa disewa (maks. STUD_MAX kali per penawaran).
    Penawaran & penyewaan dikirim lewat Edge Function (aksi stud_list / stud_book); daftar dibaca dari stud.sql. */
-var STD={list:null,mine:null,loading:false,err:'',sp:'all',sort:'new',q:'',
- async load(){if(!Cloud.user||!Cloud.sb||this.loading)return;this.loading=true;
-  try{const sb=Cloud.sb,[a,b]=await Promise.all([sb.rpc('get_studs',{p_sp:this.sp==='all'?null:this.sp,p_sort:this.sort}),sb.rpc('get_my_studs')]);
-   this.err=a.error?a.error.message:'';this.list=a.error?(this.list||[]):(a.data||[]);
+// v102: hemat egress. Browser mengirim {id: sidik} penawaran yang sudah ia punya (juga disimpan di localStorage), server hanya membalas
+// yang baru / berubah; spesies & urutan disaring di browser. Pindah tab dalam PM_TTL tidak meminta ulang (list/mine = null: minta ulang).
+const STD_LKEY='ml_std_v1';
+var STD={list:null,mine:null,loading:false,err:'',sp:'all',sort:'new',q:'',rows:null,uid:'',at:0,
+ cached(){try{const x=JSON.parse(localStorage.getItem(STD_LKEY)||'null');if(x&&x.u===this.uid&&Array.isArray(x.L)&&x.L.every(o=>o&&o.id>0&&o.h))return x.L}catch(e){}return[]},
+ async load(){if(!Cloud.user||!Cloud.sb||this.loading)return;
+  if(this.uid!==Cloud.user.id){this.uid=Cloud.user.id;this.list=this.mine=null;this.rows=new Map(this.cached().map(x=>[x.id,x]))}
+  if(this.list&&this.mine&&Date.now()-this.at<PM_TTL)return;this.loading=true;
+  try{const sb=Cloud.sb,[a,b]=await Promise.all([sb.rpc('get_studs',{p_have:Object.fromEntries([...this.rows].map(([i,x])=>[i,x.h]))}),sb.rpc('get_my_studs')]);
+   this.err=a.error?a.error.message:'';if(a.error)this.list=this.list||[];else{const m=this.rows;a.data.new.forEach(x=>m.set(x.id,x));this.list=a.data.ids.map(i=>m.get(i)).filter(Boolean);this.rows=new Map(this.list.map(x=>[x.id,x]));if(!b.error)this.at=Date.now();
+    if(a.data.new.length||m.size!==this.list.length)try{localStorage.setItem(STD_LKEY,JSON.stringify({u:this.uid,L:this.list}))}catch(e){try{localStorage.removeItem(STD_LKEY)}catch(e){}}}
    this.mine=b.error?(this.mine||{active:[],history:[]}):(b.data||{active:[],history:[]})}
   catch(e){this.err=String(e&&e.message||e);if(!this.list)this.list=[];if(!this.mine)this.mine={active:[],history:[]}}
   finally{this.loading=false}
   if(TAB==='pasar'&&(PM.view==='stud'||PM.view==='mine')&&!MODAL_LOCK&&!$('modal').innerHTML)render()},
  find(id){return (this.list||[]).concat(this.mine?this.mine.active:[]).find(x=>x.id===id)},
  offerOf(s){return this.mine&&this.mine.active.find(L=>L.snake&&L.snake.seed===s.seed)},
- filtered(){const q=this.q.toLowerCase().trim();return (this.list||[]).filter(L=>L.snake&&!(Date.parse(L.expires_at)<=Date.now())&&(!q||[L.name,dispName(L.snake),L.code,L.owner_name,hetText(L.snake),lbVisibleLabels(L.snake).join(' ')].some(x=>String(x||'').toLowerCase().includes(q))))}
+ filtered(){const q=this.q.toLowerCase().trim(),L0=(this.list||[]).filter(L=>this.sp==='all'||L.sp===this.sp);if(this.sort==='cheap')L0.sort((a,b)=>a.fee-b.fee||b.id-a.id);return L0.filter(L=>L.snake&&!(Date.parse(L.expires_at)<=Date.now())&&(!q||[L.name,dispName(L.snake),L.code,L.owner_name,hetText(L.snake),lbVisibleLabels(L.snake).join(' ')].some(x=>String(x||'').toLowerCase().includes(q))))}
 };
 // betina penyewa yang bisa dipasangkan dengan pejantan spesies sp
 const studFemales=sp=>S.snakes.filter(f=>f.sex==='F'&&spOf(f)===sp&&!femaleReady(f)&&!f.pairedWith);
@@ -3989,13 +3996,13 @@ function act(a,id,el){
   case 'pm_view':PM.view=el.dataset.v;PM.save();if(PM.view==='pm'||PM.view==='mine')PM.load();if(PM.view==='stud'||PM.view==='mine')STD.load();break;
   case 'pm_sp':PM.f.sp=el.dataset.v;if(PM.f.gene&&PM.f.sp!=='all'&&!colGenes(PM.f.sp).includes(PM.f.gene))PM.f.gene='';PM.save();PM.load();break;
   case 'pm_sex':PM.f.sex=el.dataset.v;PM.save();break;
-  case 'pm_refresh':if(PM.view==='stud'){STD.list=null;STD.load();render();return}PM.load(true);if(PM.view==='mine')STD.load();return;
+  case 'pm_refresh':if(PM.view==='stud'){STD.list=null;STD.load();render();return}PM.load(true);if(PM.view==='mine'){STD.at=0;STD.load()}return;
   case 'pm_buy':pmBuyAsk(id);return;
   case 'lbv':lbView(el.dataset.k);return;
   case 'pm_buy_yes':pmBuy(id);return;
   case 'pm_cancel':pmCancelAsk(id);return;
   case 'pm_cancel_yes':pmCancel(id);return;
-  case 'stud_sp':STD.sp=el.dataset.v;STD.list=null;STD.load();break;
+  case 'stud_sp':STD.sp=el.dataset.v;STD.load();break;
   case 'stud_ask':studAsk(id);return;
   case 'stud_yes':studBook(id,+el.dataset.f);return;
   case 'stud_offer':studOfferAsk(id);return;
@@ -5378,7 +5385,7 @@ if(window.visualViewport){const vv=visualViewport,kb=()=>{const h=Math.max(0,Mat
 // perubahan ke 2 topik private: 'u:<id saya>' (msg = pesan pribadi baru/berubah, soc = pertemanan/trade untuk saya, claim = kiriman
 // baru, mute = status bisu chat, fb = kabar masukan) dan 'global' (g = chat Global); admin juga 'admin' (rep = laporan chat).
 // Polling tinggal cadangan (5–10 menit) + muat ulang saat realtime tersambung lagi / tab dibuka lagi.
-var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,gch:null,ach:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
+var Social={data:null,th:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:null,gch:null,ach:null,timer:null,claiming:false,seen:null,on:false,paused:false,hideT:null,tick:0,
  started(){return this.on},
  sub(){
   this.subRt();
@@ -5420,18 +5427,20 @@ var Social={data:null,open:null,msgs:[],draft:'',chatFocus:false,reply:null,ch:n
  pause(){if(!this.on||this.paused)return;this.paused=true;this.unsub()},
  resume(){if(!this.on||!this.paused||!Cloud.user||!Cloud.sb)return;this.paused=false;this.sub();this.lastCU=0;this.catchUp()},
  vis(){clearTimeout(this.hideT);if(document.hidden)this.hideT=setTimeout(()=>{if(document.hidden)this.pause()},120000);else if(this.paused)this.resume();else if(this.on)this.catchUp()},
- stop(){clearTimeout(this.hideT);this.unsub();this.on=false;this.paused=false;Presence.stop();Global.reset();Bugs.reset();Mod.reset();this.data=null;this.open=null;this.msgs=[];this.seen=null},
+ stop(){clearTimeout(this.hideT);this.unsub();this.on=false;this.paused=false;Presence.stop();Global.reset();Bugs.reset();Mod.reset();this.data=null;this.th=null;this.open=null;this.msgs=[];this.seen=null},
  badge(){const d=this.data;if(!d)return 0;return d.friends.reduce((a,f)=>a+(f.unread||0),0)+d.incoming.length+d.trades.filter(x=>x.dir==='in'&&x.status==='pending').length},
  friend(id){return this.data&&this.data.friends.find(f=>f.id===id)},
  async refresh(){
   if(!Cloud.user)return;
-  const{data,error}=await Cloud.sb.rpc('get_social');if(error){console.warn('get_social',error);return}this.apply(data)},
+  const{data,error}=await Cloud.sb.rpc('get_social',{p_th:this.th});if(error){console.warn('get_social',error);return}this.apply(data)},
  // v90 (web): satu permintaan (get_status) menggantikan get_social + get_chat_mute + feedback_unread + is_admin + laporan chat admin,
  // dipakai saat mulai, cek berkala, dan saat tab dibuka lagi. Kabar realtime tetap memuat bagiannya sendiri saja.
- async status(){if(!Cloud.user||!Cloud.sb)return;const uid=Cloud.user.id,{data:d,error}=await Cloud.sb.rpc('get_status');
+ async status(){if(!Cloud.user||!Cloud.sb)return;const uid=Cloud.user.id,{data:d,error}=await Cloud.sb.rpc('get_status',{p_th:this.th});
   if(error||!d){console.warn('get_status',error);return}if(!Cloud.user||Cloud.user.id!==uid)return;
   Bugs.setAdmin(!!d.admin);Global.setMute(d.mute);Bugs.setUnread(d.fb);if(d.admin)Mod.setOpen(d.rep||0);this.apply(d.social)},
  apply(data){
+  // v102: trade tidak dikirim lagi kalau sama dengan yang terakhir (sidik th)
+  if(!data.trades){if(!this.data||data.th!==this.th){this.th=null;return this.refresh()}data.trades=this.data.trades}this.th=data.th||null;
   const prev=this.seen;this.data=data;
   const ids={req:new Set(data.incoming.map(x=>x.fid)),tr:new Set(data.trades.filter(x=>x.dir==='in'&&x.status==='pending').map(x=>x.id))};
   if(prev){data.incoming.filter(x=>!prev.req.has(x.fid)).forEach(x=>toast(t('t_newreq',{u:esc(x.username)})));
@@ -5696,7 +5705,7 @@ function boot(){
   else if(el.id==='pmgene'||el.id==='pmgm'){PM.f[el.id.slice(2)]=el.value;PM.save();render()}
   else if(el.id==='pmadult'){PM.f.adult=el.checked;PM.save();paintPM()}
   else if(el.id==='pmsort'){PM.f.sort=el.value;PM.save();paintPM();PM.load()}
-  else if(el.id==='studsort'){STD.sort=el.value;STD.list=null;STD.load();render()}
+  else if(el.id==='studsort'){STD.sort=el.value;STD.load();render()}
   else if(el.id==='studf'){studAsk(+el.dataset.lid,+el.value)}
   else if(el.id==='colst'||el.id==='colsrc'||el.id==='colgene'||el.id==='colgm'||el.id==='colpj'||el.id==='colqm'){COL[el.id.slice(3)]=el.value;colSave();render()}
   else if(el.dataset&&el.dataset.colsel){const id=+el.dataset.colsel;el.checked?COL.sel.add(id):COL.sel.delete(id);paintCol()}

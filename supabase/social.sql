@@ -551,11 +551,14 @@ begin
 end $$;
 
 -- Semua data sosial untuk tab Teman dalam satu panggilan.
-create or replace function public.get_social()
+-- v102 (hemat egress): p_th = sidik daftar trade yang sudah dipunyai browser. Kalau masih sama, 'trades' tidak dikirim lagi
+-- (bagian terbesar: tampilan hewan di 30 riwayat). 'th' = sidik sekarang. Tanpa p_th (web lama) selalu lengkap.
+drop function if exists public.get_social();
+create or replace function public.get_social(p_th text default null)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
-declare me uuid := public._me();
+declare me uuid := public._me(); v jsonb; h text;
 begin
-  return jsonb_build_object(
+  v := jsonb_build_object(
     'friends', coalesce((
       select jsonb_agg(jsonb_build_object('fid', f.id, 'id', o.id, 'username', p.username, 'since', f.accepted_at,
                'unread', (select count(*) from public.messages m where m.recipient = me and m.sender = o.id and m.read_at is null),
@@ -588,6 +591,9 @@ begin
                 order by id desc limit 30)) t), '[]'::jsonb),
     'deliveries', (select count(*) from public.deliveries where user_id = me and claimed_at is null)
   );
+  h := md5((v -> 'trades')::text);
+  if p_th = h then v := v - 'trades'; end if;
+  return v || jsonb_build_object('th', h);
 end $$;
 
 -- Koleksi teman (versi publik) untuk memilih ular yang diminta.
@@ -1110,7 +1116,7 @@ begin
   foreach f in array array[
     'send_friend_request(text)', 'respond_friend_request(bigint, boolean)', 'remove_friend(uuid)',
     'send_message(uuid, text, bigint)', 'get_messages(uuid, bigint, integer)', 'mark_read(uuid)',
-    'get_social()', 'get_friend_collection(uuid)',
+    'get_social(text)', 'get_friend_collection(uuid)',
     'create_trade(uuid, integer[], integer, integer[], integer, text, bigint)',
     'accept_trade(bigint, bigint)', 'decline_trade(bigint)', 'cancel_trade(bigint)', 'claim_deliveries(bigint, integer)', 'delete_my_account(text)',
     'get_profile(text)', 'update_profile(text, integer[])',
