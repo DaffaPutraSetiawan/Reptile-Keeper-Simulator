@@ -102,6 +102,15 @@ function makeDb() {
       const o = await openSave(hint && hint.sv, data.chk);
       if (!o) return { wait: 0, bad: true };   // tidak cocok: load() mengambil save dari database
       first = { rev: data.rev, data: o.data, rank: true, json: o.json };
+    } else if (data.cmp) {
+      // v102: isi database baru saja diubah fungsi database (beli, kiriman, trade, jualan) dan belum punya sidik. Database sendiri yang
+      // memastikan save kiriman browser sama persis dengan isinya; kalau beda, yang dipakai isi database.
+      const o = await openSave(hint && hint.sv, () => true);
+      if (!o) return { wait: 0, bad: true };
+      const { data: q, error: e2 } = await admin.rpc('_save_same', { p_user: uid, p_rev: data.rev, p_data: o.data });
+      if (e2 || !q) return { wait: 0, bad: true };
+      if (q.same) first = { rev: data.rev, data: o.data, rank: true, json: JSON.stringify(o.data) };
+      else { first = q; return { wait: 0, bad: true }; }
     } else first = data;
     return 0;
   },

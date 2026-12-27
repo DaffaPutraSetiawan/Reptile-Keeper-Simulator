@@ -142,15 +142,21 @@ alter table public.saves add column if not exists chk text;
 drop function if exists public._game_load(uuid, bigint);
 create or replace function public._game_load(p_user uuid, p_rev bigint default null, p_have bigint default null, p_sv boolean default false)
 returns jsonb language plpgsql security definer set search_path = '' as $$
-declare w integer; r record; h text;
+declare w integer; r record; h text; c boolean := false;
 begin
   select s.rev, s.chk into r from public.saves s where s.user_id = p_user;
   if found and p_have = r.rev and p_rev is distinct from r.rev and starts_with(r.chk, r.rev || ':') then
     h := split_part(r.chk, ':', 2);
     if not coalesce(p_sv, false) then return jsonb_build_object('need', true); end if;
+  elsif found and p_have = r.rev and p_rev is distinct from r.rev then
+    -- v102: save diubah fungsi database (beli, kiriman, trade, pasang jualan), jadi belum punya sidik, tapi rev browser sudah yang terbaru:
+    -- minta save browser, lalu Edge Function mencocokkannya lewat _save_same. Dulu: save penuh dikirim (bisa ratusan KB).
+    if not coalesce(p_sv, false) then return jsonb_build_object('need', true); end if;
+    c := true;
   end if;
   w := public._rate_hit(p_user);
   if w > 0 then return jsonb_build_object('wait', w); end if;
+  if c then return jsonb_build_object('wait', 0, 'rev', r.rev, 'cmp', true); end if;
   if h is not null then return jsonb_build_object('wait', 0, 'rev', r.rev, 'chk', h); end if;
   if r.rev is not null and p_rev = r.rev then return jsonb_build_object('wait', 0, 'rev', r.rev); end if;
   select s.rev, s.data, s.rank into r from public.saves s where s.user_id = p_user;
@@ -159,6 +165,20 @@ begin
 end $$;
 revoke all on function public._game_load(uuid, bigint, bigint, boolean) from public, anon, authenticated;
 grant execute on function public._game_load(uuid, bigint, bigint, boolean) to service_role;
+
+-- v102: hemat egress. Apakah save kiriman browser (p_data) sama persis dengan isi database di rev ini? {same: true}, atau save penuh kalau
+-- beda sedikit pun / rev sudah maju. Perbandingan jsonb: urutan kunci tidak berpengaruh, isinya harus sama semua.
+create or replace function public._save_same(p_user uuid, p_rev bigint, p_data jsonb)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare r record;
+begin
+  select s.rev, s.data, s.rank into r from public.saves s where s.user_id = p_user;
+  if not found then return jsonb_build_object('none', true); end if;
+  if r.rev = p_rev and r.data = p_data then return jsonb_build_object('same', true); end if;
+  return jsonb_build_object('rev', r.rev, 'data', r.data, 'rank', r.rank);
+end $$;
+revoke all on function public._save_same(uuid, bigint, jsonb) from public, anon, authenticated;
+grant execute on function public._save_same(uuid, bigint, jsonb) to service_role;
 
 -- v98: hemat egress & log. Batas kecepatan + cek rev + simpan dalam SATU panggilan. Edge Function menjalankan aksinya lebih dulu di save
 -- yang ia ingat (atau save kiriman browser yang bersegel, lihat index.ts), lalu menyimpan di sini. Hanya disimpan kalau p_rev masih rev

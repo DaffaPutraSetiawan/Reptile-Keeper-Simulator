@@ -16,6 +16,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 - *(web)* Bearded dragon: jari kaki belakang dilengkapi (`scripts/bd-jari.py`). Bayangan semua spesies dihaluskan (`scripts/bayang-halus.py`).
 - *(web)* Simulator admin: semua tab spesies terlihat, dua kolom di PC, satu bilah gulir.
 - **Hemat egress**: `get_social` / `get_status` menerima `p_th`, `get_my_listings` menerima `p_ah`, `p_hh` (sidik md5; bagian yang sama tidak dikirim lagi), dan `get_studs` menerima `p_have` {id: sidik} (hanya baris baru/berubah; spesies & urutan dihitung di browser, disimpan di `ml_std_v1`). Tanpa parameter = balasan lama, jadi web versi lama tetap jalan. Simpanan daftar Pasar Pemain berlaku 3 hari (dulu 1). Uji: `eg102` 34 PASS (Postgres lokal, dibandingkan dengan fungsi v101) + 19 PASS (browser).
+- *(server)* **Save utuh tidak dikirim lagi** setelah beli, kiriman, trade, pasang jualan, sewa, atau kontes: fungsi-fungsi itu menaikkan `rev` tanpa sidik (`chk`), jadi aksi berikutnya dulu mengunduh save penuh dari database. Sekarang `_game_load` membalas `need` / `cmp`, dan `_save_same` mencocokkan save kiriman browser dengan isi database (perbandingan jsonb). Beda sedikit pun = isi database yang dipakai. Balasan database ±39 KB → ±0,1 KB (gzip, save uji). Uji: `run102` 307 PASS, `same102` 91 PASS.
 
 ## v101 — 2026-12-27 · spesies baru: African fat-tailed gecko
 
