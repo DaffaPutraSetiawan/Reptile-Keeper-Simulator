@@ -6,6 +6,10 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v102 (web) — 2026-12-27 · jari bearded dragon
+
+- Kaki belakang jauh (kanan) bearded dragon dirapikan: jari terbawah dipanjangkan, semua jari punya cakar seragam, sambungannya tanpa celah (`scripts/bd-jari.py`).
+
 ## v102 — 2026-12-27 · jual sekaligus & gambar baru
 
 - **Jual sekaligus di Pasar Pemain**: aksi `market_bulk` (maks. `MKT_BULK` = 10 hewan, satu harga), fungsi database `_market_list_many`; semua terpasang dalam satu transaksi dan satu kali simpan.
