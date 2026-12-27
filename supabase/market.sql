@@ -96,6 +96,42 @@ begin
   return v_id;
 end $$;
 
+-- v102: pasang beberapa hewan sekaligus (aksi market_bulk, maks. 10) dalam satu transaksi & satu kali tulis save.
+-- p_items = [{snake, price, value, name, code, lbl}]; syaratnya sama dengan _market_list. Mengembalikan jumlah jualan, atau null kalau save berubah.
+create or replace function public._market_list_many(p_user uuid, p_data jsonb, p_old_rev bigint, p_rank jsonb, p_items jsonb)
+returns integer language plpgsql security definer set search_path = '' as $$
+declare v_name text := public._username(p_user); v_id bigint; it jsonb; s jsonb; v_price integer; v_value integer; n integer := 0;
+begin
+  if v_name is null then raise exception 'no_profile'; end if;
+  if jsonb_typeof(p_items) is distinct from 'array' or jsonb_array_length(p_items) not between 1 and 10 then raise exception 'bad_action'; end if;
+  if (select count(distinct x #>> '{snake,id}') from jsonb_array_elements(p_items) x) <> jsonb_array_length(p_items) then raise exception 'bad_action'; end if;
+  if exists (select 1 from jsonb_array_elements(coalesce(p_data -> 'snakes', '[]'::jsonb)) e join jsonb_array_elements(p_items) x
+              on (e ->> 'id')::int = (x #>> '{snake,id}')::int) then raise exception 'bad_action'; end if;
+  for it in select x from jsonb_array_elements(p_items) x loop
+    if not public._valid_snake(it -> 'snake') then raise exception 'snake_invalid'; end if;
+    if not public._tradeable(it -> 'snake') then raise exception 'snake_not_tradeable'; end if;
+    if (it ->> 'price') is null or (it ->> 'price')::bigint > 100000000 then raise exception 'price_too_high'; end if;
+    if (it ->> 'price')::bigint < greatest(1, coalesce((it ->> 'value')::bigint, 0)) then raise exception 'price_too_low'; end if;
+  end loop;
+  update public.saves set data = p_data, rev = p_old_rev + 1, game_turn = coalesce((p_data ->> 'turn')::int, game_turn), rank = p_rank
+   where user_id = p_user and rev = p_old_rev;
+  if not found then return null; end if;
+  for it in select x from jsonb_array_elements(p_items) x loop
+    s := it -> 'snake'; v_price := (it ->> 'price')::int; v_value := coalesce((it ->> 'value')::int, 0);
+    insert into public.market_listings (seller, seller_name, sp, name, sex, code, preview, price, value, lbl)
+    values (p_user, v_name, coalesce(s ->> 'sp', 'ball'), left(coalesce(it ->> 'name', ''), 80), s ->> 'sex', left(coalesce(it ->> 'code', ''), 20),
+            public._public_snake(s) || case when (s #>> '{mt,mx}')::int - (s ->> 'age')::int <= 12
+              then jsonb_build_object('lf', (s #>> '{mt,mx}')::int - (s ->> 'age')::int) else '{}'::jsonb end, v_price, greatest(0, v_value),
+            case when coalesce(s ->> 'sp', 'ball') in ('leo', 'ball', 'axo', 'cs', 'bd', 'hg', 'af') then left(it ->> 'lbl', 120) else '' end)
+    returning id into v_id;
+    insert into public.market_escrow (listing_id, snake) values (v_id, s);
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
+revoke all on function public._market_list_many(uuid, jsonb, bigint, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public._market_list_many(uuid, jsonb, bigint, jsonb, jsonb) to service_role;
+
 -- Kembalikan hewan jualan ke penjual lewat kiriman (dibatalkan / kedaluwarsa / diturunkan admin dengan alasan).
 drop function if exists public._market_return(public.market_listings, text);
 create or replace function public._market_return(p_l public.market_listings, p_status text, p_reason text default null)

@@ -113,7 +113,8 @@ body:has(#modal .fstm) #toast{top:16px;bottom:auto}
 .colbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}.colbar #colq{flex:1 1 240px;min-width:200px}.colbar select{width:auto;max-width:100%}
 .colcount{justify-content:space-between;margin:0 0 8px;min-height:30px}.coltable{width:100%;font-size:13px}.coltable td{vertical-align:middle;padding:5px 6px}.coltable .mini{width:72px}.coltable tr.click{cursor:pointer}.coltable tr.click:hover td{background:var(--hover)}
 .coltable tr.on td{background:color-mix(in srgb,var(--acc) 10%,transparent)}.coltable td.ck,.coltable th.ck{width:30px}.coltable .tags{display:flex;flex-wrap:wrap;gap:3px;margin:0}
-.bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin:0 0 8px;position:sticky;top:6px;z-index:3}.cqlist{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:3px;margin:8px 0}
+.bulkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin:0 0 8px;position:sticky;top:6px;z-index:3}@media(max-width:640px){.plpairs,.plpairs tbody{display:block}.plpairs tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--line)}.plpairs tr:first-child{display:none}.plpairs tr:last-child{border-bottom:0}.planner table.plpairs td,.planner table.plpairs td.num{display:block;padding:0;border:0;text-align:left}.plpairs td:nth-child(1),.plpairs td:nth-child(6),.plpairs td:nth-child(4){grid-column:1/-1}.plpairs td:nth-child(4){order:5}.plpairs td:nth-child(6){order:6}.plpairs td:nth-child(6) button{width:100%}.plpairs td[data-l]::before{content:attr(data-l);display:block;font-size:11px;line-height:1.25;color:var(--muted);margin-bottom:2px}}
+.plpairs td:last-child button{white-space:nowrap}.plcol .plc.click{cursor:pointer;text-decoration:underline dotted}.pmbr{gap:8px;align-items:center;flex-wrap:nowrap;padding:3px 0}.pmbr.off{opacity:.6}.pmbr .mini{width:64px;height:auto;flex:none}.pmbn{flex:1;min-width:0;overflow-wrap:anywhere}.pmbn small{display:block;color:var(--muted)}.cqlist{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column;gap:3px;margin:8px 0}
 .planner{padding:12px 14px;margin:0 0 14px}.planner h4{margin:14px 0 6px;font-size:14px}.plgenes{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.plsep{width:6px}
 .pltarget{display:flex;gap:10px;align-items:center;margin-top:12px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.pltarget .mini{width:84px}
 .pltable{width:100%;font-size:13px}.pltable td{vertical-align:top;padding:6px 6px}.plc{display:inline-block;margin:0 6px 3px 0;white-space:nowrap}.tablewrap{overflow-x:auto}
@@ -629,7 +630,9 @@ body.gated #updb{display:none}
 'use strict';
 /* ========= LOGIKA INTI (core.js, sama dengan yang dipakai server) ========= */
 const Core=window.MorphCore;
-const {lbOf,lbKey,lbTier,lbGrade,lbShownCover,lbLabels,lbRevealed,lbShownTier,lbVisibleLabels,LB_KEYS,LB_REVEAL,QUESTS,relation,inbOf,INB_SLUG,INB_DEAD,pedParents,orderPay,broodSnake,broodValue,SPECIES,SPECIES_LIST,spOf,spOfG,spOfTr,lociOf,isRec,tempRange,dexKey,maxAge,lifeLeft,OLD_WARN,rackPrice,RACK_STEP,rackRefund,START_RACKS,marketOk,marketBase,marketPrice,marketLeft,listingTraits,BUY_MULT,previewNext,TEMP_MIN,TEMP_MAX,TEMP_STEP,TEMP_MID,femaleChance,tempOpen,tempMonthsLeft,LOCI,TL,TV,TLOC,ALLT,INC_ORDER,BLABEL,R,pick,clamp,money,fmt,mi,yr,cap,emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,mm,baseValue,value,newSnake,byId,femaleReady,maleReady,readyMsg,dexAdd,matches,repLevel,repNeed,isBig,bigPay,REP_ORDER,REP_BIG,BIG_LEVEL,HATCH_DEAD}=Core;
+const {lbOf,lbKey,lbTier,lbGrade,lbShownCover,lbLabels,lbRevealed,lbShownTier,lbVisibleLabels,LB_KEYS,LB_REVEAL,QUESTS,relation,inbOf,INB_SLUG,INB_DEAD,pedParents,orderPay,broodSnake,broodValue,SPECIES,spOf,spOfG,spOfTr,lociOf,isRec,tempRange,dexKey,maxAge,lifeLeft,OLD_WARN,rackPrice,RACK_STEP,rackRefund,START_RACKS,marketOk,marketBase,marketPrice,marketLeft,listingTraits,BUY_MULT,previewNext,TEMP_MIN,TEMP_MAX,TEMP_STEP,TEMP_MID,femaleChance,tempOpen,tempMonthsLeft,LOCI,TL,TV,TLOC,ALLT,INC_ORDER,BLABEL,R,pick,clamp,money,fmt,mi,yr,cap,emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,mm,baseValue,value,newSnake,byId,femaleReady,maleReady,readyMsg,dexAdd,matches,repLevel,repNeed,isBig,bigPay,REP_ORDER,REP_BIG,BIG_LEVEL,HATCH_DEAD}=Core;
+// v102: urutan spesies di semua menu. Dikelompokkan: ular, gecko & kadal, lalu axolotl & kura-kura (saran pemain); spesies baru yang belum disebut otomatis di belakang.
+const SPECIES_LIST=(o=>o.filter(k=>Core.SPECIES[k]).concat(Core.SPECIES_LIST.filter(k=>!o.includes(k))))(['ball','cs','hg','leo','af','bd','axo','rs']);
 
 /* ========= UTIL ========= */
 const lerp=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
@@ -804,6 +807,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  pm_price:'Harga jual ($)',pm_sell_note:p=>`Selama dijual, hewan keluar dari koleksimu (tidak bisa dikawinkan atau dijual di toko). Tayang ${p.d} hari; kalau tidak laku, hewan kembali otomatis. Kalau kembali, umurnya menyusul sesuai jumlah bulan yang kamu lewati selama dijual. Tanpa biaya.`,pm_old_warn:p=>`Sisa hidupnya ${p.l}. Kalau tidak laku, umurnya bisa habis selama dijual.`,pm_age_now:p=>`Umur kalau kembali sekarang: ${p.a}`,pm_age_end:p=>`Umur kalau kembali sekarang: ${p.a} (sisa hidup ${p.l})`,pm_life:p=>`Hewan tua: sisa hidup ${p.l}`,alb_h1:p=>`Beda jenis albino (${p.a} × ${p.b})`,alb_h2:p=>`Mungkin beda jenis albino (${p.a} × ${p.b})`,alb_v:p=>`Tidak bisa dikawinkan. ${p.a} dan ${p.b} adalah gen albino yang berbeda dan tidak saling cocok. Pilih pasangan dengan jenis albino yang sama, atau yang tidak membawa gen albino.`,alb_h:'Tidak bisa dikawinkan. Gen albino yang masih het juga dihitung, karena anaknya bisa membawa dua jenis albino.',alb_p:'Tidak bisa dikawinkan. Possible het juga dihitung, karena anaknya mungkin membawa dua jenis albino.',alb_tag:'beda albino',alb_tagp:'mungkin beda albino',pm_sell_yes:'Pasang jualan',
  pmw_m:'Sedang dikawinkan. Bisa dijual di Pasar Pemain setelah Lanjut bulan.',pmw_f:'Sedang dikawinkan. Bisa dijual di Pasar Pemain setelah Lanjut bulan kalau tidak bunting.',pmw_l:'Sedang diiklankan di toko NPC. Batalkan iklannya dulu untuk menjual di Pasar Pemain.',pm_mine_sub:'Jualanmu yang masih tayang dan 30 jualan terakhir yang terjual.',pm_active:p=>`Sedang dijual (${p.n})`,pm_history:'Riwayat terjual',pm_mine_none:'Kamu belum menjual apa pun di Pasar Pemain.',
  pms_sold:p=>`✅ Terjual ke ${p.u}`,pms_cancelled:'✖ Dibatalkan',pms_expired:'↩️ Tidak laku (kembali)',
+ pmb_btn:'Jual di Pasar Pemain',pmb_h:p=>`Jual ${p.n} hewan dengan satu harga`,pmb_sub:'Semua hewan dipasang sekaligus dengan harga yang sama. Pembeli tetap membelinya satu per satu.',pmb_price:'Harga per ekor',pmb_min:p=>`Harga minimum ${p.v}, sesuai nilai hewan termahal di daftar (${p.c}). Keluarkan hewan itu kalau mau harga lebih rendah.`,pmb_low:p=>`Harga minimum untuk daftar ini ${p.v}, karena ${p.c} bernilai segitu.`,pmb_over:p=>`Maksimal ${p.m} hewan sekali pasang. Keluarkan ${p.n} hewan lagi.`,pmb_sum:p=>`${p.n} hewan × ${p.p} = ${p.v} kalau semuanya terjual.`,pmb_yes:p=>`Pasang ${p.n} hewan`,pmb_none:'Tidak ada hewan di pilihan ini yang bisa dijual sekarang.',pmb_rm:'Keluarkan',pmb_old:p=>`sisa umur ${p.l}`,pmb_w_grav:'Sedang bunting',pmb_w_list:'Sedang diiklankan di toko',pmb_w_pair:'Sedang dipasangkan',pmb_w_ct:'Terdaftar di kontes',t_mkt_many:'🏪 Semua hewan pilihan dipasang di Pasar Pemain.',l_mkt_many:p=>`🏪 ${p.n} hewan dipasang sekaligus di Pasar Pemain, ${money(p.p)} per ekor.`,
  t_mkt_listed:'🏪 Hewan dipasang di Pasar Pemain.',t_mkt_bought:p=>`🎉 ${p.n} masuk ke koleksimu!`,t_mkt_cancelled:'Jualan dibatalkan. Hewan sedang dikembalikan.',
  l_mkt_list:p=>`🏪 ${p.c} ${p.n} dipasang di Pasar Pemain seharga ${money(p.p)}.`,l_mkt_bought:p=>`🛒 Membeli ${p.n} dari ${p.u} di Pasar Pemain seharga ${money(p.p)}.`,
  l_mkt_sold:p=>`💰 ${p.c} ${p.n} terjual ke ${p.u} di Pasar Pemain seharga ${money(p.p)}.`,l_mkt_back:p=>p.why==='removed'?`🛡️ ${p.c} ${p.n} diturunkan dari Pasar Pemain oleh admin: “${p.r||''}”. Hewannya kembali ke koleksimu.${mktBackAge(p)}`:`↩️ ${p.c} ${p.n} ${p.why==='expired'?'tidak laku':'batal dijual'} dan kembali ke koleksimu.${mktBackAge(p)}`,
@@ -838,7 +842,7 @@ guide_axo:`<h3>1. Resesif: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><p>
  // pesanan
  ord_h:'Pesanan pembeli',ord_sub:'Pembeli membayar hadiah pesanan, atau 200% dari nilai hewan yang kamu kirim kalau itu lebih tinggi, langsung saat dikirim. Jadi mengirim ke pembeli selalu lebih untung daripada iklan atau jual cepat. Hewan yang dikirim harus punya semua gen visual yang diminta; gen tambahan boleh, dan bentuk super juga memenuhi gen aslinya (mis. Super Cinnamon untuk Cinnamon).',pl_h:'Planner breeding',pl_sub:'Centang gen yang ingin kamu dapatkan. Planner mencari hewan pembawa tiap gen dan pasangan terbaik di koleksimu untuk 1 generasi.',pl_open:'Buka planner',pl_close:'Tutup',pl_genes:'Gen target',pl_clear:'Hapus pilihan',
  pl_none_sel:'Pilih minimal satu gen target.',pl_target:'Target',pl_map_h:'Hewan pembawa gen',pl_th_gene:'Gen',pl_het:'het',pl_pos:p=>`${p.p}% pos het`,pl_more:p=>`+${p.n} lagi`,
- pl_pairs_h:'Pasangan terbaik',pl_th_pair:'Pasangan',pl_th_p:'Peluang per bayi',pl_th_exp:'Bayi target per musim',pl_th_st:'Status',pl_th_inb:'Inbreeding',pl_ready:'Siap',pl_pick:'Pilih',pl_picked:'Terpilih',
+ pl_mate:'Kawinkan',pl_pairs_h:'Pasangan terbaik',pl_th_pair:'Pasangan',pl_th_p:'Peluang per bayi',pl_th_exp:'Bayi target per musim',pl_th_st:'Status',pl_th_inb:'Inbreeding',pl_ready:'Siap',pl_pick:'Pilih',pl_picked:'Terpilih',
  pl_exp_axo:p=>`dari ±${p.n} telur, simpan maks 3`,pl_exp_note:'Perkiraan bayi target per musim = rata-rata bayi menetas × peluang, kalau betina berovulasi. Het yang belum terbukti dihitung sebagai peluang, jadi hasil sebenarnya bisa berbeda.',
  pl_more_pairs:p=>`Ada ${p.n} pasangan lain dengan peluang lebih kecil.`,
  pl_missing:p=>`Belum ada hewan di koleksimu yang membawa ${p.g}. Dapatkan dulu hewan pembawanya.`,pl_need_more:'Belum ada pasangan yang bisa menghasilkan target ini dalam 1 generasi: gen resesif dan bentuk super butuh kedua induk membawa gen itu, dan semua gen target harus ada di pasangan yang sama. Kawinkan dulu pembawa-pembawanya untuk mendapat anak yang membawa lebih banyak gen target.',ord_min:'minimal · atau 200% nilai hewan',ord_min_big:'minimal · atau 250% nilai kedua hewan. Kedua hewan dikirim sekaligus.',ord_ship_big:'Kirim kedua hewan',e_order_same_animal:'Pilih dua hewan yang berbeda.',rep_h:p=>`Reputasi ${p.r} · Level ${p.l}`,rep_next:p=>`${p.n} lagi ke level ${p.l}`,rep_big_on:'Pembeli besar sudah terbuka: kadang ada pesanan 2 hewan sekaligus (⭐ +3, dibayar 250%).',rep_big_off:p=>`Reputasi bertambah dari pesanan yang dipenuhi (⭐ +1). Level ${p.l} membuka pembeli besar (${p.n} lagi).`,t_rep:p=>`⭐ +${p.n} reputasi (total ${p.r}).`,t_replevel:p=>`⭐ Reputasi naik ke level ${p.l}!`,t_replevel_big:p=>`⭐ Level ${p.l}! Pembeli besar mulai datang ke tab Pesanan.`,rk_rep:'Reputasi',rk_d_rep:'Reputasi breeder: +1 per pesanan, +3 per pesanan pembeli besar.',rk_u_rep:'reputasi',rk_lv:p=>`Lv ${p.l}`,ord_pay:p=>`dibayar ${p.v}`,
@@ -1241,6 +1245,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  pm_price:'Sale price ($)',pm_sell_note:p=>`While listed, the animal leaves your collection (it can’t be bred or sold in the shop). Listed for ${p.d} days; if it doesn’t sell, it comes back automatically. When it comes back, it ages by the number of months you advanced while it was listed. No fees.`,pm_old_warn:p=>`It has ${p.l} left to live. If it doesn’t sell, its life could run out while listed.`,pm_age_now:p=>`Age if returned now: ${p.a}`,pm_age_end:p=>`Age if returned now: ${p.a} (${p.l} left to live)`,pm_life:p=>`Old animal: ${p.l} left to live`,alb_h1:p=>`Different albino strains (${p.a} × ${p.b})`,alb_h2:p=>`Possibly different albino strains (${p.a} × ${p.b})`,alb_v:p=>`These two can’t be paired. ${p.a} and ${p.b} are different albino genes and aren’t compatible. Choose a partner with the same albino strain, or one that carries no albino gene.`,alb_h:'These two can’t be paired. Het albino genes count too, because babies could carry two albino strains.',alb_p:'These two can’t be paired. Possible hets count too, because babies might carry two albino strains.',alb_tag:'different albino',alb_tagp:'maybe different albino',pm_sell_yes:'Create listing',
  pmw_m:'Currently paired. Can be sold on the player market after Next month.',pmw_f:'Currently paired. Can be sold on the player market after Next month, if she isn’t gravid.',pmw_l:'Listed in the NPC shop. Cancel that listing first to sell on the player market.',pm_mine_sub:'Your active listings and your last 30 sold ones.',pm_active:p=>`For sale (${p.n})`,pm_history:'Sold history',pm_mine_none:'You haven’t sold anything on the player market yet.',
  pms_sold:p=>`✅ Sold to ${p.u}`,pms_cancelled:'✖ Cancelled',pms_expired:'↩️ Didn’t sell (returned)',
+ pmb_btn:'Sell on player market',pmb_h:p=>`Sell ${p.n} animal${p.n===1?'':'s'} at one price`,pmb_sub:'All animals are listed at once for the same price. Buyers still buy them one at a time.',pmb_price:'Price per animal',pmb_min:p=>`Minimum price ${p.v}, the value of the most valuable animal here (${p.c}). Remove it to set a lower price.`,pmb_low:p=>`The minimum price for this list is ${p.v}, the value of ${p.c}.`,pmb_over:p=>`At most ${p.m} animals at a time. Remove ${p.n} more.`,pmb_sum:p=>`${p.n} animal${p.n===1?'':'s'} × ${p.p} = ${p.v} if all are sold.`,pmb_yes:p=>`List ${p.n} animal${p.n===1?'':'s'}`,pmb_none:'None of the selected animals can be sold right now.',pmb_rm:'Remove',pmb_old:p=>`${p.l} of life left`,pmb_w_grav:'Gravid',pmb_w_list:'Listed in the NPC shop',pmb_w_pair:'Paired',pmb_w_ct:'Entered in a contest',t_mkt_many:'🏪 All selected animals are now on the player market.',l_mkt_many:p=>`🏪 ${p.n} animals listed together on the player market for ${money(p.p)} each.`,
  t_mkt_listed:'🏪 Animal listed on the player market.',t_mkt_bought:p=>`🎉 ${p.n} joined your collection!`,t_mkt_cancelled:'Listing cancelled. The animal is on its way back.',
  l_mkt_list:p=>`🏪 ${p.c} ${p.n} listed on the player market for ${money(p.p)}.`,l_mkt_bought:p=>`🛒 Bought ${p.n} from ${p.u} on the player market for ${money(p.p)}.`,
  l_mkt_sold:p=>`💰 ${p.c} ${p.n} sold to ${p.u} on the player market for ${money(p.p)}.`,l_mkt_back:p=>p.why==='removed'?`🛡️ ${p.c} ${p.n} was taken down from the player market by an admin: “${p.r||''}”. It returned to your collection.${mktBackAge(p)}`:`↩️ ${p.c} ${p.n} ${p.why==='expired'?'didn’t sell':'was taken off the market'} and returned to your collection.${mktBackAge(p)}`,
@@ -1271,7 +1276,7 @@ guide_axo:`<h3>1. Recessive: Leucistic, Albino, Melanoid, Axanthic, Copper</h3><
  rack_btn:p=>`Buy a new rack (+10 spaces) · ${p.v}`,rack_h:'Buy a new rack?',rack_q:p=>`You’re about to buy 1 rack for <b>${p.v}</b>. Capacity goes from ${p.c} to ${p.n} spaces.`,rack_price:'Rack price',rack_after:'Balance after buying',rack_n_next:p=>`Rack prices go up by $5,000 with every purchase: the next one costs ${p.v}.`,rack_n_util:'Each rack adds $8/month in power costs.',rack_yes:p=>`Yes, buy · ${p.v}`,racks_btn:p=>`Sell 1 rack · +${p.v}`,racks_h:'Sell 1 rack?',racks_q:p=>`You get back <b>${p.v}</b> (50% of the last rack’s price). Capacity goes down from ${p.c} to ${p.n} spaces.`,racks_back:'Money back',racks_after:'Balance after selling',racks_over:p=>`You have ${p.n} animals, ${p.x} more than the new capacity (${p.c} spaces). The extra ones cost $15 each per month for emergency space (${p.v}/month right now) until you sell animals or buy another rack.`,racks_n_next:p=>`The next rack will cost ${p.v} to buy.`,racks_n_util:'Power costs go down by $8/month.',racks_n_min:p=>`The ${p.n} starting racks can’t be sold.`,racks_yes:p=>`Yes, sell · +${p.v}`,rack_note:p=>`Current capacity: ${p.n} spaces. Going over capacity costs $15 per animal per month for emergency space.`,buy:'Buy',
  ord_h:'Buyer orders',ord_sub:'Buyers pay the order reward, or 200% of the value of the animal you ship if that’s higher, right when you ship. So shipping to a buyer always beats listing or quick selling. The animal you ship must show every requested visual gene; extra genes are fine, and a super form also covers its base gene (e.g. Super Cinnamon for Cinnamon).',pl_h:'Breeding planner',pl_sub:'Tick the genes you want. The planner finds animals that carry each gene and the best pairs in your collection for 1 generation.',pl_open:'Open planner',pl_close:'Close',pl_genes:'Target genes',pl_clear:'Clear',
  pl_none_sel:'Pick at least one target gene.',pl_target:'Target',pl_map_h:'Animals carrying each gene',pl_th_gene:'Gene',pl_het:'het',pl_pos:p=>`${p.p}% pos het`,pl_more:p=>`+${p.n} more`,
- pl_pairs_h:'Best pairs',pl_th_pair:'Pair',pl_th_p:'Chance per baby',pl_th_exp:'Target babies per season',pl_th_st:'Status',pl_th_inb:'Inbreeding',pl_ready:'Ready',pl_pick:'Select',pl_picked:'Selected',
+ pl_mate:'Pair',pl_pairs_h:'Best pairs',pl_th_pair:'Pair',pl_th_p:'Chance per baby',pl_th_exp:'Target babies per season',pl_th_st:'Status',pl_th_inb:'Inbreeding',pl_ready:'Ready',pl_pick:'Select',pl_picked:'Selected',
  pl_exp_axo:p=>`from ~${p.n} eggs, keep up to 3`,pl_exp_note:'Target babies per season = average hatchlings × chance, if the female ovulates. Unproven hets count as probabilities, so real results can differ.',
  pl_more_pairs:p=>`${p.n} more pair${p.n===1?'':'s'} with lower odds.`,
  pl_missing:p=>`No animal in your collection carries ${p.g} yet. Get a carrier first.`,pl_need_more:'No pair can produce this target in 1 generation: recessive genes and super forms need both parents to carry the gene, and every target gene must be in the same pair. Breed the carriers first to get babies that carry more of the target genes.',ord_min:'minimum · or 200% of the animal’s value',ord_min_big:'minimum · or 250% of both animals’ value. Both animals ship together.',ord_ship_big:'Ship both animals',e_order_same_animal:'Pick two different animals.',rep_h:p=>`Reputation ${p.r} · Level ${p.l}`,rep_next:p=>`${p.n} more to level ${p.l}`,rep_big_on:'Big buyers are unlocked: sometimes an order asks for 2 animals at once (⭐ +3, pays 250%).',rep_big_off:p=>`Reputation grows with every order you fill (⭐ +1). Level ${p.l} unlocks big buyers (${p.n} to go).`,t_rep:p=>`⭐ +${p.n} reputation (total ${p.r}).`,t_replevel:p=>`⭐ Reputation reached level ${p.l}!`,t_replevel_big:p=>`⭐ Level ${p.l}! Big buyers now visit the Orders tab.`,rk_rep:'Reputation',rk_d_rep:'Breeder reputation: +1 per order, +3 per big-buyer order.',rk_u_rep:'reputation',rk_lv:p=>`Lv ${p.l}`,ord_pay:p=>`pays ${p.v}`,
@@ -2670,7 +2675,7 @@ function quickTotal(list){const keep=S.mm;S.mm={...keep};let tot=0;try{for(const
 function colBulkBar(L){const sel=S.snakes.filter(s=>COL.sel.has(s.id));if(!sel.length)return '';
  const v=sel.reduce((a,s)=>a+value(s),0),q=quickTotal(sel.filter(s=>!s.gravid)),nl=sel.filter(s=>!s.listed).length,ul=sel.filter(s=>s.listed).length;
  return `<div class="panel bulkbar"><b>${t('col_sel',{n:sel.length})}</b><span class="kbd">${t('col_sel_v',{v:money(v)})}</span>
-  <span class="row" style="gap:6px;margin-left:auto;flex-wrap:wrap">${nl?`<button class="sm" data-act="col_bulk" data-v="list">📣 ${t('col_b_list',{n:nl})}</button>`:''}${ul?`<button class="sm" data-act="col_bulk" data-v="unlist">✖ ${t('col_b_unlist',{n:ul})}</button>`:''}
+  <span class="row" style="gap:6px;margin-left:auto;flex-wrap:wrap">${nl?`<button class="sm" data-act="col_bulk" data-v="list">📣 ${t('col_b_list',{n:nl})}</button>`:''}${ul?`<button class="sm" data-act="col_bulk" data-v="unlist">✖ ${t('col_b_unlist',{n:ul})}</button>`:''}${Cloud.user?`<button class="sm" data-act="pm_bulk">🏪 ${t('pmb_btn')}</button>`:''}
   <button class="sm" data-act="pj_bulk">🏷️ ${t('pj_bulk')}</button><button class="sm danger" data-act="col_bulk" data-v="quicksell">💰 ${t('col_b_sell',{v:money(q)})}</button><button class="sm ghost" data-act="col_selnone">${t('col_selnone')}</button></span></div>`}
 function colResults(){RR=rrMap();try{return colResults0()}finally{RR=new Map()}}
 function colResults0(){const L=colList(),all=S.snakes.length;
@@ -2712,7 +2717,7 @@ function vKoleksi(){
  if(COL.pj&&!projList().some(p=>COL.pj==='none'||String(p.pid)===String(COL.pj))){COL.pj='';colSave()}
  const opt=(v,cur,l)=>`<option value="${v}" ${v===cur?'selected':''}>${l}</option>`;
  return `${jrnBar()}<h2>${t('tab_koleksi')}</h2><p class="sub">${t('col_sub',{n:S.snakes.length,v:money(total)})}</p>
- ${spChips(SPF,'spf',true)}
+ ${spChips(SPF,'spf',true)}${S.snakes.length?vPlanner(true):''}
  <div class="colbar ${COL.fopen?'open':''}"><input id="colq" type="search" placeholder="${t('col_q_ph')}" value="${esc(COL.q)}" autocomplete="off">
   ${(()=>{const n=(COL.sex!=='all')+(COL.st!=='all')+(COL.src!=='all')+!!COL.gene+!!COL.pj+(COL.qm!=='0');return `<button class="chip colfbtn ${COL.fopen||n?'on':''}" data-act="col_filt" aria-expanded="${!!COL.fopen}">⚙️ ${t('col_filter')}${n?` (${n})`:''}</button>`})()}
   <div class="colx"><div class="row" style="gap:5px">${['all','M','F'].map(k=>`<button class="chip ${COL.sex===k?'on':''}" data-act="col_sex" data-v="${k}">${t('f_'+k)}</button>`).join('')}</div>
@@ -2763,7 +2768,7 @@ function snakeOpts(list,other){const bad=x=>readyMsg(x)||x.pairedWith||albClash(
    Pemain mencentang gen target (1 generasi). Planner menunjukkan hewan pembawa tiap gen dan 5 pasangan terbaik
    beserta peluang target per bayi. Dihitung di browser dengan rumus peluang yang sama dengan tabel peluang
    (het yang belum terbukti dihitung sebagai peluang), tanpa mengubah save. */
-const PLAN={open:false,tr:{}};   // v63 (web): filter jenis kelamin dihapus (peluangnya selalu 50:50 untuk semua pasangan, jadi tidak mengubah urutan)
+const PLAN={open:false,copen:false,tr:{}};   // v63 (web): filter jenis kelamin dihapus (peluangnya selalu 50:50 untuk semua pasangan, jadi tidak mengubah urutan)
 const planTr=()=>PLAN.tr[BRSP]||(PLAN.tr[BRSP]=[]);
 // Pilihan gen per lokus: lokus co-dominan & BEL punya beberapa bentuk yang saling meniadakan.
 const planOpts=l=>l.t==='id'?[l.k,l.sk]:l.t==='bel'?['mojave','lesser','bel']:l.t==='co'?[...l.al,...l.sup]:l.t==='ra'?raOpts(l):l.t==='cr'?[...l.al,l.sk]:[l.k];
@@ -2800,18 +2805,20 @@ function planHatch(f,F){const P=SPECIES[BRSP],dead=1-Math.min(.95,HATCH_DEAD+INB
  if(BRSP==='hg'){const E=w=>clamp(Math.round(6+(w-230)/14),4,22),e=E(f.w),w2=f.w*P.layLoss;return{n:(e*sl(0)+(w2>=P.minLayW?.5*E(w2)*sl(1):0))*dead,eggs:e}}
  const eggs=BRSP==='axo'?clamp(Math.round(50+(f.w-70)*1.2),30,100):clamp(Math.round(2+(f.w-1300)/170+.25),2,11);
  return{n:eggs*sl(0)*dead,eggs}}
-function vPlanner(){
- const sp=BRSP,T=planTr(),loci=SPECIES[sp].loci;
- let h=`<div class="panel planner${PLAN.open?'':' shut'}"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🎯 ${t('pl_h')}</b><button class="ghost sm" data-act="pl_open">${PLAN.open?t('pl_close'):t('pl_open')}</button></div>`;
- if(!PLAN.open)return h+`<div class="kbd">${t('pl_sub')}</div></div>`;
- h+=`<p class="kbd" style="margin:4px 0 8px">${t('pl_sub')}</p><div class="lbl">${t('pl_genes')}</div><div class="plgenes">${loci.map(l=>planOpts(l).map(k=>`<button class="chip ${T.includes(k)?'on':''}" data-act="pl_g" data-v="${k}">${esc(TL[k])}</button>`).join('')).join('<span class="plsep"></span>')}</div>
+// v102: planner yang sama juga tampil di Koleksi (col = true): spesies & project mengikuti filter Koleksi, dan pasangan bisa langsung dikawinkan
+function vPlanner(col){
+ if(col&&SPF!=='all')BRSP=SPF;
+ const sp=BRSP,T=planTr(),loci=SPECIES[sp].loci,open=col?PLAN.copen:PLAN.open,inn=col?colPj:brIn;
+ let h=`<div class="panel planner${open?'':' shut'}${col?' plcol':''}"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🎯 ${t('pl_h')}</b><button class="ghost sm" data-act="pl_open"${col?' data-v="c"':''}>${open?t('pl_close'):t('pl_open')}</button></div>`;
+ if(!open)return h+(col?'':`<div class="kbd">${t('pl_sub')}</div>`)+'</div>';
+ h+=`<p class="kbd" style="margin:4px 0 8px">${t('pl_sub')}</p>${col&&SPF==='all'?spChips(sp,'brsp'):''}<div class="lbl">${t('pl_genes')}</div><div class="plgenes">${loci.map(l=>planOpts(l).map(k=>`<button class="chip ${T.includes(k)?'on':''}" data-act="pl_g" data-v="${k}">${esc(TL[k])}</button>`).join('')).join('<span class="plsep"></span>')}</div>
  <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${T.length?`<button class="ghost sm" data-act="pl_clear" style="margin-left:auto">${t('pl_clear')}</button>`:''}</div>`;
  if(!T.length)return h+`<div class="empty" style="margin-top:10px">${t('pl_none_sel')}</div></div>`;
- const name=nameOf(T,null,sp),M=S.snakes.filter(s=>s.sex==='M'&&spOf(s)===sp&&brIn(s)),F=S.snakes.filter(s=>s.sex==='F'&&spOf(s)===sp&&brIn(s));
+ const name=nameOf(T,null,sp),M=S.snakes.filter(s=>s.sex==='M'&&spOf(s)===sp&&inn(s)),F=S.snakes.filter(s=>s.sex==='F'&&spOf(s)===sp&&inn(s));
  h+=`<div class="pltarget"><img class="mini"${ltA(sp,strHash(name))} src="${thumb(T,strHash(name),false,sp)}" alt=""><div><div class="lbl" style="margin:0">${t('pl_target')}</div><b>${esc(name)}</b> <span class="kbd">(${T.map(k=>esc(TL[k])).join(' + ')})</span></div></div>`;
  // peta gen
  const cell=(list,k)=>{const c=list.map(s=>[s,planCarrier(s,k)]).filter(x=>x[1]);if(!c.length)return `<span class="kbd">—</span>`;
-  return c.slice(0,6).map(([s,lb])=>`<span class="plc">${code(s)} <span class="kbd">${esc(lb)}</span></span>`).join(' ')+(c.length>6?` <span class="kbd">${t('pl_more',{n:c.length-6})}</span>`:'')};
+  return c.slice(0,6).map(([s,lb])=>`<span class="plc${col?' click':''}"${col?` data-open="${s.id}"`:''}>${code(s)} <span class="kbd">${esc(lb)}</span></span>`).join(' ')+(c.length>6?` <span class="kbd">${t('pl_more',{n:c.length-6})}</span>`:'')};
  h+=`<h4>${t('pl_map_h')}</h4><div class="tablewrap"><table class="pltable"><tr><th>${t('pl_th_gene')}</th><th>♂</th><th>♀</th></tr>${T.map(k=>`<tr><td><b>${esc(TL[k])}</b></td><td>${cell(M,k)}</td><td>${cell(F,k)}</td></tr>`).join('')}</table></div>`;
  // pasangan terbaik
  const pairs=[];for(const m of M)for(const f of F){if(albClash(m,f))continue;let p=1;for(const k of T){p*=planLocusP(m,f,k);if(!p)break}if(p>0)pairs.push({m,f,p})}
@@ -2821,13 +2828,13 @@ function vPlanner(){
   const miss=T.filter(k=>!M.some(s=>planCarrier(s,k))&&!F.some(s=>planCarrier(s,k)));
   h+=`<div class="empty" style="margin:0">${miss.length?t('pl_missing',{g:miss.map(k=>esc(TL[k])).join(', ')}):t('pl_need_more')}</div>`;
  }else{
-  h+=`<div class="tablewrap"><table class="pltable"><tr><th>${t('pl_th_pair')}</th><th class="num">${t('pl_th_p')}</th><th class="num">${t('pl_th_exp')}</th><th>${t('pl_th_st')}</th><th class="num">${t('pl_th_inb')}</th><th></th></tr>
+  h+=`<div class="tablewrap"><table class="pltable plpairs"><tr><th>${t('pl_th_pair')}</th><th class="num">${t('pl_th_p')}</th><th class="num">${t('pl_th_exp')}</th><th>${t('pl_th_st')}</th><th class="num">${t('pl_th_inb')}</th><th></th></tr>
   ${pairs.slice(0,5).map(({m,f,p})=>{const rel=relation(m,f),F_=rel?rel.F:0,hs=planHatch(f,F_),ex=hs.n*p*(1-Core.lethalP(m,f)),rm=maleReady(m),rf=femaleReady(f)||(f.pairedWith?'r_paired':'');
    return `<tr><td>${sexIcon('M')} ${code(m)} <span class="kbd">${esc(dispName(m))}</span> ${qMini(m,1)}<br>${sexIcon('F')} ${code(f)} <span class="kbd">${esc(dispName(f))}</span> ${qMini(f,1)}</td>
-   <td class="num"><b>${pct(p)}</b></td><td class="num">±${ex.toLocaleString(LANG==='id'?'id-ID':'en-US',{maximumFractionDigits:1})}${sp==='axo'?`<div class="kbd">${t('pl_exp_axo',{n:hs.eggs})}</div>`:''}</td>
+   <td class="num" data-l="${t('pl_th_p')}"><b>${pct(p)}</b></td><td class="num" data-l="${t('pl_th_exp')}">±${ex.toLocaleString(LANG==='id'?'id-ID':'en-US',{maximumFractionDigits:1})}${sp==='axo'?`<div class="kbd">${t('pl_exp_axo',{n:hs.eggs})}</div>`:''}</td>
    <td>${rm||rf?`<span class="warn">⏳ ${t(rm||rf)}</span>`:`<span class="ok">✅ ${t('pl_ready')}</span>`}</td>
-   <td class="num">${F_?`<span class="warn">⚠️ ${pct(F_)}</span>`:'0%'}</td>
-   <td><button class="sm ${SEL.m===m.id&&SEL.f===f.id?'':'pri'}" data-act="pl_pick" data-m="${m.id}" data-f="${f.id}">${SEL.m===m.id&&SEL.f===f.id?t('pl_picked'):t('pl_pick')}</button></td></tr>`}).join('')}</table></div>
+   <td class="num" data-l="${t('pl_th_inb')}">${F_?`<span class="warn">⚠️ ${pct(F_)}</span>`:'0%'}</td>
+   <td>${col?`<button class="sm pri" data-act="pl_pair" data-m="${m.id}" data-f="${f.id}" ${rm||rf?'disabled':''}>💞 ${t('pl_mate')}</button>`:`<button class="sm ${SEL.m===m.id&&SEL.f===f.id?'':'pri'}" data-act="pl_pick" data-m="${m.id}" data-f="${f.id}">${SEL.m===m.id&&SEL.f===f.id?t('pl_picked'):t('pl_pick')}</button>`}</td></tr>`}).join('')}</table></div>
   <p class="kbd" style="margin:6px 0 0">${t('pl_exp_note')}${pairs.length>5?' '+t('pl_more_pairs',{n:pairs.length-5}):''}</p>`}
  return h+`</div>`}
 function vBreeding(){
@@ -3305,6 +3312,25 @@ async function pmSellAsk(id){const s=byId(id);if(!s||pmBlocked(s))return;await P
 async function pmSell(id){const el=$('pmprice');if(!el)return;const price=Math.round(+el.value);
  if(!Number.isFinite(price)||price<1){toast(t('e_bad_price'));return}
  closeModal();const r=await game({type:'market_list',id,price});if(r){PM.mine=null;PM.at=0;PM.load(true)}}
+/* v102: jual beberapa hewan sekaligus di Pasar Pemain dengan satu harga (maks. Core.MKT_BULK). PMB = {ids: hewan di dialog, price: isian} */
+let PMB=null;
+const pmbWhy=s=>s.gravid?'grav':s.listed?'list':s.pairedWith||s.pairs?'pair':Core.ctLocked(s)?'ct':'';
+function pmBulkAsk(){const L=S.snakes.filter(s=>COL.sel.has(s.id));if(!L.length)return;PMB={ids:L.map(s=>s.id),price:''};pmBulkPaint()}
+function pmBulkCalc(){const L=PMB.ids.map(byId).filter(Boolean).sort((a,b)=>value(b)-value(a)),ok=L.filter(s=>!pmbWhy(s)),min=ok.length?Math.max(1,Math.ceil(value(ok[0])*Core.MKT_MIN)):0;return{ok,no:L.filter(s=>pmbWhy(s)),min,over:Math.max(0,ok.length-Core.MKT_BULK)}}
+function pmBulkState(){const b=$('pmbgo');if(!b)return;const c=pmBulkCalc(),p=Math.round(+PMB.price),has=PMB.price!==''&&Number.isFinite(p),low=has&&p<c.min;
+ {const m=$('pmbmin');if(m)m.hidden=has}
+ $('pmbmsg').innerHTML=c.over?`<div class="warnbox"><p>⚠️ ${t('pmb_over',{m:Core.MKT_BULK,n:c.over})}</p></div>`:low?`<div class="warnbox"><p>⚠️ ${t('pmb_low',{v:money(c.min),c:code(c.ok[0])})}</p></div>`:has?`<div class="okbox"><p>✅ ${t('pmb_sum',{n:c.ok.length,p:money(p),v:money(p*c.ok.length)})}</p></div>`:'';
+ b.textContent=t('pmb_yes',{n:c.ok.length});b.disabled=!c.ok.length||!!c.over||!has||low||p>Core.MKT_MAX}
+function pmBulkPaint(){const c=pmBulkCalc(),row=(s,w)=>`<div class="row pmbr${w?' off':''}"><img${ltS(s)} class="mini" src="${sThumb(s)}" alt=""><span class="pmbn"><b>${code(s)}</b> ${sexIcon(s.sex)} ${esc(dispName(s))}<small>${w?'⛔ '+t('pmb_w_'+w):money(value(s))+(lifeLeft(s)<=60?' · ⚠️ '+t('pmb_old',{l:ageTxt(lifeLeft(s))}):'')}</small></span>${w?'':`<button class="ghost sm" data-act="pm_bulk_rm" data-id="${s.id}" aria-label="${t('pmb_rm')} ${code(s)}">✕</button>`}</div>`;
+ modal(`<h2>🏪 ${t('pmb_h',{n:c.ok.length})}</h2><p class="sub">${t('pmb_sub')}</p>
+  <div class="cqlist">${c.ok.map(s=>row(s)).join('')}${c.no.map(s=>row(s,pmbWhy(s))).join('')}</div>
+  ${c.ok.length?`<label style="display:block;margin-top:10px">${t('pmb_price')}<input id="pmbprice" type="number" inputmode="numeric" min="${c.min}" max="${Core.MKT_MAX}" step="1" value="${esc(PMB.price)}" autocomplete="off"></label>
+  <p class="kbd" id="pmbmin">${t('pmb_min',{v:money(c.min),c:code(c.ok[0])})}</p>`:`<div class="warnbox"><p>⚠️ ${t('pmb_none')}</p></div>`}
+  <div id="pmbmsg" role="status"></div><p class="kbd">${t('pm_sell_note',{d:Core.MKT_DAYS})}</p>
+  <div class="actions"><button class="pri" id="pmbgo" data-act="pm_bulk_yes"></button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`);
+ const i=$('pmbprice');if(i)i.oninput=()=>{PMB.price=i.value;pmBulkState()};pmBulkState()}
+async function pmBulkGo(){if(!PMB)return;const c=pmBulkCalc(),price=Math.round(+PMB.price);if(!c.ok.length||c.over||price<c.min)return pmBulkState();
+ const ids=c.ok.map(s=>s.id);PMB=null;closeModal();const r=await game({type:'market_bulk',ids,price});if(r){COL.sel.clear();PM.mine=null;PM.at=0;PM.load(true);if(TAB==='koleksi')paintCol()}}
 const SP_ICON={ball:'🐍',leo:'🦎',axo:'💧',rs:'🐢',cs:'🌽',bd:'🐉',hg:'🐽',af:'🌰'};
 const mkRange=(sp,k)=>{const M=SPECIES[sp].mk[k];const w=v=>v>=1000?(v/1000).toLocaleString(LANG==='id'?'id-ID':'en-US',{maximumFractionDigits:1})+' kg':v+' g';return `${ageTxt(M.a[0])}–${ageTxt(M.a[1])} · ${w(M.w[0])}–${w(M.w[1])}`};
 function repPanel(){const r=S.rep||0,L=repLevel(r),lo=repNeed(L),hi=repNeed(L+1),pc=Math.round((r-lo)/(hi-lo)*100);
@@ -4001,6 +4027,9 @@ function act(a,id,el){
   case 'share_dl':Share.dl();return;
   case 'share_link':Share.link();return;
   case 'pm_sell_yes':pmSell(id);return;
+  case 'pm_bulk':pmBulkAsk();return;
+  case 'pm_bulk_rm':if(PMB){PMB.ids=PMB.ids.filter(x=>x!==id);COL.sel.delete(id);paintCol();if(PMB.ids.length)pmBulkPaint();else closeModal()}return;
+  case 'pm_bulk_yes':pmBulkGo();return;
   case 'brsp':BRSP=el.dataset.v;break;
   case 'brpj':BRPJ=el.dataset.v||'';try{localStorage.setItem('ml_brpj',BRPJ)}catch(e){}break;
   case 'dexsp':DEXSP=el.dataset.v;break;
@@ -4041,7 +4070,7 @@ function act(a,id,el){
   case 'col_selnone':COL.sel.clear();paintCol();return;
   case 'col_bulk':colBulk(el.dataset.v);return;
   case 'col_sell_yes':{const ids=COL._go;COL._go=null;closeModal(true);if(!ids)return;game({type:'bulk',op:'quicksell',ids}).then(r=>{if(r){COL.sel.clear();paintCol()}});return}
-  case 'pl_open':PLAN.open=!PLAN.open;render();return;
+  case 'pl_open':if(el.dataset.v==='c')PLAN.copen=!PLAN.copen;else PLAN.open=!PLAN.open;render();return;
   case 'pl_g':{const v=el.dataset.v,T=planTr(),on=T.includes(v);PLAN.tr[BRSP]=T.filter(k=>TLOC[k]!==TLOC[v]);if(!on)PLAN.tr[BRSP].push(v);
    PLAN.tr[BRSP].sort((a,b)=>ALLT.indexOf(a)-ALLT.indexOf(b));render();return}
   case 'pl_clear':PLAN.tr[BRSP]=[];render();return;
@@ -4089,6 +4118,7 @@ function act(a,id,el){
   case 'nick':{const name=$('nick').value;closeModal();game({type:'nick',id,name});return}
   case 'list':closeModal();game({type:'list',id});return;
   case 'quicksell':closeModal();game({type:'quicksell',id});return;
+  case 'pl_pair':SEL.m=+el.dataset.m;SEL.f=+el.dataset.f;   // lanjut ke 'pair' (termasuk peringatan kawin sedarah)
   case 'pair':{const rel=relation(byId(SEL.m),byId(SEL.f));if(!rel){const fm=firstMate(),pm=byId(SEL.m),pf=byId(SEL.f);game({type:'pair',m:SEL.m,f:SEL.f},{quiet:fm}).then(r=>{if(r&&fm)pairedModal(pm,pf)});return}
    modal(`<h2>⚠️ ${t('inb_q')}</h2><p class="sub">${t('inb_h',{r:t(rel.r),f:pct(rel.F)})}</p><div class="inbwarn">${inbEff(rel.F)}</div>
    <div class="actions"><button class="pri" data-act="pairyes">${t('inb_yes')}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`);return}
@@ -5724,7 +5754,7 @@ const Lab={sp:'ball',g:{},lb:{},sex:'F',adult:1,seed:12345,
   const nOn=P.loci.filter(l=>+(this.g[sp+':'+l.k]||0)).length;
   const grp=(ttl,L)=>L.length?`<div class="lab-h">${ttl}</div><div class="lab-grid">${L.map(cell).join('')}</div>`:'';
   let h=`<div class="lab-top"><div class="lab-bar"><b>🧪 ${ID?'Simulator visual':'Visual simulator'}</b><span class="lab-adm">Admin</span><button class="ghost" data-labx="close" aria-label="${ID?'Tutup':'Close'}">✕</button></div>
-  <div class="lab-sps">${seg('sp',Core.SPECIES_LIST.map(x=>esc(t('sp_'+x))),Core.SPECIES_LIST.indexOf(sp))}</div>
+  <div class="lab-sps">${seg('sp',SPECIES_LIST.map(x=>esc(t('sp_'+x))),SPECIES_LIST.indexOf(sp))}</div>
   <div class="lab-stage"><canvas id="lab_cv" width="640" height="296"></canvas><div id="lab_info"></div>
    <div class="lab-acts"><button class="ghost" data-labx="seed">🔀 ${ID?'Pola lain':'Another pattern'}</button><button class="ghost" data-labx="clear">↺ ${ID?'Reset':'Reset'}</button></div></div></div>
   <div class="lab-sec"><div class="lab-st">${ID?'Hewan':'Animal'}</div><div class="lab-two">${seg('sex',[ID?'♀ Betina':'♀ Female',ID?'♂ Jantan':'♂ Male'],this.sex==='F'?0:1)}${seg('age',[ID?'Bayi':'Baby',ID?'Dewasa':'Adult'],this.adult)}</div></div>
@@ -5765,7 +5795,7 @@ const Lab={sp:'ball',g:{},lb:{},sex:'F',adult:1,seed:12345,
    el.addEventListener('input',e=>this.on(e.target));el.addEventListener('change',e=>this.on(e.target));
    el.addEventListener('click',e=>{const b=e.target.closest('[data-labx]');if(!b)return;const a=b.dataset.labx;
     if(a==='close'){el.remove();return}
-    if(a==='sp'){this.sp=Core.SPECIES_LIST[+b.dataset.v];this.open();return}
+    if(a==='sp'){this.sp=SPECIES_LIST[+b.dataset.v];this.open();return}
     if(a==='sex'||a==='age'){if(a==='sex')this.sex=+b.dataset.v?'M':'F';else this.adult=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));this.draw();return}
     if(a==='seed'){this.seed=1+Math.floor(Math.random()*1e9);this.draw();return}
     if(a==='clear'){for(const k in this.g)if(k.startsWith(this.sp+':'))delete this.g[k];for(const k in this.lb)if(k.startsWith(this.sp+':'))delete this.lb[k];this.paint()}})}

@@ -8,7 +8,7 @@
 'use strict';
 let S=null;               // state game yang sedang diproses
 // Versi logika game. Naikkan setiap kali Edge Function "game" di-deploy ulang (sama dengan nomor versi di Supabase).
-const VERSION={v:101,date:'2026-12-27'};
+const VERSION={v:102,date:'2026-12-27'};
 const BUYER_COUNT=60;     // jumlah nama pembeli di kamus bahasa (30 orang + 30 toko/komunitas)
 
 /* ========= DATA GENETIKA ========= */
@@ -1185,7 +1185,7 @@ function hasTrait(s,tr,t){if(tr.includes(t))return true;if(SUPER_OF[t]&&tr.inclu
 // Bayaran pesanan: hadiah tetap pesanan, atau ORDER_PREMIUM × nilai hewan yang dikirim kalau itu lebih tinggi.
 // Dengan begitu mengirim ke pembeli selalu lebih untung daripada iklan (100% nilai) dan jual cepat (60%).
 const ORDER_PREMIUM=2;   // v59: 200% (sebelumnya 125%)
-const MKT_MIN=1,MKT_MAX=100000000,MKT_DAYS=3;   // Pasar Pemain: harga minimal 100% nilai yang tertulis, termasuk het & possible het (v92; dulu 50%), tayang 3 hari (v94; v87 web: 14 → 7)
+const MKT_MIN=1,MKT_MAX=100000000,MKT_DAYS=3,MKT_BULK=10;   // v102: MKT_BULK = maks. hewan sekali pasang (market_bulk) // Pasar Pemain: harga minimal 100% nilai yang tertulis, termasuk het & possible het (v92; dulu 50%), tayang 3 hari (v94; v87 web: 14 → 7)
 const STUD_MAX=5,STUD_MIN=.5,STUD_DAYS=7;   // v58 sewa pejantan: satu penawaran bisa disewa 5 kali dan tayang maks. 7 hari (v100, stud.sql: expires_at), biaya minimal 50% nilai jantan
 const orderPay=(o,s)=>Math.max(o.reward,Math.ceil(value(s)*ORDER_PREMIUM/5)*5);   // dibulatkan ke atas: selalu ≥200%
 function matches(o){if(isBig(o))return[];const sp=spOf(o);return S.snakes.filter(s=>{const tr=traitsOf(s.g);return spOf(s)===sp&&o.tr.every(t=>hasTrait(s,tr,t))&&(!o.sex||s.sex===o.sex)&&!s.gravid&&!s.listed&&!ctLocked(s)})}
@@ -1483,6 +1483,16 @@ const toId=x=>{const n=Number(x);if(!Number.isInteger(n))fail('bad_action');retu
 function mustSnake(id){const s=byId(toId(id));if(!s)fail('snake_not_found');return s}
 // Pastikan hewan yang baru masuk (mis. dari trade) tercatat di Morph Dex.
 function syncDex(){for(const s of S.snakes){s.hp=s.hp||{};dexAdd(traitsOf(s.g),spOf(s));if(hasLb(spOf(s)))for(const L of lbVisibleLabels(s))dexAddLb(L,spOf(s))}}
+// Keluarkan satu hewan dari save untuk dijual di Pasar Pemain (dipakai market_list & market_bulk)
+function mktTake(s,price){
+  const v=mktCheck(s,price);
+  const snakeCopy=JSON.parse(JSON.stringify(s));delete snakeCopy.pj;snakeCopy.xferAgo=Math.max(0,S.turn-(typeof s.lastLaid==='number'?s.lastLaid:-99));
+  {const P=SPECIES[spOf(s)];snakeCopy.mt={t:S.turn,mx:maxAge(s),k:kOf(spOf(s),s.sex,s.g),r:Math.round((P.r[s.sex]||P.r.H)*(1-inbOf(s)/2)*1e6)/1e6}}
+  const info={c:code(s),n:fullName(s),l:lbKey(s),d:displayName(s)};removeSnake(s);   // n = nama gen (riwayat harga)
+  return{info,market:{snake:snakeCopy,price,value:v,name:info.n,code:info.c,lbl:info.l}}}
+function mktCheck(s,price){noCt(s);if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
+  if(!Number.isInteger(price))fail('bad_price');
+  const v=value(s),min=Math.max(1,Math.ceil(v*MKT_MIN));if(price<min)fail('price_too_low');if(price>MKT_MAX)fail('price_too_high');return v}
 const ACTIONS={
  advance(){return{head:advance()}},
  pair(a){const m=mustSnake(a.m),f=mustSnake(a.f);
@@ -1538,13 +1548,11 @@ const ACTIONS={
  // dalam satu transaksi. Tayang 3 hari, tanpa biaya.
  // v94: mt = bekal untuk menyusulkan umur kalau hewannya kembali ke penjual (dihitung database, _market_age di social.sql): turn saat dipasang,
  // umur maksimal, serta batas & laju tumbuh berat. Pembeli menerima hewan persis seperti yang tertulis (mt dibuang saat dibeli).
- market_list(a){const s=noCt(mustSnake(a.id));if(s.gravid)fail('gravid_locked');if(s.listed)fail('snake_listed');if(s.pairedWith||s.pairs)fail('snake_paired');
-  const price=Number(a.price);if(!Number.isInteger(price))fail('bad_price');
-  const v=value(s),min=Math.max(1,Math.ceil(v*MKT_MIN));if(price<min)fail('price_too_low');if(price>MKT_MAX)fail('price_too_high');
-  const snakeCopy=JSON.parse(JSON.stringify(s));delete snakeCopy.pj;snakeCopy.xferAgo=Math.max(0,S.turn-(typeof s.lastLaid==='number'?s.lastLaid:-99));
-  {const P=SPECIES[spOf(s)];snakeCopy.mt={t:S.turn,mx:maxAge(s),k:kOf(spOf(s),s.sex,s.g),r:Math.round((P.r[s.sex]||P.r.H)*(1-inbOf(s)/2)*1e6)/1e6}}
-  const info={c:code(s),n:fullName(s),l:lbKey(s),d:displayName(s)};removeSnake(s);log('l_mkt_list',{c:info.c,n:info.d,p:price},'info');   // n = nama gen (riwayat harga)
-  return{toast:'t_mkt_listed',market:{snake:snakeCopy,price,value:v,name:info.n,code:info.c,lbl:info.l}}},
+ market_list(a){const{info,market}=mktTake(mustSnake(a.id),Number(a.price));log('l_mkt_list',{c:info.c,n:info.d,p:market.price},'info');return{toast:'t_mkt_listed',market}},
+ // v102: pasang beberapa hewan sekaligus dengan satu harga (maks. MKT_BULK). Semua dicek dulu; satu saja tidak sah, tidak ada yang terpasang.
+ market_bulk(a){if(!Array.isArray(a.ids)||!a.ids.length||a.ids.length>MKT_BULK)fail('bad_action');
+  const ids=a.ids.map(toId);if(new Set(ids).size!==ids.length)fail('bad_action');const price=Number(a.price),list=ids.map(mustSnake);list.forEach(s=>mktCheck(s,price));
+  const marketMany=list.map(s=>mktTake(s,price).market);log('l_mkt_many',{n:list.length,p:price},'info');return{toast:'t_mkt_many',marketMany}},
  nick(a){const s=mustSnake(a.id);s.nick=String(a.name==null?'':a.name).replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);return{}},
  buy(a){const lid=toId(a.lid);const L=S.market.find(x=>x.lid===lid);if(!L)fail('listing_gone');
   if(!Object.prototype.hasOwnProperty.call(BUY_MULT,a.age)||(a.sex!=='M'&&a.sex!=='F'))fail('bad_action');
@@ -1626,7 +1634,7 @@ root.MorphCore={
  emptyGeno,G,locusTraits,traitsOf,nameOf,fullName,code,hetText,transmitP,childHp,breedGeno,odds,raHid,alHid,isLethal,lethalP,raPass,raPairs,settleHp,raProve,CS_LOCI,nameCorn,isRec1,ALL_LOCI,
  OLD_WARN,maxAge,maxAgeB,lifeLeft,sizeMult,kOf,growW,
  pedNode,pedParents,labelNode,ancRec,kinship,relation,inbOf,inbFromAnc,repairInb,INB_SLUG,INB_DEAD,HATCH_DEAD,
- mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,LEO_ALB,albMix,albClash,STUD_MAX,STUD_DAYS,STUD_MIN,MKT_MAX,MKT_DAYS,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
+ mm,baseValue,value,READY_MULT,FEMALE_MULT,newSnake,addSnake,byId,femaleReady,maleReady,readyMsg,removeSnake,dexAdd,dexKey,DEX_TARGETS,DEX_LB,DEX_LBS,dexLbKey,dexAddLb,isDexTarget,dexCount,displayName,matches,ORDER_PREMIUM,orderPay,MKT_MIN,LEO_ALB,albMix,albClash,STUD_MAX,STUD_DAYS,STUD_MIN,MKT_MAX,MKT_DAYS,MKT_BULK,REP_ORDER,REP_BIG,BIG_LEVEL,ORDER_PREMIUM_BIG,MAX_SMALL,repNeed,repLevel,isBig,genBigOrder,bigPay,orderLabel,
  monthlyCosts,previewNext,
  MARKET_SIZE,MARKET_EVERY,BUY_MULT,listingTraits,marketBase,marketPrice,marketLeft,refreshMarket,ensureMarket,marketOk,makeMarketSnake,
  INC_MONTHS,TEMP_MIN,TEMP_MAX,TEMP_MID,TEMP_STEP,tempRange,femaleChance,incTotal,tempOpen,tempMonthsLeft,validTemp,

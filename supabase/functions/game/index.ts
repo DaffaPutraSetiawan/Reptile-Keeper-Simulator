@@ -152,6 +152,11 @@ function makeDb() {
     if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
     return data || null;
   },
+  async marketMany(uid: string, state: Record<string, unknown>, oldRev: number, rank: unknown, list: Record<string, unknown>[]) {
+    const { data, error } = await admin.rpc('_market_list_many', { p_user: uid, p_data: state, p_old_rev: oldRev, p_rank: rank, p_items: list });
+    if (error) { const c = (error.message || '').match(/^[a-z_]{2,40}$/); throw new Error(c ? c[0] : 'db_error'); }
+    return data || null;
+  },
   // Sewa pejantan (stud.sql): baca penawaran + jantan asli dari save pemilik
   async studPeek(uid: string, lid: number) {
     const { data, error } = await admin.rpc('_stud_peek', { p_user: uid, p_listing: lid });

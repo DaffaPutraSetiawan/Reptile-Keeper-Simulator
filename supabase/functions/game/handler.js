@@ -15,7 +15,7 @@ const BATCH_MAX = 60;
 // v98: aksi yang memakai fungsi database sendiri (atau memulai game) tetap lewat jalur biasa: baca dulu (rate + load), lalu simpan.
 // Semua aksi lain dijalankan lebih dulu di save yang diingat Edge Function / save bersegel kiriman browser, lalu dicek & disimpan
 // dalam satu panggilan database (db.ahead + db.commit).
-const SPECIAL = new Set(['init', 'reset', 'market_list', 'stud_list', 'stud_book', 'contest_enter', 'contest_cancel']);
+const SPECIAL = new Set(['init', 'reset', 'market_list', 'market_bulk', 'stud_list', 'stud_book', 'contest_enter', 'contest_cancel']);
 
 // v89: hemat egress. Browser mengirim body.rev = rev save terakhir yang ia terima dari server. Kalau sama dengan rev save
 // sebelum aksi, balasannya berisi PERUBAHAN saja (patch, lihat diff di bawah) + from (rev awal) + n (panjang JSON save baru,
@@ -138,6 +138,7 @@ export async function openSave(sv, check) {
  * @param {object} db    { load(uid) -> {data, rev, rank} | null, insert(uid, data, rank) -> bool, update(uid, data, oldRev, rank) -> bool,
  *                         (rank = angka papan peringkat dari C.rankStats, disimpan di kolom saves.rank)
  *                         beforeReset(uid) -> void,
+ *                         marketMany(uid, data, oldRev, rank, [{sama seperti marketList}]) -> jumlah jualan | null (save berubah),
  *                         marketList(uid, data, oldRev, rank, {snake, price, value, name, code, lbl}) -> id listing | null (save berubah),
  *                         studPeek(uid, listingId) -> {id, sp, fee, owner, left, snake} (jantan asli dari save pemilik),
  *                         studList(uid, data, oldRev, rank, {snake, fee, value, name, code}) -> id penawaran | null (save berubah),
@@ -301,6 +302,13 @@ async function run(body, uid, db, ctx) {
       if (id) return out({ state, rev: state.rev, toast: result.toast || null, quests: result.quests || null, listing: id });
       continue;
     }
+    if (result.marketMany) {
+      // v102: beberapa hewan sekaligus, tetap satu transaksi dan satu kali simpan
+      if (!db.marketMany) throw new Error('bad_action');
+      const n = await db.marketMany(uid, state, row.rev, C.rankStats(state), result.marketMany);
+      if (n) return out({ state, rev: state.rev, toast: result.toast || null, quests: result.quests || null, listings: n });
+      continue;
+    }
     if (result.stud) {
       // Tawarkan pejantan: save + penawaran disimpan dalam satu transaksi database
       if (!db.studList) throw new Error('bad_action');
@@ -355,7 +363,7 @@ function plain(row, action, list, bid) {
   if (action) {
     try { result = C.applyAction(state, JSON.parse(JSON.stringify(action))); }
     catch (e) { if (!batch) return null; error = codeOf(e); }
-    if (!error && (result.market || result.stud || result.studBook || result.contest || result.contestCancel)) return null;
+    if (!error && (result.market || result.marketMany || result.stud || result.studBook || result.contest || result.contestCancel)) return null;
   }
   state.rev = row.rev + 1;
   const base = { state, rev: state.rev };
