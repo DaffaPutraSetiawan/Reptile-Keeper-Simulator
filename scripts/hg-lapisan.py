@@ -61,11 +61,15 @@ for m,lo,hi in((ins&inA,0,iA),(ins&inB&~inA,iB,900),(ins&~inA&~inB,0,900)):BI[m]
 dx,dy=PXo-C[BI,0],PYo-C[BI,1];tx,ty=tan[BI,0],tan[BI,1];Tm=arc[BI]+dx*tx+dy*ty;s=np.clip((-dx*ty+dy*tx)/R[BI],-1,1)
 # kamera miring ±32°: garis punggung bergeser ke atas gambar
 phi=np.deg2rad(27);ey=tx;th=np.arcsin(s)-np.arctan2(-np.sin(phi)*ey,np.cos(phi));Um=np.where(np.abs(th)<np.pi/2,np.sin(th),np.sign(th)*(1+np.abs(th)-np.pi/2))
-# sisik asli: tiap sisik satu warna (watershed pada titik terang)
-vv=smp(v/250.)*np.where(a_>0,1,0);f=cv2.GaussianBlur(vv,(0,0),2.1);mx=(f==cv2.dilate(f,np.ones((7,7))))&(a_>.6);n,lab=cv2.connectedComponents(mx.astype(np.uint8));mk=lab.astype(np.int32);mk[a_<.02]=n+1
-g8=cv2.cvtColor((np.clip(1-f,0,1)*255/ max(1e-3,(1-f[a_>.6]).max())).clip(0,255).astype(np.uint8),cv2.COLOR_GRAY2BGR);cv2.watershed(g8,mk);mk[mk<1]=0
-from scipy.ndimage import distance_transform_edt as edt;ix=edt(mk==0,return_indices=True)[1];mk=mk[ix[0],ix[1]];cnt=np.maximum(np.bincount(mk.ravel()),1);Tq=(np.bincount(mk.ravel(),Tm.ravel())/cnt)[mk];Uq=(np.bincount(mk.ravel(),Um.ravel())/cnt)[mk];pass
+# sisik asli: tiap sisik satu warna. v101 (web): kontras dinormalkan setempat dulu, supaya garis antar sisik di bagian foto yang terang ikut terbaca
+# (dulu sisik di sana menyatu atau pecah, jadi coraknya tampak robek)
+from skimage.segmentation import watershed
+from skimage.morphology import reconstruction
+vv=smp(v/250.)*np.where(a_>0,1,0);m_=(a_>.6).astype(np.float32);gm=lambda x,s:G(x*m_,s)/np.maximum(G(m_,s),1e-3)
+f=vv-gm(vv,6);f=G((np.clip(f/np.sqrt(np.maximum(gm(f*f,10),1e-7)),-3,1.2)*m_).astype(np.float32),1.6)
+mx=(f>=cv2.dilate(f,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))-1e-6)&(a_>.5);mk=watershed(-f,cv2.connectedComponents(mx.astype(np.uint8))[1],mask=a_>.004,compactness=.004)
 S2=cv2.resize(sat,(W,H),interpolation=cv2.INTER_CUBIC);hp=np.clip((G(S2,2.2)-52)/30,0,1)*(np.mgrid[0:H,0:W][1]<207*K);hp=smp(hp*(1-np.clip(G(eye,3)*1.5,0,1)))
+gx_=np.indices((h,w))[1];hp=reconstruction(np.where((gx_>165)&(gx_<330),1.,hp),hp,method='erosion')   # noda pucat (pantulan cahaya) di tengah bercak tengkuk ditutup
 E=smp(es);el=smp(np.clip(big[:,:,1]/120,0,1.6)*es);EX=[(84.2-x0/K)*K/q,(405.6-y0/K)*K/q]
 
 D='assets/hognose/';H8=lambda x:np.clip(np.round(x),0,255).astype(np.uint8)

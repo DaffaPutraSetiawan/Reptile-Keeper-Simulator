@@ -6,6 +6,16 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v102 — 2026-12-27 · jual sekaligus & gambar baru
+
+- **Jual sekaligus di Pasar Pemain**: aksi `market_bulk` (maks. `MKT_BULK` = 10 hewan, satu harga), fungsi database `_market_list_many`; semua terpasang dalam satu transaksi dan satu kali simpan.
+- *(web)* Tab spesies dikelompokkan di semua menu: ular, gecko & kadal, lalu axolotl & kura-kura (`SPECIES_LIST` di `index.html`).
+- *(web)* Planner breeding juga ada di Koleksi, dengan tombol Kawinkan langsung; di HP tabel pasangan menjadi kartu.
+- *(web)* Fat-tailed gecko: garis punggung mengikuti sudut pandang foto (`AF_MID`), belang simetris, tonjolan sisik lebih terasa, Zulu & Super Stinger digambar ulang, garis Stripe mulai dari moncong.
+- *(web)* Hognose: peta sisik baru dan aturan corak baru (`hfPola`); bercak mulai di belakang tengkuk, makin rapat ke ekor, dua baris bintik samping.
+- *(web)* Bearded dragon: jari kaki belakang dilengkapi (`scripts/bd-jari.py`). Bayangan semua spesies dihaluskan (`scripts/bayang-halus.py`).
+- *(web)* Simulator admin: semua tab spesies terlihat, dua kolom di PC, satu bilah gulir.
+
 ## v101 — 2026-12-27 · spesies baru: African fat-tailed gecko
 
 - Spesies baru **African fat-tailed gecko** (`af`, kode FT): 9 gen di 8 lokus, 5 kombinasi bernama, 4 sifat line-bred, 20 kartu Morph Dex.
