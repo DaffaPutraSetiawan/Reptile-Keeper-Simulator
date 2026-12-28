@@ -6,6 +6,11 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 
 ---
 
+## v102 (web) — 2026-12-29 · lencana Morph Legend & kilau di chat
+
+- Profil: Morph Legend jadi kartu lebar di atas keenam lencana lain (`.bgc.lgd`).
+- Chat Global: lencana Emas berkilau, Morph Legend bercahaya ungu (`badgeChat`, hanya 12 pesan terakhir; mati di animasi Ringan/Mati).
+
 ## v102 (web) — 2026-12-27 · jari bearded dragon , noda Wero, penjelasan Kontes Line-bred
 
 - Kaki belakang jauh (kanan) bearded dragon dirapikan: jari terbawah dipanjangkan, semua jari punya cakar seragam, sambungannya tanpa celah (`scripts/bd-jari.py`).
