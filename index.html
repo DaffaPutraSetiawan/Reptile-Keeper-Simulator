@@ -262,6 +262,7 @@ button.sm{padding:4px 10px;font-size:12.5px}
 .mini-row{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13px}.mini-row img.mini{width:84px}.mini-row.money{font-weight:700}
 .tb .tblist{max-height:300px;overflow:auto;display:grid;gap:6px;padding-right:4px}
 .tbrow{display:flex;gap:8px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13px}
+.tb .pml{max-height:min(58vh,560px)}@media (max-width:640px){.tb .pml{max-height:46vh}}.pmt{flex:0 0 100%;margin-top:2px}.pmt .lbbars{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:3px 10px;margin-top:3px}.pmt .lbb{justify-content:space-between;gap:4px;font-size:11px}.pmt .pips{gap:1.5px}.pmt .pips i{width:7px;height:7px}.pml .tbrow{flex-wrap:wrap}.pml .tbrow>div:not(.pmt){flex:1;min-width:0}
 .tbrow.on{border-color:var(--acc);background:var(--accbg)}.tbrow.off{opacity:.5;cursor:not-allowed}.tbrow img.mini{width:84px}
 .tbrow input{width:auto}.tbm{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}.tbm input{width:120px}
 .mbox:has(.tb){max-width:860px}
@@ -5599,13 +5600,15 @@ const lethalWarn=(m,f)=>{const p=Core.lethalP(m,f);return p>0?`<div class="inbwa
 function albWarn(m,f){const x=albMix(m,f);if(!x)return '';const p={a:TL[x.a].replace(' Albino',''),b:TL[x.b].replace(' Albino','')};
  return `<div class="inbwarn albwarn">⛔ <b>${t(x.k==='p'?'alb_h2':'alb_h1',p)}</b><div>${t('alb_'+x.k,p)}</div></div>`}
 const pmReady=m=>m?S.snakes.filter(f=>f.sex==='F'&&spOf(f)===spOf(m)&&brIn(f)&&!f.pairedWith&&!femaleReady(f)):[];
+// v102 (web, saran pemain): line-bred & bintang kualitas jantan dan tiap betina langsung terlihat di jendela ini
+const pmTraits=s=>`<div class="pmt">${lbOf(s)?lbBars(s):''}${!Core.qOf(s)?'':Core.qRevealed(s)?qBars(s):`<div class="kbd">🏅 ${t('q_unseen')}</div>`}</div>`;
 function paintMF(){const m=byId(MF&&MF.m);if(!m||maleReady(m)){closeModal();MF=null;return}
  const slots=4-(m.pairs||0),L=pmReady(m);for(const id of [...MF.sel])if(!L.some(f=>f.id===id&&!albClash(m,f)))MF.sel.delete(id);
  const n=MF.sel.size,rel=f=>relation(m,f),relSel=L.filter(f=>MF.sel.has(f.id)&&rel(f));
  const row=f=>{const on=MF.sel.has(f.id),off=(!on&&n>=slots)||albClash(m,f),r=rel(f);
-  return `<label class="tbrow ${off?'off':''} ${on?'on':''}"><input type="checkbox" data-pm="${f.id}" ${on?'checked':''} ${off?'disabled':''}><img${ltS(f)} class="mini" src="${sThumb(f)}" alt=""><div><div><span class="tbid">${code(f)}</span> ${sexIcon(f.sex)} ${esc(dispName(f))}</div><div class="het">${esc(hetText(f))}</div>${lbLine(f)}<div class="meta">${ageTxt(f.age)} · ${fmt(f.w)} g · ${money(value(f))}${r?` · <span class="warn">⚠️ ${t(r.r)} ${pct(r.F)}</span>`:''}${(x=>x?` · <span class="warn">⛔ ${t(x.k==='p'?'alb_tagp':'alb_tag')}</span>`:'')(albMix(m,f))}</div></div></label>`};
- modal(`<h2>💞 ${t('pm2_h')}</h2><div class="mini-row"><img${ltS(m)} class="mini" src="${sThumb(m)}" alt=""><div><div><span class="tbid">${code(m)}</span> ${sexIcon('M')} ${esc(dispName(m))}</div><div class="kbd">${t('pm2_sub',{n:slots})}</div></div></div>
-  <div class="tb"><div class="row" style="justify-content:space-between;margin:8px 0 6px"><b>${t('pm2_pick')}</b><span class="kbd">${t('pm2_count',{n,k:slots})}</span></div><div class="tblist">${L.map(row).join('')}</div></div>
+  return `<label class="tbrow ${off?'off':''} ${on?'on':''}"><input type="checkbox" data-pm="${f.id}" ${on?'checked':''} ${off?'disabled':''}><img${ltS(f)} class="mini" src="${sThumb(f)}" alt=""><div><div><span class="tbid">${code(f)}</span> ${sexIcon(f.sex)} ${esc(dispName(f))}</div>${hetText(f)?`<div class="het">${esc(hetText(f))}</div>`:''}<div class="meta">${ageTxt(f.age)} · ${fmt(f.w)} g · ${money(value(f))}${r?` · <span class="warn">⚠️ ${t(r.r)} ${pct(r.F)}</span>`:''}${(x=>x?` · <span class="warn">⛔ ${t(x.k==='p'?'alb_tagp':'alb_tag')}</span>`:'')(albMix(m,f))}</div></div>${pmTraits(f)}</label>`};
+ modal(`<h2>💞 ${t('pm2_h')}</h2><div class="mini-row"><img${ltS(m)} class="mini" src="${sThumb(m)}" alt=""><div><div><span class="tbid">${code(m)}</span> ${sexIcon('M')} ${esc(dispName(m))}</div><div class="kbd">${t('pm2_sub',{n:slots})}</div></div></div>${pmTraits(m)}
+  <div class="tb"><div class="row" style="justify-content:space-between;margin:8px 0 6px"><b>${t('pm2_pick')}</b><span class="kbd">${t('pm2_count',{n,k:slots})}</span></div><div class="tblist pml">${L.map(row).join('')}</div></div>
   ${relSel.length?`<div class="inbwarn" style="margin-top:10px">⚠️ <b>${t('pm2_inb',{n:relSel.length})}</b><div>${relSel.map(f=>esc(code(f))+' '+pct(rel(f).F)).join(' · ')}</div></div>`:''}
   <div class="actions"><button class="pri" data-act="pairmany_go" ${n?'':'disabled'}>${t(relSel.length?'pm2_go_inb':'pm2_go',{n})}</button><button class="ghost" data-act="close">${t('btn_cancel')}</button></div>`)}
 async function pairMany(){const m=byId(MF&&MF.m);if(!m||!MF.sel.size)return;const ids=[...MF.sel];closeModal();MF=null;let ok=0;

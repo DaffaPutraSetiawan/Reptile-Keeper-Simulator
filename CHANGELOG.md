@@ -11,6 +11,7 @@ Catatan pembaruan untuk pemain (bahasa yang lebih sederhana, ID & EN) ada di `pa
 - Profil: Morph Legend jadi kartu lebar di atas keenam lencana lain (`.bgc.lgd`).
 - Chat Global: lencana Emas berkilau, Morph Legend bercahaya ungu (`badgeChat`, hanya 12 pesan terakhir; mati di animasi Ringan/Mati).
 - Panduan: kotak "Baru di v…" diambil otomatis dari `patchnotes.js` (sebelumnya masih v69); + jual sekaligus, planner di Koleksi, lencana.
+- Kawinkan ke beberapa betina (saran pemain): titik line-bred & kualitas C/W/B untuk jantan dan tiap betina (`pmTraits`); yang belum jelas tetap bertanda ?.
 
 ## v102 (web) — 2026-12-27 · jari bearded dragon , noda Wero, penjelasan Kontes Line-bred
 
